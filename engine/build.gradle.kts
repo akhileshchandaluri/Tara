@@ -21,6 +21,10 @@ dependencies {
 
 tasks.withType<Test>().configureEach {
     maxParallelForks = 3
+    // The made-up phone of the tests is in India, wherever they run.
+    systemProperty("user.timezone", "Asia/Kolkata")
+    // Another typeface for the chess pieces: gradle :engine:test -Pfont=path/to/some.ttf
+    providers.gradleProperty("font").orNull?.let { systemProperty("tara.font", it) }
     testLogging { events("failed", "standard_out"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
 
