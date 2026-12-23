@@ -1,0 +1,2 @@
+HSPLdev/tara/**;->**(**)**
+Ldev/tara/**;
