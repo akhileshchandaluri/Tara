@@ -1,12 +1,13 @@
 # What changed
 
-## 1.3.0 (23 December 2026)
+## 1.3.0 (24 December 2026)
 
 - One sentence for several apps: “take a selfie, put a crown on me and post it on LinkedIn”. She asks once before anything goes out
 - Say more while she works: “add some drawing”, “not LinkedIn, Instagram”, “stop and open Maps”, “go on”. She keeps what's done
 - Books and orders several times faster, because clear steps no longer wait for FreeAI
 - Understands your sentences with a small model of her own, right inside the app
 - Draws on your photos: 44 stickers, filters and words, and all of it can be moved, changed or taken off again
+- Gets out of the way when Android asks for a permission. Until now her bubble could keep those buttons from working, in other apps as well
 - Opens the camera while you're still speaking
 - Comes back to an app exactly where she left it
 - The button on the update page stays in sight, however long the list is
