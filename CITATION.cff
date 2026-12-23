@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use Tara in your work, please cite it like this.
+title: Tara
+abstract: An open-source assistant for Android that listens, watches the screen and does things in any app.
+type: software
+authors:
+  - name: Akhilesh Chandaluri
+repository-code: https://github.com/akhileshchandaluri/Tara
+license: Apache-2.0
+version: 1.2.0
+date-released: 2026-12-23
