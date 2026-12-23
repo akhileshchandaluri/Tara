@@ -76,6 +76,7 @@ object Overheard {
         /** Music, a video or a call is making the phone itself speak. */ val noisy: Boolean = false,
         /** She only answers to her name. */ val strict: Boolean = false,
         /** She is carrying something out right now. */ val busy: Boolean = false,
+        /** The words are plainly a job for a phone, or about the one she is at. */ val meant: Boolean = false,
         /** An app is open, so an order that fits nothing else is about what is on the screen. */ val app: Boolean = false,
         /** Everything on the screen has a number on it, waiting to be said. */ val numbers: Boolean = false,
         /** Something is playing, but its sound was taken out before it became words. What is left was said in the room. */ val clean: Boolean = false,
@@ -128,6 +129,8 @@ object Overheard {
         // Courtesies are for whoever was spoken to last.
         if (Regex("^(thanks|thank you|thank u|hello|hi|hey|good (morning|night|evening|afternoon)|how are you|bye|ok|okay|sorry|well done|good job|nice)\\b.{0,18}$").matches(plain)) return if (at.talking) For.Her(text, false) else For.Others
         if (at.strict) return For.Others
+        // The model in the app is sure of it: this is a job for a phone, or about the one she is at.
+        if (at.meant) return For.Her(text, false)
         val r = reader.read(text, last)
         // "Word", "phone" and "open" are the names of apps, too, but nobody means those by saying one common word.
         val bare = r.acts.singleOrNull() is Act.Open && plain in PLAINLY
