@@ -1,0 +1,140 @@
+package dev.tara.app
+
+import android.annotation.SuppressLint
+import android.app.Application
+import android.os.SystemClock
+import android.util.Log
+import dev.tara.app.agent.Talk
+import dev.tara.app.data.Store
+import dev.tara.app.data.Vault
+import dev.tara.app.phone.Apps
+import dev.tara.app.phone.Clockwork
+import dev.tara.app.phone.Ear
+import dev.tara.app.phone.Errands
+import dev.tara.app.phone.People
+import dev.tara.app.phone.Phone
+import dev.tara.app.phone.Post
+import dev.tara.app.phone.Sentry
+import dev.tara.app.phone.Web
+import dev.tara.app.run.Runner
+import dev.tara.engine.Lexicon
+import dev.tara.engine.Reader
+import dev.tara.engine.Reading
+import dev.tara.engine.Say
+import dev.tara.engine.Suggest
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** What Tara currently knows about this phone: its apps, people and routines, ready for reading requests. */
+class Mind(val lexicon: Lexicon, store: Store) {
+    val reader = Reader(lexicon)
+    val suggest = Suggest(lexicon, store.deeds())
+}
+
+/** The pages that can be asked for from anywhere. */
+enum class Wanted { FRESH, FEEDBACK }
+
+/** Everything that lives as long as the app does, made once and shared by the screens, the companion and the alarms. */
+@SuppressLint("StaticFieldLeak") // Holds the application context only.
+object Tara {
+    lateinit var app: Application private set
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    lateinit var store: Store private set
+    lateinit var vault: Vault private set
+    lateinit var post: Post private set
+    lateinit var phone: Phone private set
+    lateinit var apps: Apps private set
+    lateinit var people: People private set
+    lateinit var clock: Clockwork private set
+    lateinit var web: Web private set
+    lateinit var errands: Errands private set
+    lateinit var sentry: Sentry private set
+    lateinit var talk: Talk private set
+    lateinit var runner: Runner private set
+    lateinit var ear: Ear private set
+    lateinit var ears: dev.tara.app.phone.Ears private set
+    lateinit var updater: dev.tara.app.phone.Updater private set
+    lateinit var letters: dev.tara.app.phone.Letters private set
+    /** A page someone asked for from outside the app: by voice, or by tapping a notification. */
+    val wanted = MutableStateFlow<Wanted?>(null)
+    private lateinit var thinking: MutableStateFlow<Mind>
+    val mind: StateFlow<Mind> get() = thinking
+
+    fun start(a: Application) {
+        val t = SystemClock.elapsedRealtime()
+        app = a
+        store = Store(a); vault = Vault(a); post = Post(a); phone = Phone(a)
+        apps = Apps(a, scope); people = People(a, scope); clock = Clockwork(a, store, post); web = Web(a, store)
+        errands = Errands(a, apps, phone); sentry = Sentry(a, store)
+        talk = Talk(a, store, vault)
+        runner = Runner(a, scope, store, phone, errands, people, clock, web, post, talk)
+        ear = Ear(a, store); ears = dev.tara.app.phone.Ears(a, store, scope)
+        dev.tara.app.phone.Turns(scope, runner).start()
+        thinking = MutableStateFlow(Mind(Lexicon.of(apps.list.value, people.list.value, store.routines.value.routines), store))
+        Say.indian = errands.region in setOf("IN", "PK", "BD", "NP", "LK")
+        scope.launch {
+            // Built away from the screen, then swapped in whole, so typing never waits for it.
+            combine(apps.list, people.list, store.routines.flow.map { it.routines }.distinctUntilChanged(), store.diary.flow.map { it.size }.distinctUntilChanged()) { a, p, r, _ -> Triple(a, p, r) }.conflate()
+                .collect { (a, p, r) -> thinking.value = withContext(Dispatchers.Default) { Mind(Lexicon.of(a, p, r), store).also { it.reader.read("open settings") } } }
+        }
+        updater = dev.tara.app.phone.Updater(a, store, web, post, scope); letters = dev.tara.app.phone.Letters(store, web)
+        scope.launch { phone.watch(); clock.wake(); sentry.attach(); bringKey() }
+        scope.launch { kotlinx.coroutines.delay(5000); updater.plan(); fresh() }
+        Log.i("Tara", "Started in ${SystemClock.elapsedRealtime() - t} ms")
+    }
+
+    /** Someone who had connected FreeAI in Tara 0.4 stays connected. Their key is sealed again, and a new route is found for it. */
+    private suspend fun bringKey() {
+        if (store.prefs.value.link != null) return
+        val key = vault.old()?.takeIf { it.isNotBlank() } ?: return
+        if (!talk.online()) return
+        val (offers, bad) = talk.check(dev.tara.engine.Wire.FREEAI, key); if (bad != null) return
+        val (link, _) = talk.tune(dev.tara.engine.Wire.FREEAI, key, offers, null) { _, _ -> }
+        if (link == null) return
+        vault.put(key); store.prefs.change { it.copy(link = link) }; Log.i("Tara", "FreeAI came along from 0.4")
+        val better = talk.settle(link, key, offers); store.prefs.change { if (it.link?.url == link.url) it.copy(link = better) else it }
+    }
+
+    /** Awake, Tara listens and watches until she is paused. Paused, she does neither. */
+    fun wake(on: Boolean) {
+        store.prefs.change { it.copy(awake = on) }
+        if (on) hear() else { ears.close(); dev.tara.app.phone.Awake.stop(app) }
+        dev.tara.app.phone.Hands.live?.let { h -> h.listen(false); if (on) h.gaze.stir(); h.buddy.refresh() }
+    }
+
+    /** Opens the microphone if she is meant to be awake. Safe to call whenever something may have changed. */
+    fun hear() { if (store.prefs.value.awake && ears.state.value == dev.tara.app.phone.Ears.State.OFF && ears.open()) dev.tara.app.phone.Awake.start(app) }
+
+    /** Now and then: is there a newer Tara, and does a letter still wait? */
+    fun fresh() { scope.launch { updater.look(dev.tara.app.phone.Updater.HALF_DAY); letters.post() } }
+
+    /** Known only to her own shortcuts and notifications, so no other app can start something with them. */
+    fun pass(): String = store.prefs.value.pass.ifEmpty { java.util.UUID.randomUUID().toString().also { p -> store.prefs.change { it.copy(pass = p) } } }
+
+    /** Back to the first day. */
+    fun erase() {
+        runner.dismiss(); vault.put(null)
+        store.erase(); clock.schedule(); sentry.attach(); runner.agent.forget()
+    }
+
+    /** Understands a request on the phone: from the rules she knows, or from what FreeAI taught her before. */
+    fun read(text: String): Reading {
+        val r = mind.value.reader.read(text, runner.lastAct()).let { r -> if (store.prefs.value.link != null || r.acts.none { (it as? dev.tara.engine.Act.Ask)?.or != null }) r else r.copy(acts = r.acts.map { a -> (a as? dev.tara.engine.Act.Ask)?.or ?: a }) }
+        // With an app open, a guess from half-understood words is worse than asking someone who sees the screen.
+        if (!r.sure && r.gap == null && store.prefs.value.link != null && r.acts.none { it is dev.tara.engine.Act.Media || it is dev.tara.engine.Act.Volume || it is dev.tara.engine.Act.Open && it.id != null } && runner.front() != null) return Reading(text, listOf(dev.tara.engine.Act.Ask(text)))
+        if (r.known || r.gap != null || r.declined) return r
+        val l = store.lesson(text) ?: return r
+        return Reading(text, l.acts, learned = true)
+    }
+}
+
+class TaraApp : Application() { override fun onCreate() { super.onCreate(); Tara.start(this) } }
