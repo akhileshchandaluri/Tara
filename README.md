@@ -138,7 +138,7 @@ What makes this work in other apps, too:
 
 - **She begins before you've finished.** “Open Show Time and…” is enough for the app to open.
 - **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
-- **She has a small model of her own.** It's 1 MB, lives in the app, and finds the steps in a sentence in a few thousandths of a second, in English and Hinglish and in words nobody planned for. [How it's made](tools/mind)
+- **She has a small model of her own.** It's 1 MB, lives in the app, and finds the steps in a sentence, in English and Hinglish and in words nobody planned for. On a laptop that takes 2 to 5 milliseconds. On a phone it hasn't been measured yet. [How it's made](tools/mind)
 - **She doesn't have to know an app.** Tara reads whatever is on the screen and works out what it's for, so she can use an app that came out yesterday. A few everyday apps have shortcuts that save time, and nothing depends on them.
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
