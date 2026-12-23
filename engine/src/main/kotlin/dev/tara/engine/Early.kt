@@ -16,6 +16,16 @@ object Early {
     /** Names of apps that are ordinary words as well say nothing in the middle of a sentence. */
     private val common = w("phone message messages clock files file gallery camera note notes calendar store music map maps photo photos setting settings contacts video videos news weather x game games browser internet health wallet mail email reminder reminders calculator calc home office people drive books music radio recorder my the a an link tips").toSet()
 
+    private val shoots = Regex("^(?:(?:please|pls|hey|ok|okay|so|now|just|tara|can|could|will|would|you|quickly|i|want|to|lets|let|us|me|and|yaar|bro|bhai) )*(?:(?:take|click|snap|capture|grab|get|shoot) (?:me )?(?:(?:a|an|one|my|our|quick|nice|good|another|cute|cool) )*(selfie|(?:photo|picture|pic|snap) of (?:me|us|myself)|(photo|picture|pic|snap|image))|(?:ek |meri |mera |achi |si )*(selfie|photo|pic) (?:lo|le|lelo|khicho|kheecho|khich|click))\\b(.*)$")
+    /** Whether the camera is needed, whatever the rest of [said] will be: true for the one in front, false for the one at the back. Null while that is still open. */
+    fun camera(said: String): Boolean? {
+        val m = shoots.find(Names.plain(said)) ?: return null; val own = m.groupValues[1].isNotEmpty() && m.groupValues[2].isEmpty(); val noun = m.groupValues[2].isNotEmpty(); val hindi = m.groupValues[3]; val rest = m.groupValues[4].trim()
+        if (own || hindi == "selfie") return true
+        val mine = Regex("\\b(?:my|meri|mera|our)\\b").containsMatchIn(m.value.dropLast(m.groupValues[4].length)); if (mine) return true
+        // "Take a photo" may still become "of me". With the next words that is settled.
+        return if ((noun || hindi.isNotEmpty()) && rest.isNotEmpty() && rest != "of" && !Regex("^(?:of )?(?:me|us|myself|both of us|all of us)\\b|^(?:of )?(?:my|our|both|all)(?: (?:s\\w*|face))?$").containsMatchIn(rest) && !Regex("^o?f?\\s*m?$").matches(rest)) false else null
+    }
+
     private fun squeeze(s: String) = Names.plain(s).replace(" ", "")
 
     /** The one app that is named anywhere in [said], for something that is to be done: "book me an uber to the airport". Null when there is none, or more than one. */
