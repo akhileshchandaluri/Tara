@@ -1,0 +1,22 @@
+# Tools, keys and test results that belong to one computer
+.sdk/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Made by the build
+build/
+dist/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# Editors
+.idea/
+*.iml
+.DS_Store
+
+# The version before this one
+legacy/
