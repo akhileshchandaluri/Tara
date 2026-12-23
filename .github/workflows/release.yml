@@ -1,0 +1,45 @@
+name: Release
+
+# ./release.ps1 builds and signs the APK on the maker's own computer, because the key never leaves it. It puts the
+# result on the branch "downloads" and then pushes a tag. This turns both into a release, and only after the file can
+# really be downloaded does news.json tell every phone about it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: downloads, path: got }
+      - uses: actions/checkout@v7
+        with: { ref: main, path: main }
+
+      - name: Check that the file is the one that was announced
+        working-directory: got
+        run: |
+          name="$(jq -r .name news.json)"
+          test "v$name" = "$GITHUB_REF_NAME"
+          echo "$(jq -r .sha256 news.json)  Tara-$name.apk" | sha256sum --check
+          echo "NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "got/Tara-$NAME.apk" --verify-tag --latest --title "Tara $NAME" --notes-file got/notes.md
+
+      - name: Tell the phones
+        working-directory: main
+        run: |
+          cp ../got/news.json news.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || { git commit -m "Announce Tara $NAME"; git push; }
