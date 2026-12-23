@@ -87,6 +87,12 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val tries = HashMap<String, Int>()
         /** How often it wanted to do again, in the same place, what had led nowhere. */
         var circles = 0
+        /** What is still to be done of a sentence with several steps, each in its own words. */
+        val parts = ArrayDeque<String>(); var waited = 0
+        /** Takes the steps nobody has to think about. */
+        var pilot: dev.tara.engine.Pilot? = null
+        /** The app it was in last, for coming back to it. */
+        var where: String? = null
         /** The screens it has been on, and what it did there, so it notices when it goes round in circles. */
         val visits = ArrayList<Visit>()
         fun ends(o: Outcome) = Reply.Ends(o, if (o.status == Status.DONE && !blind) lesson.toList() else emptyList())
@@ -97,6 +103,15 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val r = work(a, goal, null, null, Shield(), allow, turns = 16, there = there)
         return if ((r as? Reply.Ends)?.outcome?.status == Status.DONE) null else r
     }
+
+    // ---- Put aside and taken up again ----
+
+    /** Everything she knows about the job she is at. */
+    @Volatile private var mine: Job? = null
+    @Volatile private var back: Job? = null
+    fun leave(): Any? = mine
+    /** The next time this job starts, it goes on from where it was. */
+    fun recall(m: Any?) { back = m as? Job }
 
     // ---- A head start ----
 
@@ -127,20 +142,30 @@ class Worker(private val runner: Runner, private val store: Store, private val t
     suspend fun work(a: Act, goal: String, app: String?, id: String?, fresh: Shield, allow: suspend (About, String) -> Boolean, /** Always send a picture along. */ eyes: Boolean = false, turns: Int = TURNS, there: (suspend () -> Boolean)? = null): Reply {
         val h = h ?: return Reply.Ends(a.no("Tara has no screen access."))
         val lead = ahead?.takeIf { there == null && it.goal == Names.plain(goal) && it.faint == (runner.live.value?.faint == true) && SystemClock.elapsedRealtime() - it.at < 5000 }; if (lead == null) ahead?.said?.cancel(); ahead = null
-        val shield = lead?.shield ?: fresh
-        val j = Job(a, goal, shield, Brain(Tara.mind.value.reader))
+        val old = back?.takeIf { there == null && it.goal == goal }; back = null
+        val shield = old?.shield ?: lead?.shield ?: fresh
+        val j = old ?: Job(a, goal, shield, Brain(Tara.mind.value.reader)); if (there == null) mine = j
         val goes = if (app == null) h.front() else id ?: Names.only(app, Tara.apps.list.value) { it.label }?.item?.id
-        val thing = if (there == null && dev.tara.engine.Here.errand(goal)) dev.tara.engine.Here.site(goes)?.let { s -> dev.tara.engine.Errand.thing(goal, app ?: Tara.apps.label(goes!!))?.let { s to it } } else null
+        if (old != null) {
+            // The app is where she left it. It only has to come to the front again.
+            val to = old.where ?: goes
+            // Opened the way a tap on its icon does, or its pages would be gone.
+            if (to != null && h.front() != to) { val name = Tara.apps.label(to); runner.saying("Back to $name"); val i = Tara.apps.launcher(to); if (i == null || Door.open(i, name) != Door.Went.OPENED || !h.comes(to, 9000)) return j.ends(a.no("It can’t go on, because $name didn’t open.")); h.settle(250, 2500) }
+            // What is chosen already can be seen on the page. What was only half done can't.
+            j.pilot = null
+            j.log += "the owner had something else done in between, and now you go on with this from the screen as it is"; Log.i("Tara", "Goes on in ${to?.let(Tara.apps::label)} after ${j.steps} steps")
+        }
+        val thing = if (old == null && there == null && dev.tara.engine.Here.errand(goal)) dev.tara.engine.Here.site(goes)?.let { s -> dev.tara.engine.Errand.thing(goal, app ?: Tara.apps.label(goes!!))?.let { s to it } } else null
         if (thing != null && Tara.errands.inside(goes!!, thing.first, thing.second)) {
             // Straight to the results, past the front page with its banners and tours.
             runner.saying("Looking for ${thing.second}"); h.comes(goes, 7000); h.settle(250, 3500)
             j.steps++; j.log += "searched ${thing.first.label} for \"${thing.second}\""; runner.step("Searched for ${thing.second}", true); Log.i("Tara", "Straight to ${thing.first.label}'s results for ${thing.second}")
-        } else if (app != null && !(h.front().let { it == id || it != null && Names.score(app, Tara.apps.label(it)) > .9 })) {
+        } else if (old == null && app != null && !(h.front().let { it == id || it != null && Names.score(app, Tara.apps.label(it)) > .9 })) {
             val o = launch(h, app, id, j) ?: return j.ends(a.no("$app isn't on this phone."))
             if (o.status != Status.DONE) return j.ends(o.copy(act = a))
         }
         // An app that was named for an errand starts at its front door. What it still shows may be for another day, another film, another order.
-        if (thing == null && app != null && goes != null && there == null && dev.tara.engine.Here.errand(goal) && j.steps <= 1) {
+        if (old == null && thing == null && app != null && goes != null && there == null && dev.tara.engine.Here.errand(goal) && j.steps <= 1) {
             val end = SystemClock.elapsedRealtime() + 2600; var l = h.see(); while (l != null && l.scene.app == goes && l.scene.nodes.size < 12 && SystemClock.elapsedRealtime() < end) { delay(150); h.fresh(); l = h.see() }
             if (l != null && l.scene.app == goes && l.scene.nodes.size >= 6 && !l.scene.front) {
                 Log.i("Tara", "$app is still in the middle of something, so she starts it afresh")
@@ -154,6 +179,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // A few words about what is on the screen. If that takes a minute, it isn't understood.
         val small = there == null && runner.live.value?.here == true && goal.split(' ').size <= 12
         val far = dev.tara.engine.Here.errand(goal)
+        if (there == null && !eyes && !runner.bare && j.pilot == null && far) j.pilot = dev.tara.engine.Pilot(goal, app ?: goes?.let(Tara.apps::label).orEmpty(), java.time.LocalDateTime.now()).takeIf { it.able }?.also { Log.i("Tara", "What is wanted: ${it.wants}") }
+        if (there == null && !eyes && !runner.bare && !far && old == null) Tara.mind.value.weave.parts(goal).let { p -> if (p.size in 2..6 && p.all { it.sure > .6f && it.kind != dev.tara.engine.Kind.GET && it.kind != dev.tara.engine.Kind.ASK }) j.parts += p.map { it.words } }
         var before = 0; var stuck = 0; var odd = 0; var turn = 0; var again = 0
         runner.handsOn = true
         while (turn++ < (if (small) minOf(turns, 14) else turns)) {
@@ -183,6 +210,34 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             l = ticked(h, numbered(h, l!!))
             val s = l.scene
             val here = Tara.apps.label(s.app)
+            // The film that was named, the time under the right cinema, "Continue": done at once, without asking anyone.
+            val m = j.pilot?.takeIf { j.hint == null && j.page == null && !j.picture && !runner.noted }?.next(s)
+            if (m != null) {
+                j.where = s.app
+                val w = m.wish; Log.i("Tara", "By herself in $here, looked for ${SystemClock.elapsedRealtime() - turnAt} ms: ${m.why}, ${w.toString().take(80)}")
+                if (faint && turn == 1) runner.clear()
+                if (w is Wish.Done) return j.ends(a.done(w.text, "Checked after ${Say.count(j.steps.toLong(), "step")} in $here"))
+                runner.plan(m.why); j.worked = false; val was = j.steps
+                val n = step(h, j, w, l, null, false, emptyMap(), "", w); j.pilot?.came(j.worked || w is Wish.Find && j.steps > was && j.log.last().endsWith("on the screen now") || w is Wish.Seats && j.worked)
+                if (n is Next.Over) return n.reply
+                stuck = 0; before = 0; if (turn > 0 && again++ < 40) turn--
+                continue
+            }
+            // "Go to reels and like it": every part that is plainly written on a button is pressed at once. The rest is for FreeAI, which then knows what is done already.
+            val part = j.parts.firstOrNull()?.takeIf { j.hint == null && j.page == null && !j.picture && !runner.noted }
+            if (part != null) {
+                val hit = dev.tara.engine.Here.direct(part, s) ?: dev.tara.engine.Here.nth(part)?.takeIf { s.find(it) is Found.One }
+                val own = if (hit != null) null else (if (s.clips) dev.tara.engine.Here.clip(part)?.let { Act.Scroll(it) } else null) ?: Tara.mind.value.reader.read(part).let { r -> r.acts.singleOrNull()?.takeIf { r.local && r.sure && r.gap == null && (it is Act.Scroll || it is Act.Press || it is Act.Media || it is Act.Zoom) } }
+                if (hit != null || own != null) {
+                    j.where = s.app; j.waited = 0; if (faint && turn == 1) runner.clear(); Log.i("Tara", "By herself in $here: $part"); j.worked = false
+                    if (hit != null) { val n = step(h, j, Wish.Tap(null, hit), l, null, false, emptyMap(), ""); if (n is Next.Over) return n.reply }
+                    else { val o = runner.does(own!!, By.VOICE); j.steps++; j.worked = o.status == Status.DONE; j.told = o.big; j.log += "$part: ${o.big}"; runner.step(o.big.take(50), j.worked) }
+                    if (j.worked) { j.parts.removeFirst(); if (j.parts.isEmpty()) return j.ends(a.done(j.told.ifBlank { "Done" }, "In $here")) } else j.parts.clear()
+                    before = 0; if (turn > 0 && again++ < 40) turn--; continue
+                }
+                // A page that has only just opened doesn't always show everything at once.
+                if (j.waited++ < 4) { delay(200); h.fresh(); turn--; continue } else j.parts.clear()
+            }
             // Where Android has no words for the screen, only a picture tells what is there.
             val shot: Photo? = if ((eyes || j.picture || s.thin) && h.eyes.able && talk.sees && allow(About.PICTURE, "A small picture of the screen, with anything private painted over")) h.eyes.still(1500) else null
             j.picture = false
@@ -197,8 +252,9 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             val here0 = SystemClock.elapsedRealtime()
             val past = j.visits.indexOfLast { it.scene.same(s) }.takeIf { it >= 0 && j.visits.drop(it + 1).any { v -> !v.scene.same(s) } }?.let { j.visits[it] }
             val since = past?.let { s.since(it.scene) }
+            j.where = s.app
             val visit = Visit(s); j.visits += visit; while (j.visits.size > 30) j.visits.removeAt(0)
-            for (x in runner.heard()) { j.log += "the owner just said: \"$x\""; j.added += shield.hide(x); stuck = 0 }
+            for (x in runner.heard()) { j.log += "the owner just said: \"$x\""; j.added += shield.hide(x); stuck = 0; j.pilot = null }
             val lines = j.brain.work(Brain.Turn(shield.hide(goal), here, s.brief(goal = goal).map { (n, t) -> n to shield.hide(t) }, j.log.map(shield::hide), j.facts.map(shield::hide), s.keyboard, image, page?.let(shield::hide), if (there == null) known(s, shield) else store.prefs.value.know, hint, since?.map(shield::hide), s.scrolls, cursor = h.writing && s.nodes.none { it.editable && s.visible(it) }, added = j.added, far = far, now = java.time.LocalDateTime.now(), hall = dev.tara.engine.play.SeatList.read(s).ifEmpty { null }?.let(dev.tara.engine.play.SeatList::tell),
                 apps = if (turn == 1) Tara.apps.list.value.map { it.label } else emptyList(), overheard = faint && turn == 1, sight = if (there != null) Brain.Sight.NONE else seeing(), seats = SELLS.containsMatchIn(s.app) && h.eyes.able && (s.words.size < 60 || dev.tara.engine.play.SeatList.read(s).isNotEmpty()), spoken = runner.live.value?.voice != false, before = lately.map(shield::hide)))
             var told = false
@@ -209,8 +265,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 if (!told) Regex("(?i)^\\W*(?:plan|state)\\W*:\\s*(.+?)\\n").find(Brain.clean(raw, open = true))?.let { m -> told = true; runner.plan(shield.reveal(m.groupValues[1])) }
             } }
                 val watch = async {
-                    var new = 0
+                    var new = 0; val since = SystemClock.elapsedRealtime(); var told = false
                     while (true) {
+                        // FreeAI is free for everyone, and at some hours that shows. Nobody has to sit and wait for it.
+                        if (!told && there == null && SystemClock.elapsedRealtime() - since > 8000) { told = true; runner.saying("${talk.name} is busy. Say what to press") }
                         delay(if (there != null) 500 else 380)
                         if (there?.invoke() == true) { arrived = true; break }
                         // An answer that doesn't know their latest words is of no use any more.
@@ -363,7 +421,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                     val (got, why) = h.closely { places(h, w.n, w.where) }; j.steps++; j.blind = true
                     if (got.isEmpty()) { j.log += "seats ${w.n}: ${w.where}: $why"; j.hint = why; runner.step(why.take(60), false); return Next.Again }
                     val what = got.joinToString(", ") { it.name } + listOfNotNull(got[0].kind.ifBlank { null }, got[0].price?.let { "₹$it${if (got.size > 1) " each" else ""}" }).joinToString(" ").let { if (it.isBlank()) "" else " ($it)" }
-                    j.log += "chose $what" + (if (why.isBlank()) "" else ". $why"); if (why.isNotBlank()) j.hint = why; j.facts += "The seats chosen are $what"; j.worked = why.isBlank(); j.told = "Chose $what"
+                    j.log += "chose $what" + (if (why.isBlank()) "" else ". $why"); if (why.isNotBlank()) j.hint = why; j.facts += "The seats chosen are $what"; j.pilot?.seated(got.joinToString(", ") { it.name }); j.worked = why.isBlank(); j.told = "Chose $what"
                     runner.step(j.told, true); return Next.Again
                 }
                 val got = h.closely { seats(h, w.n, w.where) }
@@ -403,6 +461,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                     if (!may) { j.log += "the owner doesn't want \"$name\" pressed"; j.hint = "The owner said no to \"$name\". Take \"Not now\", \"Skip\" or another way, or reply fail: if it can't be done without."; return Next.Again }
                     j.log += "the owner agreed to \"$name\""
                 }
+                j.pilot?.other(name)
                 if (n.editable && n.focused && !w.hold) { j.log += "tap ${w.at}: that is the field you type in, and it is ready"; j.hint = "Item ${w.at} is only the text field. Type into it, or choose something else on the screen."; return Next.Again }
                 if (n.at == s.canvas?.at) { j.picture = true; j.log += "tap ${w.at}: that is a picture, point at a spot on it instead"; return Next.Again }
                 if (!Guard.isFinal(name) && !fine("Tap “${name.substringBefore(',').substringBefore('\n').ifBlank { name }.let { n -> if (n.length <= 40) n else n.take(40).substringBeforeLast(' ') + "…" }}”?", here)) return Next.Over(j.ends(Outcome(a, Status.STOPPED, "Left as it was", "“$name” wasn't pressed")))
