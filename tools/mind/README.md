@@ -5,7 +5,7 @@ It finds the steps in a sentence: *“ek selfie lo, uspe crown laga ke insta pe 
 | | |
 |---|---|
 | Size | 295,000 numbers and the meanings of 14,000 words, 1.1 MB in all |
-| Speed | 2 to 5 milliseconds for a sentence, on the processor of any phone, without internet |
+| Speed | 2 to 5 milliseconds for a sentence on a laptop's processor, without internet. Not measured on a phone yet |
 | How good | See **How good it is** below |
 
 We first tried a general model of 268 MB for this job. Without training it got 2 of 16 sentences right. This one does a single thing, and does it better.
