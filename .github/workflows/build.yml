@@ -24,6 +24,19 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew :engine:test
+      # Everyone can read these on the page of the change, also without signing in.
+      - name: Name the tests that failed
+        if: failure()
+        run: |
+          python3 - <<'EOF'
+          import glob
+          import xml.etree.ElementTree as ET
+          for f in glob.glob('engine/build/test-results/test/*.xml'):
+              for case in ET.parse(f).iter('testcase'):
+                  for bad in case.iter('failure'):
+                      why = ' '.join((bad.get('message') or bad.text or '').split())[:400]
+                      print(f"::error title={case.get('classname').split('.')[-1]}.{case.get('name')}::{why}")
+          EOF
 
   app:
     name: App
