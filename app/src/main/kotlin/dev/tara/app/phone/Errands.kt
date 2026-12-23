@@ -138,7 +138,7 @@ class Errands(private val context: Context, private val apps: Apps, private val 
     val region: String by lazy { context.getSystemService(TelephonyManager::class.java).let { t -> listOf(t.simCountryIso, t.networkCountryIso, Locale.getDefault().country, "IN").first { !it.isNullOrBlank() }.uppercase() } }
     /** Just the country, so answers use the right money, laws and emergency numbers. */
     val country: String? get() = java.util.Locale("", region).getDisplayCountry(java.util.Locale.ENGLISH).ifBlank { null }
-    private fun world(number: String) = (PhoneNumberUtils.formatNumberToE164(number, region) ?: number).filter { it.isDigit() }
+    fun world(number: String) = (PhoneNumberUtils.formatNumberToE164(number, region) ?: number).filter { it.isDigit() }
     val callsDirectly get() = can(Manifest.permission.CALL_PHONE)
 
     suspend fun call(a: Act.Call, name: String, number: String): Outcome {
