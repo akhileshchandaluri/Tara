@@ -78,6 +78,9 @@ data class Moment(
 
 @Serializable enum class Shot { PHOTO, SELFIE, VIDEO, SCAN }
 
+/** Which picture is meant when nobody is to take a new one. */
+@Serializable enum class Taken { LAST, SCREENSHOT, CHOOSE }
+
 @Serializable enum class Way { UP, DOWN, LEFT, RIGHT, TOP, BOTTOM }
 
 @Serializable enum class InboxOp { READ, CLEAR, FROM }
@@ -154,6 +157,20 @@ sealed interface Act {
     @Serializable @SerialName("toggle") data class Toggle(val what: Radio, val to: Switch) : Act
     @Serializable @SerialName("press") data class Press(val key: Key) : Act
     @Serializable @SerialName("camera") data class Camera(val shot: Shot = Shot.PHOTO) : Act
+
+    // pictures
+    /** Takes a picture herself and keeps it at hand for what comes next. */
+    @Serializable @SerialName("snap") data class Snap(val self: Boolean = false) : Act
+    /** Takes up a picture that is there already. */
+    @Serializable @SerialName("fetch") data class Fetch(val from: Taken = Taken.LAST) : Act
+    /** Changes the picture at hand, in the words it was asked for. */
+    @Serializable @SerialName("edit") data class Edit(val how: String) : Act
+    /** Puts the picture at hand, or only [words], where others can see it. [spot] is a part of the app, such as the story. */
+    @Serializable @SerialName("post") data class Post(val app: String? = null, val id: String? = null, val words: String? = null, val spot: String? = null, val picture: Boolean = true) : Act
+    /** Gives the picture at hand to someone. */
+    @Serializable @SerialName("give") data class Give(val who: String? = null, val app: String? = null, val id: String? = null, val words: String? = null) : Act
+    /** Leaves the picture at hand in the gallery, and nothing more. */
+    @Serializable @SerialName("keep") data object Keep : Act
 
     // Whatever is on screen
     @Serializable @SerialName("tap") data class Tap(val label: String, val hold: Boolean = false) : Act
@@ -236,12 +253,12 @@ val Act.domain: Domain
         is Act.Volume, is Act.Mute, is Act.Ringer, is Act.Quiet, is Act.Media, is Act.Play -> Domain.SOUND
         is Act.Timer, is Act.TimerControl, is Act.Stopwatch, is Act.Alarm, is Act.Alarms, is Act.Remind,
         is Act.Event, is Act.Agenda, is Act.Wait -> Domain.TIME
-        is Act.Call, is Act.Message, is Act.Mail, is Act.Inbox, is Act.Reply, is Act.Draft, is Act.Compose, Act.CopyCode, is Act.Share -> Domain.PEOPLE
+        is Act.Call, is Act.Message, is Act.Mail, is Act.Inbox, is Act.Reply, is Act.Draft, is Act.Compose, Act.CopyCode, is Act.Share, is Act.Post, is Act.Give -> Domain.PEOPLE
         is Act.Directions, is Act.Place, is Act.Weather -> Domain.PLACES
         is Act.Open, is Act.AppInfo, is Act.Uninstall, is Act.Search, is Act.Link, is Act.Settings, is Act.Toggle,
         is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
         is Act.Numbers, is Act.Job, is Act.Game, is Act.Watch, is Act.Run, is Act.Teach -> Domain.APPS
-        is Act.Draw -> Domain.PLACES
+        is Act.Draw, is Act.Snap, is Act.Fetch, is Act.Edit, Act.Keep -> Domain.PLACES
         is Act.Automate -> acts.firstOrNull()?.domain ?: Domain.TIME
         is Act.Later -> acts.firstOrNull()?.domain ?: Domain.TIME
         is Act.Briefly -> act.domain
@@ -296,6 +313,9 @@ fun Act.fill(item: String): Act {
         is Act.Ask -> copy(text = text.f())
         is Act.Job -> copy(goal = goal.f())
         is Act.Draw -> copy(what = what.f())
+        is Act.Edit -> copy(how = how.f())
+        is Act.Post -> copy(words = words?.f())
+        is Act.Give -> copy(who = who?.f(), words = words?.f())
         is Act.Compose -> copy(how = how.f())
         is Act.Later -> copy(acts = acts.map { it.fill(item) })
         is Act.Briefly -> copy(act = act.fill(item))
@@ -336,6 +356,9 @@ val Act.freeText: String?
         is Act.Learn -> text
         is Act.Open -> if (id == null) app else null
         is Act.Later -> acts.mapNotNull { it.freeText }.joinToString(" ")
+        is Act.Edit -> how
+        is Act.Post -> words
+        is Act.Give -> listOfNotNull(who, words).joinToString(" ").ifEmpty { null }
         else -> null
     }
 
