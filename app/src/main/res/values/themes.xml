@@ -25,6 +25,12 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+    <style name="Tara.Camera" parent="Tara">
+        <item name="android:windowBackground">#0B0E16</item>
+        <item name="android:statusBarColor">#0B0E16</item>
+        <item name="android:navigationBarColor">#0B0E16</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
     <style name="Tara.Panel" parent="Tara">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
