@@ -296,8 +296,9 @@ class Runner(
 
     private suspend fun fetch(a: Act.Fetch): Outcome {
         val may = if (android.os.Build.VERSION.SDK_INT >= 33) "android.permission.READ_MEDIA_IMAGES" else android.Manifest.permission.READ_EXTERNAL_STORAGE
-        val p = if (a.from == dev.tara.engine.Taken.CHOOSE) dev.tara.app.PickActivity.choose(at())?.let { Tara.album.open(it) } ?: return Outcome(a, Status.STOPPED, "No picture chosen", null)
-        else { if (!dev.tara.app.PickActivity.allow(at(), may)) return a.needs(Need.PHOTOS, "She looks for the newest one on this phone, and nothing leaves it"); Tara.album.last(a.from) ?: return a.no("There’s no ${if (a.from == dev.tara.engine.Taken.SCREENSHOT) "screenshot" else "photo"} on this phone yet.") }
+        // Whoever would rather not show her all photos picks this one themselves. The newest comes first there.
+        val p = if (a.from != dev.tara.engine.Taken.CHOOSE && dev.tara.app.PickActivity.allow(at(), may)) Tara.album.last(a.from) ?: return a.no("There’s no ${if (a.from == dev.tara.engine.Taken.SCREENSHOT) "screenshot" else "photo"} on this phone yet.")
+        else dev.tara.app.PickActivity.choose(at())?.let { Tara.album.open(it) } ?: return Outcome(a, Status.STOPPED, "No picture chosen", null)
         return a.done(if (a.from == dev.tara.engine.Taken.SCREENSHOT) "Your latest screenshot" else if (p.own) "Your picture" else "Your photo", null)
     }
 
