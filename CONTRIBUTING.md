@@ -29,6 +29,24 @@ To try something with FreeAI on an emulator, [`tools/relay.py`](tools/relay.py) 
 | `app` | The phone: microphone, hands, eyes, FreeAI, updates, everything you see. |
 | `playground` | Pretend apps for testing: games, a shop with a checkout, a cinema, a chat with a trap in it. |
 
+## How a sentence travels
+
+```mermaid
+flowchart TD
+    you(["You say something"]) --> ears["Ears.kt: hears it, without the video's sound"]
+    ears --> judge{"Hear.kt: was that for Tara?"}
+    judge -- "yes" --> reader["Reader.kt: understands it on the phone"]
+    judge -- "no" --> quiet(["She stays quiet"])
+    reader -- "knows it" --> runner["Runner.kt: does it"]
+    reader -- "new to her" --> worker["Worker.kt: describes the screen, asks for one step"]
+    worker --> guard{"Screen.kt: does Guard allow it?"}
+    guard -- "yes" --> hands["Hands.kt: tap, type, scroll"]
+    guard -- "no" --> yours(["That part is yours"])
+    hands -- "more to do" --> worker
+    hands -- "finished" --> shown(["She shows you what came out"])
+    runner --> shown
+```
+
 ## Four rules that keep Tara what she is
 
 1. **Any wording has to work.** Nobody learns commands. A new ability has to understand the sentence nobody thought of, not only the three in your test.
