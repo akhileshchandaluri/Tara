@@ -1,0 +1,31 @@
+name: Something is wrong
+description: Tara did the wrong thing, or nothing at all
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you say or tap, and what did Tara do?
+      placeholder: I said "like this reel" in Instagram, and she scrolled instead.
+    validations:
+      required: true
+  - type: textarea
+    id: hoped
+    attributes:
+      label: What should have happened?
+  - type: input
+    id: phone
+    attributes:
+      label: Phone, Android and Tara version
+      description: Tara's version is at the top of her About page.
+      placeholder: Galaxy S22+, Android 16, Tara 1.2.0
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app was open?
+  - type: markdown
+    attributes:
+      value: Please leave names, numbers and messages of real people out of texts and pictures.

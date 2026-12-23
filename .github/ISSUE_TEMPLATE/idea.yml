@@ -1,0 +1,16 @@
+name: An idea
+description: Something Tara should learn or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Tara be able to do?
+      placeholder: Find the cheapest cab across the apps I have.
+    validations:
+      required: true
+  - type: textarea
+    id: say
+    attributes:
+      label: How would you say it to her?
+      description: Three or four ways, the way they'd really come out of your mouth.
