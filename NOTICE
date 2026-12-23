@@ -1,0 +1,26 @@
+Tara
+Copyright 2026 Akhilesh Chandaluri
+https://github.com/akhileshchandaluri/Tara
+
+This product includes software developed by Akhilesh Chandaluri
+(https://github.com/akhileshchandaluri).
+
+Tara is licensed under the Apache License, Version 2.0. Section 4(d) of that license asks everyone who passes
+Tara on, changed or unchanged, to keep the notice above readable: in a NOTICE file, in the documentation, or on
+a page of the app that shows such notices.
+
+
+Parts made by others
+--------------------
+
+Roboto Flex, of which Tara contains a subset
+Copyright 2017 The Roboto Flex Project Authors (https://github.com/TypeNetwork/Roboto-Flex)
+SIL Open Font License, Version 1.1, see app/src/main/assets/OFL.txt
+
+Kotlin, kotlinx.coroutines and kotlinx.serialization, by JetBrains
+AndroidX and Jetpack Compose, by The Android Open Source Project
+OkHttp and Okio, by Square
+Apache License, Version 2.0
+
+Weather data by Open-Meteo.com, CC BY 4.0
+Exchange rates by Frankfurter (https://frankfurter.dev)
