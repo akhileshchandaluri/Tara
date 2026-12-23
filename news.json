@@ -1,12 +1,17 @@
 {
-  "code": 11,
-  "name": "1.1.0",
-  "apk": "",
-  "size": 0,
-  "sha256": "",
-  "signer": "",
+  "code": 12,
+  "name": "1.2.0",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v1.2.0/Tara-1.2.0.apk",
+  "size": 4537427,
+  "sha256": "7563ab88007d9dc6e80255fbd87542de33eb14d59644fcbe59e45a4e53921cef",
+  "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
-  "notes": [],
+  "notes": [
+    "Updates herself with one tap, and is back by herself a few seconds later",
+    "A Feedback page for ideas, problems and wishes",
+    "An About page that says who makes her, what happens to your data, and how to use her code",
+    "Says clearly what FreeAI is and what it may do with your words, before you connect it"
+  ],
   "form": {
     "url": "",
     "kind": "",
