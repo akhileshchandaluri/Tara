@@ -83,6 +83,8 @@ class Hands : AccessibilityService() {
         live = this
         listen(false)
         buddy = Buddy(this)
+        // Android may be asking something at this very moment.
+        if (dev.tara.app.PickActivity.open || front()?.let(dev.tara.app.agent.Worker::asks) == true) buddy.shy(true)
         state.value = true
         Tara.sentry.attach()
         dev.tara.app.ui.Allow.back()
@@ -113,7 +115,7 @@ class Hands : AccessibilityService() {
         val app = e.packageName?.toString()
         // Her own bubble changes with every step. Waiting for that to calm down would only slow her.
         if (app != packageName) changed = SystemClock.uptimeMillis()
-        if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && app != null) arrived = app to changed
+        if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && app != null) { arrived = app to changed; if (dev.tara.app.agent.Worker.asks(app)) buddy.shy(true) }
         if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && app != null && app != packageName && app != "com.android.systemui" && app != "android" && !isKeyboard(app)) {
             if (app != showing) {
                 if (Tara.apps.launcher(app) != null || home(app)) { trail -= app; trail += app; while (trail.size > 12) trail.removeFirst() }
