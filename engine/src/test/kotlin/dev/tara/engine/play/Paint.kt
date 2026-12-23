@@ -22,6 +22,9 @@ object Paint {
         "pale" to Theme(0xf7f3ea, 0xdcd3c0), "candy" to Theme(0xffe3ee, 0xf49ac1, 0xfffdf5, 0x5b2a86, 0x7a3f63, 0xffffff), "walnut" to Theme(0xc89b6c, 0x6e4a2f, 0xf5e6c8, 0x2b1a10, 0x3a2515, 0xc9a27a),
     )
     private const val GLYPHS = "\u265f\u265e\u265d\u265c\u265b\u265a"
+    /** A typeface on this computer that has chess pieces in it. Windows, Linux and Mac each bring another one, and some have none. */
+    private val symbols: Font? = listOf("Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols2", "Noto Sans Symbols 2", "FreeSerif", "Apple Symbols", "Arial Unicode MS")
+        .map { Font(it, Font.PLAIN, 100) }.firstOrNull { f -> f.getFamily(java.util.Locale.ROOT) != Font.DIALOG && GLYPHS.all { f.canDisplay(it) } }
 
     /** A set of pieces made of simple shapes, as many apps draw them. */
     private fun drawn(kind: Int): Area {
@@ -65,7 +68,7 @@ object Paint {
             val r = if (at == 64) k.sliding!!.third else (at / 8).toDouble(); val c = if (at == 64) k.sliding!!.second else (at % 8).toDouble()
             val ch = if (at == 64) k.sliding!!.first else rows[if (k.whiteBelow) at / 8 else 7 - at / 8][if (k.whiteBelow) at % 8 else 7 - at % 8]; if (ch == '.') continue
             val kind = "PNBRQK".indexOf(ch.uppercaseChar()) + 1; val white = ch.isUpperCase()
-            val shape: Area = if (k.font) Area(TextLayout(GLYPHS[kind - 1].toString(), Font("Segoe UI Symbol", Font.PLAIN, 100), g.fontRenderContext).getOutline(null)).let { a -> val b = a.bounds2D; val f = s * k.scale / 100 / .92; Area(AffineTransform().apply { translate(k.left + (c + .5) * s, k.top + (r + .5) * s); scale(f, f); translate(-b.centerX, -(if (kind == 1) b.centerY - 4 else b.centerY)) }.createTransformedShape(a)) }
+            val shape: Area = if (k.font && symbols != null) Area(TextLayout(GLYPHS[kind - 1].toString(), symbols, g.fontRenderContext).getOutline(null)).let { a -> val b = a.bounds2D; val f = s * k.scale / 100 / .92; Area(AffineTransform().apply { translate(k.left + (c + .5) * s, k.top + (r + .5) * s); scale(f, f); translate(-b.centerX, -(if (kind == 1) b.centerY - 4 else b.centerY)) }.createTransformedShape(a)) }
             else Area(AffineTransform().apply { translate(k.left + (c + (1 - k.scale) / 2) * s, k.top + (r + (1 - k.scale) / 2) * s); scale(s * k.scale, s * k.scale) }.createTransformedShape(drawn(kind)))
             if (k.shadow) { g.color = Color(0, 0, 0, 70); g.fill(AffineTransform.getTranslateInstance(s * .02, s * .04).createTransformedShape(shape)) }
             g.color = Color(if (white) k.theme.white else k.theme.black); g.fill(shape)
