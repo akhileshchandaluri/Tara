@@ -1,0 +1,153 @@
+# Written before any training text. sentence => kind slot=words ; kind ...
+take a selfie of mine and post it on linkdin => selfie ; post app=linkdin
+add some drawing to the picture => edit
+stop and open spotify => pause ; open app=spotify
+take a selfie and post it on linkedin => selfie ; post app=linkedin
+can you quickly grab a selfie and throw it on my insta story => selfie ; post app=insta
+hey tara click a nice picture of me and upload it to facebook with the caption chilling at home => selfie ; post app=facebook text=chilling at home
+snap whatever is in front of me and whatsapp it to rahul => photo ; give app=whatsapp who=rahul
+take a pic of this bill and send it to dad => photo ; give who=dad
+get the last photo i took and put it up on instagram => fetch ; post app=instagram
+share my latest screenshot with priya on telegram => fetch ; give who=priya app=telegram
+capture this and mail it to my professor => photo ; give who=professor
+i want a selfie with a crown on my head posted on twitter => selfie ; edit ; post app=twitter
+take a selfie then make it black and white then post it on x saying monday mood => selfie ; edit ; post app=x text=monday mood
+ek selfie le aur linkedin pe post kar de => selfie ; post app=linkedin
+photo khicho aur mummy ko whatsapp kar do => photo ; give who=mummy app=whatsapp
+meri ek achi si photo lo aur insta pe daalo => selfie ; post app=insta
+naa photo teesi whatsapp status lo pettu => selfie ; post app=whatsapp
+put a hat on me => edit
+draw some hearts around my face => edit
+write happy diwali on the photo => edit
+can you make it a bit brighter => edit
+remove the hat and give me sunglasses instead => edit ; edit
+isme thoda sa design bana do => edit
+flip the image please => edit
+crop it to a square and make it vintage => edit ; edit
+actually change the caption to feeling blessed => change
+no not linkedin put it on instagram => change
+use the back camera instead => change
+make it three tickets => change
+i meant the evening show => change
+in telugu not hindi => change
+wait wait first call amma => pause ; call who=amma
+hold on a second => pause
+ruko ek minute => pause
+leave this for now and play some music => pause ; play
+pause that and tell me the time => pause ; ask
+okay continue => resume
+carry on with the post => resume
+ab wapas wahi karo jo kar rahe the => resume
+go back to what you were doing => resume
+forget it => stop
+cancel the whole thing => stop
+rehne do => stop
+never mind stop => stop
+save it to my gallery => keep
+just keep the photo dont post it => keep
+open youtube => open app=youtube
+fire up insta => open app=insta
+bring up my gallery => open app=gallery
+launch whatsapp and then search for the college group => open app=whatsapp ; find thing=college group
+play some arijit singh on spotify => play thing=arijit singh app=spotify
+put on some lofi => play thing=lofi
+youtube pe ipl highlights chala do => play app=youtube thing=ipl highlights
+order one chicken biryani from swiggy => get thing=chicken biryani app=swiggy
+swiggy se do masala dosa mangwa do => get app=swiggy thing=masala dosa
+book me a cab to the airport => get thing=cab
+get two tickets for dune at amb tomorrow evening on bookmyshow => get thing=dune place=amb app=bookmyshow
+find running shoes on amazon under two thousand => find thing=running shoes app=amazon
+look up the weather in goa => ask
+who won the match yesterday => ask
+how old is virat kohli => ask
+call priya on speaker => call who=priya
+ring up my brother => call who=brother
+tell rahul i will be ten minutes late => give who=rahul text=i will be ten minutes late
+message mom on whatsapp that i reached safely => give who=mom app=whatsapp text=i reached safely
+text sneha good night => give who=sneha text=good night
+like this reel and follow him => do ; do
+scroll down a little => do
+turn on the torch => do
+set an alarm for six in the morning => do
+open instagram then go to reels and like the first one => open app=instagram ; do ; do
+take a video of me dancing and put it on youtube shorts => video ; post app=youtube
+record a short clip and send it to the family group => video ; give who=family group
+take a photo of my lunch add the text yummy on it and post it to my story => photo ; edit ; post
+click a selfie with my friends put party hats on everyone and send it to neha => selfie ; edit ; give who=neha
+one selfie please => selfie
+smile time take my picture => selfie
+open the front camera and shoot => selfie
+shoot a picture of the whiteboard => photo
+photo of this page please => photo
+use the photo from yesterday => fetch
+pick a photo from my gallery and send it to vikram => fetch ; give who=vikram
+that screenshot i just took send it to kiran => fetch ; give who=kiran
+post good morning everyone on twitter => post text=good morning everyone app=twitter
+tweet that the match was amazing => post text=the match was amazing
+put a status on whatsapp saying busy till five => post app=whatsapp text=busy till five
+upload this to my facebook => post app=facebook
+share it with everyone on linkedin and say proud moment => post app=linkedin text=proud moment
+send it to him => give who=him
+forward it to arjun and also to divya => give who=arjun ; give who=divya
+add my name at the bottom => edit
+make the crown bigger => edit
+move it a little to the left => edit
+undo the last drawing => edit
+i dont like the hat take it off => edit
+can we have some flowers in my hair => edit
+give the photo a white border => edit
+put todays date in the corner => edit
+blur everything behind me => edit
+rotate it once => edit
+warmer colours please => edit
+a moustache would be funny => edit
+paint a rainbow above us => edit
+photo pe ek dil bana do => edit
+chashma laga do mere ko => edit
+stop posting that and send it to rahul instead => pause ; give who=rahul
+pause and order me a coffee from zomato => pause ; get thing=coffee app=zomato
+hang on open maps first => pause ; open app=maps
+before that check my messages => pause ; do
+ok go ahead with the picture now => resume
+phir se shuru karo => resume
+that is enough => stop
+dont do that => stop
+is it posted yet => ask
+what are you doing right now => ask
+did rahul reply => ask
+with extra cheese => change
+also add a coke => change
+make that a large one => change
+actually two of them => change
+no the second one => change
+change it to seven pm => change
+say hello from hyderabad in the caption => change
+do it on the other account => change
+take a selfie and send it to priya and rahul on whatsapp => selfie ; give who=priya and rahul app=whatsapp
+could you please take my photo with the timer and then upload it as my whatsapp dp => selfie ; post app=whatsapp
+selfie lekar uspe good night likh ke story laga do => selfie ; edit ; post
+camera kholo selfie lo aur snapchat pe bhejo ravi ko => selfie ; give app=snapchat who=ravi
+get my newest picture draw a santa hat on my head and post it on facebook => fetch ; edit ; post app=facebook
+take a snap of this sunset brighten it up a bit and share on instagram with caption golden hour => photo ; edit ; post app=instagram text=golden hour
+send the picture to ananya with the message miss you => give who=ananya text=miss you
+play the next song => do
+volume thoda kam karo => do
+mute this => do
+close all the apps => do
+show me cat videos => play thing=cat videos
+i am bored show me something funny on youtube => play thing=something funny app=youtube
+buy a phone cover from flipkart => get thing=phone cover app=flipkart
+need groceries milk eggs and bread from blinkit => get thing=milk eggs and bread app=blinkit
+open zepto and add bananas to the cart => open app=zepto ; get thing=bananas
+reserve a table for four at paradise tonight => get place=paradise
+is there a direct train from bangalore to chennai tomorrow => ask
+translate this to telugu => do
+remind me to drink water at five => do
+note down the wifi password is on the fridge => do
+where is my order => ask
+what does this mean => ask
+stop the music and take a selfie => do ; selfie
+open camera take a photo and dont post it anywhere => photo ; keep
+first take a selfie second add a cute sticker third post it on instagram => selfie ; edit ; post app=instagram
+once you have clicked my photo put it on linkedin with excited to start my new job => selfie ; post app=linkedin text=excited to start my new job
+photo le ke bhai ko telegram pe bhej => photo ; give who=bhai app=telegram

@@ -1,0 +1,80 @@
+actually change the caption to feeling blessed	CHANGE 1-7 0.979
+put todays date in the corner	EDIT 0-6 0.981
+also add a coke	CHANGE 0-4 0.987
+i want a selfie with a crown on my head posted on twitter	SELFIE 0-4 0.982 ; EDIT 4-10 0.786 ; POST 10-13 0.968
+shoot a picture of the whiteboard	PHOTO 0-6 0.991
+take a selfie of mine and post it on linkdin	SELFIE 0-5 0.986 ; POST 6-10 0.978
+smile time take my picture	SELFIE 0-5 0.980
+hold on a second	PAUSE 0-4 0.983
+leave this for now and play some music	PAUSE 0-4 0.987 ; PLAY 5-8 0.924
+can you make it a bit brighter	EDIT 2-7 0.980
+just keep the photo dont post it	KEEP 0-1 0.917 ; KEEP 1-7 0.950
+pause that and tell me the time	PAUSE 0-3 0.955 ; ASK 3-7 0.888
+naa photo teesi whatsapp status lo pettu	SELFIE 0-3 0.824 ; POST 3-7 0.977
+play some arijit singh on spotify	PLAY 0-6 0.990
+say hello from hyderabad in the caption	CHANGE 0-7 0.988
+use the back camera instead	CHANGE 0-5 0.983
+warmer colours please	EDIT 0-3 0.960
+get two tickets for dune at amb tomorrow evening on bookmyshow	GET 0-11 0.984
+give the photo a white border	EDIT 0-6 0.973
+remind me to drink water at five	DO 0-7 0.994
+youtube pe ipl highlights chala do	PLAY 0-6 0.974
+stop and open spotify	PAUSE 0-1 0.962 ; OPEN 2-4 0.891
+pause and order me a coffee from zomato	PAUSE 0-1 0.967 ; GET 2-8 0.984
+bring up my gallery	OPEN 0-4 0.978
+photo pe ek dil bana do	EDIT 0-6 0.948
+ruko ek minute	PAUSE 0-3 0.973
+tweet that the match was amazing	POST 0-6 0.983
+dont do that	STOP 0-3 0.822
+message mom on whatsapp that i reached safely	GIVE 0-8 0.983
+what are you doing right now	ASK 0-4 0.873
+snap whatever is in front of me and whatsapp it to rahul	PHOTO 0-7 0.951 ; GIVE 8-12 0.969
+i dont like the hat take it off	EDIT 0-8 0.941
+send it to him	GIVE 0-4 0.951
+blur everything behind me	EDIT 0-4 0.966
+photo le ke bhai ko telegram pe bhej	SELFIE 0-3 0.491 ; GIVE 3-8 0.978
+add my name at the bottom	EDIT 0-6 0.983
+book me a cab to the airport	GET 0-7 0.896
+add some drawing to the picture	EDIT 0-6 0.981
+how old is virat kohli	ASK 0-5 0.722
+stop posting that and send it to rahul instead	PAUSE 0-3 0.954 ; GIVE 4-9 0.522
+send the picture to ananya with the message miss you	GIVE 0-10 0.975
+never mind stop	STOP 0-3 0.543
+can we have some flowers in my hair	EDIT 0-8 0.892
+scroll down a little	DO 0-4 0.988
+upload this to my facebook	POST 0-5 0.982
+what does this mean	ASK 0-4 0.990
+capture this and mail it to my professor	PHOTO 0-2 0.910 ; GIVE 3-8 0.982
+put a status on whatsapp saying busy till five	POST 0-9 0.969
+phir se shuru karo	RESUME 0-4 0.989
+play the next song	DO 0-4 0.985
+once you have clicked my photo put it on linkedin with excited to start my new job	SELFIE 0-6 0.984 ; POST 6-17 0.975
+open youtube	OPEN 0-2 0.919
+look up the weather in goa	FIND 0-6 0.841
+mute this	DO 0-2 0.965
+who won the match yesterday	ASK 0-5 0.987
+forget it	STOP 0-2 0.985
+is there a direct train from bangalore to chennai tomorrow	DO 0-10 0.593
+turn on the torch	DO 0-4 0.993
+need groceries milk eggs and bread from blinkit	GET 0-8 0.891
+tell rahul i will be ten minutes late	GIVE 0-8 0.952
+no not linkedin put it on instagram	CHANGE 0-3 0.757 ; POST 3-7 0.884
+photo of this page please	PHOTO 0-5 0.980
+take a pic of this bill and send it to dad	PHOTO 0-6 0.954 ; GIVE 7-11 0.983
+record a short clip and send it to the family group	VIDEO 0-4 0.993 ; GIVE 5-11 0.978
+get the last photo i took and put it up on instagram	FETCH 0-6 0.983 ; POST 7-12 0.980
+make the crown bigger	EDIT 0-4 0.888
+open instagram then go to reels and like the first one	OPEN 0-2 0.964 ; DO 3-6 0.961 ; DO 7-11 0.995
+camera kholo selfie lo aur snapchat pe bhejo ravi ko	FETCH 0-4 0.351 ; GIVE 5-10 0.957
+fire up insta	OPEN 0-3 0.976
+where is my order	ASK 0-4 0.958
+pick a photo from my gallery and send it to vikram	FETCH 0-6 0.977 ; GIVE 7-11 0.976
+did rahul reply	ASK 0-3 0.709
+click a selfie with my friends put party hats on everyone and send it to neha	SELFIE 0-6 0.942 ; EDIT 6-11 0.927 ; GIVE 12-16 0.978
+ek selfie le aur linkedin pe post kar de	SELFIE 0-3 0.979 ; POST 4-9 0.982
+close all the apps	DO 0-4 0.996
+share it with everyone on linkedin and say proud moment	POST 0-10 0.965
+chashma laga do mere ko	PLAY 0-3 0.385 ; DO 3-5 0.672
+do it on the other account	CHANGE 0-6 0.995
+go back to what you were doing	RESUME 0-7 0.995
+take a photo of my lunch add the text yummy on it and post it to my story	PHOTO 0-6 0.968 ; EDIT 6-12 0.965 ; POST 13-18 0.974
