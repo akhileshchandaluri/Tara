@@ -1,8 +1,7 @@
 name: Release
 
 # ./release.ps1 builds and signs the APK on the maker's own computer, because the key never leaves it. It puts the
-# result on the branch "downloads" and then pushes a tag. This turns both into a release, and only after the file can
-# really be downloaded does news.json tell every phone about it.
+# result on the branch "downloads" and then pushes a tag. This turns both into a release.
 on:
   push:
     tags: ['v*']
@@ -16,30 +15,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-        with: { ref: downloads, path: got }
-      - uses: actions/checkout@v7
-        with: { ref: main, path: main }
+        with: { ref: downloads }
 
       - name: Check that the file is the one that was announced
-        working-directory: got
         run: |
           name="$(jq -r .name news.json)"
           test "v$name" = "$GITHUB_REF_NAME"
           echo "$(jq -r .sha256 news.json)  Tara-$name.apk" | sha256sum --check
           echo "NAME=$name" >> "$GITHUB_ENV"
 
-      - name: Create the release
+      - name: Create the release, or bring it up to date
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "got/Tara-$NAME.apk" --verify-tag --latest --title "Tara $NAME" --notes-file got/notes.md
-
-      - name: Tell the phones
-        working-directory: main
-        run: |
-          cp ../got/news.json news.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json
-          git diff --cached --quiet || { git commit -m "Announce Tara $NAME"; git push; }
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --latest --title "Tara $NAME" --notes-file notes.md
+            gh release upload "$GITHUB_REF_NAME" "Tara-$NAME.apk" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "Tara-$NAME.apk" --verify-tag --latest --title "Tara $NAME" --notes-file notes.md
+          fi
