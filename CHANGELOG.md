@@ -1,0 +1,24 @@
+# What changed
+
+## 1.2.0 (23 December 2026)
+
+- Updates herself with one tap, and is back by herself a few seconds later
+- A Feedback page for ideas, problems and wishes
+- An About page that says who makes her, what happens to your data, and how to use her code
+- Says clearly what FreeAI is and what it may do with your words, before you connect it
+- Starts with your sentence while you are still speaking it
+- Takes new words while she works: they change what she's doing, or come right after
+- Books, orders and searches in everyday apps up to the last step before paying
+- Likes, scrolls and skips in Reels and Shorts, and handles full screen and jumping ahead in videos
+- Never speaks. She listens, does it, and shows you the answer
+
+## 1.1.0 (23 December 2026)
+
+- Tells your voice from the sound of a video
+- Finds free seats in seat maps
+- Understands pictures through Google Lens, if you allow it
+- Remembers what worked and does it again without asking a model
+
+## 1.0.0 (23 December 2026)
+
+- A new Tara: she listens and watches until you pause her, works inside any app, plays games and draws
