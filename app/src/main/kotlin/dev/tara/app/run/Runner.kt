@@ -147,6 +147,9 @@ class Runner(
         val l = state.value; val plain = Names.plain(r.text)
         // A guess at what was meant is FreeAI's to make. It knows the whole sentence and the screen.
         if (!r.sure && !r.learned && r.gap == null && r.acts.singleOrNull() !is Act.Ask && store.prefs.value.link != null && !agent.secret.value) { android.util.Log.i("Tara", "Not sure about “${r.text}”, so FreeAI decides"); run(Reading(r.text, listOf(Act.Ask(r.text))), by, faint); return }
+        // The camera is open: "wait" and "now" are about that.
+        if (dev.tara.app.SnapActivity.open && l?.busy == true) { if (plain in PAUSES || plain == "slow down") { dev.tara.app.SnapActivity.steady(); return }; if (plain in SHOOTS) { dev.tara.app.SnapActivity.now(); return } }
+        if (!faint && !bare && self != SelfOp.SLEEP && self != SelfOp.WAKE && (by == By.VOICE || by == By.YOU) && turned(r, by, l, self)) return
         if (l?.busy == true && handsOn && (l.seems == null || CORRECTS.containsMatchIn(plain))) {
             // While she works in an app, these few words are about that and not about music.
             if (plain in PAUSES) { hold("Paused"); return }
@@ -164,10 +167,12 @@ class Runner(
             Here.When.AFTER -> { android.util.Log.i("Tara", "Comes after this: ${r.text}"); val x = Here.later(r.text); later += (if (x == r.text) r else Tara.read(x)) to by; phone.tick(); state.update { it?.copy(next = later.map { n -> n.first.text }) }; return }
             Here.When.NOW -> later.clear()
         }
+        if (r.acts.none { it is Act.Snap }) dev.tara.app.SnapActivity.leave()
         when (self) {
             SelfOp.SLEEP -> { Tara.wake(false); state.value = Live(now(), r.text, r.acts, by, outcomes = listOf(r.acts[0].done("Paused", "Tara neither listens nor watches until you wake her")), busy = false); return }
             SelfOp.WAKE -> { Tara.wake(true); return }
             SelfOp.GO_ON -> {
+                if (unpark()) return
                 val last = store.diary.value.lastOrNull { it.acts.any { a -> a is Act.Job || a is Act.Game || a is Act.Ask } }?.takeIf { System.currentTimeMillis() - it.at < 60 * 60_000 }
                 if (last != null) begin(last.text, last.acts, by) else state.value = Live(now(), r.text, r.acts, by, outcomes = listOf(r.acts[0].no("There's nothing to go on with.")), busy = false)
                 return
@@ -194,9 +199,126 @@ class Runner(
         begin(r.text, r.acts, by, known = r.learned, faint = faint)
     }
 
+    // ---- Changing, putting aside, going on ----
+
+    /** A job that waits: how far it was, what she had found out in the app, and the picture that belongs to it. */
+    private class Aside(val live: Live, val memory: Any?, val picture: dev.tara.app.phone.Picture?, val at: Long, val back: Boolean)
+    private val parked = ArrayDeque<Aside>()
+    private val waits = MutableStateFlow<String?>(null)
+    /** What was put aside last, in a few words, for as long as it can go on from where it was. */
+    val aside: StateFlow<String?> get() = waits
+    private fun tellAside() { while (parked.isNotEmpty() && SystemClock.elapsedRealtime() - parked.first().at > 2 * 60 * 60_000) parked.removeFirst(); waits.value = parked.lastOrNull()?.live?.let { l -> dev.tara.engine.Say.plan(l.acts.getOrElse(l.outcomes.size) { l.acts.last() }, name = ::name).big } }
+
+    /** Words about the job she is at, or about one that waits. True when that is what they were, and it is done. */
+    private fun turned(r: Reading, by: By, l: Live?, self: SelfOp?): Boolean {
+        val busy = l?.takeIf { it.busy && it.seems == null }
+        if (busy == null && parked.isEmpty()) return false
+        val picture = Tara.album.fresh != null
+        // "Undo that" in the middle of a picture is about the picture.
+        if (busy != null && self == SelfOp.UNDO && picture && busy.acts.any { it is Act.Edit }) { rework(listOf(Act.Edit("undo that")), true); return true }
+        val x = Tara.mind.value.weave.aside(r.text, (busy ?: parked.last().live).acts, picture && busy != null) ?: return false
+        android.util.Log.i("Tara", "For the job at hand: ${r.text} -> ${x.toString().take(160)}")
+        when (x) {
+            dev.tara.engine.Aside.Resume -> if (busy?.held != null) goOn() else if (busy != null || !unpark()) return false
+            dev.tara.engine.Aside.Stop -> if (busy != null) stop() else { parked.removeLast(); tellAside(); state.value = Live(now(), r.text, listOf(Act.Self(SelfOp.STOP)), by, outcomes = listOf(Act.Self(SelfOp.STOP).done("Left it at that", null)), busy = false) }
+            is dev.tara.engine.Aside.Change -> if (busy != null) rework(x.acts, x.swap) else return false
+            is dev.tara.engine.Aside.Pause -> {
+                if (busy == null) return false
+                val then = x.then?.takeIf { it.acts.isNotEmpty() || it.gap != null }
+                if (then == null) { if (x.then != null) return false; if (dev.tara.app.SnapActivity.open) dev.tara.app.SnapActivity.steady() else hold("Paused") } else { park(x.back); run(then, by) }
+            }
+        }
+        return true
+    }
+
+    /** Puts the job aside just as it is. */
+    private fun park(back: Boolean) {
+        val l = state.value?.takeIf { it.busy } ?: return
+        dev.tara.app.SnapActivity.stop(); parked.addLast(Aside(l.copy(check = null, pick = null, asks = null, held = null, saying = null, words = null), agent.worker.leave(), Tara.album.hand.value, SystemClock.elapsedRealtime(), back)); while (parked.size > 5) parked.removeFirst()
+        pause.value = null; handsOn = false; synchronized(notes) { notes.clear() }; answer?.cancel(); answer = null; job?.cancel(); job = null
+        state.value = null; tellAside(); android.util.Log.i("Tara", "Put aside after ${l.outcomes.size} of ${l.acts.size} steps: ${l.text}")
+    }
+
+    /** Takes up the job that was put aside last, from where it was. False when there is none. */
+    fun unpark(): Boolean {
+        val p = parked.removeLastOrNull() ?: return false; halt(); later.clear()
+        p.picture?.let(Tara.album::hold); agent.worker.recall(p.memory); tellAside()
+        state.value = p.live.copy(busy = true); val start = SystemClock.elapsedRealtimeNanos(); job = scope.launch { work(p.live.id, start) }
+        android.util.Log.i("Tara", "Goes on with: ${p.live.text}"); return true
+    }
+
+    /**
+     * The picture is to be different, or to go somewhere else. Only the steps that this touches are done again: a crown needs
+     * no new selfie, and a new selfie keeps the crown. With [swap] a new place takes the one that was meant before.
+     */
+    private fun rework(new: List<Act>, swap: Boolean) {
+        val l = state.value ?: return; val acts = l.acts.toMutableList(); var done = l.outcomes.size
+        for (x in new) when (x) {
+            is Act.Snap, is Act.Fetch -> { val i = acts.indexOfFirst { it is Act.Snap || it is Act.Fetch }; if (i >= 0) { acts[i] = x; done = minOf(done, i) } else { acts.add(0, x); done = 0 } }
+            is Act.Edit -> { val i = (minOf(done, acts.size) until acts.size).firstOrNull { acts[it] is Act.Post || acts[it] is Act.Give || acts[it] is Act.Keep } ?: acts.size; acts.add(i, x); done = minOf(done, i) }
+            is Act.Post, is Act.Give, Act.Keep -> { val i = acts.indexOfLast { it is Act.Post || it is Act.Give }; if (swap && i >= 0) { acts[i] = x; done = minOf(done, i) } else acts += x }
+            else -> acts += x
+        }
+        // What is being done right now may stay as it is, unless something has to come before it.
+        val same = done == l.outcomes.size && acts.getOrNull(done) == l.acts.getOrNull(done)
+        if (same) { state.value = l.copy(acts = acts); return }
+        pause.value = null; handsOn = false; synchronized(notes) { notes.clear() }; answer?.cancel(); answer = null; job?.cancel(); job = null
+        state.value = l.copy(acts = acts, outcomes = l.outcomes.take(done), check = null, pick = null, asks = null, held = null, saying = null, words = null, busy = true)
+        val start = SystemClock.elapsedRealtimeNanos(); job = scope.launch { work(l.id, start) }
+    }
+
+    /** Whoever was talked about last. "Send it to her" means that person. */
+    fun someone(): String? = (state.value?.acts.orEmpty().reversed() + store.diary.value.takeLast(6).reversed().flatMap { it.acts.reversed() }).firstNotNullOfOrNull { a -> when (a) { is Act.Give -> a.who; is Act.Message -> a.who; is Act.Call -> a.who; is Act.Reply -> a.who; else -> null } }?.takeUnless { Names.plain(it) in setOf("him", "her", "them") }
+
+    // ---- The picture at hand ----
+
+    /** Whether "it" is the picture she holds, because that was the last thing anybody talked about. */
+    val picturing: Boolean get() {
+        if (Tara.album.fresh == null) return false
+        fun about(acts: List<Act>) = acts.any { it is Act.Snap || it is Act.Fetch || it is Act.Edit || it is Act.Post || it is Act.Give || it is Act.Keep }
+        val l = state.value; if (l != null) return about(l.acts) && (l.busy || now() - (l.id + l.ms) < 5 * 60_000)
+        return store.diary.value.lastOrNull()?.let { about(it.acts) && now() - (it.at + it.ms) < 5 * 60_000 } == true
+    }
+
+    /** Whatever Android lets her open something from: her own page, or the screen access over other apps. */
+    private fun at(): Context = Door.activity?.takeIf { Door.showing.value } ?: Hands.live ?: context
+
+    private suspend fun snap(a: Act.Snap): Outcome {
+        if (!dev.tara.app.PickActivity.allow(at(), android.Manifest.permission.CAMERA)) return a.needs(Need.CAMERA, "She takes the picture herself, and it stays on this phone until you say where it goes")
+        saying(if (a.self) "Smile" else "Hold it steady")
+        val s = dev.tara.app.SnapActivity.take(at(), a.self) ?: return Outcome(a, Status.STOPPED, "No picture taken", "The camera was closed")
+        saying("Developing it")
+        // A new picture keeps what was done to the one before it in the same job.
+        val p = Tara.album.take(s.jpeg, s.turn, s.faces) ?: return a.no("The picture didn’t come out. Try again.")
+        scope.launch { Tara.album.save(p) }
+        return a.done(if (a.self) "Got your selfie" else "Got the photo", "It’s in your gallery")
+    }
+
+    private suspend fun fetch(a: Act.Fetch): Outcome {
+        val may = if (android.os.Build.VERSION.SDK_INT >= 33) "android.permission.READ_MEDIA_IMAGES" else android.Manifest.permission.READ_EXTERNAL_STORAGE
+        val p = if (a.from == dev.tara.engine.Taken.CHOOSE) dev.tara.app.PickActivity.choose(at())?.let { Tara.album.open(it) } ?: return Outcome(a, Status.STOPPED, "No picture chosen", null)
+        else { if (!dev.tara.app.PickActivity.allow(at(), may)) return a.needs(Need.PHOTOS, "She looks for the newest one on this phone, and nothing leaves it"); Tara.album.last(a.from) ?: return a.no("There’s no ${if (a.from == dev.tara.engine.Taken.SCREENSHOT) "screenshot" else "photo"} on this phone yet.") }
+        return a.done(if (a.from == dev.tara.engine.Taken.SCREENSHOT) "Your latest screenshot" else if (p.own) "Your picture" else "Your photo", null)
+    }
+
+    private suspend fun edit(a: Act.Edit): Outcome {
+        val p = Tara.album.fresh ?: return a.no("There’s no picture at hand. Say “take a selfie” or “use my last photo” first.")
+        val words = Tara.mind.value.weave.parts(a.how).firstNotNullOfOrNull { it[dev.tara.engine.Sort.TEXT] }
+        dev.tara.engine.Touchup.read(a.how, p.dabs, words)?.let { r -> Tara.album.change(r.dabs); return a.done(r.said, null, Undo.Dabs(p.id, p.dabs)) }
+        // Nothing she has in her box. FreeAI draws it, and it is stuck on like any other.
+        if (store.prefs.value.link == null) return a.no("She can’t do that to a picture yet.")
+        saying("Drawing it"); val art = agent.sticker(a.how) ?: return a.no("She can’t do that to a picture yet.")
+        Tara.album.change(p.dabs + dev.tara.engine.Dab.Stick("drawing", dev.tara.engine.Place.RIGHT, 2.6f, art = art))
+        return a.done("Drew it on", null, Undo.Dabs(p.id, p.dabs))
+    }
+
+    private suspend fun keepPicture(a: Act): Outcome { val p = Tara.album.fresh ?: return a.no("There’s no picture at hand."); if (p.own && p.dabs.isEmpty()) return a.done("Kept in your gallery", null); return if (Tara.album.save(p) != null) a.done("Saved to your gallery", "In the folder Tara") else a.no("The gallery didn’t take it.") }
+
     /** What was asked for while she was busy, in the order it was said. */
     private val later = ArrayDeque<Pair<Reading, By>>()
-    private fun follow() { val (r, by) = later.removeFirstOrNull() ?: return; scope.launch { delay(150); if (state.value?.busy == true) later.addFirst(r to by) else { val rest = later.map { it.first.text }; run(r, by); if (rest.isNotEmpty()) state.update { it?.copy(next = rest) } } } }
+    private fun follow() { val (r, by) = later.removeFirstOrNull() ?: run {
+        // What was to be done first is done, so she goes on with the rest by herself.
+        if (parked.lastOrNull()?.back == true && state.value?.let { !it.busy && it.last?.status != Status.NEEDS } != false) scope.launch { delay(900); if (state.value?.busy != true && parked.lastOrNull()?.back == true) unpark() }; return }; scope.launch { delay(150); if (state.value?.busy == true) later.addFirst(r to by) else { val rest = later.map { it.first.text }; run(r, by); if (rest.isNotEmpty()) state.update { it?.copy(next = rest) } } } }
 
     /** Small things such as the torch or the time, without letting go of the work at hand. */
     private fun beside(r: Reading, by: By) {
@@ -212,7 +334,10 @@ class Runner(
     /** Someone is still speaking, and it is clear already which app they mean. It opens while they finish the sentence. */
     fun eager(words: String) {
         val l = state.value; if (l?.busy == true || l?.check != null || l?.pick != null || l?.asks != null || l?.gap != null) return
-        val app = Tara.mind.value.reader.early(words) ?: return; val t = SystemClock.elapsedRealtime()
+        val t = SystemClock.elapsedRealtime()
+        // "Take a selfie ...", and whatever comes after that, the camera is needed first.
+        dev.tara.engine.Early.camera(words)?.let { self -> if (!dev.tara.app.SnapActivity.open && t - early.second > 5000 && context.checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) { early = "camera" to t; android.util.Log.i("Tara", "Opens the camera while they are still speaking: “$words”"); dev.tara.app.SnapActivity.ahead(at(), self) }; return }
+        val app = Tara.mind.value.reader.early(words) ?: return
         if (early.first == app.id && t - early.second < 9000 || Hands.live?.front() == app.id) return
         early = app.id to t; android.util.Log.i("Tara", "Opens ${app.label} while they are still speaking: “$words”")
         scope.launch { runCatching { does(Act.Open(app.label, app.id), By.VOICE) } }
@@ -561,6 +686,12 @@ class Runner(
         is Act.Link -> errands.link(a)
         is Act.Settings -> errands.settings(a)
         is Act.Camera -> errands.camera(a)
+        is Act.Snap -> snap(a)
+        is Act.Fetch -> fetch(a)
+        is Act.Edit -> edit(a)
+        is Act.Post -> agent.herald.post(a)
+        is Act.Give -> agent.herald.give(a)
+        Act.Keep -> keepPicture(a)
         is Act.Toggle -> toggle(a)
 
         is Act.Press -> if (a.key == Key.HOME && Hands.live == null) { context.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); a.done("Home screen", null) } else hands(a) { it.does(a) }
@@ -903,6 +1034,7 @@ class Runner(
         is Undo.DropTask -> { clock.drop(u.id); true }
         is Undo.DropMemo -> { store.memos.change { m -> m.filter { it.id != u.id } }; true }
         is Undo.PutMemos -> { store.memos.change { m -> (m + u.memos).distinctBy { it.id }.sortedBy { it.id } }; true }
+        is Undo.Dabs -> Tara.album.hand.value?.id == u.id && Tara.album.change(u.was)
         is Undo.Unknow -> { store.prefs.change { it.copy(know = it.know - u.text) }; true }
         is Undo.DropRoutine -> { store.drop(u.id); clock.schedule(); Tara.sentry.attach(); true }
         is Undo.All -> { var ok = true; for (x in u.each) if (!restore(x)) ok = false; ok }
@@ -948,6 +1080,7 @@ class Runner(
         private val WRONG = Regex("^(?:no|nah|nope|not|wrong|undo|i said|i meant|that s not|thats not|nahi|nahin|galat)\\b")
         private val CORRECTS = Regex("^(?:no|nah|nope|not|wrong|i mean|i meant|actually|instead|the other|nahi|nahin|arre nahi|also|and|with|but|use|the|it is|its)\\b")
         private val PAUSES = setOf("pause", "wait", "hold on", "hold", "one moment", "ruko", "ek minute", "wait a moment", "wait a minute", "hang on")
+        private val SHOOTS = setOf("now", "click", "take it", "take it now", "ok", "okay", "ready", "go", "yes", "shoot", "cheese", "snap", "click it", "done", "haan", "lo", "le lo", "i am ready", "im ready")
         private val GOES_ON = setOf("continue", "resume", "go on", "carry on", "keep going", "go ahead", "ok", "okay", "done", "haan", "yes", "chalo", "play")
     }
 }
