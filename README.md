@@ -32,18 +32,41 @@
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/booking.webp" alt="Tara opens a ticket app while the sentence is still being spoken, picks the film, the show and two free seats, and stops at the Pay button"></td>
-    <td width="33%"><img src="docs/images/chess.webp" alt="Tara plays a game of chess in an app and moves the pieces herself"></td>
-    <td width="33%"><img src="docs/images/drawing.webp" alt="Tara draws a whale, line by line"></td>
+    <td width="25%"><img src="docs/images/selfie.webp" alt="Tara's camera counts down, the selfie lands in another app, a drawing is added after the fact, and it is posted after a yes"></td>
+    <td width="25%"><img src="docs/images/booking.webp" alt="Tara opens a ticket app while the sentence is still being spoken, picks the film, the show and two free seats, and stops at the Pay button"></td>
+    <td width="25%"><img src="docs/images/chess.webp" alt="Tara plays a game of chess in an app and moves the pieces herself"></td>
+    <td width="25%"><img src="docs/images/drawing.webp" alt="Tara draws a whale, line by line"></td>
   </tr>
   <tr>
+    <td valign="top"><b>One sentence, two apps</b><br>“Take a selfie and post it on Linkup.” Then, while she's at it: “Add some drawing to the picture.” She keeps the selfie, draws on it, and asks once more.</td>
     <td valign="top"><b>One sentence, one booking</b><br>“In Show Time, book me two tickets for Dune at AMB for the 2 pm show.” The app is open before the sentence is over. She stops at <b>Pay</b>, because that button is yours.</td>
     <td valign="top"><b>She plays, too</b><br>“Play this game for me.” Chess, 2048, sudoku, minesweeper and four more are worked out on the phone itself, not by a model.</td>
     <td valign="top"><b>She draws</b><br>“Draw a whale.” Then “add a red sun”. Or let her draw with a finger in the app that's open.</td>
   </tr>
 </table>
 
-<sub>Filmed on an emulator with pretend apps from this repository, and played faster than it was. Real times are <a href="#how-fast-she-is">further down</a>.</sub>
+<sub>Filmed on an emulator with pretend apps from this repository. The person is drawn, and the waiting is cut short. Real times are <a href="#how-fast-she-is">further down</a>.</sub>
+
+## One sentence, several apps
+
+<p align="center">
+  <img src="docs/images/journey.webp" width="100%" alt="“Take a selfie and post it on Linkup.” The camera opens and counts down, the picture lies in the other app, and Tara asks before posting. “Add some drawing to the picture.” A halo and wings are on it, and the question is there again. Then it's posted.">
+</p>
+
+*“Take a selfie and post it on LinkedIn.”* The camera opens while you're still speaking, counts down, and closes. LinkedIn opens with the picture in it. Tara asks **Post this on LinkedIn?**, and only your yes sends it.
+
+**It's never too late to change something.** While she works, or while the question is open:
+
+| You say | What happens |
+|---|---|
+| “add some drawing to the picture” | It's drawn on, and the new picture lies ready in the app within a second |
+| “put a Santa hat on me”, “make it black and white”, “write good morning on it” | 44 stickers, filters and words. “A bit bigger”, “move it left” and “take the hat off” work as well |
+| “not LinkedIn, put it on Instagram” | It goes there instead, and everything that's done stays done |
+| “also send it to Mom” | That comes on top |
+| “stop and open Maps” | She puts the job aside and opens Maps |
+| “go on” | She goes on exactly where she stopped, in the same app, without a new selfie |
+
+This needs no model on the internet, and no app gets special treatment: Tara hands the picture over the way the share menu does and finds her way from there.
 
 ## What you can say
 
@@ -53,6 +76,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 |---|---|
 | **Videos and reels** | “like this one”, “next”, “skip thirty seconds”, “full screen”, “click on the second video”, “find me those shoes he's wearing” |
 | **Messages** | “text Rahul I'm on my way”, “tell her I'll be there at six”, “no, delete all of it”, “send the screenshot to Asha” |
+| **Pictures** | “take a selfie and send it to Mom”, “post my last photo on Instagram saying golden hour”, “blur the background” |
 | **Tickets, cabs, food, shopping** | “book me a Dune ticket if there's a show at two”, “get me a bike to the station”, “order a paneer roll”, “this shirt in size 32” |
 | **Your phone** | “torch on”, “volume 40 percent”, “dark theme”, “turn off Wi-Fi at eleven”, “close all apps” |
 | **Time** | “timer for ten minutes called pasta”, “wake me at 6:30”, “remind me tomorrow at nine to pay rent” |
@@ -61,7 +85,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **Questions and writing** | “why is the sky blue”, “make this email friendlier”, “draft a reply” |
 | **Herself** | “undo that”, “what did you do”, “from now on use Blinkit for groceries”, “private chat” |
 
-**Change your mind while she works.** Say “no, the evening one” and she takes that on board. Ask for something else and it comes right after. Say “stop”, or touch the screen, and she lets go at once.
+**Change your mind while she works.** Say “no, the evening one” and she takes that on board. Say “wait, first call Mom” and she does that, then goes on by herself. Say “stop”, or touch the screen, and she lets go at once.
 
 <p align="center">
   <img src="docs/images/screens.webp" width="100%" alt="Four pages of the app: home, where kites suggest what to do next, a ten-minute timer for pasta that fills the page with pink, the volume standing at 40 percent like water in a glass, and the routines">
@@ -105,19 +129,16 @@ Android is stricter with apps that don't come from a store. This is needed once:
 
 1. *“In Show Time book…”* After four words the app is already opening, while the rest is still being said.
 2. The sentence ends. Two tickets, Dune, AMB and 2 pm are understood.
-3. Tara reads the screen and describes it to FreeAI in numbered lines. The answer is one short step:
-   ```text
-   state: Show Time home, Dune: Part Three visible
-   tap 7: Dune: Part Three
-   ```
-4. Her own rules check that step. Only then does she tap, and she looks at what changed before the next one.
-5. The seat map has 104 seats, and 74 are free. She finds two side by side in the middle, F4 and F5, and checks that they're really marked.
-6. The next button says **Pay ₹600**. She stops there: *“payment is left for you”*.
+3. Tara reads the screen. Dune stands there, so she taps it, and on the next page **Book tickets**. Of three cinemas with a show at 2 pm she takes the one under the heading AMB. Nobody has to be asked for that.
+4. Where it isn't clear what to press, she describes the screen to FreeAI in numbered lines, and the answer is one short step, `tap 7: Dune: Part Three`. Her own rules check it before she taps.
+5. The seat map has more than 100 seats. She finds two free ones side by side in the middle and checks that they're really marked.
+6. The next button says **Pay ₹600**. She stops there, because that button is yours.
 
 What makes this work in other apps, too:
 
 - **She begins before you've finished.** “Open Show Time and…” is enough for the app to open.
 - **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
+- **She has a small model of her own.** It's 1 MB, lives in the app, and finds the steps in a sentence in a few thousandths of a second, in English and Hinglish and in words nobody planned for. [How it's made](tools/mind)
 - **She doesn't have to know an app.** Tara reads whatever is on the screen and works out what it's for, so she can use an app that came out yesterday. A few everyday apps have shortcuts that save time, and nothing depends on them.
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
@@ -163,9 +184,9 @@ Measured on a Galaxy S22+ with Android 16 on 23 December 2026, with FreeAI's fre
 | a film ticket on BookMyShow, from one sentence to the payment page | 75 s |
 | a whole game of chess against Chess.com's computer, won | 95 s |
 
-Long jobs take as long as FreeAI thinks: 2 to 7 seconds for each step. Listening costs about 1 percent of the battery an hour.
+These were measured before version 1.3. Since then she takes clear steps by herself, and only an unclear one waits for FreeAI, which takes 2 to 7 seconds and at busy hours much longer. On the test phone, which is slower than a real one, the booking in the film went from 83 seconds to 15. Listening costs about 1 percent of the battery an hour.
 
-**What isn't proven yet:** phones by other makers, the last steps of a few shops, and reading pictures through Google Lens on a real phone. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
+**What isn't proven yet:** posting pictures in the real LinkedIn, Instagram and WhatsApp, which so far is only tried with pretend ones, phones by other makers, the last steps of a few shops, and reading pictures through Google Lens on a real phone. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
 ## Build her yourself
 
@@ -174,7 +195,7 @@ You need JDK 21 and the Android SDK 35. Android Studio brings both.
 ```bash
 git clone https://github.com/akhileshchandaluri/Tara.git
 cd Tara
-./gradlew :engine:test          # over 200 tests, no phone and no key needed
+./gradlew :engine:test          # over 230 tests, no phone and no key needed
 ./gradlew :app:installDebug     # onto the phone that's connected
 ```
 
@@ -182,8 +203,8 @@ cd Tara
 |---|---|
 | [`engine/`](engine) | Plain Kotlin without Android: understanding, reading screens, the safety rules, games, drawings |
 | [`app/`](app) | The phone: microphone, hands, eyes, FreeAI, updates, and everything you see |
-| [`playground/`](playground) | Pretend apps to test with: a cinema, a shop with a checkout, games, a chat with a trap in it |
-| [`tools/`](tools) | A relay that adds your FreeAI key while you test, so it stays off the test phone |
+| [`playground/`](playground) | Pretend apps to test with: a cinema, a shop with a checkout, networks to post on, games, a chat with a trap in it |
+| [`tools/`](tools) | The training of her small model, and a relay that adds your FreeAI key while you test, so it stays off the test phone |
 | [`news.json`](news.json) | The small file every Tara reads once a day, to learn about new versions |
 | [`release.ps1`](release.ps1) | Builds, signs and publishes a new version |
 
