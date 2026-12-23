@@ -98,6 +98,8 @@ import dev.tara.app.ui.Tinted
 import dev.tara.app.ui.Tone
 import dev.tara.app.ui.Type
 import dev.tara.app.ui.Words
+import dev.tara.app.ui.out
+import dev.tara.app.ui.pictures
 import dev.tara.app.ui.glyph
 import dev.tara.app.ui.hit
 import dev.tara.engine.Act
@@ -267,7 +269,8 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
     suspend fun fly(x: Int, y: Int) {
         if (still || dock == null || hidden) return
         val to = Offset(x.toFloat(), y.toFloat())
-        withContext(AndroidUiDispatcher.Main) {
+        // Whatever happens to the job on the way, she comes home again.
+        try { withContext(AndroidUiDispatcher.Main) {
             home?.cancel()
             if (!away) {
                 at.snapTo(seat())
@@ -278,8 +281,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
             val far = hypot(to.x - at.value.x, to.y - at.value.y) / size().second
             at.animateTo(to, tween((80 + far * 80).toInt().coerceIn(80, 150), easing = Rush))
             ringAt = to; rings++
-        }
-        home = scope.launch { delay(850); at.animateTo(seat(), tween(220, easing = Glide)); ground() }
+        } } finally { home = scope.launch { delay(850); at.animateTo(seat(), tween(220, easing = Glide)); ground() } }
     }
 
     @Composable
@@ -354,7 +356,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         star.gaze = Offset(if (prefs.left) .7f else -.7f, .1f)
         LaunchedEffect(loud) { if (ears == Ears.State.HEARING) star.hear(loud) }
         // Short news goes away by itself. Anything to read stays until it is closed.
-        LaunchedEffect(l?.id, l?.busy, l?.outcomes?.size) { val o = l?.last; if (l != null && !l.busy && o != null && o.status != Status.NEEDS && o.big.length < 90 && o.mail == null) { delay(when { l.outcomes.any { it.undo != null } || o.status == Status.FAILED || o.status == Status.STOPPED && o.small != null -> 7500L; o.status == Status.DONE && (o.act is Act.Scroll || o.act is Act.Zoom || o.act is Act.Press) -> 700L; l.small || o.status == Status.DONE && (o.act is Act.Tap || o.act is Act.Media || o.act is Act.Open || o.act is Act.Type) -> 1900L; l.steps.isNotEmpty() -> 9000L; else -> 3500L }); told = l.id; refresh() } }
+        LaunchedEffect(l?.id, l?.busy, l?.outcomes?.size) { val o = l?.last; if (l != null && !l.busy && o != null && o.status != Status.NEEDS && o.big.length < 90 && o.mail == null) { delay(when { l.pictures && !l.out -> 15_000L; l.outcomes.any { it.undo != null } || o.status == Status.FAILED || o.status == Status.STOPPED && o.small != null -> 7500L; o.status == Status.DONE && (o.act is Act.Scroll || o.act is Act.Zoom || o.act is Act.Press) -> 700L; l.small || o.status == Status.DONE && (o.act is Act.Tap || o.act is Act.Media || o.act is Act.Open || o.act is Act.Type) -> 1900L; l.steps.isNotEmpty() -> 9000L; else -> 3500L }); told = l.id; refresh() } }
 
         val tuck by animateFloatAsState(if (talking) 0f else 1f, spring(stiffness = 300f), label = "tuck")
         var moving by remember { mutableStateOf(false) }
@@ -408,8 +410,23 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         val done = !l.busy && o != null && (o.status == Status.DONE || l.undone) || l.words != null
         val close = { told = l.id; refresh() }
         val art = l.art ?: o?.art?.let { n -> remember(n) { Tara.store.art(n)?.let(dev.tara.engine.Sketch::read) } }
+        val waiting by run.aside.collectAsState()
         Frame(if (done) g.solid else g.pale, if (done) g.on else g.deep) {
             when {
+                // The picture and what happens with it, side by side, down to the question whether it may go out.
+                l.pictures && l.pick == null && l.asks == null && l.held == null && o?.need == null -> Column(Modifier.padding(start = 13.dp, end = 8.dp, top = 13.dp, bottom = 13.dp)) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        dev.tara.app.ui.Print(104.dp, 138.dp, edge = 3.dp); Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f, false).padding(top = 2.dp)) {
+                            Words(l.check?.big ?: if (l.busy) l.saying ?: Say.plan(l.acts[l.step], name = name).big else o?.big.orEmpty(), style = if (l.check != null) Type.line else Type.strong, lines = 4)
+                            (l.check?.small ?: if (!l.busy) o?.small else null)?.let { Words(it, Modifier.padding(top = 3.dp), Type.small, lines = 4) }
+                            if (l.busy && l.check == null) l.acts.forEachIndexed { i, a -> if (i > l.step - 2 && i != l.step && i < l.step + 3) Row(Modifier.padding(top = 5.dp), verticalAlignment = Alignment.CenterVertically) { Icon(if (i < l.step) Glyph.CHECK else a.glyph, size = 14.dp, pen = 2.4f); Spacer(Modifier.width(6.dp)); Words(l.outcomes.getOrNull(i)?.big ?: Say.plan(a, name = name).big, style = Type.small, lines = 2) } }
+                        }
+                        if (l.busy && l.check == null) Round(Glyph.STOP, "Stop", icon = 18.dp) { run.stop() } else if (!l.busy) Round(Glyph.CLOSE, "Close", icon = 16.dp, act = close)
+                    }
+                    if (l.check != null) FlowRow(Modifier.padding(top = 13.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { Press(l.check.yes, tone = Tone.MAIN) { run.say(true) }; Press("Not now") { run.say(false) } }
+                    else if (!l.busy && o != null) FlowRow(Modifier.padding(top = 13.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { dev.tara.app.ui.Shown(l, o, stage = false); if (!l.out && l.outcomes.any { it.undo != null && it.status == Status.DONE }) Press("Undo", glyph = Glyph.UNDO) { run.undo(l.id) } }
+                }
                 art != null && l.check == null && l.pick == null -> Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) { Words(if (l.busy) l.saying ?: "Drawing" else o?.big ?: "", Modifier.weight(1f).padding(start = 6.dp), Type.strong, lines = 2); if (l.busy) Round(Glyph.STOP, "Stop", icon = 16.dp) { run.stop() } else Round(Glyph.CLOSE, "Close", icon = 16.dp, act = close) }
                     dev.tara.app.ui.Easel(art, 262.dp, ready = l.art == null)
@@ -460,13 +477,16 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
                     Words(Allow.title(o.need), style = Type.line); o.small?.let { Words(it, Modifier.padding(top = 4.dp)) }
                     Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) { Press("Open Tara", tone = Tone.MAIN) { h.startActivity(Intent(h, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }; Press("Not now", act = close) }
                 }
-                o != null -> Row(Modifier.padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                o != null -> Column {
+                Row(Modifier.padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(if (l.undone) Glyph.UNDO else if (o.status == Status.STOPPED) Glyph.STOP else if (o.status == Status.FAILED) Glyph.CLOSE else if (o.status == Status.SENT) Glyph.FORWARD else Glyph.CHECK, size = 20.dp, pen = 2.6f); Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f, false).padding(vertical = 6.dp)) {
                         Words(if (l.undone) "Put back" else if (l.acts.size > 1 && o.status == Status.DONE) l.why ?: if (l.acts.size == 2) "Both done" else "All ${l.acts.size} done" else if (o.status == Status.FAILED) Say.plan(o.act, name = name).big else o.big, style = Type.strong, lines = 3)
                         (if (l.undone || l.small) null else o.small)?.let { Words(it, style = Type.small, lines = 6) }
                     }
                     if (!l.undone && l.outcomes.any { it.undo != null && it.status == Status.DONE }) Round(Glyph.UNDO, "Undo", icon = 20.dp) { run.undo(l.id) } else Round(Glyph.CLOSE, "Close", icon = 16.dp, act = close)
+                }
+                    if (waiting != null) dev.tara.app.ui.Waiting(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp))
                 }
             }
         }
