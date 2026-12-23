@@ -101,7 +101,8 @@ fun FreshView(close: () -> Unit) {
                 Sheet(Modifier.widthIn(max = 640.dp).heightIn(max = most).padding(bottom = 12.dp)) {
                     Column((if (still) Modifier else Modifier.animateContentSize(spring(dampingRatio = .85f, stiffness = 500f))).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp, vertical = 10.dp)) {
                         @Composable fun big(t: String) = Flex(t, Modifier.fillMaxWidth(), max = 50.sp, lines = 2, weight = 880f, title = true)
-                        @Composable fun news(l: List<String>) = l.forEach { Row(Modifier.padding(top = 10.dp)) { Icon(Glyph.CHECK, Modifier.padding(top = 3.dp, end = 10.dp), size = 18.dp, pen = 2.6f); Words(it) } }
+                        // However long the list is, the button below it stays in sight.
+                        @Composable fun news(l: List<String>) = Column(Modifier.padding(top = 4.dp).heightIn(max = most * .42f).verticalScroll(rememberScrollState())) { l.forEach { Row(Modifier.padding(top = 10.dp)) { Icon(Glyph.CHECK, Modifier.padding(top = 3.dp, end = 10.dp), size = 18.dp, pen = 2.6f); Words(it) } } }
                         when {
                             s.step == Step.LOADING -> {
                                 big("Fetching ${Say.number(s.part * 100.0, 0)}%")
