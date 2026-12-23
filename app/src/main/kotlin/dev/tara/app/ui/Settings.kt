@@ -45,7 +45,7 @@ private val Need.look: Pair<Glyph, Domain>
     get() = when (this) {
         Need.SETTINGS -> Glyph.SUN to Domain.LIGHT; Need.QUIET -> Glyph.MOON to Domain.SOUND; Need.NOTICES -> Glyph.BELL to Domain.PEOPLE; Need.HANDS -> Glyph.TAP to Domain.APPS; Need.CONTACTS -> Glyph.PERSON to Domain.PEOPLE
         Need.CALLS -> Glyph.CALL to Domain.PEOPLE; Need.CALENDAR -> Glyph.CALENDAR to Domain.TIME; Need.MIC -> Glyph.MIC to Domain.SOUND; Need.POST -> Glyph.BELL to Domain.TIME; Need.ALARMS -> Glyph.ALARM to Domain.TIME; Need.BLUETOOTH -> Glyph.BLUETOOTH to Domain.APPS
-        Need.PLACE -> Glyph.PIN to Domain.PLACES; Need.ONLINE -> Glyph.CLOUD to Domain.PLACES; Need.MODEL -> Glyph.HELP to Domain.ANSWERS; Need.STAY -> Glyph.SUN to Domain.TIME
+        Need.PLACE -> Glyph.PIN to Domain.PLACES; Need.ONLINE -> Glyph.CLOUD to Domain.PLACES; Need.MODEL -> Glyph.HELP to Domain.ANSWERS; Need.STAY -> Glyph.SUN to Domain.TIME; Need.CAMERA -> Glyph.CAMERA to Domain.PLACES; Need.PHOTOS -> Glyph.BRUSH to Domain.PLACES
     }
 
 /** What someone can talk to her in. The first one is what she starts with, the others are here in the settings. */
@@ -73,7 +73,7 @@ fun Settings(connect: () -> Unit, ledger: () -> Unit, about: () -> Unit, foot: @
     var beat by remember { mutableIntStateOf(0) }
     // Android's own pages change these, so they are read again on every return.
     LifecycleResumeEffect(Unit) { beat++; onPauseOrDispose { } }
-    val needs = remember(beat, hands, prefs.online) { listOf(Need.HANDS, Need.NOTICES, Need.STAY, Need.SETTINGS, Need.QUIET, Need.MIC, Need.CONTACTS, Need.CALENDAR, Need.POST, Need.ALARMS, Need.CALLS, Need.ONLINE, Need.PLACE).map { it to Allow.has(c, it) } }
+    val needs = remember(beat, hands, prefs.online) { listOf(Need.HANDS, Need.NOTICES, Need.STAY, Need.SETTINGS, Need.QUIET, Need.MIC, Need.CAMERA, Need.PHOTOS, Need.CONTACTS, Need.CALENDAR, Need.POST, Need.ALARMS, Need.CALLS, Need.ONLINE, Need.PLACE).map { it to Allow.has(c, it) } }
     fun set(f: (Prefs) -> Prefs) { Tara.store.prefs.change(f) }
 
     Room("Settings", foot) {
