@@ -60,7 +60,7 @@ class Weave(private val lexicon: Lexicon, private val reader: Reader, private va
     private fun points(x: Clause): Boolean { val own = Names.plain(x.words.replace(x[Sort.TEXT] ?: "\u0000", " ")); return POINTS.containsMatchIn(own) || SHOWN.containsMatchIn(own) || own.split(' ').size <= 4 && x[Sort.TEXT] == null }
 
     /** The picture that has to be taken or fetched before this step makes sense: "send Asha a selfie". */
-    private fun fresh(words: String): Act? { val w = Names.plain(words); return when { LATEST.containsMatchIn(w) -> Act.Fetch(taken(w)); SELF.containsMatchIn(w) -> Act.Snap(true); NEW.containsMatchIn(w) -> Act.Snap(false); else -> null } }
+    private fun fresh(words: String): Act? { val w = Names.plain(words); return when { PICKED.containsMatchIn(w) || LATEST.containsMatchIn(w) -> Act.Fetch(taken(w)); SELF.containsMatchIn(w) -> Act.Snap(true); NEW.containsMatchIn(w) -> Act.Snap(false); else -> null } }
     private fun taken(w: String) = if ("screenshot" in w || "screen shot" in w) Taken.SCREENSHOT else if (PICKED.containsMatchIn(w) && !LATEST.containsMatchIn(w)) Taken.CHOOSE else Taken.LAST
 
     private fun picture(p: List<Clause>, hand: Boolean): List<Act>? {
@@ -174,8 +174,8 @@ class Weave(private val lexicon: Lexicon, private val reader: Reader, private va
         val SHOWN = Regex("\\b(?:photos?|pictures?|pics?|selfies?|images?|snaps?|screenshots?|foto|tasveer|dp)\\b")
         val POINTS = Regex("\\b(?:it|this|that|them|these|those|isko|ise|usko|uspe|ispe|yeh?|deenni|idi|daani)\\b")
         val TAKES = Regex("\\b(?:take|click|snap|capture|shoot|get|grab|khicho|kheecho|khich|lo|le|lelo|nikalo|teesko|teeyi)\\b")
-        val LATEST = Regex("\\b(?:last|latest|newest|recent|most recent|previous|just took|just clicked|already|yesterday)\\b.{0,20}\\b(?:photo|picture|pic|selfie|image|screenshot|one)\\b|\\b(?:photo|picture|pic|selfie|image|screenshot)\\b.{0,12}\\b(?:just|already|took|clicked|from (?:today|yesterday|my gallery|the gallery))\\b|\\bscreenshot\\b")
-        val PICKED = Regex("\\b(?:pick|choose|select|a|one|some|any)\\b.*\\b(?:gallery|photos|album|phone|downloads|camera roll)\\b|\\bfrom (?:my |the )?gallery\\b")
+        val LATEST = Regex("\\b(?:last|latest|newest|recent|most recent|previous|just took|just clicked|already|yesterday)\\b.{0,20}\\b(?:photo|picture|pic|selfie|image|screenshot|one)\\b|\\b(?:photo|picture|pic|selfie|image|screenshot)\\b.{0,12}\\b(?:just|already|took|clicked|from (?:today|yesterday))\\b|\\bscreenshot\\b")
+        val PICKED = Regex("\\b(?:pick|choose|select)\\b.*\\b(?:photos?|pictures?|pics?|images?|gallery|album)\\b|\\bfrom (?:my |the )?(?:gallery|photos|album|camera roll|downloads)\\b")
         val SELF = Regex("\\b(?:selfie|(?:photo|picture|pic|snap) of (?:me|myself|us)|my (?:photo|picture|pic) now)\\b")
         val NEW = Regex("\\b(?:photo|picture|pic|snap) of (?!it\\b)")
         val FIRST = Regex("\\b(?:first|before (?:that|this)|pehle|usse pehle|mundu|for a (?:second|minute|moment)|quickly|one (?:second|minute)|ek minute)\\b")

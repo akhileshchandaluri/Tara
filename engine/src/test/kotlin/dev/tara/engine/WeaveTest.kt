@@ -45,6 +45,10 @@ class WeaveTest {
         assertEquals(listOf(Act.Snap(true), Act.Edit("make it black and white"), Act.Post("X", "com.twitter.android", "monday mood")), acts("take a selfie then make it black and white then post it on x saying monday mood"))
         assertEquals(listOf(Act.Fetch(Taken.SCREENSHOT), Act.Give("priya", "Telegram", "org.telegram.messenger")), acts("share my latest screenshot with priya on telegram"))
         assertEquals(listOf(Act.Fetch(), Act.Post("Instagram", insta)), acts("get the last photo i took and put it up on instagram"))
+        assertEquals(listOf(Act.Fetch(Taken.CHOOSE), Act.Give("amma", "WhatsApp", wa)), acts("choose a photo from my gallery and send it to amma on whatsapp"))
+        assertEquals(Act.Fetch(Taken.CHOOSE), acts("pick a photo from my gallery and post it on instagram").first())
+        assertEquals(Act.Fetch(Taken.CHOOSE), acts("send a photo from my gallery to priya on whatsapp").first())
+        assertEquals(Act.Fetch(Taken.LAST), acts("use my last photo and send it to amma on whatsapp").first())
         assertEquals(2, acts("take a selfie and send it to priya and rahul on whatsapp").count { it is Act.Give })
         assertEquals("the app is named, but it isn't here", Act.Post("Pinterest", null), acts("take a selfie and post it on pinterest").last())
     }
