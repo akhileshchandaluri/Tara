@@ -455,7 +455,7 @@ private fun Actions(l: Live, o: Outcome, desk: Desk) {
 /** What can be done next with the picture that is there. */
 @Composable
 fun Shown(l: Live, o: Outcome, /** On her own page, where the most important button looks different. */ stage: Boolean = true) {
-    val run = Tara.runner; if (o.status == Status.FAILED || o.status == Status.NEEDS) return
+    val run = Tara.runner; if (o.status == Status.FAILED || o.status == Status.NEEDS || Tara.album.fresh == null || l.outcomes.none { it.status == Status.DONE }) return
     if (!l.out) { val draw = { run.begin("Add some drawing", listOf(Act.Edit("add some drawing"))) }; if (stage) Solid("Draw on it") { draw() } else Press("Draw on it", glyph = Glyph.BRUSH, tone = Tone.MAIN) { draw() }; Press("Post it", glyph = Glyph.SHARE) { run.begin("Post it", listOf(Act.Post())) } }
 }
 
