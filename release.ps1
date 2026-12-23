@@ -49,7 +49,7 @@ if (-not $signer) { Fail 'The APK is not signed.' }
 if ($old.signer -and $old.signer -ne $signer) { Fail 'This APK is signed with another key than the versions before it.' }
 
 # What the phones will read. The feedback form stays as it is.
-$notes = @([regex]::Matches($part, '(?m)^- (.+)$') | ForEach-Object { $_.Groups[1].Value } | Select-Object -First 6)
+$notes = @([regex]::Matches($part, '(?m)^- (.+)$') | ForEach-Object { $_.Groups[1].Value } | Select-Object -First 4)
 $min = [int][regex]::Match($build, 'minSdk = (\d+)').Groups[1].Value
 $news = [ordered]@{ code = $code; name = $name; apk = "https://github.com/$repo/releases/download/$tag/Tara-$name.apk"; size = (Get-Item $file).Length; sha256 = $sha; signer = $signer; minSdk = $min; notes = $notes; form = $old.form }
 $text = ($news | ConvertTo-Json -Depth 5) -replace "`r", ''
@@ -69,6 +69,7 @@ $from = git remote get-url origin
 Push-Location $out
 try {
     git init --quiet --initial-branch=downloads
+    git config core.autocrlf false
     git config user.name (git -C $PSScriptRoot config user.name); git config user.email (git -C $PSScriptRoot config user.email)
     git add -A; git commit --quiet -m "Tara $name"
     git push --quiet --force $from downloads
@@ -76,4 +77,17 @@ try {
 } finally { Pop-Location }
 git tag $tag; git push --quiet origin $tag
 if ($LASTEXITCODE) { Fail 'The tag could not be pushed.' }
-Write-Host "Tara $name is on its way. See https://github.com/$repo/actions"
+Write-Host 'GitHub is making the release.'
+
+# The phones only hear about it once the file can really be downloaded.
+$there = $false
+foreach ($i in 1..60) {
+    try { $there = (Invoke-WebRequest $news.apk -Method Head -UseBasicParsing).StatusCode -eq 200 } catch { $there = $false }
+    if ($there) { break }
+    Start-Sleep 5
+}
+if (-not $there) { Fail "The release is not there yet, see https://github.com/$repo/actions. Once it is, copy build/release/news.json over news.json, commit and push it." }
+Copy-Item "$out/news.json" news.json -Force
+git add news.json; git commit --quiet -m "Announce Tara $name"; git push --quiet origin main
+if ($LASTEXITCODE) { Fail 'The announcement could not be pushed. Try: git push' }
+Write-Host "Done. Every Tara out there hears about $name within a day."
