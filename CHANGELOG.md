@@ -1,6 +1,6 @@
 # What changed
 
-## 1.3.0 (24 December 2026)
+## 1.3.0 (23 December 2026)
 
 - One sentence for several apps: “take a selfie, put a crown on me and post it on LinkedIn”. She asks once before anything goes out
 - Say more while she works: “add some drawing”, “not LinkedIn, Instagram”, “stop and open Maps”, “go on”. She keeps what's done
