@@ -311,6 +311,8 @@ class Agent(private val runner: Runner, private val store: Store, private val ta
     // ---- Work inside apps ----
 
     val worker = Worker(runner, store, talk)
+    /** Takes a picture to other apps. */
+    val herald = Herald(runner, store)
     private val player = Player(runner, store, talk, worker)
 
     /** A job the person described themselves: in an app they named, or on whatever is in front of them. */
@@ -350,6 +352,13 @@ class Agent(private val runner: Runner, private val store: Store, private val ta
         val x = p.left + (spot.x / 1000 * p.width).toInt(); val y = p.top + (spot.y / 1000 * p.height).toInt(); val r = p.width / 14
         h.buddy.ring(dev.tara.engine.Box(x - r, y - r, x + r, y + r))
         return a.done(spot.label.ifBlank { a.label }.replaceFirstChar(Char::uppercase), "Here. Tara left it for you to press")
+    }
+
+    /** Something to stick on a photo that she has no sticker for. Null when nothing came of it. */
+    suspend fun sticker(what: String): String? {
+        val said = talk.ask(Sketch.ask("only this one thing, big and by itself on an empty transparent page, as a sticker for a photo, without any background or frame: ${what.take(200)}", false), 5000, "Draw ${what.take(60)}", "What to draw", work = true, heat = .5) { }
+        val svg = (said as? Said.Words)?.text?.substringAfterLast("</think>")?.let { t -> t.substring(t.indexOf("<svg").coerceAtLeast(0)) } ?: return null
+        return svg.takeIf { Sketch.read(it).size >= 2 }
     }
 
     /** Draws a picture on Tara's own page, line by line as FreeAI thinks of them. */
