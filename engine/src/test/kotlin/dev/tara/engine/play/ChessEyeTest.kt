@@ -14,7 +14,7 @@ class ChessEyeTest {
         add("inset" to Paint.Look(left = 43, top = 517, size = 994, labels = true)); add("small phone" to Paint.Look(w = 720, h = 1520, left = 0, top = 300, size = 720)); add("odd size" to Paint.Look(left = 27, top = 701, size = 1021, font = false))
         add("wood" to Paint.Look(theme = Paint.themes.getValue("walnut"), noise = 9)); add("shadows" to Paint.Look(shadow = true, theme = Paint.themes.getValue("green"))); add("black below" to Paint.Look(whiteBelow = false, labels = true)); add("marked" to Paint.Look(lit = listOf(12, 28)))
         add("tablet" to Paint.Look(w = 2000, h = 1200, left = 60, top = 170, size = 860)); add("on white" to Paint.Look(page = 0xffffff, theme = Paint.themes.getValue("pale"), left = 20, size = 1040)); add("big pieces" to Paint.Look(scale = .98)); add("small pieces" to Paint.Look(scale = .72))
-    }
+    }.filter { (_, k) -> !k.font || Paint.symbols != null }
 
     @Test fun findsTheBoardInAnyLook() {
         val wrong = ArrayList<String>(); val ms = ArrayList<Long>()

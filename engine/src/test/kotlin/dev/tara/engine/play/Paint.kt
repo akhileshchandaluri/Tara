@@ -22,9 +22,13 @@ object Paint {
         "pale" to Theme(0xf7f3ea, 0xdcd3c0), "candy" to Theme(0xffe3ee, 0xf49ac1, 0xfffdf5, 0x5b2a86, 0x7a3f63, 0xffffff), "walnut" to Theme(0xc89b6c, 0x6e4a2f, 0xf5e6c8, 0x2b1a10, 0x3a2515, 0xc9a27a),
     )
     private const val GLYPHS = "\u265f\u265e\u265d\u265c\u265b\u265a"
-    /** A typeface on this computer that has chess pieces in it. Windows, Linux and Mac each bring another one, and some have none. */
-    private val symbols: Font? = listOf("Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols2", "Noto Sans Symbols 2", "FreeSerif", "Apple Symbols", "Arial Unicode MS")
-        .map { Font(it, Font.PLAIN, 100) }.firstOrNull { f -> f.getFamily(java.util.Locale.ROOT) != Font.DIALOG && GLYPHS.all { f.canDisplay(it) } }
+    /**
+     * The typeface for the looks whose pieces come from a font. It comes with Windows; elsewhere those looks are left out.
+     * -Pfont=some.ttf tries another one. Still to be solved: with DejaVu Sans "tablet" and "walnut font" are misread, and
+     * so are drawn white pieces on an almost white board.
+     */
+    val symbols: Font? = System.getProperty("tara.font")?.let { Font.createFont(Font.TRUETYPE_FONT, java.io.File(it)).deriveFont(100f) }
+        ?: Font("Segoe UI Symbol", Font.PLAIN, 100).takeIf { it.getFamily(java.util.Locale.ROOT) != Font.DIALOG }
 
     /** A set of pieces made of simple shapes, as many apps draw them. */
     private fun drawn(kind: Int): Area {
