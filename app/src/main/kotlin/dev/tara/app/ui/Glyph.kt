@@ -112,7 +112,11 @@ val Act.glyph: Glyph
         is Act.Automate -> Glyph.BOLT
         is Act.Self -> when (op) { SelfOp.UNDO -> Glyph.UNDO; SelfOp.AGAIN -> Glyph.ROTATE; SelfOp.STOP -> Glyph.STOP; SelfOp.HELP -> Glyph.HELP; SelfOp.SLEEP -> Glyph.PAUSE; SelfOp.WAKE -> Glyph.MIC; SelfOp.GO_ON -> Glyph.PLAY; SelfOp.FRESH -> Glyph.PLUS; SelfOp.SECRET -> Glyph.LOCK; SelfOp.UPDATE -> Glyph.DOWNLOAD; SelfOp.FEEDBACK -> Glyph.MESSAGE }
         is Act.Game -> Glyph.PAWN
-        is Act.Draw -> Glyph.BRUSH
+        is Act.Draw, is Act.Edit -> Glyph.BRUSH
+        is Act.Snap, is Act.Fetch -> Glyph.CAMERA
+        is Act.Post -> Glyph.SHARE
+        is Act.Give -> Glyph.MESSAGE
+        Act.Keep -> Glyph.DOWNLOAD
         is Act.Watch, is Act.Point -> Glyph.EYE
         is Act.Numbers -> Glyph.LIST
         is Act.Drag -> Glyph.TAP
