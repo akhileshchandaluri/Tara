@@ -1,0 +1,5 @@
+<!-- Routines, notes and settings move to a new phone. What was said, done and seen stays on this one, and so does the key. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="sharedpref" path="." /><exclude domain="file" path="tara/diary.json" /><exclude domain="file" path="tara/ledger.json" /><exclude domain="file" path="tara/clocks.json" /><exclude domain="file" path="tara/chats.json" /><exclude domain="file" path="tara/lessons.json" /><exclude domain="file" path="tara/looks.json" /><exclude domain="file" path="tara/art" /></cloud-backup>
+    <device-transfer><exclude domain="sharedpref" path="vault.xml" /></device-transfer>
+</data-extraction-rules>

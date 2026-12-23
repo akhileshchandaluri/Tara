@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one picture handed to Google Lens. It lives in the cache and is overwritten or deleted right after. -->
+<paths>
+    <cache-path name="look" path="look/" />
+</paths>

@@ -1,0 +1,4 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="talk" android:enabled="true" android:icon="@drawable/ic_mic" android:shortcutShortLabel="@string/cut_talk"><intent android:action="android.intent.action.VOICE_COMMAND" android:targetPackage="dev.tara.pocket" android:targetClass="dev.tara.app.AskActivity" /><categories android:name="android.shortcut.conversation" /></shortcut>
+    <shortcut android:shortcutId="draw" android:enabled="true" android:icon="@drawable/ic_draw" android:shortcutShortLabel="@string/cut_draw"><intent android:action="android.intent.action.VIEW" android:targetPackage="dev.tara.pocket" android:targetClass="dev.tara.app.MainActivity"><extra android:name="say" android:value="draw " /></intent></shortcut>
+</shortcuts>
