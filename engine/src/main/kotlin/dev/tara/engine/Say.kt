@@ -208,6 +208,12 @@ object Say {
         is Act.Job -> Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
         is Act.Game -> if (a.hint) Phrase("Find the best move", "You make it yourself") else Phrase("Play ${a.name ?: "this game"}", "Tap her to stop")
         is Act.Draw -> Phrase("Draw ${a.what}", if (a.here) "On this canvas" else null)
+        is Act.Snap -> Phrase(if (a.self) "Take a selfie" else "Take a photo", null)
+        is Act.Fetch -> Phrase(when (a.from) { Taken.LAST -> "Your latest photo"; Taken.SCREENSHOT -> "Your latest screenshot"; Taken.CHOOSE -> "Choose a photo" }, null)
+        is Act.Edit -> Phrase(up(a.how), "On the picture")
+        is Act.Post -> Phrase("Post ${if (a.spot == "story") "a story " else ""}${a.app?.let { "on $it" } ?: "it"}", a.words?.let(::quote))
+        is Act.Give -> Phrase("Send it to ${a.who ?: "someone"}", listOfNotNull(a.app?.let { "On $it" }, a.words?.let(::quote)).joinToString(", ").ifEmpty { null })
+        Act.Keep -> Phrase("Keep the picture", "In your gallery")
         is Act.Watch -> Phrase(if (a.acts.isEmpty()) "Tell you when ${a.what}" else several(a.acts, now, name), if (a.acts.isEmpty()) "Tara keeps an eye on the screen" else "When ${a.what}")
         is Act.Touch -> Phrase(step(a.step), a.step.app)
         is Act.Note -> Phrase(a.text, if (a.list == null) "Save a note" else "Add to ${a.list} list")
@@ -321,6 +327,12 @@ object Say {
         is Act.Job -> if (a.app != null) "in ${a.app}, ${a.goal}" else "on this screen, ${a.goal}"
         is Act.Game -> if (a.hint) "what is the best move" else "play ${a.name ?: "this game"}"
         is Act.Draw -> "draw ${a.what}" + if (a.here) " on this canvas" else ""
+        is Act.Snap -> if (a.self) "take a selfie" else "take a photo"
+        is Act.Fetch -> when (a.from) { Taken.LAST -> "use my last photo"; Taken.SCREENSHOT -> "use my last screenshot"; Taken.CHOOSE -> "choose a photo from my gallery" }
+        is Act.Edit -> a.how
+        is Act.Post -> "post " + (if (a.picture) "the photo" else a.words.orEmpty()) + (a.app?.let { " on $it" } ?: "") + (a.spot?.let { " $it" } ?: "") + if (a.picture && a.words != null) " saying ${a.words}" else ""
+        is Act.Give -> "send the photo to ${a.who ?: "someone"}" + (a.app?.let { " on $it" } ?: "") + (a.words?.let { " saying $it" } ?: "")
+        Act.Keep -> "keep the photo in my gallery"
         is Act.Watch -> "tell me when ${a.what}"
         is Act.Touch -> step(a.step)
         is Act.Note -> if (a.list == null) "note ${a.text}" else "add ${a.text} to my ${a.list} list"
