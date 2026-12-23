@@ -208,7 +208,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
     fun refresh() {
         val l = Tara.runner.live.value
         val locked = h.getSystemService(KeyguardManager::class.java).isKeyguardLocked
-        val want = !locked && (teaching || !Door.showing.value && (Tara.store.prefs.value.companion || note != null || Tara.ears.state.value == Ears.State.HEARING || l != null && !l.faint && l.id != told && (l.busy || l.check != null || l.pick != null || l.outcomes.isNotEmpty())))
+        val want = !locked && !shy && (teaching || !Door.showing.value && (Tara.store.prefs.value.companion || note != null || Tara.ears.state.value == Ears.State.HEARING || l != null && !l.faint && l.id != told && (l.busy || l.check != null || l.pick != null || l.outcomes.isNotEmpty())))
         if (want && dock == null) runCatching {
             dock = view { Dock() }.also { v ->
                 // A touch anywhere else while she works means the person wants the phone back.
@@ -226,6 +226,16 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         dock?.let { runCatching { wm.removeView(it) } }; dock = null
         ground()
         life.currentState = Lifecycle.State.DESTROYED
+    }
+
+    /**
+     * Android is asking something, or a photo is being chosen. Android's buttons take no touch that has to go through another
+     * window, not even beside it, so she is gone until that is over.
+     */
+    private var shy = false
+    fun shy(on: Boolean) {
+        if (shy == on) return; shy = on; ground(); refresh()
+        if (on) scope.launch { do delay(280) while (dev.tara.app.PickActivity.open || h.front()?.let(dev.tara.app.agent.Worker::asks) == true); shy(false) }
     }
 
     /** Out of the picture for a moment, so she isn't in anyone's screenshot. */
@@ -267,7 +277,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
 
     /** Flies to what is about to be pressed. It takes less time than looking there would. */
     suspend fun fly(x: Int, y: Int) {
-        if (still || dock == null || hidden) return
+        if (still || dock == null || hidden || shy) return
         val to = Offset(x.toFloat(), y.toFloat())
         // Whatever happens to the job on the way, she comes home again.
         try { withContext(AndroidUiDispatcher.Main) {
