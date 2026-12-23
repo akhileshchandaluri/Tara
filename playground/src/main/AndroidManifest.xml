@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="${name}" android:icon="@drawable/icon" android:theme="@style/Plain" android:allowBackup="false">
+        <activity android:name="${home}" android:exported="true" android:label="${name}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:name=".ChessGame" android:screenOrientation="portrait" />
+        <activity android:exported="true" android:name=".Noughts" />
+        <activity android:exported="true" android:name=".Tiles" />
+        <activity android:exported="true" android:name=".ConnectFour" />
+        <activity android:exported="true" android:name=".Othello" />
+        <activity android:exported="true" android:name=".Gems" />
+        <activity android:exported="true" android:name=".SudokuPage" />
+        <activity android:exported="true" android:name=".SignIn" />
+        <activity android:exported="true" android:name=".Chat" />
+        <activity android:exported="true" android:name=".Download" />
+        <activity android:exported="true" android:name=".PaintPad" />
+        <activity android:exported="true" android:name=".Form" />
+        <activity android:exported="true" android:name=".WordOfTheDay" />
+        <activity android:exported="true" android:name=".Cart" />
+        <activity android:exported="true" android:name=".Checkout" />
+        <activity android:exported="true" android:name=".FilmPage" />
+        <activity android:exported="true" android:name=".TimesPage" />
+        <activity android:exported="true" android:name=".SeatsPage" />
+    </application>
+</manifest>
