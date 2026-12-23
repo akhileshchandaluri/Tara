@@ -1,0 +1,79 @@
+# Publishes a new version. Every Tara out there then offers it with one tap.
+#
+#   1. Raise versionCode and versionName in app/build.gradle.kts.
+#   2. Write what's new at the top of CHANGELOG.md, under a heading like "## 1.3.0 (1 February 2027)".
+#   3. Commit and push that, then run ./release.ps1. With -Dry nothing leaves this computer.
+#
+# The APK is built and signed here, because the key never leaves this computer. GitHub turns it into a release.
+param([switch]$Dry)
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+function Fail($why) { Write-Host $why -ForegroundColor Red; exit 1 }
+
+$build = Get-Content app/build.gradle.kts -Raw
+$code = [int][regex]::Match($build, 'versionCode = (\d+)').Groups[1].Value
+$name = [regex]::Match($build, 'versionName = "([^"]+)"').Groups[1].Value
+$repo = [regex]::Match($build, '"REPO", "\\"([^\\]+)\\""').Groups[1].Value
+$tag = "v$name"
+$old = Get-Content news.json -Raw | ConvertFrom-Json
+Write-Host "Tara $name ($code) for github.com/$repo"
+
+# Before anything is built: is this really a new version, and is everything pushed?
+if (-not (Test-Path keystore.properties)) { Fail 'keystore.properties is missing. Without the key nobody could install this as an update.' }
+$log = (Get-Content CHANGELOG.md -Raw) -replace "`r", ''
+$part = [regex]::Match($log, "(?ms)^## $([regex]::Escape($name))\b[^\n]*\n(.*?)(?=^## |\z)").Groups[1].Value.Trim()
+if (-not $part) { Fail "CHANGELOG.md says nothing about $name yet." }
+if (-not $Dry) {
+    if ($code -le [int]$old.code) { Fail "Version $($old.code) is out already. Raise versionCode in app/build.gradle.kts." }
+    if (git status --porcelain) { Fail 'There are changes that are not committed yet.' }
+    if ((git branch --show-current) -ne 'main') { Fail 'Switch to the branch main first.' }
+    git fetch --quiet origin
+    if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { Fail 'Push main first, so the release and the code are the same.' }
+}
+
+./gradle/start.ps1 :engine:test :app:assembleRelease
+if ($LASTEXITCODE) { Fail 'The build or a test failed.' }
+
+New-Item -Force -ItemType Directory dist | Out-Null
+$file = "dist/Tara-$name.apk"
+Copy-Item app/build/outputs/apk/release/app-release.apk $file -Force
+$sha = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+
+# The certificate has to be the one that all earlier versions carry. Otherwise no phone would take the update.
+$sdk = if (Test-Path .sdk/build-tools) { '.sdk' } elseif ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA/Android/Sdk" }
+$tool = Get-ChildItem "$sdk/build-tools/*/lib/apksigner.jar" | Sort-Object FullName | Select-Object -Last 1
+$java = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin/java.exe' } else { 'java' }
+$said = & $java -jar $tool.FullName verify --print-certs $file 2>$null | Out-String
+$signer = [regex]::Match($said, 'certificate SHA-256 digest: ([0-9a-f]{64})').Groups[1].Value
+if (-not $signer) { Fail 'The APK is not signed.' }
+if ($old.signer -and $old.signer -ne $signer) { Fail 'This APK is signed with another key than the versions before it.' }
+
+# What the phones will read. The feedback form stays as it is.
+$notes = @([regex]::Matches($part, '(?m)^- (.+)$') | ForEach-Object { $_.Groups[1].Value } | Select-Object -First 6)
+$min = [int][regex]::Match($build, 'minSdk = (\d+)').Groups[1].Value
+$news = [ordered]@{ code = $code; name = $name; apk = "https://github.com/$repo/releases/download/$tag/Tara-$name.apk"; size = (Get-Item $file).Length; sha256 = $sha; signer = $signer; minSdk = $min; notes = $notes; form = $old.form }
+$text = ($news | ConvertTo-Json -Depth 5) -replace "`r", ''
+
+$out = Join-Path $PSScriptRoot 'build/release'
+if (Test-Path $out) { Remove-Item $out -Recurse -Force }
+New-Item -ItemType Directory $out | Out-Null
+Copy-Item $file $out
+$plain = New-Object Text.UTF8Encoding $false
+[IO.File]::WriteAllText("$out/news.json", "$text`n", $plain)
+[IO.File]::WriteAllText("$out/notes.md", "$part`n`n**Install:** open ``Tara-$name.apk`` on your phone. Tara tells everyone who already has her about this version by herself.`n`nSHA-256: ``$sha```n", $plain)
+Write-Host "Ready: $file, $([math]::Round((Get-Item $file).Length / 1MB, 1)) MB, signed by $($signer.Substring(0, 12))"
+if ($Dry) { Write-Host "Nothing was sent. What would go out is in build/release."; exit 0 }
+
+# The branch "downloads" only ever holds the newest file, so the repository stays small.
+$from = git remote get-url origin
+Push-Location $out
+try {
+    git init --quiet --initial-branch=downloads
+    git config user.name (git -C $PSScriptRoot config user.name); git config user.email (git -C $PSScriptRoot config user.email)
+    git add -A; git commit --quiet -m "Tara $name"
+    git push --quiet --force $from downloads
+    if ($LASTEXITCODE) { Fail 'The APK could not be pushed.' }
+} finally { Pop-Location }
+git tag $tag; git push --quiet origin $tag
+if ($LASTEXITCODE) { Fail 'The tag could not be pushed.' }
+Write-Host "Tara $name is on its way. See https://github.com/$repo/actions"
