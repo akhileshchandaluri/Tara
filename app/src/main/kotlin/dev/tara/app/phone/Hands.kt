@@ -113,6 +113,7 @@ class Hands : AccessibilityService() {
         val app = e.packageName?.toString()
         // Her own bubble changes with every step. Waiting for that to calm down would only slow her.
         if (app != packageName) changed = SystemClock.uptimeMillis()
+        if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && app != null) arrived = app to changed
         if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && app != null && app != packageName && app != "com.android.systemui" && app != "android" && !isKeyboard(app)) {
             if (app != showing) {
                 if (Tara.apps.launcher(app) != null || home(app)) { trail -= app; trail += app; while (trail.size > 12) trail.removeFirst() }
@@ -154,6 +155,11 @@ class Hands : AccessibilityService() {
 
     /** Android remembers what was on the screen until it hears that something changed, and on a busy phone that news can take seconds. This makes it look again. */
     fun fresh() { if (Build.VERSION.SDK_INT >= 33) runCatching { clearCache() } }
+
+    /** The app that showed a new page last, and when. */
+    @Volatile var arrived: Pair<String, Long> = "" to 0L; private set
+    /** Waits until [app] shows a page that wasn't there at [since]. For handing something to an app that is open already. */
+    suspend fun turns(app: String, since: Long, most: Long): Boolean { val end = SystemClock.uptimeMillis() + most; while (!(arrived.first == app && arrived.second >= since)) { if (SystemClock.uptimeMillis() > end) return false; delay(24) }; return true }
 
     /** Waits until [app] is in front, or [most] is over. */
     suspend fun comes(app: String, most: Long): Boolean {
