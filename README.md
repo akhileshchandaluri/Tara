@@ -101,21 +101,20 @@ Android is stricter with apps that don't come from a store. This is needed once:
   </picture>
 </p>
 
-```mermaid
-flowchart LR
-    you(["You say something"]) --> ears["Ears<br/>your voice, without<br/>the video's sound"]
-    ears --> judge{"Was that<br/>for Tara?"}
-    judge -- no --> quiet(["She stays quiet"])
-    judge -- yes --> reader["Reader<br/>on the phone,<br/>a few milliseconds"]
-    reader -- "knows it" --> hands["Hands<br/>tap, type, scroll"]
-    reader -- "new to her" --> worker["Worker<br/>describes the screen,<br/>asks FreeAI for one step"]
-    worker --> guard{"Guard<br/>allowed?"}
-    guard -- yes --> hands
-    guard -- "pay, password, bank" --> yours(["That part is yours"])
-    hands --> look["Eyes<br/>did it happen?"]
-    look -- "more to do" --> worker
-    look -- done --> done(["She shows you the result<br/>and remembers the way"])
-```
+**From a sentence to a seat.** This is what happened in the film above:
+
+1. *“In Show Time book…”* After four words the app is already opening, while the rest is still being said.
+2. The sentence ends. Two tickets, Dune, AMB and 2 pm are understood.
+3. Tara reads the screen and describes it to FreeAI in numbered lines. The answer is one short step:
+   ```text
+   state: Show Time home, Dune: Part Three visible
+   tap 7: Dune: Part Three
+   ```
+4. Her own rules check that step. Only then does she tap, and she looks at what changed before the next one.
+5. The seat map has 104 seats, and 74 are free. She finds two side by side in the middle, F4 and F5, and checks that they're really marked.
+6. The next button says **Pay ₹600**. She stops there: *“payment is left for you”*.
+
+What makes this work in other apps, too:
 
 - **She begins before you've finished.** “Open Show Time and…” is enough for the app to open.
 - **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
