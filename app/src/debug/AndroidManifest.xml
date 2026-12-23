@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".Poster" android:exported="true" android:theme="@style/Tara" android:resizeableActivity="true"
+            android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|density" />
+        <receiver android:name=".Remote" android:exported="true"><intent-filter><action android:name="dev.tara.REMOTE" /></intent-filter></receiver>
+    </application>
+</manifest>
