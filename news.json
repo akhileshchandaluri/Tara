@@ -1,16 +1,16 @@
 {
-  "code": 12,
-  "name": "1.2.0",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v1.2.0/Tara-1.2.0.apk",
-  "size": 4537427,
-  "sha256": "7563ab88007d9dc6e80255fbd87542de33eb14d59644fcbe59e45a4e53921cef",
+  "code": 13,
+  "name": "1.3.0",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v1.3.0/Tara-1.3.0.apk",
+  "size": 5739248,
+  "sha256": "6458a51ab72d66409e7d1c32b44b7dbeb146a12dc9a6a7a0d11e4de404bb8535",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Updates herself with one tap, and is back by herself a few seconds later",
-    "A Feedback page for ideas, problems and wishes",
-    "An About page that says who makes her, what happens to your data, and how to use her code",
-    "Says clearly what FreeAI is and what it may do with your words, before you connect it"
+    "One sentence for several apps: “take a selfie, put a crown on me and post it on LinkedIn”. She asks once before anything goes out",
+    "Say more while she works: “add some drawing”, “not LinkedIn, Instagram”, “stop and open Maps”, “go on”. She keeps what's done",
+    "Books and orders several times faster, because clear steps no longer wait for FreeAI",
+    "Understands your sentences with a small model of her own, right inside the app"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
