@@ -22,5 +22,15 @@ object Emoji {
         val sign = known[name] ?: known[name.removeSuffix("s")] ?: return null
         return sign.repeat(count[m.groupValues[1]] ?: 1)
     }
+    /** The sign for a thing that can be put on a picture, "dragon" or "two parrots", and whether several were meant. */
+    fun sign(name: String): Pair<String, Boolean>? = (known[name] ?: more[name])?.let { it to false } ?: (known[name.removeSuffix("s")] ?: more[name.removeSuffix("s")] ?: more[name.removeSuffix("es")])?.takeIf { name.length > 3 }?.let { it to true }
+    private val more: Map<String, String> = """
+        🐉 dragon|🦜 parrot|🦄 unicorn|🦖 dinosaur/dino|👽 alien|🛸 spaceship/ufo|🎃 pumpkin|🎅 santa claus/father christmas|⛄ snowman|🎸 guitar|🥁 drum|🎤 mic/microphone|🎧 headphones/headset|🏅 medal|💸 flying money|🍃 leaf/leaves|🪶 feather|☂️ umbrella|🪁 kite|🪔 diya/deepam/lamp|🏮 lantern|🛕 temple|🕌 mosque|⛪ church
+        🛺 auto/rickshaw|🐼 panda|🐻 bear/teddy|🐰 rabbit|🐨 koala|🦊 fox|🐵 monkey face|🦉 owl|🦅 eagle|🐧 penguin|🐥 chick/duck/duckling|🐢 turtle|🐙 octopus|🦈 shark|🐬 dolphin|🐳 whale|🐝 bee|🐞 ladybug|🕷️ spider|🦚 peacock/mor|🐄 cow|🐎 horse|🐫 camel
+        🌵 cactus|🌴 palm tree|🌳 tree|🌻 sunflower|🌷 tulip|🍀 clover|🍄 mushroom|🌍 earth/globe|🪐 planet/saturn|☄️ comet|💥 explosion/boom|💫 dizzy|💦 splash|💤 zzz|💢 anger|💋 kisses|👁️ eye|👅 tongue out|💄 lipstick|👜 handbag|👠 heel|🧣 scarf|🧢 blue baseball cap|⛑️ helmet|🎩 magic hat
+        🏀 basketball|🎾 tennis ball/tennis|🏐 volleyball|🏓 table tennis|🏸 badminton|🥊 boxing glove|🎯 target/dart|🎲 dice|🎮 game controller/controller/joystick|🕹️ arcade|♟️ chess piece/pawn|🎨 palette|🎬 clapboard|🎥 movie camera|📸 camera flash|💻 laptop|⌚ watch|💡 bulb/light bulb/idea|🔑 key|🔒 lock|✏️ pencil|📖 open book
+        🍩 donut/doughnut|🍪 cookie|🍿 popcorn|🍟 fries|🌮 taco|🍜 noodles|🥟 momo|🍉 watermelon|🍌 banana|🍓 strawberry|🍇 grapes|🍍 pineapple|🥑 avocado|🌶️ chilli/chili/mirchi|🥤 cold drink/coke|🧋 bubble tea|🍷 wine|🥂 cheers/champagne|🍰 pastry/cake slice|🍬 candy/toffee|🍭 lollipop|🍴 fork and knife
+        🚲 cycle/bicycle|🏎️ race car|🚁 helicopter|⛵ boat|🚢 ship|🏍️ motorbike|🏖️ beach|⛰️ mountain/mountains|🏝️ island|🌆 city|🗼 tower|🎡 giant wheel/ferris wheel|🎆 fireworks/crackers|🎇 sparklers|🧨 firecracker/bomb cracker|🏁 finish flag|🚩 red flag|📍 pin/location pin|➡️ right arrow|⬅️ left arrow|⬆️ up arrow|⬇️ down arrow|💬 comment bubble|💭 thought bubble|🆕 new sign|🔝 top sign|🆒 cool sign
+    """.trim().split('|', '\n').map { it.trim() }.filter { ' ' in it }.flatMap { row -> row.substringAfter(' ').split('/').map { it to row.substringBefore(' ') } }.toMap()
     fun named(text: String) = Regex("(?i)\\b(?:emojis?|emoticons?|smileys?)\\b").containsMatchIn(text)
 }
