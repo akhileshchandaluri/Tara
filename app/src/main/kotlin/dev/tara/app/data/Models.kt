@@ -24,7 +24,7 @@ enum class Status {
 /** What Tara has to be allowed to do before a step can work. Each is asked for at the moment it is needed, never before. */
 @Serializable
 enum class Need {
-    SETTINGS, QUIET, NOTICES, HANDS, CONTACTS, CALLS, CALENDAR, MIC, POST, ALARMS, BLUETOOTH, PLACE, ONLINE, MODEL, /** Not being put to sleep by the phone to save battery. */ STAY
+    SETTINGS, QUIET, NOTICES, HANDS, CONTACTS, CALLS, CALENDAR, MIC, POST, ALARMS, BLUETOOTH, PLACE, CAMERA, PHOTOS, ONLINE, MODEL, /** Not being put to sleep by the phone to save battery. */ STAY
 }
 
 /** Exactly how to put something back. Raw values, so 7 of 15 volume steps returns to 7 and not to "about 47%". */
@@ -43,6 +43,8 @@ sealed interface Undo {
     @Serializable @SerialName("routine") data class DropRoutine(val id: String) : Undo
     @Serializable @SerialName("clip") data class Clip(val text: String?) : Undo
     @Serializable @SerialName("unknow") data class Unknow(val text: String) : Undo
+    /** What was on the picture at hand before. */
+    @Serializable @SerialName("dabs") data class Dabs(val id: Long, val was: List<dev.tara.engine.Dab>) : Undo
     /** What a text box in another app said before Tara changed it. */
     @Serializable @SerialName("text") data class Text(val app: String, val was: String, val now: String) : Undo
     @Serializable @SerialName("all") data class All(val each: List<Undo>) : Undo
@@ -179,6 +181,8 @@ data class Prefs(
     val declined: List<String> = emptyList(),
     val firstUnlock: String = "",
     val seat: Float = .62f,
+    /** Where pictures went last: the app for a post, for a story, and for giving one to somebody. */
+    val places: Map<String, String> = emptyMap(),
     val left: Boolean = false,
 )
 
