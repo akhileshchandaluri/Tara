@@ -22,18 +22,18 @@ object Allow {
     fun title(n: Need) = when (n) {
         Need.SETTINGS -> "Let Tara change settings"; Need.QUIET -> "Let Tara manage Do Not Disturb"; Need.NOTICES -> "Let Tara see notifications"; Need.HANDS -> "Let Tara use the screen"; Need.CONTACTS -> "Let Tara look up names"
         Need.CALLS -> "Let Tara place calls"; Need.CALENDAR -> "Let Tara read your calendar"; Need.MIC -> "Let Tara hear you"; Need.POST -> "Let Tara notify you"; Need.ALARMS -> "Let Tara be on time"; Need.BLUETOOTH -> "Let Tara see Bluetooth"
-        Need.PLACE -> "Let Tara know roughly where you are"; Need.ONLINE -> "Look this up online?"; Need.MODEL -> "This one needs FreeAI"; Need.STAY -> "Let Tara stay awake"
+        Need.PLACE -> "Let Tara know roughly where you are"; Need.ONLINE -> "Look this up online?"; Need.MODEL -> "This one needs FreeAI"; Need.CAMERA -> "Let Tara take the picture"; Need.PHOTOS -> "Let Tara find your photo"; Need.STAY -> "Let Tara stay awake"
     }
 
     fun name(n: Need) = when (n) {
         Need.SETTINGS -> "Change settings"; Need.QUIET -> "Do Not Disturb"; Need.NOTICES -> "Notifications"; Need.HANDS -> "Screen access"; Need.CONTACTS -> "Contacts"; Need.CALLS -> "Phone calls"; Need.CALENDAR -> "Calendar"; Need.MIC -> "Microphone"
-        Need.POST -> "Send notifications"; Need.ALARMS -> "Exact alarms"; Need.BLUETOOTH -> "Bluetooth"; Need.PLACE -> "Rough location"; Need.ONLINE -> "Online lookups"; Need.MODEL -> "FreeAI"; Need.STAY -> "Stay awake"
+        Need.POST -> "Send notifications"; Need.ALARMS -> "Exact alarms"; Need.BLUETOOTH -> "Bluetooth"; Need.PLACE -> "Rough location"; Need.ONLINE -> "Online lookups"; Need.MODEL -> "FreeAI"; Need.CAMERA -> "Camera"; Need.PHOTOS -> "Photos"; Need.STAY -> "Stay awake"
     }
 
     fun use(n: Need) = when (n) {
         Need.SETTINGS -> "Brightness, screen timeout and auto-rotate"; Need.QUIET -> "Do Not Disturb and silent mode"; Need.NOTICES -> "Showing your messages, replying, copying codes, song names"; Need.HANDS -> "Wi-Fi and Bluetooth switches, tapping and typing in apps, the floating star"
         Need.CONTACTS -> "Calling and messaging people by name"; Need.CALLS -> "Starting calls without the dialler, always after your yes"; Need.CALENDAR -> "Telling you what's planned"; Need.MIC -> "Talking instead of typing"; Need.POST -> "Timers, reminders and what routines did"
-        Need.ALARMS -> "Timers and reminders to the second"; Need.BLUETOOTH -> "Checking Bluetooth"; Need.PLACE -> "Weather where you are"; Need.ONLINE -> "Weather and exchange rates"; Need.MODEL -> "Answers, writing, summaries and jobs inside apps"; Need.STAY -> "Listening for hours without the phone switching her off"
+        Need.ALARMS -> "Timers and reminders to the second"; Need.BLUETOOTH -> "Checking Bluetooth"; Need.PLACE -> "Weather where you are"; Need.ONLINE -> "Weather and exchange rates"; Need.MODEL -> "Answers, writing, summaries and jobs inside apps"; Need.CAMERA -> "Taking your selfies and photos herself"; Need.PHOTOS -> "Finding your newest photo or screenshot"; Need.STAY -> "Listening for hours without the phone switching her off"
     }
 
     fun button(n: Need) = when (n) { Need.ONLINE -> "Allow lookups"; Need.MODEL -> "Connect FreeAI"; Need.SETTINGS, Need.QUIET, Need.NOTICES, Need.HANDS, Need.ALARMS -> "Open settings"; else -> "Allow" }
@@ -77,7 +77,7 @@ object Allow {
     fun unlock(): List<String> = listOf("Tap App info below", if ((Build.MANUFACTURER).lowercase() in setOf("xiaomi", "redmi", "poco")) "Scroll to the end, or tap the three dots at the top" else "Tap the three dots at the top right", "Tap Allow restricted settings and confirm", "Come back and tap Open the switch again")
 
     private fun runtime(n: Need): String? = when (n) {
-        Need.CONTACTS -> Manifest.permission.READ_CONTACTS; Need.CALLS -> Manifest.permission.CALL_PHONE; Need.CALENDAR -> Manifest.permission.READ_CALENDAR; Need.MIC -> Manifest.permission.RECORD_AUDIO; Need.PLACE -> Manifest.permission.ACCESS_COARSE_LOCATION
+        Need.CONTACTS -> Manifest.permission.READ_CONTACTS; Need.CALLS -> Manifest.permission.CALL_PHONE; Need.CALENDAR -> Manifest.permission.READ_CALENDAR; Need.MIC -> Manifest.permission.RECORD_AUDIO; Need.CAMERA -> Manifest.permission.CAMERA; Need.PHOTOS -> if (Build.VERSION.SDK_INT >= 33) "android.permission.READ_MEDIA_IMAGES" else Manifest.permission.READ_EXTERNAL_STORAGE; Need.PLACE -> Manifest.permission.ACCESS_COARSE_LOCATION
         Need.POST -> if (Build.VERSION.SDK_INT >= 33) "android.permission.POST_NOTIFICATIONS" else null; else -> null
     }
 
