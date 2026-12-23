@@ -22,5 +22,8 @@ AndroidX and Jetpack Compose, by The Android Open Source Project
 OkHttp and Okio, by Square
 Apache License, Version 2.0
 
+all-MiniLM-L6-v2, by the Sentence Transformers team, from which the small model in Tara took the meanings of words
+Apache License, Version 2.0 (https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+
 Weather data by Open-Meteo.com, CC BY 4.0
 Exchange rates by Frankfurter (https://frankfurter.dev)
