@@ -1,0 +1,35 @@
+<resources>
+    <color name="base">#F4F7F0</color>
+    <!-- The first thing on the screen, before the real sky is drawn. -->
+    <color name="first_sky">#3F7FB5</color>
+    <color name="widget_top">#3F8FD0</color>
+    <color name="widget_low">#A9D6EE</color>
+    <color name="widget_sheet">#FFFFFF</color>
+    <color name="widget_ink">#12211C</color>
+    <style name="WidgetIdea">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/widget_idea</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:textColor">#FF0B1E33</item>
+    </style>
+    <style name="Tara" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/first_sky</item>
+        <item name="android:colorAccent">#F07C12</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Tara.Panel" parent="Tara">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

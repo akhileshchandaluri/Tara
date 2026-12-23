@@ -1,0 +1,5 @@
+<resources>
+    <!-- Only in the layout for Android 12 and later. -->
+    <item type="id" name="roofs" />
+    <item type="id" name="kite" />
+</resources>

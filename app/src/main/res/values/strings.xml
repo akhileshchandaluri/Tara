@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Tara</string>
+    <string name="hands_label">Tara</string>
+    <string name="hands_summary">Lets Tara press switches, tap and type in apps when you ask her to</string>
+    <string name="hands_about">Tara uses this to do things on the screen for you: press switches and buttons, type, scroll, draw, play a game, or work through a whole job in an app.\n\nWhile she is awake she also keeps an eye on the screen, so she knows what you mean by \"this\" and can tell you when something happens. What she sees stays in this phone\'s memory for 15 minutes and is never written down. It is only sent to FreeAI when you ask for something that needs it, and codes and numbers are taken out first. Pause her and she stops looking.\n\nShe never types a password, never pays, and stays out of banking and password apps. You can stop her at any time by touching the screen.</string>
+    <string name="notices_label">Tara</string>
+    <string name="tile_label">Ask Tara</string>
+    <string name="widget_ask">What do you need?</string>
+    <string name="widget_talk">Talk to Tara</string>
+    <string name="widget_about">Ask Tara or talk to her, with two things you often do at this time.</string>
+    <string name="cut_talk">Talk to Tara</string>
+    <string name="cut_draw">Draw something</string>
+</resources>
