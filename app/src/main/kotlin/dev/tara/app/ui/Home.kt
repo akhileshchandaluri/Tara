@@ -314,6 +314,8 @@ fun DeskView(desk: Desk, small: Boolean, link: () -> Unit, day: () -> Unit, foot
                 // A drawing keeps its own colours, so it lies on the sheet and not in it.
                 val lines = l?.takeIf { face == Face.NOW }?.let { x -> x.art ?: x.last?.art?.let { n -> remember(n) { Tara.store.art(n)?.let(dev.tara.engine.Sketch::read) } } }
                 if (lines != null) { val side = minOf(with(density) { w.toDp() } - 40.dp, with(density) { room.toDp() } - bar - 232.dp, 560.dp); if (side > 120.dp) Easel(lines, side, Modifier.padding(top = bar + 62.dp).graphicsLayer { alpha = ((wash - .45f) / .55f).coerceIn(0f, 1f) }, ready = l?.art == null, what = (l?.acts?.firstOrNull() as? Act.Draw)?.what.orEmpty()) }
+                // So does the picture at hand.
+                if (l != null && face == Face.NOW && l.pictures && lines == null) { val side = minOf(with(density) { w.toDp() } - 40.dp, 560.dp); val tall = with(density) { room.toDp() } - bar - (if (l.check != null) 310.dp else if (l.busy) 240.dp else 350.dp); if (tall > 120.dp) Print(side, tall, Modifier.padding(top = bar + 62.dp).graphicsLayer { alpha = ((wash - .45f) / .55f).coerceIn(0f, 1f) }, 6.dp) }
                 val news = desk.trouble ?: Tara.ears.trouble.collectAsStateWithLifecycle().value?.takeIf { prefs.awake && face == Face.IDLE }
                 news?.let { t -> Row(Modifier.align(Alignment.BottomCenter).padding(20.dp).hit("Dismiss", act = { desk.trouble = null }).clip(RoundedCornerShape(20.dp)).background(p.ink).padding(horizontal = 18.dp, vertical = 14.dp)) { Words(t, style = Type.small, color = p.base) } }
             }
