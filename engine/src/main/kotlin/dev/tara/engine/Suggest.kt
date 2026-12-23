@@ -105,7 +105,7 @@ class Suggest(private val lexicon: Lexicon, private val log: List<Deed> = emptyL
     companion object {
         private val HERE = Regex("""(?i)\b(this|that|these|those|here|it)\b""")
         /** What people don't expect a phone to do for them, one or two a day among the everyday things. */
-        val SHOW = listOf("Draw a sailing boat", "Play chess for me", "Write a birthday wish for a friend", "Tell me a story in five lines", "Draw a cat on a windowsill", "Give me three ideas for dinner", "Explain black holes simply", "Draw a mountain at sunset", "Write an email asking for a day off", "Quiz me on capitals")
+        val SHOW = listOf("Draw a sailing boat", "Take a selfie, put a crown on me", "Play chess for me", "Write a birthday wish for a friend", "Tell me a story in five lines", "Draw a cat on a windowsill", "Give me three ideas for dinner", "Explain black holes simply", "Draw a mountain at sunset", "Write an email asking for a day off", "Quiz me on capitals")
         fun minutesApart(a: LocalTime, b: LocalTime): Int = abs(ChronoUnit.MINUTES.between(a, b).toInt()).let { minOf(it, 1440 - it) }
 
         val IDEAS = """
