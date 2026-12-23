@@ -295,8 +295,8 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
         when {
             l.check != null -> {
                 val k = l.check
-                Icon(k.act.glyph, size = 34.dp, pen = 2.2f); Gap(12.dp)
-                Flex(k.big, Modifier.fillMaxWidth(), max = 84.sp, lines = 3, tall = room * .45f, weight = 860f)
+                if (!k.act.pictures) { Icon(k.act.glyph, size = 34.dp, pen = 2.2f); Gap(12.dp) }
+                Flex(k.big, Modifier.fillMaxWidth(), max = if (k.act.pictures) 40.sp else 84.sp, min = 20.sp, lines = if (k.act.pictures) 2 else 3, tall = if (k.act.pictures) 96.dp else room * .45f, weight = 860f)
                 k.small?.let { Column(Modifier.weight(1f, false).verticalScroll(rememberScrollState())) { Words(it, Modifier.padding(top = 8.dp), if (it.length > 90) Type.tell else Type.line) } }
                 FlowRow(Modifier.padding(top = 22.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(10.dp)) { Solid(k.yes) { run.say(true) }; k.edit?.let { e -> Press("Change it") { run.say(false); desk.put(e) } }; Press("Not now") { run.say(false) } }
             }
@@ -311,6 +311,8 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
             a is Act.Draw && !a.here && l.busy -> { Flex(Say.plan(a, name = name).big, Modifier.fillMaxWidth(), max = 44.sp, min = 20.sp, lines = 2, tall = 90.dp, weight = 860f); Words(l.art?.let { "${Say.count(it.size.toLong(), "line")} so far" } ?: l.saying ?: "", Modifier.padding(top = 8.dp), Type.line, lines = 1) }
             l.busy && l.steps.isNotEmpty() -> { Flex(Say.plan(l.acts[l.step], name = name).big, Modifier.fillMaxWidth(), max = 52.sp, min = 22.sp, lines = 3, tall = room * .3f, weight = 860f); (l.plan ?: l.saying)?.let { Words(it, Modifier.padding(top = 8.dp, bottom = 4.dp), Type.line, lines = 3) }; Trail(l) }
             l.busy && l.words != null -> Told(l.words, Modifier.weight(1f), earlier(l))
+            // The picture lies above this, so a line about what is being done with it is enough.
+            l.busy && l.pictures -> { Flex(l.saying ?: Say.plan(l.acts[l.step], name = name).big, Modifier.fillMaxWidth(), max = 40.sp, min = 20.sp, lines = 2, tall = 90.dp, weight = 860f); if (l.acts.size > 1) Words("${l.step + 1} of ${l.acts.size}. " + l.acts.drop(l.step + 1).joinToString(", then ") { Say.line(it) }.let { if (it.isEmpty()) "This is the last step" else "Next: $it" }, Modifier.padding(top = 8.dp), Type.line, lines = 3) }
             l.busy -> {
                 if (l.acts.size > 1) { Flex(l.why ?: "Working", Modifier.fillMaxWidth(), max = 56.sp, lines = 1, weight = 860f); Steps(l.acts, l.outcomes, l.step) }
                 else a?.let {
@@ -320,6 +322,11 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
                 }
             }
             o?.status == Status.NEEDS && o.need != null -> Wanted(o, l, room, desk, link)
+            l.pictures && o != null -> {
+                Flex(if (l.undone) "Back to how it was" else o.big, Modifier.fillMaxWidth(), max = 40.sp, min = 20.sp, lines = 2, tall = 90.dp, weight = 860f)
+                Proof(l, o)
+                FlowRow(Modifier.aside().padding(top = 18.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(10.dp)) { Shown(l, o); if (canUndo(l) && !l.out) Press("Undo", glyph = Glyph.UNDO) { run.undo(l.id) }; Waiting() }
+            }
             l.acts.size > 1 -> {
                 Flex(if (l.undone) "Back to how it was" else if (o?.status == Status.FAILED) "Stopped partway" else l.why ?: "All done", Modifier.fillMaxWidth(), max = 60.sp, lines = 2, weight = 860f)
                 Column(Modifier.weight(1f, false).verticalScroll(rememberScrollState())) { Steps(l.acts, l.outcomes, l.acts.size) }
@@ -347,7 +354,7 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
                 if (trail && open) Trail(l, if (room < 420.dp) 4 else 8)
                 FlowRow(Modifier.aside().padding(top = 18.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(10.dp)) {
                     if (trail && !open) Press("See the ${Say.count(l.steps.size.toLong(), "step")}", glyph = Glyph.LIST) { open = true }
-                    Actions(l, o, desk)
+                    Actions(l, o, desk); Waiting()
                 }
             }
         }
@@ -439,9 +446,24 @@ private fun Actions(l: Live, o: Outcome, desk: Desk) {
         a is Act.Answer || a is Act.Convert -> Press("Copy", glyph = Glyph.COPY) { Tara.phone.copy(o.big) }
         a is Act.Note && a.list != null || a is Act.Notes -> { val list = (a as? Act.Note)?.list ?: (a as? Act.Notes)?.list; Press("Add", glyph = Glyph.PLUS) { desk.gap = Gap(if (list == null) "What should Tara note?" else "Add what?", emptyList(), if (list == null) "note" else "add … to my $list list"); run.dismiss() }; if (canUndo(l)) Press("Undo", glyph = Glyph.UNDO) { run.undo(l.id) } }
         a is Act.Alarm -> Press("Your alarms", glyph = Glyph.ALARM) { run.begin("Show alarms", listOf(Act.Alarms())) }
+        l.pictures -> Shown(l, o)
         a is Act.Chance -> Press("Again", glyph = Glyph.ROTATE) { run.begin(l.text, l.acts, l.by) }
         canUndo(l) -> Press("Undo", glyph = Glyph.UNDO) { run.undo(l.id) }
     }
+}
+
+/** What can be done next with the picture that is there. */
+@Composable
+fun Shown(l: Live, o: Outcome, /** On her own page, where the most important button looks different. */ stage: Boolean = true) {
+    val run = Tara.runner; if (o.status == Status.FAILED || o.status == Status.NEEDS) return
+    if (!l.out) { val draw = { run.begin("Add some drawing", listOf(Act.Edit("add some drawing"))) }; if (stage) Solid("Draw on it") { draw() } else Press("Draw on it", glyph = Glyph.BRUSH, tone = Tone.MAIN) { draw() }; Press("Post it", glyph = Glyph.SHARE) { run.begin("Post it", listOf(Act.Post())) } }
+}
+
+/** A job that was put aside, and the way back to it. */
+@Composable
+fun Waiting(modifier: Modifier = Modifier) {
+    val w by Tara.runner.aside.collectAsStateWithLifecycle(); val what = w ?: return
+    Press("Go on: ${what.replaceFirstChar(Char::lowercase)}", modifier, Glyph.PLAY) { Tara.runner.unpark() }
 }
 
 @Composable
