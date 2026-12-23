@@ -11,19 +11,24 @@ import kotlinx.coroutines.CompletableDeferred
 
 /** Has nothing to show of its own. It only opens Android's photo picker or one of its questions, right where somebody is, and passes the answer on. */
 class PickActivity : ComponentActivity() {
-    private val picker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> picked?.complete(u); done() }
-    private val question = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed?.complete(ok); done() }
+    /** Whoever waits for this very window. The next one may be open before this one is quite gone, and has its own. */
+    private val pick = picked; private val ask = allowed
+    private val picker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> pick?.complete(u); done() }
+    private val question = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> ask?.complete(ok); done() }
     private fun done() { finish(); @Suppress("DEPRECATION") overridePendingTransition(0, 0) }
 
     override fun onCreate(saved: Bundle?) {
-        super.onCreate(saved); if (saved != null) return
+        super.onCreate(saved); top = this; dev.tara.app.phone.Hands.live?.buddy?.shy(true); if (saved != null) return
         val p = intent.getStringExtra(ASK)
         if (p != null) question.launch(p) else picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
-    override fun onDestroy() { super.onDestroy(); if (isFinishing) { picked?.complete(null); allowed?.complete(false) } }
+    override fun onDestroy() { super.onDestroy(); if (top === this) top = null; if (isFinishing) { if (intent.hasExtra(ASK)) ask?.complete(false) else pick?.complete(null) } }
 
     companion object {
         private const val ASK = "ask"
+        /** While this is so, something of Android's lies on top, and nothing of Tara may cover it. */
+        val open get() = top != null
+        @Volatile private var top: PickActivity? = null
         private var picked: CompletableDeferred<Uri?>? = null; private var allowed: CompletableDeferred<Boolean>? = null
         private fun go(c: Context, f: Intent.() -> Unit) = c.startActivity(Intent(c, PickActivity::class.java).apply(f).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TOP))
 
