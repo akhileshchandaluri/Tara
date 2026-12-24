@@ -42,6 +42,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 
+/** What the way into a game means, whatever its buttons are called. */
+private val WAY = listOf("play against the computer", "start the game")
+private const val SURE = .82f
+private val PEOPLE = Regex("(?i)\\b(?:online|friends?|live|rated|ranked|tournament|arena|multiplayer|world|opponents?|two players|2 players|nearby)\\b")
+
 /**
  * Plays the game on the screen. Chess is played by Tara herself, on the phone: she finds the board in the picture, knows
  * the rules, thinks ahead and moves the pieces. Any other game she works out with FreeAI, one picture at a time.
@@ -78,6 +83,20 @@ class Player(private val runner: Runner, private val store: Store, private val t
         return null
     }
 
+    /** Past the menu by herself: against the computer, and then start. Never against people, who didn't agree to play against her. */
+    private suspend fun through(h: Hands, a: Act): Boolean {
+        val used = HashSet<String>()
+        for (n in 0..4) {
+            val end = android.os.SystemClock.elapsedRealtime() + (if (n == 0) 0 else 1200); do { if (seen(h) != null) return true } while (android.os.SystemClock.elapsedRealtime() < end && h.see()?.scene?.let { s -> WAY.any { w -> dev.tara.engine.Finger.own?.pick(w, s)?.let { it.sure > SURE && it.label !in used } == true } } != true)
+            val l = h.see() ?: return false; val s = l.scene; if (s.offLimits() != null) return false
+            val p = WAY.firstNotNullOfOrNull { w -> dev.tara.engine.Finger.own?.pick(w, s)?.takeIf { it.sure > SURE && it.label !in used && !PEOPLE.containsMatchIn(it.label) && !dev.tara.engine.Guard.spends(it.label, s.app) } } ?: return false
+            used += p.label; Log.i("Tara", "On the way to the board: ${p.label}, ${(p.sure * 100).toInt()}%"); runner.saying("Tapping ${p.label.take(30)}")
+            if (h.closely { h.tap(a, l, p.node) }.status == Status.FAILED) return false
+            runner.step("Tapped ${p.label.take(30)}", true); h.settle(200, 2000)
+        }
+        return seen(h) != null
+    }
+
     suspend fun play(a: Act.Game, allow: suspend (About, String) -> Boolean): Reply {
         val h = Hands.ready() ?: return Reply.Ends(a.no("Tara has no screen access."))
         if (!h.eyes.able) return Reply.Ends(a.no("Android 11 or newer is needed for Tara to see a game."))
@@ -98,11 +117,14 @@ class Player(private val runner: Runner, private val store: Store, private val t
             fun underWay() = Regex("\\b(?:starting position|resign|takeback|take back|your turn|white to move|black to move|offer draw|new game)\\b").containsMatchIn(about(h))
             if (chess && t == null && underWay()) t = around(h, listOf(dev.tara.engine.Way.UP, dev.tara.engine.Way.UP, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN))
             if (chess && t == null && (a.name != null || about(h).let { "chess" in it })) {
-                // A menu comes first in most apps. Getting past it is ordinary work, finished as soon as there is a board.
+                // A menu comes first in most apps. She knows its buttons. If hers don't lead there, getting past it is ordinary work, finished as soon as there is a board.
+                val past = through(h, a); if (past) t = table(h)?.takeIf { ChessEye.plausible(it.view) }
+                if (t == null) {
                 if (talk.link == null) return Reply.Ends(a.no("Open the board and ask again. With FreeAI connected, Tara finds her own way there."))
                 val r = worker.reach(a, "Start a new game of chess against the computer on this phone, and get to the board. If a choice has to be made, take the easiest level and the white pieces.", allow) { seen(h) != null || underWay() && looked++ < 3 && around(h, listOf(dev.tara.engine.Way.UP)) != null }
                 if (r != null) return r
                 t = table(h)?.takeIf { ChessEye.plausible(it.view) }
+                }
             }
         }
         if (t != null && chess) return chess(h, a, t, allow)
