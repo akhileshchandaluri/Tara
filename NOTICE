@@ -29,6 +29,9 @@ Kroko ASR, English community model (128 L, streaming), by Banafo (https://kroko.
 Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 Its encoder is ear.onnx in the app. Its other two parts were converted to ear.bin, which stands under the same licence
 
+PaddleOCR, the small models that find lines and read English (PP-OCRv4 and v5 mobile), by the PaddlePaddle authors
+Apache License, Version 2.0 (https://github.com/PaddlePaddle/PaddleOCR). They are lines.onnx and letters.onnx in the app
+
 ONNX Runtime, by Microsoft
 MIT License (https://github.com/microsoft/onnxruntime/blob/main/LICENSE)
 
