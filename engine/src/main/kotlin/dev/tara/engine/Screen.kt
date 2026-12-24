@@ -43,6 +43,8 @@ data class Node(
     val steps: Int = 0,
     /** Where the numbers along it are drawn, when they had to be read from a picture. */
     val marks: List<Int> = emptyList(),
+    /** Read from the picture of the screen. Android knows nothing of it, so only a finger on the glass can press it. */
+    val painted: Boolean = false,
 ) {
     /** Few enough places to count them. "10%" says nothing about how many tickets that is, "place 2 of 10" does. */
     val places: Int get() = if (value == null) 0 else if (marks.isNotEmpty()) marks.size else if (steps in 3..12) steps else 0
@@ -94,6 +96,16 @@ sealed interface Found {
 class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val height: Int = 2400, val keyboard: Boolean = false) {
 
     private val children: Map<Int, List<Node>> by lazy { nodes.groupBy { it.parent } }
+
+    /** Android says next to nothing about this page, although there is one: a game, or an app that keeps its page to itself. */
+    val blank: Boolean by lazy { (canvas != null || nodes.size < 12) && player == null && nodes.count { !it.painted && visible(it) && it.text.ifBlank { it.hint }.count(Char::isLetter) >= 2 } < 6 }
+
+    /** The same page together with what could be read in its picture. */
+    fun with(lines: List<Painted>): Scene {
+        val known = nodes.filter { visible(it) && it.text.ifBlank { it.hint }.isNotBlank() }.map { it.box to Names.plain(it.text.ifBlank { it.hint }) }
+        val more = lines.filter { l -> val t = Names.plain(l.text); l.sure > .6f && t.isNotEmpty() && known.none { (b, w) -> l.box.x in b.left..b.right && l.box.y in b.top..b.bottom && (t in w || w in t) } }
+        return Scene(app, nodes + more.mapIndexed { i, l -> val b = PRESS.matches(Names.plain(l.text)) || l.text.trim() in setOf("+", "-", "−"); Node(nodes.size + i, -1, if (b) Role.BUTTON else Role.TEXT, l.text, box = l.box, clickable = b, painted = true) }, width, height, keyboard)
+    }
 
     /** What a person would call this control: its own words, else the words inside it. */
     fun label(n: Node): String {
@@ -444,6 +456,8 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
             "bar" to Role.FIELD, "video" to Role.ITEM, "result" to Role.ITEM, "post" to Role.ITEM, "photo" to Role.ITEM, "chat" to Role.ITEM, "row" to Role.ITEM,
             "message" to Role.ITEM, "email" to Role.ITEM, "song" to Role.ITEM, "one" to Role.ITEM, "thing" to Role.ITEM
         )
+        /** What stands on buttons everywhere, for telling them from other words when there is only a picture. */
+        private val PRESS = Regex("(?:add|buy|book|view|place|continue|next|ok|okay|done|skip|save|send|share|follow|like|play|start|stop|pause|resume|retry|restart|close|cancel|apply|proceed|checkout|check out|order|reorder|sign in|log in|login|sign up|search|menu|install|get|open|download|join|subscribe|accept|decline|confirm|select|choose|submit|pay|allow|deny|yes|no|more|see all|view all|edit|remove|delete|back|home|settings|profile|new game|quit|exit|try again|got it|let s go|go)(?: \\S+){0,2}")
         private val CLIPS = setOf("video", "clip", "reel", "short", "movie", "episode", "film")
         private val CLIP = Regex("(?i)\\b\\d+ (hours?|minutes?|seconds?|hr|min|sec)\\b|\\b[\\d.,]+ ?[KMBL]?n? views\\b|\\bplay (video|short|reel)\\b|\\b\\d{1,2}:\\d{2}\\b")
         fun advert(name: String) = ADVERT.containsMatchIn(name)
