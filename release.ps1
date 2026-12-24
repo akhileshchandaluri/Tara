@@ -1,7 +1,7 @@
 # Publishes a new version. Every Tara out there then offers it with one tap.
 #
 #   1. Raise versionCode and versionName in app/build.gradle.kts.
-#   2. Write what's new at the top of CHANGELOG.md, under a heading like "## 1.3.0 (1 February 2027)".
+#   2. Write what's new at the top of CHANGELOG.md, under a heading like "## 1.0.0 (1 February 2027)".
 #   3. Commit and push that, then run ./release.ps1. With -Dry nothing leaves this computer.
 #
 # The APK is built and signed here, because the key never leaves this computer. GitHub turns it into a release.
