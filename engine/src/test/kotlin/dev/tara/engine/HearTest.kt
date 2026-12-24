@@ -77,6 +77,10 @@ class HearTest {
         val o = listOf("Rahul Sharma", "Rahul Verma", "Rahul from work")
         assertEquals(1, Overheard.choice("the second one", o)); assertEquals(0, Overheard.choice("first", o)); assertEquals(2, Overheard.choice("the last one", o)); assertEquals(2, Overheard.choice("number three", o))
         assertEquals(1, Overheard.choice("Verma", o)); assertEquals(2, Overheard.choice("from work", o)); assertNull(Overheard.choice("rahul", o)); assertNull(Overheard.choice("the blue whale", o))
+        // Times are meant as times, whichever way they are said, and still by their place.
+        val t = listOf("11:15 AM ", "02:00 PM ", "09:30 PM ")
+        for ((s, i) in listOf("the 9 30 one" to 2, "9:30 pm" to 2, "2 pm" to 1, "at 2" to 1, "2 o'clock" to 1, "11 15" to 0, "the 9 one" to 2, "half past 9" to 2, "the night show" to 2, "the morning one" to 0, "the afternoon show please" to 1, "the first one" to 0, "the third one" to 2, "the last show" to 2, "the earliest" to 0)) assertEquals(s, i, Overheard.choice(s, t))
+        for (s in listOf("7 pm", "9:30 am", "the evening one", "call mom")) assertNull(s, Overheard.choice(s, t))
     }
 
     /** Said without her name, in a quiet room. These can't be meant for anyone else. */
