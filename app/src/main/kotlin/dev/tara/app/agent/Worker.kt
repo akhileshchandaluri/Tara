@@ -178,6 +178,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             val o = launch(h, app, id, j) ?: return j.ends(a.no("$app isn't on this phone."))
             if (o.status != Status.DONE) return j.ends(o.copy(act = a))
         }
+        Log.i("Tara", "Ready to begin after ${SystemClock.elapsedRealtime() - j.at} ms")
         // What an app still shows may be for another film or another order. Only then does she begin at its front door. Whoever says
         // "book the seven o'clock show" in the middle of a booking means the one that is open, and nothing of it may be lost.
         if (old == null && thing == null && app != null && goes != null && there == null && dev.tara.engine.Here.errand(goal) && j.steps <= 1 && (!was || Names.plain(app) in Names.plain(goal))) {
@@ -185,6 +186,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             val end = SystemClock.elapsedRealtime() + 2600; var l = h.see(); while (l != null && l.scene.app == goes && l.scene.nodes.size < 12 && SystemClock.elapsedRealtime() < end) { delay(150); h.fresh(); l = h.see() }
             if (l != null && l.scene.app == goes && l.scene.nodes.size >= 6 && !l.scene.front && want != null && !about(l.scene, want)) afresh(h, j, goes, want)
         }
+        Log.i("Tara", "The page is there after ${SystemClock.elapsedRealtime() - j.at} ms")
         // Words that were only overheard may turn out to be for someone else. The first look at the screen decides.
         val faint = runner.live.value?.faint == true; val lately = if (there == null) runner.lately(runner.live.value?.id ?: 0) else emptyList()
         if (faint && About.SCREEN !in store.prefs.value.shares) return Reply.Nothing
@@ -911,7 +913,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val t = Act.Touch(SkillStep(Does.OPEN, hit.id, hit.label))
         // The way a tap on its icon does it: whatever was open in the app is still open afterwards.
         val i = Tara.apps.launcher(hit.id); val up = i != null && (h.front() == hit.id || Door.open(i, hit.label) == Door.Went.OPENED && (h.comes(hit.id, 6_000) || run { Door.open(i, hit.label); h.comes(hit.id, 8_000) }))
-        if (up) h.settle(180, 3500); val o = if (up) t.done("Open ${hit.label}", null) else t.no("${hit.label} didn't open.")
+        Log.i("Tara", "${hit.label} is in front after ${SystemClock.elapsedRealtime() - j.at} ms"); if (up) h.settle(180, 3500); val o = if (up) t.done("Open ${hit.label}", null) else t.no("${hit.label} didn't open.")
         j.steps++; j.log += "opened ${hit.label}" + if (o.status == Status.DONE) "" else ": it didn't open"; runner.step("Opened ${hit.label}", o.status == Status.DONE)
         if (o.status == Status.DONE) { j.lesson += t; j.opened += hit.id }
         return o
