@@ -140,7 +140,7 @@ What makes this work in other apps, too:
 
 - **She begins before you've finished.** “Open Show Time and…” is enough for the app to open.
 - **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
-- **She has two small models of her own.** Both live in the app, take 30 MB together and need no internet. One finds the wishes in a sentence, whatever the wording, in English, Hinglish and some Telugu. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
+- **She has two small models of her own.** Both live in the app, take 30 MB together and need no internet. One finds the wishes in a sentence, whatever the wording. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
 - **She doesn't have to know an app.** Tara reads whatever is on the screen and works out what it's for, so she can use an app that came out yesterday. A few everyday apps have shortcuts that save time, and nothing depends on them.
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
