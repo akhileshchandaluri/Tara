@@ -283,6 +283,13 @@ class Hands : AccessibilityService() {
         if (!press(l, n, hold)) return a.no("“$name” went away just before the tap.")
         settle()
         var after = glance()
+        // Some buttons only listen to one of the two ways of pressing. If nothing at all has come of the first, the other one is tried once,
+        // but never with something that would be undone or done twice.
+        if (after != null && !hold && after.scene.print() == before && !Guard.isFinal(name) && !TWICE.containsMatchIn(name)) {
+            val wait = SystemClock.uptimeMillis() + 650; while (after != null && after.scene.print() == before && SystemClock.uptimeMillis() < wait) { delay(110); after = glance() }
+            val same = after?.takeIf { it.scene.print() == before }?.scene?.still(n)
+            if (same != null) { Log.i("Tara", "Nothing came of pressing “${name.take(40)}”, so she presses it the other way"); press(after!!, same, false, other = true); settle(); after = glance() }
+        }
         // Pages that load over the network show nothing at first. A little patience now saves pressing it twice.
         val end = SystemClock.uptimeMillis() + 1800
         while (after != null && after.scene.print() == before && SystemClock.uptimeMillis() < end) { delay(130); after = glance() }
@@ -310,7 +317,7 @@ class Hands : AccessibilityService() {
     @Volatile var rehearse: Regex? = null
 
     /** Presses [n], if it is still what it was. A screen can change in the time it takes to decide. */
-    private suspend fun press(l: Look, n: Node, hold: Boolean): Boolean {
+    private suspend fun press(l: Look, n: Node, hold: Boolean, other: Boolean = false): Boolean {
         val t = l.scene.touchable(n)
         buddy.fly(n.box.x, n.box.y)
         val real = l.real(t); val own = l.real(n)
@@ -322,10 +329,15 @@ class Hands : AccessibilityService() {
         val far = t.at != n.at && (t.box.area > n.box.area * 14 || t.box.height > l.scene.height / 4)
         // Android tells every window about a press made this way as if a finger had touched the screen.
         poked = SystemClock.uptimeMillis() + 1500
-        val ok = if (far) false else if (hold) real.performAction(AccessibilityNodeInfo.ACTION_LONG_CLICK) else real.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+        // Many web pages only answer to a finger on the glass, because that is all they ever expected.
+        val touch = web(real) != other
+        val ok = if (far || touch && !hold) false else if (hold) real.performAction(AccessibilityNodeInfo.ACTION_LONG_CLICK) else real.performAction(AccessibilityNodeInfo.ACTION_CLICK)
         if (!ok) finger(r.centerX(), r.centerY(), if (hold) 650 else 60)
         return true
     }
+
+    /** Whether [x] is part of a web page. */
+    private fun web(x: AccessibilityNodeInfo): Boolean { var p: AccessibilityNodeInfo? = x; for (i in 0..24) { val q = p ?: return false; if (q.className?.contains("WebView") == true) return true; p = runCatching { q.parent }.getOrNull() }; return false }
 
     private fun path(vararg at: Int): Path {
         val s = screen()
@@ -970,6 +982,8 @@ class Hands : AccessibilityService() {
     }
 
     companion object {
+        /** Buttons that would take back what they did if they were pressed a second time. */
+        private val TWICE = Regex("(?i)\\b(?:like|unlike|love|follow|unfollow|subscribe|save|bookmark|mute|unmute|play|pause|shuffle|repeat|favou?rite|add|remove|plus|minus|increase|decrease|vote|join|toggle|switch|heart|wishlist)\\b|^[+\\-−–]$")
         /** How a list says that there is more below, and more above. */
         private val DOWNWARD = setOf(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id); private val UPWARD = setOf(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP.id)
         @Volatile var live: Hands? = null; private set
