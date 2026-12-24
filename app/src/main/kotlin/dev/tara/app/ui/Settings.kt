@@ -150,7 +150,7 @@ fun Settings(connect: () -> Unit, ledger: () -> Unit, about: () -> Unit, foot: @
             }
         }
         item(key = "fresh") {
-            Line("Look for new versions", "Once a day, on her page on GitHub. Nothing about you goes along.", Modifier.lane().padding(top = 26.dp), tail = { Lever(prefs.fresh, "Look for new versions") { on -> set { it.copy(fresh = on) }; Tara.updater.plan() } })
+            Line("Look for new versions", "When you open her and about once a day, on her page on GitHub. Nothing about you goes along.", Modifier.lane().padding(top = 26.dp), tail = { Lever(prefs.fresh, "Look for new versions") { on -> set { it.copy(fresh = on) }; Tara.updater.plan() } })
         }
         item(key = "about") { Line("About Tara", "Version ${dev.tara.app.BuildConfig.VERSION_NAME}, who makes her, and your data", Modifier.lane().padding(top = 14.dp), act = about) { Icon(Glyph.FORWARD, color = p.soft, size = 20.dp) } }
     }
