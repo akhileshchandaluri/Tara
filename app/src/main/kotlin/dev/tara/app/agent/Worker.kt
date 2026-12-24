@@ -811,6 +811,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         const val MOST = 8 * 60_000L
         /** Android's own questions about permissions and installing. A model never answers those. */
         val FORBIDDEN = setOf("com.google.android.permissioncontroller", "com.android.permissioncontroller", "com.google.android.packageinstaller", "com.android.packageinstaller")
+        /** The phone's own settings. Many of their switches, the ones that matter most, take no touch while anything lies over the page. */
+        fun settings(app: String) = app == "com.android.settings" || app.startsWith("com.samsung.accessibility") || app.endsWith(".settings") || app == "com.miui.securitycenter" || app == "com.coloros.safecenter" || app == "com.oplus.safecenter" || app == "com.iqoo.secure"
         /** Whether [app] is the part of a phone that asks for permissions or installs things. Makers have names of their own for it. */
         fun asks(app: String) = app in FORBIDDEN || "permissioncontroller" in app || "packageinstaller" in app || app == "com.lbe.security.miui" || "securitypermission" in app || app == "com.vivo.permissionmanager"
     }
