@@ -41,7 +41,7 @@ import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 
 /**
- * Keeps Tara up to date without a store. Once a day she reads one small file on her project's page. If it names a newer
+ * Keeps Tara up to date without a store. When somebody opens her, and about once a day otherwise, she reads one small file on her project's page. If it names a newer
  * version she says so, and one tap fetches it, checks it and puts it in place. Then she is running again by herself.
  */
 class Updater(private val context: Context, private val store: Store, private val web: Web, private val post: Post, private val scope: CoroutineScope) {
@@ -224,6 +224,8 @@ class Updater(private val context: Context, private val store: Store, private va
         /** No version of Tara is anywhere near this big, so something else is being sent. */
         private const val MOST = 120L * 1024 * 1024
         val HALF_DAY = TimeUnit.HOURS.toMillis(12)
+        /** Whoever opens her wants to know now, so what she heard may only be this old. */
+        val SOON = TimeUnit.MINUTES.toMillis(10)
     }
 }
 
