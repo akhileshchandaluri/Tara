@@ -79,8 +79,21 @@ class Player(private val runner: Runner, private val store: Store, private val t
     private suspend fun seen(h: Hands): Table? = table(h)?.takeIf { ChessEye.plausible(it.view) }
     /** On a small screen the board is often just above or below what can be seen. */
     private suspend fun around(h: Hands, ways: List<dev.tara.engine.Way>): Table? {
-        for (w in ways) { val o = h.scroll(Act.Scroll(w), w); if (o.status == Status.DONE) seen(h)?.let { Log.i("Tara", "The board was further ${w.name.lowercase()}"); return it } }
+        for (w in ways) { val moved = nudge(h, w == dev.tara.engine.Way.UP) ?: (h.scroll(Act.Scroll(w), w).status == Status.DONE); if (moved) seen(h)?.let { Log.i("Tara", "The board was further ${w.name.lowercase()}"); return it } }
         return null
+    }
+
+    /**
+     * Moves the page a little, with a finger that starts on plain words: a board keeps every touch for itself, so a push that begins there moves nothing.
+     * The first bit is tiny. If the page doesn't follow, it ends here, and pulling on would make a browser load it again and lose the game. Null without such words.
+     */
+    private suspend fun nudge(h: Hands, up: Boolean): Boolean? {
+        val s = h.see()?.scene ?: return null; val d = if (up) 1 else -1
+        val spot = s.nodes.filter { n -> s.visible(n) && !n.clickable && !n.editable && n.text.length in 3..70 && n.box.y in s.height * 16 / 100..s.height * 80 / 100 && !s.touchable(n).clickable }.minByOrNull { kotlin.math.abs(it.box.y - s.height * (if (up) 30 else 70) / 100) } ?: return null
+        fun now() = h.fresh().let { h.look()?.scene?.let { x -> x.nodes.firstOrNull { it.text == spot.text && it.box.width == spot.box.width && x.visible(it) } }?.box?.y }
+        h.glide(spot.box.x, spot.box.y, spot.box.x, spot.box.y + d * 80, 170); h.settle(120, 600); val y = now() ?: return true
+        if (kotlin.math.abs(y - spot.box.y) < 24) return false
+        val to = (y + d * s.height * 26 / 100).coerceIn(s.height * 10 / 100, s.height * 88 / 100); h.glide(spot.box.x, y, spot.box.x, to, 260); h.settle(150, 900); return true
     }
 
     /** Past the menu by herself: against the computer, and then start. Never against people, who didn't agree to play against her. */
@@ -116,9 +129,12 @@ class Player(private val runner: Runner, private val store: Store, private val t
             var looked = 0
             fun underWay() = Regex("\\b(?:starting position|resign|takeback|take back|your turn|white to move|black to move|offer draw|new game)\\b").containsMatchIn(about(h))
             if (chess && t == null && underWay()) t = around(h, listOf(dev.tara.engine.Way.UP, dev.tara.engine.Way.UP, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN))
-            if (chess && t == null && (a.name != null || about(h).let { "chess" in it })) {
+            if (chess && t == null && (a.name != null || underWay() || about(h).let { "chess" in it })) {
                 // A menu comes first in most apps. She knows its buttons. If hers don't lead there, getting past it is ordinary work, finished as soon as there is a board.
                 val past = through(h, a); if (past) t = table(h)?.takeIf { ChessEye.plausible(it.view) }
+                // The game has begun, but its board is still loading, or only a part of it can be seen.
+                if (t == null) { val end = android.os.SystemClock.elapsedRealtime() + 2500; while (t == null && android.os.SystemClock.elapsedRealtime() < end) { delay(250); t = seen(h) } }
+                if (t == null && underWay()) t = around(h, listOf(dev.tara.engine.Way.UP, dev.tara.engine.Way.UP, dev.tara.engine.Way.UP, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN))
                 if (t == null) {
                 if (talk.link == null) return Reply.Ends(a.no("Open the board and ask again. With FreeAI connected, Tara finds her own way there."))
                 val r = worker.reach(a, "Start a new game of chess against the computer on this phone, and get to the board. If a choice has to be made, take the easiest level and the white pieces.", allow) { seen(h) != null || underWay() && looked++ < 3 && around(h, listOf(dev.tara.engine.Way.UP)) != null }
