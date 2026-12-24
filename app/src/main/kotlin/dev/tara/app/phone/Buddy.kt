@@ -172,14 +172,16 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
 
     // ---- Where she sits ----
 
+    /** Where she sits while something is being shown, so that neither she nor her bubble lies on it. */
+    private var dodge: Float? = null
     private fun seat(): Offset {
         val (w, t) = size(); val p = Tara.store.prefs.value
         keep?.let { k -> return Offset(if (p.left) box / 2f + 4 * d else w - box / 2f - 4 * d, if (above(k)) (k.first - box * .62f).coerceAtLeast(box * 1f) else (k.last + box * .62f).coerceAtMost(t - box * 1f)) }
-        return Offset(if (p.left) box / 2f - 6 * d else w - box / 2f + 6 * d, (t * p.seat).coerceIn(box * 1.2f, t - box * 1.2f))
+        return Offset(if (p.left) box / 2f - 6 * d else w - box / 2f + 6 * d, (t * (dodge ?: p.seat)).coerceIn(box * 1.2f, t - box * 1.2f))
     }
     private fun above(k: IntRange) = k.first > size().second - k.last
     /** In the lower half her bubble opens upwards, so it never runs off the screen. Beside a board it opens away from it. */
-    private fun low() = keep?.let(::above) ?: (Tara.store.prefs.value.seat > .5f)
+    private fun low() = keep?.let(::above) ?: ((dodge ?: Tara.store.prefs.value.seat) > .5f)
 
     /** Moves her off some rows of the screen, or back to her usual seat. */
     fun avoid(rows: IntRange?) { if (rows == keep) return; keep = rows; scope.launch { refresh() } }
@@ -212,7 +214,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         if (want && dock == null) runCatching {
             dock = view { Dock() }.also { v ->
                 // A touch anywhere else while she works means the person wants the phone back.
-                @Suppress("ClickableViewAccessibility") v.setOnTouchListener { _, e -> if (e.actionMasked == MotionEvent.ACTION_OUTSIDE) { if (h.hers(e.eventTime, e.deviceId)) Unit else { android.util.Log.i("Tara", "Touched from outside: ${h.why(e.eventTime)}, device ${e.deviceId}, source ${e.source}, flags ${e.flags}, at ${e.rawX} ${e.rawY}"); Tara.runner.touched() } }; false }
+                @Suppress("ClickableViewAccessibility") v.setOnTouchListener { _, e -> if (e.actionMasked == MotionEvent.ACTION_OUTSIDE) { if (h.leading || h.hers(e.eventTime, e.deviceId)) Unit else { android.util.Log.i("Tara", "Touched from outside: ${h.why(e.eventTime)}, device ${e.deviceId}, source ${e.source}, flags ${e.flags}, at ${e.rawX} ${e.rawY}"); Tara.runner.touched() } }; false }
                 wm.addView(v, place(params(WRAP, WRAP, WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH)))
             }
         }.onFailure { dock = null }
@@ -275,6 +277,11 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
     suspend fun ring(b: Area, ms: Long = 3200) {
         withContext(AndroidUiDispatcher.Main) { ringed = b; rise(); fade?.cancel(); fade = scope.launch { delay(ms); ringed = null; ground() } }
         fly(b.x, b.bottom)
+    }
+    /** Circles what the person is to press, until they have. Null takes the circle away. */
+    suspend fun lead(b: Area?) {
+        withContext(AndroidUiDispatcher.Main) { fade?.cancel(); dodge = b?.let { if (it.y > size().second / 2) .15f else .82f }; ringed = b; if (b != null) rise() else ground(); refresh() }
+        if (b != null) fly(b.x, b.bottom)
     }
     /** Shows a move on a board, from one square to another. Stays until it is taken away. */
     fun arrow(at: IntArray?) { scope.launch { arrow = at; if (at != null) rise() else ground() } }

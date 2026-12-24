@@ -466,7 +466,7 @@ class Runner(
             if (l.outcomes.size >= l.acts.size) break
             val at = l.outcomes.size
             var a = l.acts[at]
-            val own = (l.by == By.YOU || l.by == By.VOICE) && l.why == null && !l.known
+            val own = (l.by == By.YOU || l.by == By.VOICE) && l.why == null && !l.known && (a as? Act.Job)?.show != true
             val words = if (l.acts.size == 1) l.text else dev.tara.engine.Say.line(a)
             // With an app open, "the first video" is on the screen and not the name of a song.
             // Words for the person whose chat is open come before anything that could be pressed there.
@@ -716,7 +716,7 @@ class Runner(
 
         is Act.Press -> if (a.key == Key.HOME && Hands.live == null) { context.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); a.done("Home screen", null) } else hands(a) { it.does(a) }
         is Act.Scroll -> hands(a) { h -> if (a.steady) roll(a, h) else h.does(a) }
-        is Act.Tap, is Act.Type, is Act.Zoom, Act.ReadScreen, is Act.Drag, is Act.Seek, is Act.Numbers -> hands(a) { it.does(a) }
+        is Act.Tap, is Act.Type, is Act.Zoom, Act.ReadScreen, Act.Letters, is Act.Drag, is Act.Seek, is Act.Numbers -> hands(a) { it.does(a) }
         is Act.Point -> hands(a) { h -> agent.point(a, h) }
         is Act.Watch -> agent.lookout(a)
         is Act.Draw -> agent.draw(a)

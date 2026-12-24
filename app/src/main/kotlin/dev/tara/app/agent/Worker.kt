@@ -59,6 +59,12 @@ class Worker(private val runner: Runner, private val store: Store, private val t
 
     private inner class Job(val a: Act, val goal: String, val shield: Shield, val brain: Brain) {
         val lesson = ArrayList<Act>(); val at = SystemClock.elapsedRealtime()
+        /** She only points, and the person presses. */
+        val show = (a as? Act.Job)?.show == true
+        /** How many screens of this page she has looked through for the way on. */
+        var scans = 0
+        /** What the person was shown, one after the other. */
+        val trail = ArrayList<String>()
         /** What the errand is about, also for whatever is said about it afterwards. */
         var wants: dev.tara.engine.Wants? = null
         val log = ArrayList<String>()
@@ -426,17 +432,30 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         }
         // The words to be written say nothing about where to press.
         val p = finger((if (say != null) goal.replace(say, " ") else goal).trim().ifEmpty { goal }, s)
+            // It found the name, and the button for it stands beside it.
+            ?.let { p -> if (!p.there) p else dev.tara.engine.Here.button(goal, s, p.node)?.let { b -> Log.i("Tara", "Its button is “${s.name(b).take(20)}”"); dev.tara.engine.Finger.Pick(b, p.sure, true, p.label, 0) }
+                ?: (if (p.there && dev.tara.engine.Here.flips(goal)) dev.tara.engine.Here.switch(s, p.node) else null)?.let { b -> dev.tara.engine.Finger.Pick(b, p.sure, true, p.label.substringBefore(", "), 0) } ?: p }
         val key = p?.let { s.app + Names.plain(it.label).take(60) }
+        // The title of a page leads nowhere, however well it fits. What does may be further down, and when nobody can be asked for the way she looks for it herself.
+        val leads = p != null && (p.there || s.touchable(p.node).clickable || p.node.painted)
+        // Whoever only points may be less certain than somebody who presses. The person sees where it says "Dark theme", and decides.
+        val need = if (j.show && p?.there == true) .45f else .8f
+        if ((p == null || !leads || p.sure < need || key in j.pressed0) && (j.show || store.prefs.value.link == null) && s.scrolls && j.scans < 6) {
+            j.scans++; runner.saying("Looking for the way"); if (h.closely { h.does(Act.Scroll(dev.tara.engine.Way.DOWN)) }.status == Status.DONE) { h.settle(140, 900); return Next.Again }
+        }
+        if (!leads) { j.lost = true; return null }
         // Words that take no touch are only pressed when nothing else could be meant.
-        if (p != null && !s.touchable(p.node).let { it.clickable || it.editable } && p.sure < .95f) { j.lost = true; return null }
-        if (p == null || p.sure < (if (p.there) .8f else if (ANY.containsMatchIn(p.label)) .92f else .84f) || key in j.pressed0 || j.byHand >= 5 || !p.there && s.nodes.none { it.at == p.node.at && it.enabled }) { j.lost = true; return null }
+        if (p != null && !s.touchable(p.node).let { it.clickable || it.editable } && !j.show && p.sure < .95f) { j.lost = true; return null }
+        if (p == null || p.sure < (if (p.there) need else if (ANY.containsMatchIn(p.label)) .92f else .84f) || key in j.pressed0 || j.byHand >= 5 || !p.there && s.nodes.none { it.at == p.node.at && it.enabled }) { j.lost = true; return null }
         if (faint && p.sure < .93f) { j.lost = true; return null }
         // Three times "Add", and nobody said which: that takes someone who looks at what stands beside them.
         if (p.twins > 0 && !POINTS.containsMatchIn(Names.plain(goal))) { j.lost = true; return null }
         if (faint) runner.clear()
-        j.pressed0 += key!!; j.byHand++; j.where = s.app; j.worked = false; runner.plan(if (p.there) p.label.take(50) else "Going there through ${p.label.take(40)}")
+        j.pressed0 += key!!; j.byHand++; j.scans = 0; j.where = s.app; j.worked = false; runner.plan(if (j.show) "She points, you press" else if (p.there) p.label.take(50) else "Going there through ${p.label.take(40)}")
         val n = step(h, j, Wish.Tap(p.node.at, null), l, null, false, emptyMap(), ""); if (n is Next.Over) return n
-        if (!p.there) { if (!j.worked) j.lost = true; h.settle(150, 1800); return Next.Again }
+        // "Display" has dark mode in it, but it isn't dark until a switch was pressed.
+        if (!p.there || j.worked && dev.tara.engine.Here.flips(goal) && !dev.tara.engine.Here.switches(s, p.node) && j.byHand < 5) { if (!j.worked) j.lost = true; h.settle(150, 1800); return Next.Again }
+        if (j.show) return Next.Over(j.ends(j.a.done("That’s how it’s done", j.trail.joinToString(" › "))))
         if (say != null) { j.write = say; h.settle(150, 1500); return Next.Again }
         if (!j.worked && p.node.role != dev.tara.engine.Role.SWITCH && !p.node.selected) {
             // A heart that only changes its colour says nothing about it. When it was certainly the right button, it has been pressed, and that is all anybody asked for.
@@ -570,6 +589,12 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 if (n == null) { j.log += "tap \"${w.label ?: w.at}\": it isn't on the screen"; return Next.Again }
                 val name = s.name(n).ifBlank { n.id.replace('_', ' ') }.ifBlank { "this" }
                 if (Guard.spends(name, s.app)) return yours(name)
+                if (j.show) {
+                    val short = Names.short(name.replace('\n', ' ').let { x -> if (x.length > 24) x.substringBefore(", ") else x }.ifBlank { w.label ?: "this" }, 30)
+                    runner.saying("${if (w.hold) "Hold" else "Tap"} “$short”"); if (j.trail.isEmpty()) j.trail += here
+                    val o = h.closely { h.lead(a, now, n, short) { runner.noted } }; if (o.status == Status.FAILED) return Next.Over(j.ends(o)); if (o.big.endsWith(short)) j.trail += short
+                    return note("the owner was shown \"${name.take(50)}\" and pressed it", o, o.big)
+                }
                 // Where someone is, a permission, an agreement: she asks once for each app, and remembers the answer.
                 if (Guard.yields(name, s) && Names.plain(name) !in Names.plain(j.goal)) {
                     val had = store.answers.value.lastOrNull { it.app == s.app && it.ask == "may:$name" }?.said
