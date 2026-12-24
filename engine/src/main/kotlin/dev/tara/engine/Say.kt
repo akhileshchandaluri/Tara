@@ -208,7 +208,7 @@ object Say {
         is Act.Job -> Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
         is Act.Game -> if (a.hint) Phrase("Find the best move", "You make it yourself") else Phrase("Play ${a.name ?: "this game"}", "Tap her to stop")
         is Act.Draw -> Phrase("Draw ${a.what}", if (a.here) "On this canvas" else null)
-        is Act.Snap -> Phrase(if (a.self) "Take a selfie" else "Take a photo", null)
+        is Act.Snap -> Phrase(if (a.self) "Take a selfie" else "Take a photo", a.after?.let { "In ${span(it.toLong())}" })
         is Act.Fetch -> Phrase(when (a.from) { Taken.LAST -> "Your latest photo"; Taken.SCREENSHOT -> "Your latest screenshot"; Taken.CHOOSE -> "Choose a photo" }, null)
         is Act.Edit -> Phrase(up(a.how), "On the picture")
         is Act.Post -> Phrase("Post ${if (a.spot == "story") "a story " else ""}${a.app?.let { "on $it" } ?: "it"}", a.words?.let(::quote))
@@ -311,9 +311,9 @@ object Say {
         is Act.Uninstall -> "uninstall ${a.app}"
         is Act.Search -> if (a.site == Site.WEB) "search ${a.query}" else "search ${a.query} on ${siteWord(a.site)}"
         is Act.Link -> "open ${a.url}"
-        is Act.Settings -> when (a.page) { Page.MAIN -> "open settings"; Page.ABOUT -> "about phone"; Page.UPDATE -> "system update"; else -> "open ${pageWord(a.page)} settings" }
+        is Act.Settings -> when (a.page) { Page.MAIN -> "open settings"; Page.ABOUT -> "about phone"; Page.UPDATE -> "system update"; Page.CALLS -> "recent calls"; Page.APP_UPDATES -> "update my apps"; else -> "open ${pageWord(a.page)} settings" }
         is Act.Toggle -> "${turn(a.to)} ${a.what.label}"
-        is Act.Press -> when (a.key) { Key.HOME -> "go home"; Key.BACK -> "go back"; Key.WIDE -> "full screen"; Key.NARROW -> "exit full screen"; Key.CLEAR -> "close all apps"; Key.RECENTS -> "recent apps"; Key.NOTIFICATIONS -> "open the notification panel"; Key.QUICK_SETTINGS -> "open quick settings"; Key.POWER -> "power menu"; Key.LOCK -> "lock the phone"; Key.SCREENSHOT -> "take a screenshot"; Key.SPLIT -> "split screen"; Key.LAST_APP -> "go to the last app"; Key.KEYBOARD -> "hide the keyboard"; Key.ALL_APPS -> "show all apps" }
+        is Act.Press -> when (a.key) { Key.HOME -> "go home"; Key.BACK -> "go back"; Key.ANSWER -> "pick up the call"; Key.HANGUP -> "end the call"; Key.WIDE -> "full screen"; Key.NARROW -> "exit full screen"; Key.CLEAR -> "close all apps"; Key.RECENTS -> "recent apps"; Key.NOTIFICATIONS -> "open the notification panel"; Key.QUICK_SETTINGS -> "open quick settings"; Key.POWER -> "power menu"; Key.LOCK -> "lock the phone"; Key.SCREENSHOT -> "take a screenshot"; Key.SPLIT -> "split screen"; Key.LAST_APP -> "go to the last app"; Key.KEYBOARD -> "hide the keyboard"; Key.ALL_APPS -> "show all apps" }
         is Act.Camera -> when (a.shot) { Shot.PHOTO -> "take a photo"; Shot.SELFIE -> "take a selfie"; Shot.VIDEO -> "record a video"; Shot.SCAN -> "scan a qr code" }
         is Act.Tap -> "${if (a.hold) "long press" else "tap"} ${a.label}"
         is Act.Type -> "type ${a.text}" + (a.into?.let { " into the $it field" } ?: if (a.submit) " and submit" else "")
@@ -327,7 +327,7 @@ object Say {
         is Act.Job -> if (a.app != null) "in ${a.app}, ${a.goal}" else "on this screen, ${a.goal}"
         is Act.Game -> if (a.hint) "what is the best move" else "play ${a.name ?: "this game"}"
         is Act.Draw -> "draw ${a.what}" + if (a.here) " on this canvas" else ""
-        is Act.Snap -> if (a.self) "take a selfie" else "take a photo"
+        is Act.Snap -> (if (a.self) "take a selfie" else "take a photo") + (a.after?.let { " in ${span(it.toLong())}" } ?: "")
         is Act.Fetch -> when (a.from) { Taken.LAST -> "use my last photo"; Taken.SCREENSHOT -> "use my last screenshot"; Taken.CHOOSE -> "choose a photo from my gallery" }
         is Act.Edit -> a.how
         is Act.Post -> "post " + (if (a.picture) "the photo" else a.words.orEmpty()) + (a.app?.let { " on $it" } ?: "") + (a.spot?.let { " $it" } ?: "") + if (a.picture && a.words != null) " saying ${a.words}" else ""
