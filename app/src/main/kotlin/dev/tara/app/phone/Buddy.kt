@@ -230,13 +230,17 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
 
     /**
      * Android is asking something, or a photo is being chosen. Android's buttons take no touch that has to go through another
-     * window, not even beside it, so she is gone until that is over.
+     * window, not even beside it, so she is gone until that is over. The same goes for the phone's settings, unless she is at
+     * work there herself.
      */
     private var shy = false
     fun shy(on: Boolean) {
         if (shy == on) return; shy = on; ground(); refresh()
-        if (on) scope.launch { do delay(280) while (dev.tara.app.PickActivity.open || h.front()?.let(dev.tara.app.agent.Worker::asks) == true); shy(false) }
+        if (on) scope.launch { do delay(280) while (inTheWay()); shy(false) }
     }
+
+    /** Whether something is open right now that she must not lie on. */
+    fun inTheWay(app: String? = h.front()): Boolean = dev.tara.app.PickActivity.open || app != null && (dev.tara.app.agent.Worker.asks(app) || dev.tara.app.agent.Worker.settings(app) && Tara.runner.live.value?.let { it.busy || it.check != null || it.pick != null } != true)
 
     /** Out of the picture for a moment, so she isn't in anyone's screenshot. */
     fun hide(ms: Long) { hidden = true; show(false); scope.launch { delay(ms); hidden = false; show(true) } }
