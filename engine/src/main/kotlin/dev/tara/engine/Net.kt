@@ -36,6 +36,8 @@ internal class Lore(private val ids: Map<String, Int>, private val rows: ByteArr
         return if (r.isEmpty()) intArrayOf(none) else IntArray(min(r.size, most)) { r[it] }
     }
     private fun plain(c: Char) = c in 'a'..'z' || c in '0'..'9'
+    /** Whether [word] is an ordinary word, known as a whole. */
+    fun whole(word: String) = word in ids
 
     /** Puts what [id] means into row [t] of [x]. */
     fun put(id: Int, x: FloatArray, t: Int) { val s = scales[id]; val r = id * wide; val o = t * wide; for (j in 0 until wide) x[o + j] = rows[r + j] * s }

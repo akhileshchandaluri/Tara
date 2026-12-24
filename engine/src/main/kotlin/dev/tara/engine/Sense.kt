@@ -34,6 +34,9 @@ class Clause(val kind: Kind, val sure: Float, val words: String, val slots: Map<
 class Sense private constructor(internal val lore: Lore, private val net: Net, private val out: Net.Dense, tops: List<String>, names: List<String>) {
     private val kinds = tops.map { n -> Kind.entries.firstOrNull { it.name == n } ?: Kind.NONE }; private val sorts = names.map { n -> Sort.entries.firstOrNull { it.name == n } ?: Sort.NONE }
 
+    /** Whether [word] is one that everybody uses, and not a name or something misheard. */
+    fun common(word: String) = lore.whole(word)
+
     /** The same few sentences are asked about by several parts of the app at once, and every one of them costs. */
     private val seen = object : LinkedHashMap<List<Any>, List<Clause>>(32, .75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<List<Any>, List<Clause>>) = size > 24 }
 
