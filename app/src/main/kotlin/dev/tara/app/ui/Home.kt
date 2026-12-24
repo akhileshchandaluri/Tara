@@ -3,6 +3,7 @@ package dev.tara.app.ui
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -212,6 +213,7 @@ fun DeskView(desk: Desk, small: Boolean, link: () -> Unit, day: () -> Unit, foot
         val bar = if (small) 0.dp else WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         val top = bar.value * d
         var room by remember { mutableFloatStateOf(h * .8f) }
+        var words by remember(l?.id) { androidx.compose.runtime.mutableIntStateOf(0) }
         var slips by remember { mutableFloatStateOf(0f) }
         fun surface(at: Float) = (1f - at) * room
         val line = lerp(h + 60f, surface(level), pour)
@@ -308,14 +310,15 @@ fun DeskView(desk: Desk, small: Boolean, link: () -> Unit, day: () -> Unit, foot
                         Face.PLAN -> OnStage { Plan(r!!, high) }
                         Face.GAP -> OnStage { Column(Modifier.fillMaxSize().padding(horizontal = 24.dp), Arrangement.Bottom) { Question(desk.gap!!, high) { desk.go(it) }; Gap(24.dp) } }
                         Face.HEARING -> Hearing(heard.ifBlank { desk.text.text }, sky.ink, small)
-                        Face.NOW -> OnStage { Column(Modifier.fillMaxSize().padding(top = bar)) { Asked(l!!); Now(l, g, high, desk, link) } }
+                        Face.NOW -> OnStage { Column(Modifier.fillMaxSize().padding(top = bar)) { Asked(l!!); Now(l, g, high, desk, { words = it }, link) } }
                     }
                 } }
                 // A drawing keeps its own colours, so it lies on the sheet and not in it.
+                val left by animateDpAsState(with(density) { (room - words).toDp() } - bar - 62.dp - 18.dp, label = "left")
                 val lines = l?.takeIf { face == Face.NOW }?.let { x -> x.art ?: x.last?.art?.let { n -> remember(n) { Tara.store.art(n)?.let(dev.tara.engine.Sketch::read) } } }
-                if (lines != null) { val side = minOf(with(density) { w.toDp() } - 40.dp, with(density) { room.toDp() } - bar - 232.dp, 560.dp); if (side > 120.dp) Easel(lines, side, Modifier.padding(top = bar + 62.dp).graphicsLayer { alpha = ((wash - .45f) / .55f).coerceIn(0f, 1f) }, ready = l?.art == null, what = (l?.acts?.firstOrNull() as? Act.Draw)?.what.orEmpty()) }
+                if (lines != null) { val side = minOf(with(density) { w.toDp() } - 40.dp, left, 560.dp); if (words > 0 && side > 110.dp) Easel(lines, side, Modifier.padding(top = bar + 62.dp).graphicsLayer { alpha = ((wash - .45f) / .55f).coerceIn(0f, 1f) }, ready = l?.art == null, what = (l?.acts?.firstOrNull() as? Act.Draw)?.what.orEmpty()) }
                 // So does the picture at hand.
-                if (l != null && face == Face.NOW && l.pictures && lines == null) { val side = minOf(with(density) { w.toDp() } - 40.dp, 560.dp); val tall = with(density) { room.toDp() } - bar - (if (l.check != null) 310.dp else if (l.busy) 240.dp else 350.dp); if (tall > 120.dp) Print(side, tall, Modifier.padding(top = bar + 62.dp).graphicsLayer { alpha = ((wash - .45f) / .55f).coerceIn(0f, 1f) }, 6.dp) }
+                if (l != null && face == Face.NOW && l.pictures && lines == null) { val side = minOf(with(density) { w.toDp() } - 40.dp, 560.dp); val tall = left; if (words > 0 && tall > 110.dp) Print(side, tall, Modifier.padding(top = bar + 62.dp).graphicsLayer { alpha = ((wash - .45f) / .55f).coerceIn(0f, 1f) }, 6.dp) }
                 val news = desk.trouble ?: Tara.ears.trouble.collectAsStateWithLifecycle().value?.takeIf { prefs.awake && face == Face.IDLE }
                 news?.let { t -> Row(Modifier.align(Alignment.BottomCenter).padding(20.dp).hit("Dismiss", act = { desk.trouble = null }).clip(RoundedCornerShape(20.dp)).background(p.ink).padding(horizontal = 18.dp, vertical = 14.dp)) { Words(t, style = Type.small, color = p.base) } }
             }
