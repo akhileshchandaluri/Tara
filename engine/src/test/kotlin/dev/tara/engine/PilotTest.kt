@@ -143,4 +143,63 @@ class PilotTest {
         val q = pilot("order 2 masala dosas", "Snack Shop"); val s = shop(); q.next(s); q.came(true)
         val steps = page("text|Snack Shop|40,60,600,120", "text|Masala dosa ₹90|40,440,700,500", "button|-|760,430,820,510", "text|1|840,430,900,510", "button|+|920,430,1000,510", "text|Paneer roll ₹180|40,300,700,360", "button|Add|800,290,1000,370"); assertEquals("+", q.taps(steps))
     }
+
+    /** A hall that is open already, the way BookMyShow resumes a booking: other shows stand in a row above it, and the evening is out of sight. */
+    @Test fun aHallThatIsOpenAlready() {
+        fun hall(vararg shows: String, tickets: Int = 2): Scene {
+            val s = page("button|~Back|40,120,120,200", "text|Avengers: Doomsday|160,110,900,160", "text|INOX: Megaplex Mall of Asia Bangalore|160,165,900,210", "text|Fri, 25 Dec|40,260,300,300", "button|$tickets Tickets|840,250,1040,310",
+                *shows.mapIndexed { i, t -> "item|$t, LASER ATMOS|${40 + i * 330},345,${350 + i * 330},455" }.toTypedArray(), *(1..14).map { "button|~Row C, Seat $it, Price 390|${40 + it * 65},900,${95 + it * 65},955" }.toTypedArray(), "button|Pay ₹700|40,2050,1040,2180")
+            // Every show is a button with its time written inside it once more, and all of them lie in a strip that goes on to the side.
+            val strip = Node(s.nodes.size, 0, Role.LIST, box = Box(0, 334, 1080, 469), scrollable = true)
+            return Scene(s.app, s.nodes + strip + shows.mapIndexed { i, t -> Node(s.nodes.size + 1 + i, s.nodes.first { it.text.startsWith(t) }.at, Role.TEXT, t, "", "", Box(140 + i * 330, 358, 290 + i * 330, 404)) })
+        }
+        val p = pilot("book two tickets for avengers doomsday at inox megaplex in the evening"); val w = p.next(hall("03:15 PM", "03:30 PM", "03:45 PM"))!!.wish
+        assertTrue("$w", w is Wish.Scroll && w.way == Way.RIGHT); p.came(true)
+        assertEquals("06:30 PM, LASER ATMOS", p.taps(hall("03:45 PM", "06:30 PM", "09:45 PM"))); p.came(true); assertEquals("seats 2", p.taps(hall("03:45 PM", "06:30 PM", "09:45 PM")))
+        // The start page offers to go on with a booking from before. That is only the right way for the same film, cinema and day.
+        fun start(day: String = "25th December") = page("button|Bengaluru ›|40,120,400,180", "item|Avengers: Doomsday, (English, 3D), INOX: Megaplex Mall of Asia Bangalore, $day|60,900,900,1000", "item|3:45 PM|60,1010,300,1050", "button|Resume booking|60,1070,500,1150", *listOf("Home", "Lounge", "Live Events", "Search").mapIndexed { i, t -> "tab|$t|${i * 270},2150,${i * 270 + 260},2250" }.toTypedArray())
+        assertEquals("Resume booking", pilot("book two tickets for avengers doomsday on 25 december at inox megaplex in the evening").taps(start()))
+        for (s in listOf("book two tickets for avengers doomsday on 26 december at inox megaplex", "book two tickets for avengers doomsday at pvr", "book two tickets for avengers doomsday on 25 december at amb cinemas kapali for the 12 pm show", "book two tickets for dune")) assertEquals(s, "Search", pilot(s).taps(start()))
+        // No format was said, and the cinema has the film in one of them only. All of them at once, then the day, then the first show in the evening.
+        val r = pilot("book two tickets for avengers doomsday on 25 december at inox megaplex in the evening"); val head = "text|Avengers: Doomsday|160,110,900,160"
+        assertEquals("Select all", r.taps(page("button|~Close sheet|900,900,1000,1000", "text|Avengers: Doomsday|60,1010,900,1060", "text|Select language and format|60,1070,900,1110", "text|English|60,1150,300,1200", "button|2D|60,1220,260,1300", "button|3D|300,1220,500,1300", "button|MS INFVSN 3D|540,1220,900,1300", "button|Select all|60,1330,400,1400", "text|Hindi|60,1450,300,1500", "button|2D|60,1520,260,1600", "button|Select all|300,1520,600,1600"))); r.came(true)
+        val shows = arrayOf("text|AMB Cinemas Kapali: Bengaluru|60,500,900,550", "text|English 2D|60,600,400,640", "button|06:50 PM|60,660,360,740", "text|INOX: Megaplex Mall of Asia Bangalore|60,900,900,950", "text|English 3D|60,1000,400,1040", "button|03:45 PM|60,1060,360,1140", "text|English MS INFVSN 3D|60,1200,600,1240", "button|06:45 PM|60,1260,360,1340", "button|09:45 PM|400,1260,700,1340")
+        assertTrue("the days are still missing", r.next(page(head, *shows))!!.wish is Wish.Wait); r.came(true)
+        val days = arrayOf("item*|THU, 24, DEC|0,200,200,300", "item|FRI, 25, DEC|200,200,400,300", "item|SAT, 26, DEC|400,200,600,300", "item|SUN, 27, DEC|600,200,800,300")
+        assertEquals("the film's own page has trailers with their lengths", "Book tickets", r.taps(page(head, "item|Trailer 1, 2:31|60,700,500,1000", "item|Teaser, 1:05|540,700,1000,1000", "button|Book tickets|40,2050,1040,2180"))); r.came(true)
+        assertEquals("FRI, 25, DEC", r.taps(page(head, *days, *shows))); r.came(true); assertEquals("06:45 PM", r.taps(page(head, *days, *shows)))
+        // A hall of another cinema: back, and no seats there.
+        assertTrue(pilot("book two tickets for avengers doomsday at amb cinemas kapali for the 12 pm show").next(hall("12:00 PM", "03:30 PM"))!!.wish.let { it is Wish.Press && it.key == Key.BACK })
+        // Nothing was said about a time: whoever opened the hall has chosen its show.
+        assertEquals("seats 2", pilot("book two tickets for avengers doomsday at inox megaplex").taps(hall("03:15 PM", "03:30 PM", "03:45 PM")))
+        // No row that goes on, and no such show: one question, and every show in it once.
+        val q = pilot("book two tickets for avengers doomsday at inox megaplex at 11 pm"); var c = q.next(hall("03:15 PM", "03:30 PM"))!!.wish; while (c is Wish.Scroll) { q.came(false); c = q.next(hall("03:15 PM", "03:30 PM"))!!.wish }
+        assertEquals(2, (c as Wish.Choose).of.size)
+        // "How many seats?" says nothing about the film, and there is only one way on.
+        val ask = page("text|How many seats?|300,900,800,960", *(1..10).map { "button${if (it == 2) "*" else ""}|$it|${it * 90},1500,${it * 90 + 70},1570" }.toTypedArray(), "button|Select Seats|40,2050,1040,2180")
+        assertEquals("Select Seats", pilot("book two tickets for avengers doomsday at inox megaplex").taps(ask))
+    }
+
+    /** A cab: the destination goes into the right box, the first place in the list is taken, and which car it will be is somebody else's choice. */
+    @Test fun aRide() {
+        val p = Pilot("book an uber to mg road metro station", "Uber", now); assertTrue(p.able)
+        assertEquals("Where to?", p.taps(page("tab|Ride|0,200,300,300", "button|Where to?|40,500,1040,620", "text|Airport|40,700,500,760", *listOf("Home", "Services", "Activity", "Account").mapIndexed { i, t -> "tab|$t|${i * 270},2150,${i * 270 + 260},2250" }.toTypedArray()))); p.came(true)
+        val from = Node(1, 0, Role.FIELD, "Current location", "Pickup location", "ub__location_edit_search_pickup", Box(100, 200, 900, 280), editable = true); val to = Node(2, 0, Role.FIELD, "", "Where to?", "ub__location_edit_search_destination", Box(100, 300, 900, 380), editable = true, focused = true)
+        val empty = Scene("com.ubercab", listOf(Node(0, -1, Role.LIST, box = Box(0, 0, 1080, 2400)), from, to)); val w = p.next(empty)!!.wish as Wish.Type; assertEquals(2, w.at); assertEquals("mg road metro station", w.text); p.came(true)
+        fun place(i: Int, t: String) = Node(2 + i, 0, Role.ITEM, t, "", "", Box(0, 300 + i * 160, 1080, 440 + i * 160), clickable = true)
+        val found = Scene("com.ubercab", listOf(Node(0, -1, Role.LIST, box = Box(0, 0, 1080, 2400)), from, to.copy(text = "mg road metro station"), place(1, "MG Road Metro Station\nBengaluru, Karnataka"), place(2, "MG Road Metro Station Gate B\nCraig Park Layout"), place(3, "Set location on map")))
+        assertEquals("MG Road Metro Station Bengaluru, Karnataka", p.taps(found)); p.came(true)
+        val cars = page("text|Choose a ride|300,1000,800,1060", "item|Uber Go|40,1100,1040,1250", "text|₹212.40|860,1140,1040,1200", "item|Uber Auto|40,1270,1040,1420", "text|₹148.02|860,1310,1040,1370", "button|Choose Uber Go|40,2200,1040,2320")
+        val end = p.taps(cars)!!; assertTrue(end, end.startsWith("done: Rides to MG Road Metro Station from ₹148.02") && "Choose Uber Go" in end)
+    }
+
+    /** The row of days as the real app hands it over: each button once as a whole, and its three words once more on their own. */
+    @Test fun daysWrittenInPieces() {
+        val p = pilot("book two tickets for dune tomorrow at amb 9:30 pm"); p.taps(home); p.came(true); p.taps(film); p.came(true)
+        val plain = page("button|~Back|0,60,120,180", "text|Dune: Part Three|140,80,900,160", "text|AMB Cinemas: Kompally|40,720,900,780", "button|09:30 PM|600,860,860,960"); val all = plain.nodes.toMutableList()
+        listOf("TUE" to "22", "WED" to "23", "THU" to "24", "FRI" to "25").forEachIndexed { i, (d, n) -> val at = all.size; val x = i * 200
+            all += Node(at, 0, Role.ITEM, "$d\n$n\nDEC", "", "", Box(x, 200, x + 190, 360), clickable = true)
+            listOf(d, n, "DEC").forEachIndexed { k, t -> all += Node(all.size, at, Role.TEXT, t, "", "", Box(x + 60, 210 + k * 50, x + 130, 250 + k * 50)) } }
+        assertEquals("WED 23 DEC", p.taps(Scene(plain.app, all)))
+    }
 }
