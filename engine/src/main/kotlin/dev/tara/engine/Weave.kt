@@ -20,7 +20,12 @@ class Weave(private val lexicon: Lexicon, private val reader: Reader, private va
     private val apps: Set<String> by lazy { lexicon.apps.flatMap { a -> val p = Names.plain(a.label); Names.others(p) + p }.filter { it.length > 1 || it == "x" }.toSet() + SAID }
     private val people: Set<String> by lazy { lexicon.people.flatMap { Names.plain(it.name).split(' ') }.filter { it.length > 2 }.toSet() }
 
-    fun parts(text: String): List<Clause> = sense?.read(text, apps, people).orEmpty()
+    fun parts(text: String): List<Clause> = sense?.read(text, apps, people).orEmpty().map { c ->
+        // Nobody hangs up without saying so. "Call Rahal" is somebody she doesn't know.
+        if (c.kind != Kind.HANGUP || HANGS.containsMatchIn(c.words)) c else CALLS.find(c.words)?.let { m -> Clause(Kind.CALL, .9f, c.words, mapOf(Sort.WHO to m.groupValues[1])) } ?: c
+    }
+    private val HANGS = Regex("(?i)\\b(?:hang|end|cut|disconnect|reject|decline|drop|finish|off|over|done|stop|close|ignore|leave|terminate|silence|dismiss|quit|bye|not|don'?t|kaat\\w*|kato|kat|band|rakh\\w*|pett\\w*)\\b")
+    private val CALLS = Regex("(?i)^(?:(?:please|can you|could you|now|just|hey|ok|okay|tara) )*(?:call|phone|dial|ring)(?: up)? (?!(?:me|him|her|them|back|it|this|that)\\b)(.+?)(?: now| please)?$")
 
     /**
      * [r] is how the rules read [text]. A better reading if there is one, otherwise null. [hand] says that the picture she

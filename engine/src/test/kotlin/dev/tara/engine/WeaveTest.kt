@@ -130,4 +130,11 @@ class CameraAheadTest {
         for (s in listOf("take a photo of this", "take a picture of the board", "take a photo and send", "click a pic of my dog")) assertEquals(s, false, Early.camera(s))
         for (s in listOf("take", "take a", "take a photo", "take a photo of", "take a photo of m", "take me home", "take a screenshot", "selfies are fun", "she took a selfie", "open the camera", "send a selfie to mom")) assertNull(s, Early.camera(s))
     }
+
+    /** A name she has never heard must not end somebody's call. */
+    @Test fun hangsUpOnlyWhenAskedTo() {
+        val w = Weave(Phone.lexicon, Phone.reader)
+        for (s in listOf("Call Rahal", "call Roht", "please call Bhuvan", "phone Zubin")) assertTrue("$s ${w.parts(s)}", w.parts(s).none { it.kind == Kind.HANGUP })
+        for (s in listOf("hang up", "end the call", "cut the call", "disconnect this call")) assertTrue("$s ${w.parts(s)}", w.parts(s).any { it.kind == Kind.HANGUP })
+    }
 }
