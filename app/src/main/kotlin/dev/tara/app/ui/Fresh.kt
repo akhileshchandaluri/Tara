@@ -30,6 +30,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -81,6 +82,8 @@ fun FreshView(close: () -> Unit) {
     BackHandler { if (busy) u.stop(); close() }
     DisposableEffect(Unit) { onDispose { if (arrived) Tara.store.fresh.change { it.copy(arrived = false) } } }
     // Back from Android's switch: she goes on without being asked a second time.
+    // Whoever opens this page wants to know now, and not after one more tap.
+    LaunchedEffect(Unit) { if (newer == null && !arrived && !busy) { val ok = u.look(); silent = !ok; asked = ok } }
     LifecycleResumeEffect(s.step) { if (s.step == Step.ASKING && u.permitted()) u.update(); onPauseOrDispose { } }
 
     dev.tara.app.Bars(sky.dim); dev.tara.app.Feet(p.dark)
@@ -137,7 +140,7 @@ fun FreshView(close: () -> Unit) {
                             }
                             else -> {
                                 big(when { s.step == Step.LOOKING -> "Looking"; silent -> "No answer"; asked -> "This is the newest"; else -> "Tara ${BuildConfig.VERSION_NAME}" })
-                                Words(if (silent) "My page can’t be reached. Check your internet connection and try again." else "New versions come from my own page on GitHub. I look there once a day and tell you when there is one.", Modifier.padding(top = 8.dp), Type.line)
+                                Words(if (silent) "My page can’t be reached. Check your internet connection and try again." else "New versions come from my own page on GitHub. I look there whenever you open me, and tell you when there is one.", Modifier.padding(top = 8.dp), Type.line)
                                 FlowRow(Modifier.padding(top = 18.dp), Arrangement.spacedBy(10.dp), Arrangement.spacedBy(8.dp)) {
                                     Press("Look now", tone = Tone.MAIN, enabled = s.step == Step.REST) { scope.launch { val ok = u.look(); silent = !ok; asked = ok } }
                                     Press("What’s new", tone = Tone.QUIET) { c.visit(Maker.HOME + "/releases") }
