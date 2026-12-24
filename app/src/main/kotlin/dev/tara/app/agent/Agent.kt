@@ -317,13 +317,14 @@ class Agent(private val runner: Runner, private val store: Store, private val ta
 
     /** A job the person described themselves: in an app they named, or on whatever is in front of them. */
     suspend fun job(a: Act.Job): Reply {
-        if (talk.link == null) return a.or?.let { Reply.Do(listOf(it)) } ?: Reply.Ends(missing(a))
-        return work(a, a.goal, a.app, a.id, Shield())
+        // What she doesn't find in the app and the phone can do another way, it does that way as long as nobody is connected who could look at the app.
+        val r = work(a, a.goal, a.app, a.id, Shield()); val or = a.or
+        // "The Telangana article" is no app that is missing here, but something she didn't find.
+        return if (talk.link == null && or != null && !(or is Act.Open && or.id == null) && r is Reply.Ends && r.outcome.need == Need.MODEL && runner.live.value?.steps.isNullOrEmpty()) Reply.Do(listOf(or)) else r
     }
 
     private suspend fun work(a: Act, goal: String, app: String?, id: String?, shield: Shield): Reply {
         if (Hands.ready() == null) return Reply.Ends(a.needs(Need.HANDS, "Tara has to use the screen for this"))
-        if (!allowed(a, About.SCREEN, "The text of each screen while it works")) return Reply.Ends(left(a))
         Door.stepAside()
         return worker.work(a, goal, app, id, shield, { about, what -> allowed(a, about, what) })
     }
