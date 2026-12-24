@@ -1,16 +1,13 @@
 {
-  "code": 14,
-  "name": "0.9.0",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.9.0/Tara-0.9.0.apk",
+  "code": 15,
+  "name": "0.9.1",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.9.1/Tara-0.9.1.apk",
   "size": 31912928,
-  "sha256": "3a385bb1ff71f2b39c219ba6ef93a9ca618f25fa3010dd02c4e60a3e45153ac4",
+  "sha256": "2e2043647225f132c477c9f35fb22b0552fa1a13c1fb182f0fd195547be584fa",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Understands far more by herself, in any wording: 109 different wishes instead of 19, in English and Hinglish and a good deal of Telugu. “It's too dark in here” is the torch, and “put the phone on silent for the meeting till 4” ends at four",
-    "Finds the right button in an app by what it means, on the phone itself: “what are people saying” opens the comments. Only when she isn't sure does she ask FreeAI, so most steps no longer wait for it",
-    "Keeps her place. An app that's open stays on its page when she starts a job there, instead of beginning again from its first screen, and scrolling up at the top of a page no longer makes it reload",
-    "Changes a booking while she's at it or afterwards: “make it four tickets”, “the 9:30 show instead”, “actually make it Interstellar”. Everything you didn't mention stays as it was"
+    "“Open Maps now” is done at once, whatever she's at and whatever waits in the queue. “Go on” takes up what she left"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
