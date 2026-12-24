@@ -35,6 +35,8 @@ data class Fresh(
     val open: Boolean = false,
     /** A new version is in place and hasn't been shown yet. */
     val arrived: Boolean = false,
+    /** This phone was counted once, and in which month it was counted last. See [Maker.COUNT]. */
+    val counted: Boolean = false, val month: String = ""
 )
 
 /** One piece of feedback. It stays on the phone until it has really been sent. */

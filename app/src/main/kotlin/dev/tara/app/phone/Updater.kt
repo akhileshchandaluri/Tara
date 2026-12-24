@@ -38,6 +38,7 @@ import okhttp3.Request
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
+import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 
 /**
@@ -83,12 +84,25 @@ class Updater(private val context: Context, private val store: Store, private va
         if (now.value.step == Step.LOOKING) now.value = State()
         if (news == null) return false
         store.fresh.change { it.copy(news = news, looked = at) }
+        if (store.prefs.value.fresh) scope.launch { count() }
         val n = newer() ?: return true
         Log.i("Tara", "Version ${n.name} is out")
         if (!Door.showing.value && store.fresh.value.told < n.code) { store.fresh.change { it.copy(told = n.code) }; post.fresh(n) }
         // On Wi-Fi it is fetched ahead, so the tap has nothing left to wait for.
         if (every > 0 && !context.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered) runCatching { load(n) {} }
         return true
+    }
+
+    /**
+     * One more phone uses her. She fetches a tiny file, once ever and once a month, and GitHub counts how often it was fetched. Nothing
+     * goes along, not even whether it is the phone from last month. Whoever switches off looking for new versions isn't counted.
+     */
+    private suspend fun count() {
+        if (BuildConfig.DEBUG && test == null) return
+        val month = LocalDate.now().toString().take(7); val f = store.fresh.value
+        suspend fun fetch(name: String) = web.plain(Maker.COUNT + name, "One more phone uses Tara", "Nothing about you. GitHub only counts that a small file was fetched.") != null
+        if (!f.counted && fetch("phones.txt")) store.fresh.change { it.copy(counted = true) }
+        if (f.month != month && fetch("$month.txt")) store.fresh.change { it.copy(month = month) }
     }
 
     /** The one tap: fetch it, check it, put it in place. */

@@ -22,5 +22,8 @@ object Maker {
     /** Updates are taken from here and from nowhere else. */
     const val FILES = "$HOME/releases/download/"
 
+    /** Tiny files whose downloads GitHub counts: one that every phone fetches once, and one for every month. That is how many phones use her, and nothing else. */
+    const val COUNT = "$HOME/releases/download/count/"
+
     const val FREEAI_PRIVACY = "https://www.freeai.com/privacy"
 }
