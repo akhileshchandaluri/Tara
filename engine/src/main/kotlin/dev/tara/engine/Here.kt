@@ -9,6 +9,10 @@ class Front(val label: String, val id: String)
  * a request that was understood by itself is fitted to what is in front of the person who said it.
  */
 object Here {
+    private val DROPS = Regex("(?i)^(?:(?:hey|ok|okay|please|now|tara|no|wait)[\\s,]+)*(?:stop|pause|leave|forget|cancel|drop|quit)(?: doing)? (?:that|this|it|everything)(?: now| for now)?[\\s,.]+(?:(?:and|then)[\\s,]+)+(?=\\S)")
+    /** "Stop that and open Spotify" while there is nothing to stop is only about Spotify. */
+    fun idle(text: String): String = DROPS.find(text)?.let { text.substring(it.range.last + 1).replaceFirstChar(Char::uppercase) } ?: text
+
     private const val THING = "videos?|reels?|shorts?|clips?|movies?|films?|episodes?|songs?|tracks?|albums?|playlists?|posts?|photos?|pictures?|images?|pics?|stor(?:y|ies)|status(?:es)?|comments?|messages?|chats?|threads?|e?mails?|results?|links?|buttons?|icons?|tabs?|options?|items?|products?|ones?|things?|ads?|adverts?|pages?|articles?|cards?|rows?|entr(?:y|ies)|files?|folders?|contacts?|profiles?|channels?|groups?|restaurants?|dish(?:es)?|offers?|notifications?|lists?|menus?|suggestions?|cabs?|rides?|hotels?|flights?|trains?|bus(?:es)?"
     private const val POINT = "first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|next|previous|top|topmost|bottom|middle|other|same|latest|newest|recent|1st|2nd|3rd|\\d+th|pehla|pehli|dusra|dusri|teesra|teesri|aakhri|agla|agli"
     private val pointing = Regex("^(?:the |a |that |this |these |those |my |your )?(?:(?:$POINT) ){1,2}(?:\\w+ )?(?:$THING)\\b.*|^(?:the |that |this )?(?:$POINT)$")
