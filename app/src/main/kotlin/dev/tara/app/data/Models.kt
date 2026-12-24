@@ -184,6 +184,9 @@ data class Prefs(
     /** Where pictures went last: the app for a post, for a story, and for giving one to somebody. */
     val places: Map<String, String> = emptyMap(),
     val left: Boolean = false,
-)
+) {
+    /** The English she listens for. Whoever chose another language in an earlier version is back to English. */
+    val tongue: String get() = if (language.startsWith("en")) language else "en-IN"
+}
 
 @Serializable data class Shelved(val routines: List<Routine> = emptyList())
