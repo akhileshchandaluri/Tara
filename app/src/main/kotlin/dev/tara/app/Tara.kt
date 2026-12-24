@@ -160,7 +160,18 @@ object Tara {
      * Understands a request on the phone: from the rules she knows, from the model that lives in the app, or from what FreeAI
      * taught her before. Without [deep] only the rules are asked, which is quick enough for every key that is pressed.
      */
-    fun read(text: String, deep: Boolean = true): Reading {
+    fun read(text: String, deep: Boolean = true): Reading = plainly(text, deep).let { if (deep) shown(text, it) else it }
+
+    /** "What are people saying" means the comments under the video that is open, and only without one the messages that came in. */
+    private fun shown(text: String, r: Reading): Reading {
+        if ((r.acts.singleOrNull() as? dev.tara.engine.Act.Inbox)?.op != dev.tara.engine.InboxOp.READ || TOLD.containsMatchIn(text) || runner.bare) return r
+        val f = runner.front() ?: return r; val s = dev.tara.app.phone.Hands.live?.gaze?.now?.value?.takeIf { it.app == f.id } ?: return r
+        val p = runCatching { dev.tara.engine.Finger.own?.pick(text, s) }.getOrNull() ?: return r
+        return if (p.there && p.sure > .8f) Reading(text, listOf(dev.tara.engine.Act.Job(text, f.label, f.id))) else r
+    }
+    private val TOLD = Regex("(?i)\\b(?:messages?|msgs?|texts?|notifications?|whatsapp|inbox|e?mails?|unread|chats?|missed)\\b")
+
+    private fun plainly(text: String, deep: Boolean): Reading {
         val r = mind.value.reader.read(text, runner.lastAct()).let { r -> if (store.prefs.value.link != null || r.acts.none { (it as? dev.tara.engine.Act.Ask)?.or != null }) r else r.copy(acts = r.acts.map { a -> (a as? dev.tara.engine.Act.Ask)?.or ?: a }) }
         // A picture that is taken, changed and posted, and wordings nobody wrote a rule for.
         if (deep && !runner.bare) mind.value.weave.read(text, r, runner.picturing, album.fresh != null)?.let { w -> if (r.acts.singleOrNull() !is dev.tara.engine.Act.Ask || w.pictures || w.sure || w.gap != null || store.prefs.value.link == null || w.acts.all { it is dev.tara.engine.Act.Open }) return w }
