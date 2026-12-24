@@ -519,11 +519,18 @@ class Hands : AccessibilityService() {
         }
         val before = l.scene.print()
         val far = way == Way.TOP || way == Way.BOTTOM
+        /** At the very top a page pulled further down loads itself anew, and whatever was chosen on it is gone. The list says itself whether anything is above. */
+        fun starts(x: Look?): Boolean {
+            if (!back || side || x == null) return false
+            val p = x.scene.nodes.filter { n -> n.scrollable && x.scene.visible(n) && n.box.height > s.height() / 5 && n.box.width > s.width() / 2 }; if (p.isEmpty()) return false
+            return p.all { n -> val r = x.real(n); r.refresh(); val can = r.actionList.map { it.id }; can.any { it in DOWNWARD } && can.none { it in UPWARD } }
+        }
+        if (starts(l)) return Outcome(a, Status.SENT, if (way == Way.TOP) "Already there" else "Nothing moved", "This page starts here")
         if (far) {
             // To the very end, but never for long: many feeds have none.
             val end = SystemClock.uptimeMillis() + 9000; var was = before; var same = 0
-            while (SystemClock.uptimeMillis() < end && same < 2) { push(.8f, true, 90); settle(60, 420); val now = glance()?.scene?.print() ?: break; if (now == was) same++ else same = 0; was = now }
-        } else repeat(much.coerceIn(1, 30)) { i -> push(if (much == 0) .34f else .74f, pace > 0 || side, if (pace > 0) 120 else if (pace < 0) 620 else if (side) 190 else 280); if (i + 1 < much) settle(40, if (pace > 0) 260 else 520) }
+            while (SystemClock.uptimeMillis() < end && same < 2) { push(.8f, true, 90); settle(60, 420); val x = glance() ?: break; val now = x.scene.print(); if (now == was) same++ else same = 0; was = now; if (starts(x)) break }
+        } else for (i in 0 until much.coerceIn(1, 30)) { if (i > 0 && starts(glance())) break; push(if (much == 0) .34f else .74f, pace > 0 || side, if (pace > 0) 120 else if (pace < 0) 620 else if (side) 190 else 280); if (i + 1 < much) settle(40, if (pace > 0) 260 else 520) }
         settle(90, 1100)
         var moved = glance()?.scene?.print() != before
         if (!moved && !far) {
@@ -795,17 +802,33 @@ class Hands : AccessibilityService() {
         performGlobalAction(GLOBAL_ACTION_HOME); return a.no("There's no button here that closes all apps.")
     }
 
+    /** Picks up a call or ends it, with the buttons that are on the screen, wherever the phone shows them, or the way a headset does it. */
+    private suspend fun ringing(a: Act.Press, up: Boolean): Outcome {
+        val mode = getSystemService(android.media.AudioManager::class.java).mode; val rings = mode == android.media.AudioManager.MODE_RINGTONE
+        val talks = mode == android.media.AudioManager.MODE_IN_CALL || mode == android.media.AudioManager.MODE_IN_COMMUNICATION
+        if (up && !rings) return a.no("There’s no call coming in."); if (!up && !rings && !talks) return a.no("There’s no call right now.")
+        val name = Regex(if (up) "(?i)^(?:answer|accept|pick up|receive)(?: (?:call|video call|voice call|audio call|as voice call|button|the call))?$|^(?:उत्तर दें|స్వీకరించు)$" else "(?i)^(?:decline|reject|end|end call|hang up|leave|leave call|cut|cut call|dismiss|disconnect)(?: (?:call|button|the call))?$|^(?:अस्वीकारें|కాల్‌ను ముగించు)$")
+        for (w in runCatching { windows }.getOrNull().orEmpty()) { val root = w.root ?: continue; val q = ArrayDeque<android.view.accessibility.AccessibilityNodeInfo>(); q += root; var n = 0
+            while (q.isNotEmpty() && n++ < 900) { val x = q.removeFirst(); val said = (x.text ?: x.contentDescription)?.toString()?.trim().orEmpty()
+                if (said.length in 2..40 && name.matches(said) && x.isVisibleToUser) { var t: android.view.accessibility.AccessibilityNodeInfo? = x; while (t != null && !t.isClickable) t = t.parent; if (t?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK) == true) return a.done(if (up) "Picked up" else if (rings) "Declined" else "Call ended", null) }
+                for (i in 0 until x.childCount) x.getChild(i)?.let { q += it } } }
+        // One press on a headset answers a call that rings and ends one that is going on. It can't turn one down.
+        if (Build.VERSION.SDK_INT >= 31 && (up || !rings) && performGlobalAction(GLOBAL_ACTION_KEYCODE_HEADSETHOOK)) return a.done(if (up) "Picked up" else "Call ended", null)
+        return a.no(if (up) "The phone doesn’t let her pick up here." else "There’s no button on the screen that ends the call.")
+    }
+
     private suspend fun press(a: Act.Press): Outcome {
         if (a.key == Key.LAST_APP) return last(a)
         if (a.key == Key.WIDE || a.key == Key.NARROW) return wide(a, a.key == Key.WIDE)
         if (a.key == Key.CLEAR) return clearAll(a)
+        if (a.key == Key.ANSWER || a.key == Key.HANGUP) return ringing(a, a.key == Key.ANSWER)
         if (a.key == Key.KEYBOARD) {
             if (!typing()) return a.done("No keyboard is open", null)
             performGlobalAction(GLOBAL_ACTION_BACK); settle(80, 900)
             return if (typing()) a.no("The keyboard wouldn't close.") else a.done("Keyboard hidden", "What you typed is still there")
         }
         val code = when (a.key) {
-            Key.ALL_APPS -> if (Build.VERSION.SDK_INT >= 31) GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS else GLOBAL_ACTION_HOME; Key.LAST_APP, Key.KEYBOARD, Key.WIDE, Key.NARROW, Key.CLEAR -> 0
+            Key.ALL_APPS -> if (Build.VERSION.SDK_INT >= 31) GLOBAL_ACTION_ACCESSIBILITY_ALL_APPS else GLOBAL_ACTION_HOME; Key.LAST_APP, Key.KEYBOARD, Key.WIDE, Key.NARROW, Key.CLEAR, Key.ANSWER, Key.HANGUP -> 0
             Key.HOME -> GLOBAL_ACTION_HOME; Key.BACK -> GLOBAL_ACTION_BACK; Key.RECENTS -> GLOBAL_ACTION_RECENTS; Key.NOTIFICATIONS -> GLOBAL_ACTION_NOTIFICATIONS; Key.QUICK_SETTINGS -> GLOBAL_ACTION_QUICK_SETTINGS
             Key.POWER -> GLOBAL_ACTION_POWER_DIALOG; Key.LOCK -> GLOBAL_ACTION_LOCK_SCREEN; Key.SCREENSHOT -> GLOBAL_ACTION_TAKE_SCREENSHOT; Key.SPLIT -> GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN
         }
@@ -947,6 +970,8 @@ class Hands : AccessibilityService() {
     }
 
     companion object {
+        /** How a list says that there is more below, and more above. */
+        private val DOWNWARD = setOf(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id); private val UPWARD = setOf(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP.id)
         @Volatile var live: Hands? = null; private set
         private val state = MutableStateFlow(false)
         val on: StateFlow<Boolean> get() = state
