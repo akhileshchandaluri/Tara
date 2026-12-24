@@ -22,6 +22,8 @@ class SpeechGate(private val rate: Int = 16_000) {
     private var lastIn = 0.0; private var lastOut = 0.0
     /** How loud it is right now compared with the room, from 0 to 1. */
     var level = 0f; private set
+    /** How much silence ends the sentence, in milliseconds. It starts out the same for everyone, and then the words decide. See [Turn]. */
+    @Volatile var patience = END * 20
 
     /** [above] is how far the sound is above what the phone itself is playing, while it plays something. Then only that counts, however loud it gets. */
     fun hear(s: ShortArray, above: Double? = null): Heard {
@@ -40,17 +42,19 @@ class SpeechGate(private val rate: Int = 16_000) {
 
         if (!talking) {
             past += s.copyOf(); while (past.size > 26) past.removeFirst()
-            if (loud >= 5) { talking = true; paused = false; length = 0; return Heard.STARTS }
+            if (loud >= 5) { talking = true; paused = false; length = 0; patience = END * 20; return Heard.STARTS }
             return Heard.QUIET
         }
         length++
         if (voiced) { paused = false; return Heard.GOES_ON }
         if (still == PAUSE) { paused = true; return Heard.PAUSES }
         // A long thought gets a little more time between its parts than a two-word command.
-        val hang = if (length > 170) END + 10 else END
-        if (still >= hang || length > 25 * 50) { talking = false; loud = 0; past.clear(); return Heard.ENDS }
+        if (still * 20 >= patience + (if (length > 170 && patience >= END * 20) 200 else 0) || length > 28 * 50) { talking = false; loud = 0; past.clear(); return Heard.ENDS }
         return Heard.GOES_ON
     }
+
+    /** How long nobody has said anything, in milliseconds. */
+    val silence get() = still * 20
 
     fun reset() { talking = false; loud = 0; still = 0; past.clear() }
 
@@ -185,6 +189,37 @@ object Overheard {
         val bare = lead.replace(first, ""); opened.find(bare)?.let { m -> val fixed = "open " + bare.substring(m.range.last + 1); if ((reader.read(fixed, last).acts.singleOrNull() as? Act.Open)?.id != null && Words.split(fixed).size <= 4) return if (name) first.substring(0, first.length - bare.length) + fixed else fixed }
         return first
     }
+
+    /**
+     * Her own ear says how well every guess fits the sound. A guess that means something to a phone may be a little behind and
+     * still be the right one, and one the phone's own recogniser heard as well has two ears speaking for it.
+     */
+    fun best(guesses: List<Guess>, reader: Reader, last: Act?, screen: List<String> = emptyList(), /** What the phone's recogniser made of the same sound, the likeliest first. */ others: List<String> = emptyList()): String {
+        if (guesses.isEmpty()) return best(others, reader, last, screen)
+        val too = others.map { squeeze(tidy(it)) }; val top = guesses[0].score
+        val pick = guesses.filter { it.score > top - 7 }.maxBy { g ->
+            val t = tidy(g.text); val r = reader.read(lead.replace(t, "").ifBlank { t }, last); val i = too.indexOf(squeeze(t))
+            g.score + (if (r.acts.isNotEmpty() && r.known && r.gap == null && r.acts.none { it is Act.Open && it.id == null }) (if (r.sure && r.local) MEANS else MEANS / 2) else 0f) + when { i == 0 -> AGREES; i > 0 -> AGREES / 2; else -> 0f }
+        }
+        val t = tidy(pick.text); return snap(t, screen) ?: t
+    }
+    private val joins = Regex("(?i)^[\\s,.]*(?:(?:and|then|also|aur|phir)[\\s,]+)+"); private val polite = "please pls now tara thanks thank you okay ok yeah yes right quickly for me bro yaar".split(' ').toSet()
+    /**
+     * She has already done [done], and the whole sentence turned out to be [all]. Returns what is still to do: nothing when
+     * only a "please" came after it, and only the rest of "open YouTube and search for cats".
+     */
+    fun more(done: String, all: String, reader: Reader): String? {
+        val a = Names.plain(done); val b = Names.plain(all); if (a == b) return null
+        if (b.startsWith("$a ")) { val rest = b.removePrefix("$a ").split(' '); if (rest.all { it in polite }) return null
+            // "Scroll down a bit more" is no second wish, so only what starts with a joint, or is a request by itself, comes on top.
+            val n = a.split(' ').size; val t = Words.split(all).filter { it.low.any(Char::isLetterOrDigit) }; val tail = all.substring((t.getOrNull(n) ?: return all).start); val c = joins.replace(tail, ""); if (c != tail) return c.replaceFirstChar(Char::uppercase)
+            return if (reader.read(tail).let { it.known && it.sure && it.gap == null }) tail else all }
+        // Heard a little differently in the end, and it comes to the same.
+        return if (reader.read(done).acts == reader.read(all).acts) null else all
+    }
+
+    private fun squeeze(s: String) = Names.plain(s).replace(" ", "")
+    private const val MEANS = 1.6f; private const val AGREES = 4f
 
     private val points = Regex("(?i)^((?:.*?\\b)?(?:click|tap|press|open|select|choose|play|search for|go to|show me|book|call|on)\\s+(?:on |the |to )*)(.+)$")
     /** "Open Bhavna" with "Bhavana" on the screen: a name that only sounds like one thing there is that thing. */
