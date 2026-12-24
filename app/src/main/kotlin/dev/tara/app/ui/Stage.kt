@@ -15,8 +15,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -284,14 +286,16 @@ private fun took(ms: Int) = if (ms < 1000) "$ms\u00a0ms" else "${Say.number(ms /
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
+fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, /** Told how high the words are, so that a picture above them never covers them. */ high: (Int) -> Unit = {}, link: () -> Unit) {
     val o = l.last
     val a = l.acts.firstOrNull()
     val run = Tara.runner
     val c = LocalContext.current
     val name = { id: String -> Tara.store.routine(id)?.name ?: "Routine" }
     val rows = o?.rows.orEmpty()
-    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp).semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.Bottom) {
+    // On a small phone the words above a picture's buttons give way, so that the picture always has its place.
+    val tight = room < 520.dp && !l.busy && l.check == null && (o?.art != null || l.pictures)
+    Column(Modifier.fillMaxSize().wrapContentHeight(Alignment.Bottom).onSizeChanged { high(it.height) }.padding(horizontal = 24.dp).semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.Bottom) {
         when {
             l.check != null -> {
                 val k = l.check
@@ -323,9 +327,9 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
             }
             o?.status == Status.NEEDS && o.need != null -> Wanted(o, l, room, desk, link)
             l.pictures && o != null -> {
-                Flex(if (l.undone) "Back to how it was" else o.big, Modifier.fillMaxWidth(), max = 40.sp, min = 20.sp, lines = 2, tall = 90.dp, weight = 860f)
+                Flex(if (l.undone) "Back to how it was" else o.big, Modifier.fillMaxWidth(), max = if (tight) 26.sp else 40.sp, min = if (tight) 16.sp else 20.sp, lines = if (tight) 1 else 2, tall = if (tight) 38.dp else 90.dp, weight = 860f)
                 Proof(l, o)
-                FlowRow(Modifier.aside().padding(top = 18.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(10.dp)) { Shown(l, o); if (canUndo(l) && !l.out) Press("Undo", glyph = Glyph.UNDO) { run.undo(l.id) }; Waiting() }
+                Buttons(tight) { Shown(l, o); if (canUndo(l) && !l.out) Press("Undo", glyph = Glyph.UNDO) { run.undo(l.id) }; Waiting() }
             }
             l.acts.size > 1 -> {
                 Flex(if (l.undone) "Back to how it was" else if (o?.status == Status.FAILED) "Stopped partway" else l.why ?: "All done", Modifier.fillMaxWidth(), max = 60.sp, lines = 2, weight = 860f)
@@ -347,12 +351,12 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
                 else {
                     val big = if (l.undone) (g.big ?: "Back to how it was") else if (o.status == Status.FAILED) a?.let { Say.plan(it, name = name).big } ?: o.big else g.big ?: o.big
                     if (o.art == null && (o.status == Status.FAILED || o.act !is Act.Ask)) { Icon(if (o.status == Status.FAILED) Glyph.CLOSE else (a ?: o.act).glyph, size = 34.dp, pen = 2.2f); Gap(12.dp) }
-                    Flex(big, Modifier.fillMaxWidth(), max = if (o.art != null) 44.sp else 132.sp, min = 24.sp, lines = if (o.art != null) 2 else if (big.length <= 14) 2 else 5, tall = if (o.art != null) 90.dp else minOf(room * .5f, maxOf(room - 290.dp, 92.dp)), weight = 900f)
+                    Flex(big, Modifier.fillMaxWidth(), max = if (tight) 26.sp else if (o.art != null) 44.sp else 132.sp, min = if (tight) 16.sp else 24.sp, lines = if (tight) 1 else if (o.art != null) 2 else if (big.length <= 14) 2 else 5, tall = if (tight) 38.dp else if (o.art != null) 90.dp else minOf(room * .5f, maxOf(room - 290.dp, 92.dp)), weight = 900f)
                 }
                 Proof(l, o)
                 var open by remember(l.id) { androidx.compose.runtime.mutableStateOf(false) }; val trail = l.steps.isNotEmpty() && o.status != Status.NEEDS
                 if (trail && open) Trail(l, if (room < 420.dp) 4 else 8)
-                FlowRow(Modifier.aside().padding(top = 18.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(10.dp)) {
+                Buttons(tight) {
                     if (trail && !open) Press("See the ${Say.count(l.steps.size.toLong(), "step")}", glyph = Glyph.LIST) { open = true }
                     Actions(l, o, desk); Waiting()
                 }
@@ -361,6 +365,14 @@ fun Now(l: Live, g: Gauge, room: Dp, desk: Desk, link: () -> Unit) {
         Gap(20.dp)
     }
     if (o?.need == Need.POST) LaunchedEffect(l.id) { (c as? Activity)?.let { Allow.ask(it, Need.POST) } }
+}
+
+/** What can be done next. On a small phone it is one row that moves sideways. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Buttons(tight: Boolean, content: @Composable () -> Unit) {
+    if (tight) Row(Modifier.fillMaxWidth().padding(top = 10.dp).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { content() }
+    else FlowRow(Modifier.aside().padding(top = 18.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(10.dp)) { content() }
 }
 
 private fun canUndo(l: Live) = !l.undone && l.outcomes.any { it.undo != null && it.status == Status.DONE }
