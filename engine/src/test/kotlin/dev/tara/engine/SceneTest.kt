@@ -152,4 +152,11 @@ class SceneTest {
         assertTrue(!Scene("a", listOf(n(0, "", 40, 120, id = "iv_back"), n(1, "Search", 850, 120)), 1080, 2340).front)
         assertTrue(!Scene("a", listOf(n(0, "GRAND", 400, 1850), n(1, "Select Seats", 45, 2050, w = 990)), 1080, 2340).front)
     }
+
+    /** YouTube since December 2026: nothing on the page is called a video. The bar with the time gives it away. */
+    @Test fun findsAVideoByItsTimeBar() {
+        fun page(bar: String, y: Int = 680) = Scene("com.video", listOf(Node(0, -1, Role.LIST, box = Box(0, 0, 1080, 2340)), Node(1, 0, Role.SLIDER, "", bar, "", Box(0, y - 50, 1080, y + 50), clickable = true, value = .25f), Node(2, 0, Role.BUTTON, "Share", "", "", Box(500, 900, 700, 1000), clickable = true)), 1080, 2340)
+        val p = page("0 minutes 48 seconds of 3 minutes 15 seconds").player!!; assertEquals(Box(0, 680 - 607, 1080, 680), p.box)
+        assertNotNull(page("0:48 of 3:15").player); assertNull("a volume bar is no video", page("Media volume, 40%").player); assertNull("music at the very top", page("0 minutes 48 seconds of 3 minutes 15 seconds", 120).player)
+    }
 }
