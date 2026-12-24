@@ -9,7 +9,12 @@ import java.util.Locale
 import kotlin.math.abs
 
 /** What an errand is about, taken out of the sentence it was asked for in. */
-class Wants(val thing: String?, val place: String?, val date: LocalDate?, val time: LocalTime?, /** "Evening" and the like, when no time was named. */ val part: ClosedRange<LocalTime>?, val count: Int?, val extras: List<String>, /** Someone has to judge or compare, "the cheapest" for example. */ val judged: Boolean) {
+class Wants(val thing: String?, val place: String?, val date: LocalDate?, val time: LocalTime?, /** "Evening" and the like, when no time was named. */ val part: ClosedRange<LocalTime>?, val count: Int?, val extras: List<String>, /** Someone has to judge or compare, "the cheapest" for example. */ val judged: Boolean, /** Half of the day wasn't said: "at 9:30". */ val loose: Boolean = false) {
+    /** Everything that is named here counts, and the rest stays as it was in [before]. */
+    private fun over(before: Wants, thing: String?) = Wants(thing, place ?: before.place, date ?: before.date, time ?: before.time.takeIf { part == null }, part ?: before.part.takeIf { time == null }, count ?: before.count, extras.ifEmpty { before.extras }, false, if (time != null) loose else before.loose)
+    /** Whether anything of an errand is named at all, even if not what it is about. */
+    val some get() = place != null || date != null || time != null || part != null || count != null || extras.isNotEmpty()
+
     override fun toString() = "thing=$thing place=$place date=$date time=$time count=$count extras=$extras" + if (judged) " judged" else ""
 
     companion object {
@@ -18,11 +23,23 @@ class Wants(val thing: String?, val place: String?, val date: LocalDate?, val ti
         internal val LANGUAGES = w("telugu hindi english tamil kannada malayalam marathi bengali punjabi gujarati"); internal val FORMATS = w("2d 3d imax 4dx dolby screenx")
         private val OPTIONS = LANGUAGES + FORMATS + w("small medium large regular veg nonveg recliner sleeper ac economy business premium iced spicy")
         private val JUDGES = Regex("\\b(?:cheap\\w*|best|top rated|highest|lowest|nearest|closest|earliest|latest show|last show|first show|fastest|least|most|under|below|less than|more than|above|between|within|compare|or|any\\w*|whichever|popular|good|same as|again|last time|usual|previous|except|without|not|instead|budget|discount|offer|coupon)\\b")
-        private val PARTS = mapOf("morning" to (LocalTime.of(5, 0)..LocalTime.of(11, 59)), "afternoon" to (LocalTime.of(12, 0)..LocalTime.of(16, 30)), "evening" to (LocalTime.of(16, 0)..LocalTime.of(20, 30)), "night" to (LocalTime.of(19, 30)..LocalTime.of(23, 59)), "matinee" to (LocalTime.of(11, 0)..LocalTime.of(15, 0)))
+        internal val PARTS = mapOf("morning" to (LocalTime.of(5, 0)..LocalTime.of(11, 59)), "afternoon" to (LocalTime.of(12, 0)..LocalTime.of(16, 30)), "evening" to (LocalTime.of(16, 0)..LocalTime.of(20, 30)), "night" to (LocalTime.of(19, 30)..LocalTime.of(23, 59)), "matinee" to (LocalTime.of(11, 0)..LocalTime.of(15, 0)))
         private val NUMBERS = "one two three four five six seven eight nine ten".split(' ').withIndex().associate { it.value to it.index + 1 }
         private val COUNTED = w("ticket tickets seat seats people persons plates plate pieces piece packets packet bottles guests adults nos")
 
-        fun of(goal: String, app: String, now: LocalDateTime): Wants {
+        /** How a change begins. It says nothing about what is wanted. */
+        private val TURN = Regex("(?i)\\b(?:instead|(?:can you |please )?(?:make|change|switch) (?:it|that|this)(?: to| into)?|actually|sorry|no|nope|wait|not that(?: one)?|i mean|i meant|i said|rather|only|just|karo|kar do|chahiye|the|one|ones)\\b"); private val TURNS = Regex("(?i)\\b(?:instead|make (?:it|that)|change (?:it|that)|switch (?:it|that)?|actually|i meant?|not that|rather|sorry)\\b")
+        /** What is said in the middle of an errand changes it, and whatever isn't named stays as it was in [before]. Null if the words are about something else. */
+        fun change(said: String, app: String, now: LocalDateTime, before: Wants): Wants? {
+            if (before.thing == null) return null; val w = of(TURN.replace(said, " ").replace(Regex("\\s+"), " ").trim(), app, now)
+            return if (w.judged) null else if (w.thing == null || w.thing == before.thing) w.takeIf { it.some }?.over(before, before.thing) else if (TURNS.containsMatchIn(said)) w.over(before, w.thing) else null
+        }
+
+        /** "9 30" and "the 930 show", the way they are written down when somebody says them. */
+        private val SPOKEN = Regex("(?i)(?<![\\d:.])(\\d|1[0-2]) ([0-5]\\d)(?![\\d:.])(?! ?(?:tickets?|seats?|people|persons|rs|rupees|minutes|plates?)\\b)"); private val CLOSE = Regex("(?i)(?<![\\d:.])(\\d|1[0-2])([0-5]\\d)(?= ?(?:shows?|one|[ap]\\.?m)\\b)")
+
+        fun of(said: String, app: String, now: LocalDateTime): Wants {
+            var loose = false; val goal = CLOSE.replace(SPOKEN.replace(said, "$1:$2"), "$1:$2")
             var t = Words.split(goal).filter { it.low.any(Char::isLetterOrDigit) }; val plain = Names.plain(goal)
             // "3D" is one word, not a number and a letter.
             t = buildList { var i = 0; while (i < t.size) { val b = t.getOrNull(i + 1); if (t[i].isNumber && b != null && b.start == t[i].end && b.low in setOf("d", "dx")) { add(Token(t[i].raw + b.raw, t[i].low + b.low, t[i].start, b.end)); i += 2 } else add(t[i++]) } }
@@ -37,7 +54,7 @@ class Wants(val thing: String?, val place: String?, val date: LocalDate?, val ti
                 if (used[i]) { i++; continue }
                 val lead = t[i].low in setOf("at", "around", "by", "about"); val from = if (lead) i + 1 else i; val d = Times.date(t, from, now.toLocalDate())
                 val c = if (used.getOrElse(from) { true }) null else Times.clock(t, from)?.takeIf { h -> h.end > from + 1 || t[from].low.contains(':') || lead && t[from].low.toIntOrNull() in 1..12 || t.getOrNull(h.end)?.low == "show" }
-                if (c != null && time == null) { val text = goal.substring(t[from].start, t[c.end - 1].end); time = clock(text) ?: runCatching { Times.settle(c.value, now, date, Purpose.DO) }.getOrNull(); for (k in i until c.end) used[k] = true; i = c.end; continue }
+                if (c != null && time == null) { val text = goal.substring(t[from].start, t[c.end - 1].end); loose = !Regex("(?i)\\d\\s*[ap]\\.?\\s?m?\\b|\\b(?:1[3-9]|2[0-3])[:. ]").containsMatchIn(text); time = clock(text) ?: runCatching { Times.settle(c.value, now, date, Purpose.DO) }.getOrNull(); for (k in i until c.end) used[k] = true; i = c.end; continue }
                 if (d != null && date == null && !(d.end == from + 1 && t[from].isNumber)) { date = d.value; for (k in (if (i > 0 && t[i - 1].low == "on") i - 1 else i) until d.end) used[k] = true; i = d.end; continue }
                 PARTS[t[i].low]?.let { part = it; used[i] = true }
                 if (t[i].low == "tonight") { date = now.toLocalDate(); part = PARTS["night"]; used[i] = true }
@@ -54,7 +71,7 @@ class Wants(val thing: String?, val place: String?, val date: LocalDate?, val ti
             // For food, a number stands right before what is meant: "2 masala dosas".
             val rest = left.filter { it !in OPTIONS && it !in VERBS }.toMutableList(); if (count == null && rest.isNotEmpty()) (rest[0].toIntOrNull() ?: NUMBERS[rest[0]])?.takeIf { it in 1..20 && rest.size > 1 }?.let { count = it; rest.removeAt(0) }
             val several = Regex("\\band\\b").containsMatchIn(plain) && rest.isNotEmpty() && plain.substringAfter(" and ").split(' ').any { it in rest } && plain.substringBefore(" and ").split(' ').any { it in rest }
-            return Wants(rest.joinToString(" ").takeIf { it.length > 1 && rest.size <= 6 && !several }, place, date, time, part.takeIf { time == null }, count, extras, JUDGES.containsMatchIn(plain) || several)
+            return Wants(rest.joinToString(" ").takeIf { it.length > 1 && rest.size <= 6 && !several }, place, date, time, part.takeIf { time == null }, count, extras, JUDGES.containsMatchIn(plain) || several, loose && time != null)
         }
 
         /** "02:00 PM" and "2.30 pm", as they stand on buttons and in sentences. */
@@ -71,14 +88,14 @@ class Wants(val thing: String?, val place: String?, val date: LocalDate?, val ti
  * cinema, how many, and the button that leads on. It knows no app. It only knows what was asked for, and looks for that on
  * the screen, wherever it stands. Whatever isn't plain is left to FreeAI, and so is every page where a step led nowhere.
  */
-class Pilot(goal: String, app: String, private val now: LocalDateTime) {
-    val wants = Wants.of(goal, app, now)
+class Pilot(goal: String, app: String, private val now: LocalDateTime, /** What is wanted, if that is known already. */ given: Wants? = null, /** Who was at it before. What was chosen then and still holds is known. */ before: Pilot? = null) {
+    val wants = given ?: Wants.of(goal, app, now)
     /** Whether this is a job she can help with at all. */
-    val able = wants.thing != null && !wants.judged && GETS.containsMatchIn(Names.plain(goal))
+    val able = wants.thing != null && !wants.judged && (given != null || GETS.containsMatchIn(Names.plain(goal)))
     /** One step, what it is for, and what to tell. */
     class Move(val wish: Wish, val why: String)
 
-    private val settled = HashSet<String>(); private val tried = HashSet<String>(); private val picks = LinkedHashMap<String, String>(); private var last: String? = null
+    private val kept = HashSet<String>(); private val looked = HashSet<String>(); private val settled = HashSet<String>(); private val tried = HashSet<String>(); private val picks = LinkedHashMap<String, String>(); private var last: String? = null
     private fun plain(s: String) = Names.plain(s).replace(Regex("\\b(\\d) (dx?)\\b"), "$1$2")
 
     /** What came of the last step. One that changed nothing isn't repeated, and what it was to settle is open again. */
@@ -87,6 +104,9 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
     fun other(label: String) { val w = wants; if (w.thing != null && covers(w.thing, label)) settle("thing", label); if (w.time != null && Wants.clock(label) == w.time) settle("time", label); if (w.count != null && plain(label) == "${w.count}") settle("count", label) }
 
     private fun settle(k: String, label: String) { settled += k; picks[k] = label.replace('\n', ' ').trim() }
+    init {
+        if (before != null && before.wants.thing == wants.thing) for ((k, v) in before.picks) if (when (k) { "thing", "version" -> true; "place" -> before.wants.place == wants.place; "time" -> before.wants.time == wants.time && before.wants.part == wants.part && before.wants.place == wants.place; "date" -> before.wants.date == wants.date; else -> false }) { picks[k] = v; kept += k }
+    }
     private fun move(s: Scene, k: String, label: String, w: Wish, why: String): Move? {
         val key = "$k|${plain(label).take(40)}|${s.words.take(6).hashCode()}"; if (!tried.add(key)) return null
         last = key; if (k != "on" && k != "away" && k != "find" && k != "look") settle(k, label); return Move(w, why)
@@ -95,6 +115,8 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
     /** The next step on [s], or null when somebody has to think about it. */
     fun next(s: Scene): Move? {
         if (!able) return null
+        // What was settled before the change still is, unless the app stands at its front door again.
+        if (kept.isNotEmpty()) { if (!s.front) settled += kept; kept.clear() }
         val can = s.nodes.filter { s.visible(it) && it.enabled && !it.editable && !it.password && s.touchable(it).let { t -> t.clickable && t.enabled } && s.name(it).length in 1..140 && !Scene.advert(s.name(it)) }.distinctBy { s.touchable(it).at to plain(s.name(it)) }
         val lines = s.nodes.filter { s.visible(it) && it.text.isNotBlank() && !it.password }.sortedBy { it.box.top }
 
@@ -104,8 +126,8 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
         seats(s)?.let { return it }
         val times = can.filter { n -> s.name(n).length <= 40 && Wants.clock(s.name(n)) != null && Regex("\\d[:.]\\d|(?i)\\d\\s?[ap]m").containsMatchIn(s.name(n)) }
         day(s, can)?.let { return it.takeIf { it.why.isNotEmpty() } }
-        if (times.isNotEmpty() && "time" !in settled && (wants.time != null || wants.part != null)) return time(s, times, lines)
-        if (times.size >= 2 && "time" !in settled) return null
+        if (times.isNotEmpty() && "time" !in settled && (wants.time != null || wants.part != null)) return time(s, times, lines) ?: which(s, times, lines)
+        if (times.size >= 2 && "time" !in settled) return which(s, times, lines)
 
         many(s, can)?.let { return it }
         thing(s, can)?.let { return it }
@@ -153,6 +175,8 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
 
     private fun time(s: Scene, times: List<Node>, lines: List<Node>): Move? {
         val fits = times.filter { n -> Wants.clock(s.name(n)).let { t -> if (wants.time != null) t == wants.time else t!! in wants.part!! } }
+            // "At 9:30" is the evening, if there is only one in the evening.
+            .ifEmpty { if (wants.loose) times.filter { Wants.clock(s.name(it)) == wants.time!!.plusHours(12) } else emptyList() }
         val place = wants.place
         if (place == null) return (if (wants.time != null) fits.singleOrNull() else fits.firstOrNull()?.takeIf { f -> times.all { heads(it, lines, times).firstOrNull() == heads(f, lines, times).firstOrNull() } })?.let { move(s, "time", s.name(it), Wish.Tap(it.at), "${s.name(it)} is the time") }
         val here = fits.filter { n -> heads(n, lines, times).any { covers(place, it) } }
@@ -160,9 +184,25 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
         // The page is about this one cinema only.
         if (fits.size == 1 && lines.any { it.box.y < s.height / 4 && covers(place, it.text) }) return move(s, "time", s.name(fits[0]), Wish.Tap(fits[0].at), "${s.name(fits[0])} is the time")
         // It is further down. If the place is in sight and that time isn't, somebody has to decide what to do instead.
-        if (lines.none { covers(place, it.text) } && s.scrolls) return move(s, "find", place, Wish.Find(place), "Looks for $place")
+        if (lines.none { covers(place, it.text) } && s.scrolls && looked.add(place)) return move(s, "find", place, Wish.Find(place), "Looks for $place")
         return null
     }
+
+    /** No time was named, there is none like that, or more than one cinema has it. Whoever wants to go knows best, and that takes one tap instead of a guess. */
+    private fun which(s: Scene, times: List<Node>, lines: List<Node>): Move? {
+        val place = wants.place; val gone = place != null && lines.none { covers(place, it.text) }
+        if (gone && s.scrolls && looked.add(place!!)) return Move(Wish.Find(place), "Looks for $place")
+        if (!tried.add("which|" + times.joinToString { s.name(it) }.hashCode())) return null
+        val here = if (place == null) times else times.filter { n -> heads(n, lines, times).any { covers(place, it) } }.ifEmpty { times }
+        val same = if (wants.time == null) emptyList() else here.filter { Wants.clock(s.name(it)) == wants.time }; val list = same.ifEmpty { here }.take(8); if (list.size < 2) return null
+        fun head(n: Node) = heads(n, lines, times).let { l -> l.firstOrNull { place != null && covers(place, it) } ?: l.firstOrNull() }
+        val at = list.map(::head).distinct().singleOrNull(); val hour = wants.time?.let(Say::time)
+        val ask = if (gone) "${place!!.replaceFirstChar(Char::uppercase)} isn’t here. Which show instead?" else if (same.isNotEmpty()) "$hour, but where?" else (if (hour != null) "No $hour show${at?.let { " at ${Names.short(it, 28)}" }.orEmpty()}. Which one?" else "Which show${at?.let { " at ${Names.short(it, 28)}" }.orEmpty()}?")
+        return Move(Wish.Choose(ask, list.map { n -> Triple(n.at, s.name(n).replace('\n', ' ').trim(), if (at == null) head(n) else null) }), "Only you know which").also { if (at != null && !gone) picks["place"] = at }
+    }
+
+    /** What the person chose, and what it stands under. */
+    fun chose(what: String, label: String, under: String?) { settle(what, label); if (under != null) picks["place"] = under.trim() }
 
     /** A strip of days. Empty words mean that somebody has to look at it. */
     private fun day(s: Scene, can: List<Node>): Move? {
@@ -190,6 +230,8 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
         // Some draw the hall and tell Android nothing about it. Then most of the page seems empty, right after the show and the number were chosen.
         val drawn = "count" in settled && ("time" in settled || "place" in settled) && s.words.size <= 12 && (s.canvas != null || (s.clearing?.height ?: 0) > s.height * 45 / 100)
         if (SeatList.read(s).size < 12 && !drawn) return null
+        // "4 Tickets" above the hall is where the number is changed.
+        s.nodes.firstOrNull { b -> s.visible(b) && b.enabled && s.touchable(b).clickable && COUNTS.matchEntire(s.name(b).trim())?.groupValues?.get(1)?.toInt().let { it != null && it != n } }?.let { b -> move(s, "on", "to $n", Wish.Tap(b.at), "$n were asked for")?.let { return it } }
         return move(s, "seats", "$n seats", Wish.Seats(n, wants.extras.filter { it == "recliner" || it == "premium" }.joinToString(" ")), "Chooses $n good seats")
     }
 
@@ -227,12 +269,13 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime) {
     private fun told(s: Scene, pay: String): String {
         val seats = s.words.firstOrNull { Regex("(?i)^(?:seats?:?\\s*)?[A-Z]{1,2}\\d{1,2}(?:\\s*,\\s*[A-Z]{1,2}\\d{1,2})*$").matches(it.trim()) } ?: picks["chosen"]; val n = wants.count
         val what = (if (n != null && ("seats" in settled || "count" in settled)) "$n ${if ("seats" in settled || wants.time != null) (if (n == 1) "ticket for " else "tickets for ") else ""}" else "") + (picks["thing"] ?: wants.thing.orEmpty()).trim()
-        return what.replaceFirstChar(Char::uppercase) + listOfNotNull(picks["version"]?.let { " in $it" }, picks["place"]?.let { " at $it" }, picks["date"]?.takeIf { it != "today" }?.let { ", $it" }, picks["time"]?.let { ", $it" }, seats?.let { ", ${if (it.contains("seat", true)) it else "seats $it"}" }).joinToString("") + ". Everything is chosen, and “$pay” is yours to press."
+        return what.replaceFirstChar(Char::uppercase) + listOfNotNull(picks["version"]?.let { " in $it" }, picks["place"]?.let { " at $it" }, picks["date"]?.takeIf { it != "today" }?.let { ", $it" }, picks["time"]?.let { ", $it" }, seats?.let { ", ${if (it.contains("seat", true)) it else "seats $it"}" }).joinToString("") + ". ${picks["apart"].orEmpty()}Everything is chosen, and “$pay” is yours to press."
     }
     /** Which seats it became. */
-    fun seated(names: String) { picks["chosen"] = names }
+    fun seated(names: String, apart: Boolean = false) { picks["chosen"] = names; if (apart) picks["apart"] = "No ${wants.count} seats side by side were free, so these are close together. " else picks.remove("apart") }
 
     private companion object {
+        val COUNTS = Regex("(?i)^(\\d{1,2}) (?:tickets?|seats?)$")
         val GETS = Regex("\\b(?:book|order|buy|get|need|want|reserve|purchase|tickets?|seats?|mangwa|mangao|manga|mangwao|kharido|chahiye|kavali|teppinchu|konu)\\b")
         val ADDS = setOf("add", "add to cart", "add item", "add to bag", "add to basket")
         val ASKS = Regex("(?i)\\b(?:select|choose|pick)\\b.*\\b(?:language|format|version)s?\\b")
