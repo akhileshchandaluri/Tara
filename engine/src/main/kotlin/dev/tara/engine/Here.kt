@@ -9,6 +9,37 @@ class Front(val label: String, val id: String)
  * a request that was understood by itself is fitted to what is in front of the person who said it.
  */
 object Here {
+    /** What a button may say that does what was asked for. */
+    private val DEEDS = mapOf("add" to "add|+|add to cart|add to bag|add to basket|add item|add to list", "put" to "add|+|add to cart", "order" to "order|reorder|order again|add|order now", "buy" to "buy|buy now|get it", "book" to "book|book now|book tickets|book a table|reserve", "reserve" to "reserve|book",
+        "follow" to "follow|follow back", "unfollow" to "following|unfollow", "install" to "install|get", "get" to "get|install|add", "download" to "download|get", "update" to "update", "remove" to "remove|delete|-|−", "delete" to "delete|remove", "call" to "call", "message" to "message|chat", "chat" to "chat|message",
+        "join" to "join|join now", "subscribe" to "subscribe", "accept" to "accept|confirm", "confirm" to "confirm|accept", "decline" to "decline|ignore|reject|delete", "ignore" to "ignore|decline", "connect" to "connect", "invite" to "invite", "select" to "select|choose", "choose" to "choose|select", "track" to "track|track order|track package", "cancel" to "cancel", "enable" to "enable|turn on", "claim" to "claim|collect", "apply" to "apply|easy apply|apply now", "save" to "save", "rate" to "rate|rate now")
+        .mapValues { (_, v) -> v.split('|').toSet() }
+    private val FLIPS = Regex("\\b(?:turn|switch|put|flip) (?:\\w+ ){0,4}?(?:on|off)\\b|\\b(?:turn|switch) (?:on|off)\\b|\\b(?:enable|disable|activate|deactivate)\\b")
+    /** Whether [goal] is only reached once something has been switched on or off. */
+    fun flips(goal: String) = FLIPS.containsMatchIn(Names.plain(goal))
+    private val SWITCHES = setOf(Role.SWITCH, Role.CHECK, Role.OPTION)
+    fun switches(s: Scene, n: Node) = n.role in SWITCHES || n.checkable || s.touchable(n).let { it.role in SWITCHES || it.checkable }
+    /** The switch in the same line as [n], if [n] is only the name of it. */
+    fun switch(s: Scene, n: Node): Node? = if (switches(s, n)) null else s.nodes.filter { s.visible(it) && it.enabled && it.role == Role.SWITCH && it.box.y in n.box.top - n.box.height..n.box.bottom + n.box.height && it.box.left >= n.box.left }.minByOrNull { kotlin.math.abs(it.box.y - n.box.y) }
+
+    private fun said(s: String) = s.trim().let { if (it in setOf("+", "-", "−")) it else Names.plain(it) }
+
+    /**
+     * "Add masala dosa": the dish is only the name. What is to be pressed is the button that belongs to it and says "Add".
+     * Every such button belongs to the name that stands nearest to it. Null when [n] is the button already, or has none.
+     */
+    fun button(goal: String, s: Scene, n: Node): Node? {
+        val w = Names.plain(goal).split(' '); val want = w.take(4).firstNotNullOfOrNull { DEEDS[it] } ?: return null
+        val own = said(s.name(n)); if (own in want || want.any { it.length > 2 && own.startsWith("$it ") }) return null
+        val lines = s.nodes.filter { s.visible(it) && it.text.count(Char::isLetter) >= 3 && it.text.length < 90 && said(it.text) !in want }
+        fun far(b: Box, x: Box): Int { val dy = maxOf(0, maxOf(x.top - b.bottom, b.top - x.bottom)); val dx = maxOf(0, maxOf(x.left - b.right, b.left - x.right)); return kotlin.math.abs(b.y - x.y) * 2 + dy * 4 + dx / 5 }
+        // A price or the number of minutes says nothing about whose button it is, only the name does.
+        fun name(x: Node) = x.text.count(Char::isLetter) > x.text.count(Char::isDigit) + 2
+        val heads = lines.filter(::name)
+        return s.nodes.filter { b -> s.visible(b) && b.enabled && b.at != n.at && said(s.name(b)) in want && kotlin.math.abs(b.box.y - n.box.y) < s.height / 9 }.distinctBy { s.touchable(it).at }
+            .filter { b -> heads.minByOrNull { far(b.box, it.box) }?.let { it.at == n.at || Names.plain(it.text) == Names.plain(n.text) } == true }.minByOrNull { far(it.box, n.box) }
+    }
+
     private val DROPS = Regex("(?i)^(?:(?:hey|ok|okay|please|now|tara|no|wait)[\\s,]+)*(?:stop|pause|leave|forget|cancel|drop|quit)(?: doing)? (?:that|this|it|everything)(?: now| for now)?[\\s,.]+(?:(?:and|then)[\\s,]+)+(?=\\S)")
     /** "Stop that and open Spotify" while there is nothing to stop is only about Spotify. */
     fun idle(text: String): String = DROPS.find(text)?.let { text.substring(it.range.last + 1).replaceFirstChar(Char::uppercase) } ?: text
