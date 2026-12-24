@@ -4,6 +4,20 @@ Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she h
 
 ## Next
 
+- Understands far more by herself, in any wording: 109 different wishes instead of 19, in English and Hinglish and a good deal of Telugu. “It's too dark in here” is the torch, and “put the phone on silent for the meeting till 4” ends at four
+- Finds the right button in an app by what it means, on the phone itself: “what are people saying” opens the comments. Only when she isn't sure does she ask FreeAI, so most steps no longer wait for it
+- Keeps her place. An app that's open stays on its page when she starts a job there, instead of beginning again from its first screen, and scrolling up at the top of a page no longer makes it reload
+- Changes a booking while she's at it or afterwards: “make it four tickets”, “the 9:30 show instead”, “actually make it Interstellar”. Everything you didn't mention stays as it was
+- Books a film from start to seat without FreeAI. When there's no such show, or you didn't say which, she asks and shows the times, and you can answer by voice
+- Finds seats for a group when no row has enough side by side: two and two, right behind each other
+- “Continue” goes on with the job that was left unfinished
+- Small things inside apps now work without FreeAI
+- Asks “What did you mean?” with two answers to tap when it could be either, and doesn't guess
+- Picks up and ends calls, opens recent calls and app updates, and sends where you are: “send my location to Dad”
+- “Ask Asha if she's coming” writes “Are you coming?”
+- Counts down as long as you like before a selfie: “take a selfie in ten seconds”
+- “Order a pizza” goes to the app you last used for that, or asks which one
+- Ignores what people say to each other in the room, without asking anyone about it
 - Looks for a new version whenever you open her, and not only twice a day
 - Steps aside on the phone's settings pages, where some switches took no touch while the star was on top
 
