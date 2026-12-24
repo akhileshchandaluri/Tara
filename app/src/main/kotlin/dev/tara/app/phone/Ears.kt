@@ -212,7 +212,7 @@ class Ears(private val context: Context, private val store: Store, private val s
             val r = recogniser()
             r.setRecognitionListener(object : RecognitionListener {
                 private fun best(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }
-                override fun onPartialResults(b: Bundle?) { if (dead) return; best(b)?.let { if (it != heard) { heard = it; since = SystemClock.elapsedRealtime(); if (clean || !noisy) { said.value = it; if (used == null && !store.prefs.value.byName) Tara.runner.eager(it) } } } }
+                override fun onPartialResults(b: Bundle?) { if (dead) return; best(b)?.let { if (it != heard) { heard = it; since = SystemClock.elapsedRealtime(); Tara.muse(it); if (clean || !noisy) { said.value = it; if (used == null && !store.prefs.value.byName) Tara.runner.eager(it) } } } }
                 override fun onResults(b: Bundle?) { if (!final) finish(b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.map { it.trim() }?.filter { it.isNotEmpty() }?.takeIf { it.isNotEmpty() }?.let { l -> Overheard.best(l, Tara.mind.value.reader, Tara.runner.lastAct(), shown()).also { if (it != l[0]) Log.i("Tara", "Heard “${l[0]}”, but “$it” makes sense") } } ?: heard) }
                 override fun onError(code: Int) {
                     if (final) return
@@ -304,7 +304,7 @@ class Ears(private val context: Context, private val store: Store, private val s
     // ---- What to do with it ----
 
     /** What is going on around the words. */
-    private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } }) } == true, talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, clean = clean || clear)
+    private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } }) } == true, talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, others = text.isNotEmpty() && Tara.elsewhere(text), clean = clean || clear)
 
     /** Decides who the words were for and passes them on. Returns whether they were used. */
     fun take(text: String, /** It is known that nothing but these words was heard. */ clear: Boolean = false): Boolean {
@@ -312,10 +312,11 @@ class Ears(private val context: Context, private val store: Store, private val s
         if (mode.value == State.OFF) return false
         val run = Tara.runner; val l = run.live.value
         // An answer to something she asked comes before everything else.
-        if (l?.check != null) { Overheard.yes(text)?.let { run.say(it); return true } }
-        if (l?.pick != null) { Overheard.choice(text, l.pick.options.map { it.title + " " + it.sub.orEmpty() })?.let { run.say(it); return true }; if (Overheard.yes(text) == false) { run.stop(); return true } }
+        if (run.answered(text)) return true
         if (l?.asks != null) { if (Names.plain(text) in setOf("stop", "cancel", "never mind")) run.stop() else if (Overheard.instead(text, l.asks, Tara.mind.value.reader)) { run.stop(); run.run(Tara.read(text), By.VOICE) } else run.say(text); return true }
         val gap = l?.gap?.takeIf { !l.busy }
+        // "The first one", or one of the answers that stand there.
+        if (gap != null && gap.choices.isNotEmpty()) Overheard.choice(text, gap.choices.map { it.label })?.let { i -> run.run(Tara.read(gap.with(gap.choices[i].say)), By.VOICE); return true }
         if (gap != null && Tara.read(gap.with(text)).let { it.acts.isNotEmpty() && it.gap == null }) { run.run(Tara.read(gap.with(text)), By.VOICE); return true }
 
         val at = scene(text, clear)
