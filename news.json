@@ -1,16 +1,16 @@
 {
-  "code": 13,
-  "name": "1.3.0",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.8.0/Tara-0.8.0.apk",
-  "size": 5739248,
-  "sha256": "6458a51ab72d66409e7d1c32b44b7dbeb146a12dc9a6a7a0d11e4de404bb8535",
+  "code": 14,
+  "name": "0.9.0",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.9.0/Tara-0.9.0.apk",
+  "size": 31912928,
+  "sha256": "3a385bb1ff71f2b39c219ba6ef93a9ca618f25fa3010dd02c4e60a3e45153ac4",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "One sentence for several apps: “take a selfie, put a crown on me and post it on LinkedIn”. She asks once before anything goes out",
-    "Say more while she works: “add some drawing”, “not LinkedIn, Instagram”, “stop and open Maps”, “go on”. She keeps what's done",
-    "Books and orders several times faster, because clear steps no longer wait for FreeAI",
-    "Understands your sentences with a small model of her own, right inside the app"
+    "Understands far more by herself, in any wording: 109 different wishes instead of 19, in English and Hinglish and a good deal of Telugu. “It's too dark in here” is the torch, and “put the phone on silent for the meeting till 4” ends at four",
+    "Finds the right button in an app by what it means, on the phone itself: “what are people saying” opens the comments. Only when she isn't sure does she ask FreeAI, so most steps no longer wait for it",
+    "Keeps her place. An app that's open stays on its page when she starts a job there, instead of beginning again from its first screen, and scrolling up at the top of a page no longer makes it reload",
+    "Changes a booking while she's at it or afterwards: “make it four tickets”, “the 9:30 show instead”, “actually make it Interstellar”. Everything you didn't mention stays as it was"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
