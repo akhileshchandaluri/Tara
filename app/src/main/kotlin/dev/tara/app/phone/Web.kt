@@ -95,13 +95,16 @@ class Web(private val context: Context, private val store: Store) {
         }.getOrElse { a.no("The forecast came back in a shape Tara didn't expect.") }
     }
 
+    /** Where the phone is, as a link to the map that anyone can open. Null when it can't tell. */
+    suspend fun spot(): String? = here(10)?.let { l -> "https://maps.google.com/?q=${"%.5f".format(java.util.Locale.ROOT, l.latitude)},${"%.5f".format(java.util.Locale.ROOT, l.longitude)}" }
+
     @SuppressLint("MissingPermission")
-    private suspend fun here(): Location? {
+    private suspend fun here(minutes: Int = 360): Location? {
         val m = context.getSystemService(LocationManager::class.java)
         val p = m.getProviders(true)
-        p.mapNotNull { runCatching { m.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }?.takeIf { System.currentTimeMillis() - it.time < 6 * 3_600_000 }?.let { return it }
+        p.mapNotNull { runCatching { m.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }?.takeIf { System.currentTimeMillis() - it.time < minutes * 60_000L }?.let { return it }
         if (Build.VERSION.SDK_INT < 30) return null
-        val from = p.firstOrNull { it == LocationManager.NETWORK_PROVIDER } ?: p.firstOrNull { it == "fused" } ?: p.firstOrNull() ?: return null
+        val from = (if (minutes < 60) p.firstOrNull { it == "fused" } else null) ?: p.firstOrNull { it == LocationManager.NETWORK_PROVIDER } ?: p.firstOrNull { it == "fused" } ?: p.firstOrNull() ?: return null
         return withTimeoutOrNull(6000) { suspendCancellableCoroutine { k -> val stop = CancellationSignal(); k.invokeOnCancellation { stop.cancel() }; runCatching { m.getCurrentLocation(from, stop, context.mainExecutor) { k.resume(it) } }.onFailure { k.resume(null) } } }
     }
 
