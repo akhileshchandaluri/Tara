@@ -282,7 +282,7 @@ fun Editor(r: Routine, close: () -> Unit) {
             Gap(6.dp)
             Row(verticalAlignment = Alignment.CenterVertically) { Field(add, if (steps.isEmpty()) "Volume 20%, open Spotify, anything" else "And then", Modifier.weight(1f), done = ::addTyped, lines = 3) { add = it; trouble = null }; if (add.isNotBlank()) Round(Glyph.PLUS, "Add this step", back = p.star, ink = p.onStar, size = 50.dp, modifier = Modifier.padding(start = 8.dp)) { addTyped() } }
             if (thinking) Words("${Tara.talk.name} is working it out", Modifier.padding(top = 8.dp), Type.small, p.soft)
-            else if (add.isNotBlank()) Tara.read(add).takeIf { it.known }?.let { x -> Words("Tara reads this as: " + Say.several(x.acts, name = ::nameOf), Modifier.padding(top = 8.dp), Type.small, p.soft) }
+            else if (add.isNotBlank()) Tara.read(add, deep = false).takeIf { it.known }?.let { x -> Words("Tara reads this as: " + Say.several(x.acts, name = ::nameOf), Modifier.padding(top = 8.dp), Type.small, p.soft) }
             Press("Show Tara inside an app", Modifier.padding(top = 10.dp), Glyph.TAP, Tone.QUIET) { close(); Tara.runner.begin("Show Tara", listOf(Act.Teach(name.trim().ifBlank { null }))) }
 
             val changes = remember(acts) { Routine.candidates(acts) }
