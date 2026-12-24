@@ -25,5 +25,12 @@ Apache License, Version 2.0
 all-MiniLM-L6-v2, by the Sentence Transformers team, from which both small models in Tara were taught further
 Apache License, Version 2.0 (https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 
+Kroko ASR, English community model (128 L, streaming), by Banafo (https://kroko.ai), packed by the sherpa-onnx project
+Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Its encoder is ear.onnx in the app. Its other two parts were converted to ear.bin, which stands under the same licence
+
+ONNX Runtime, by Microsoft
+MIT License (https://github.com/microsoft/onnxruntime/blob/main/LICENSE)
+
 Weather data by Open-Meteo.com, CC BY 4.0
 Exchange rates by Frankfurter (https://frankfurter.dev)

@@ -233,4 +233,4 @@ If you give your own version to people, please give it its own name, and change 
 
 If Tara is useful to you, a star on this page helps others find her.
 
-<sub>The letters are a subset of [Roboto Flex](https://github.com/TypeNetwork/Roboto-Flex) (SIL Open Font License). Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), exchange rates from [Frankfurter](https://frankfurter.dev). Names of apps belong to their owners, and Tara isn't connected to any of them.</sub>
+<sub>The letters are a subset of [Roboto Flex](https://github.com/TypeNetwork/Roboto-Flex) (SIL Open Font License). Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), exchange rates from [Frankfurter](https://frankfurter.dev). Her ear is the community model of [Kroko ASR](https://huggingface.co/Banafo/Kroko-ASR) by Banafo (CC BY-SA 4.0). Names of apps belong to their owners, and Tara isn't connected to any of them.</sub>
