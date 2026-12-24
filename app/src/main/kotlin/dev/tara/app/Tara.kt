@@ -87,8 +87,11 @@ object Tara {
         scope.launch {
             // Built away from the screen, then swapped in whole, so typing never waits for it.
             combine(apps.list, people.list, store.routines.flow.map { it.routines }.distinctUntilChanged(), store.diary.flow.map { it.size }.distinctUntilChanged()) { a, p, r, _ -> Triple(a, p, r) }.conflate()
-                .collect { (a, p, r) -> thinking.value = withContext(Dispatchers.Default) { Mind(Lexicon.of(a, p, r), store).also { it.reader.read("open settings"); it.weave.parts("take a selfie and post it") } } }
+                .collect { (a, p, r) -> thinking.value = withContext(Dispatchers.Default) { Mind(Lexicon.of(a, p, r, lately()), store).also { val b = SystemClock.elapsedRealtime(); it.reader.read("open settings"); for (s in WARM) it.weave.parts(s); Log.i("Tara", "Ready to understand after ${SystemClock.elapsedRealtime() - b} ms") } } }
         }
+        // The model that finds buttons is needed later than the one that understands sentences, so it is loaded once she is up.
+        scope.launch(Dispatchers.Default) { kotlinx.coroutines.delay(2500); val b = SystemClock.elapsedRealtime(); runCatching { dev.tara.engine.Finger.warm() }; Log.i("Tara", "Ready to find buttons after ${SystemClock.elapsedRealtime() - b} ms") }
+        scope.launch(Dispatchers.Default) { musing.collect { if (it.isNotBlank()) runCatching { mind.value.weave.parts(it) } } }
         updater = dev.tara.app.phone.Updater(a, store, web, post, scope); letters = dev.tara.app.phone.Letters(store, web)
         scope.launch { phone.watch(); clock.wake(); sentry.attach(); bringKey() }
         scope.launch { kotlinx.coroutines.delay(5000); updater.plan(); fresh() }
@@ -96,6 +99,9 @@ object Tara {
         if (!BuildConfig.DEBUG) scope.launch(Dispatchers.IO) { java.io.File(a.filesDir, "tara/asked").deleteRecursively() }
         Log.i("Tara", "Started in ${SystemClock.elapsedRealtime() - t} ms")
     }
+
+    /** The apps she was last at work in, newest first. "Order a pizza" goes to the one that was used for that before. */
+    private fun lately(): List<String> = store.diary.value.asReversed().flatMap { e -> e.acts.mapNotNull { (it as? dev.tara.engine.Act.Job)?.id } }.distinct().take(12)
 
     /** Someone who had connected FreeAI in Tara 0.4 stays connected. Their key is sealed again, and a new route is found for it. */
     private suspend fun bringKey() {
@@ -133,17 +139,31 @@ object Tara {
 
     /** Whether [text] can hardly be meant for anyone but her: a selfie that is to be posted, or words about the job she is at. */
     fun meant(text: String, noisy: Boolean): Boolean {
-        val w = mind.value.weave; val p = w.parts(text); if (p.isEmpty() || p.any { it.sure < (if (noisy) .93f else .85f) }) return false
+        val w = mind.value.weave; val p = w.parts(text); if (p.isEmpty() || p.any { it.sure < (if (noisy) .93f else .85f) || it.kind == dev.tara.engine.Kind.NONE }) return false
         val live = runner.live.value?.takeIf { it.busy }; val doing = live?.acts ?: runner.aside.value?.let { emptyList() }
         if (doing != null && !noisy && w.aside(text, doing, album.fresh != null).let { it != null && (it !is dev.tara.engine.Aside.Pause || it.then == null || it.then!!.local) }) return true
-        return p.size >= (if (noisy) 2 else 1) && w.read(text, mind.value.reader.read(text), runner.picturing, album.fresh != null)?.let { it.pictures && it.sure } == true
+        val r = mind.value.reader.read(text); val x = w.read(text, r, runner.picturing, album.fresh != null)
+        // "Wake me at six" can only be for a phone, however it is put. A question or a greeting could be for anyone in the room.
+        if (!noisy && p.all { it.sure > .92f && it.kind !in dev.tara.engine.Weave.LOOSE } && (x ?: r).let { it.sure && it.gap == null && it.acts.isNotEmpty() && it.acts.none { a -> a is dev.tara.engine.Act.Ask } }) return true
+        return p.size >= (if (noisy) 2 else 1) && x?.let { it.pictures && it.sure } == true
     }
+    /** The model on the phone is certain that these words were said to somebody in the room. */
+    fun elsewhere(text: String): Boolean = mind.value.weave.parts(text).let { p -> p.isNotEmpty() && p.all { it.kind == dev.tara.engine.Kind.NONE && it.sure > .8f } }
 
-    /** Understands a request on the phone: from the rules she knows, or from what FreeAI taught her before. */
-    fun read(text: String): Reading {
+    /** Read once at the start, so the first thing somebody says isn't the one that has to wait for the model to be loaded. */
+    private val WARM = listOf("take a selfie and post it", "wake me up at six tomorrow morning", "turn the volume down a bit", "send a message to my brother that i will be late")
+    private val musing = MutableStateFlow("")
+    /** Thinks about words while they are still being said, away from the screen, so the answer is there when the sentence is over. */
+    fun muse(text: String) { musing.value = text }
+
+    /**
+     * Understands a request on the phone: from the rules she knows, from the model that lives in the app, or from what FreeAI
+     * taught her before. Without [deep] only the rules are asked, which is quick enough for every key that is pressed.
+     */
+    fun read(text: String, deep: Boolean = true): Reading {
         val r = mind.value.reader.read(text, runner.lastAct()).let { r -> if (store.prefs.value.link != null || r.acts.none { (it as? dev.tara.engine.Act.Ask)?.or != null }) r else r.copy(acts = r.acts.map { a -> (a as? dev.tara.engine.Act.Ask)?.or ?: a }) }
         // A picture that is taken, changed and posted, and wordings nobody wrote a rule for.
-        if (!runner.bare) mind.value.weave.read(text, r, runner.picturing, album.fresh != null)?.let { w -> if (r.acts.singleOrNull() !is dev.tara.engine.Act.Ask || w.pictures || w.sure && runner.front() == null || w.acts.all { it is dev.tara.engine.Act.Open }) return w }
+        if (deep && !runner.bare) mind.value.weave.read(text, r, runner.picturing, album.fresh != null)?.let { w -> if (r.acts.singleOrNull() !is dev.tara.engine.Act.Ask || w.pictures || w.sure || w.gap != null || store.prefs.value.link == null || w.acts.all { it is dev.tara.engine.Act.Open }) return w }
         // With an app open, a guess from half-understood words is worse than asking someone who sees the screen.
         if (!r.sure && r.gap == null && store.prefs.value.link != null && r.acts.none { it is dev.tara.engine.Act.Media || it is dev.tara.engine.Act.Volume || it is dev.tara.engine.Act.Open && it.id != null } && runner.front() != null) return Reading(text, listOf(dev.tara.engine.Act.Ask(text)))
         if (r.known || r.gap != null || r.declined) return r
