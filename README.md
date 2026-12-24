@@ -114,7 +114,7 @@ Android is stricter with apps that don't come from a store. This is needed once:
 
 </details>
 
-**Updates come by themselves.** Once a day Tara looks here for a new version and tells you when there is one. One tap fetches it, checks that it's genuine and puts it in place, and a few seconds later she's listening again.
+**Updates come by themselves.** Whenever you open her, and about once a day otherwise, Tara looks here for a new version and tells you when there is one. One tap fetches it, checks that it's genuine and puts it in place, and a few seconds later she's listening again.
 
 ## How she does it
 
@@ -205,7 +205,7 @@ cd Tara
 | [`app/`](app) | The phone: microphone, hands, eyes, FreeAI, updates, and everything you see |
 | [`playground/`](playground) | Pretend apps to test with: a cinema, a shop with a checkout, networks to post on, games, a chat with a trap in it |
 | [`tools/`](tools) | The training of her small model, and a relay that adds your FreeAI key while you test, so it stays off the test phone |
-| [`news.json`](news.json) | The small file every Tara reads once a day, to learn about new versions |
+| [`news.json`](news.json) | The small file every Tara reads to learn about new versions |
 | [`release.ps1`](release.ps1) | Builds, signs and publishes a new version |
 
 ## Take part
