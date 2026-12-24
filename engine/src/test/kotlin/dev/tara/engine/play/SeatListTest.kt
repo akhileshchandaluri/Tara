@@ -40,6 +40,15 @@ class SeatListTest {
         assertEquals("CLASSIC", SeatList.pick(all, 2, "classic, in the middle")[0].kind)
     }
 
+    /** Every fourth seat is sold, so nowhere are four free side by side. */
+    @Test fun aGroupStaysTogetherAsWellAsItCan() {
+        val all = hall(0, 5000, booked = ('A'..'R').flatMap { r -> (4..24 step 4).map { "$r$it" } }.toSet())
+        for (n in listOf(4, 5, 6)) { val g = SeatList.pick(all, n, ""); assertEquals(n, g.map { it.name }.distinct().size); assertTrue(g.all { it.free }); assertTrue("$n: ${g.map { it.name }}", g.maxOf { it.box.left } - g.minOf { it.box.left } <= 65 * 7 && g.map { it.row }.distinct().size <= 2 && !SeatList.together(g)) }
+        // The hall took three from the first touch. The fourth sits right by them.
+        val three = all.filter { it.name in setOf("F9", "F10", "F11") }; val four = SeatList.near(all, three, 4, ""); assertEquals(4, four.size); assertTrue("${four.last().name}", four.last().name in listOf("E10", "G10", "E9", "G9", "E11", "G11", "F13"))
+        assertTrue(SeatList.together(SeatList.pick(all, 3, ""))); assertTrue("nobody asked for seats apart", SeatList.pick(hall(0, 5000, booked = ('A'..'R').flatMap { r -> (2..24 step 2).map { "$r$it" } }.toSet()), 2, "").isEmpty())
+    }
+
     @Test fun tellsWhatIsFree() {
         val s = SeatList.tell(hall(0, 5000, booked = setOf("R1", "R2", "F12"), mine = setOf("F6")))
         assertTrue(s, "MAJESTIC ₹450 free: R 3-24" in s); assertTrue(s, "F 1-5 7-11 13-24" in s); assertTrue(s, s.endsWith("chosen now: F6"))
