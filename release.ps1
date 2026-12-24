@@ -64,7 +64,7 @@ $plain = New-Object Text.UTF8Encoding $false
 Write-Host "Ready: $file, $([math]::Round((Get-Item $file).Length / 1MB, 1)) MB, signed by $($signer.Substring(0, 12))"
 if ($Dry) { Write-Host "Nothing was sent. What would go out is in build/release."; exit 0 }
 
-# The branch "downloads" only ever holds the newest file, so the repository stays small.
+# The branch "downloads" only carries the file to GitHub. It goes away again as soon as the release has it.
 $from = git remote get-url origin
 Push-Location $out
 try {
@@ -87,6 +87,7 @@ foreach ($i in 1..60) {
     Start-Sleep 5
 }
 if (-not $there) { Fail "The release is not there yet, see https://github.com/$repo/actions. Once it is, copy build/release/news.json over news.json, commit and push it." }
+git push --quiet origin --delete downloads
 Copy-Item "$out/news.json" news.json -Force
 git add news.json; git commit --quiet -m "Announce Tara $name"; git push --quiet origin main
 if ($LASTEXITCODE) { Fail 'The announcement could not be pushed. Try: git push' }
