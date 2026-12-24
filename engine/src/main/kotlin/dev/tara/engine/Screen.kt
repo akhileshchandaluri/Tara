@@ -238,7 +238,9 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
 
     private fun named(n: Node) = name(n).trim().ifBlank { n.id.replace('_', ' ') }
     /** The box to search this app with, and never the one a message is written in. */
-    val searchBox: Node? get() = nodes.firstOrNull { visible(it) && it.editable && it.enabled && !it.password && FINDS.containsMatchIn(name(it) + " " + it.hint + " " + it.id.replace('_', ' ')) }
+    val searchBox: Node? get() = nodes.filter { visible(it) && it.editable && it.enabled && !it.password && FINDS.containsMatchIn(name(it) + " " + it.hint + " " + it.id.replace('_', ' ')) }
+        // A cab app has two of them, and only one is for where to go. The other says where somebody stands.
+        .minByOrNull { n -> (if (START.containsMatchIn(n.hint + " " + n.id.replace('_', ' '))) 4 else 0) + (if (n.focused) 0 else 1) }
     /** The magnifier, or whatever else leads to the box: a tab, a line that says "Search". Not the microphone and not the camera beside it. */
     fun glass(not: String? = null): Node? = nodes.filter { n -> visible(n) && n.enabled && !n.editable && touchable(n).clickable && named(n).let { w -> w.length < 60 && w != not && GLASS.containsMatchIn(w) && !ASIDE.containsMatchIn(w) } }.minByOrNull { n -> (if (Names.plain(named(n)).startsWith("search")) 0 else 40) + (if (n.box.y < height / 4) 0 else 10) + minOf(named(n).length, 30) / 3 }
 
@@ -362,7 +364,13 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
 
     /** Whether there is more to see further down or up. */
     /** Where a video plays, when it has a place of its own on the page. */
-    val player: Node? by lazy { nodes.filter { visible(it) && it.box.width > width * 8 / 10 && it.box.height in height / 8..height * 7 / 10 && (PLAYER.containsMatchIn(it.id) || Names.plain(it.hint).startsWith("video player")) }.minWithOrNull(compareBy({ it.box.top }, { -it.box.area })) }
+    val player: Node? by lazy { nodes.filter { visible(it) && it.box.width > width * 8 / 10 && it.box.height in height / 8..height * 7 / 10 && (PLAYER.containsMatchIn(it.id) || Names.plain(it.hint).startsWith("video player")) }.minWithOrNull(compareBy({ it.box.top }, { -it.box.area })) ?: played }
+    /** Some apps don't name the video at all. But the bar that says "48 seconds of 3 minutes 15 seconds" runs along its lower edge, and the picture above it is about half as high as it is wide. */
+    private val played: Node? by lazy {
+        nodes.firstOrNull { visible(it) && it.box.width > width * 7 / 10 && it.box.height < height / 8 && LASTS.containsMatchIn(it.hint.ifBlank { it.text }) }?.let { bar ->
+            val h = minOf(bar.box.width * 9 / 16, bar.box.y); if (h < height / 9) null else bar.copy(text = "", hint = "", value = null, clickable = false, box = Box(bar.box.left, bar.box.y - h, bar.box.right, bar.box.y))
+        }
+    }
     /** Whether the buttons that lie on the video can be seen right now. */
     val dials: Boolean get() { val p = player ?: return false; return nodes.count { n -> visible(n) && n.clickable && n !== p && n.box.area * 4 < p.box.area && n.box.x in p.box.left..p.box.right && n.box.y in p.box.top..p.box.bottom && name(n).isNotBlank() } >= 2 }
 
@@ -443,8 +451,10 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
         private val SITES = setOf("result", "search result", "website", "web site", "site", "web page", "webpage", "link")
         private val ADDRESS = Regex("(?i)(?:https?://|www\\.)[a-z0-9-]+\\.|\\b[a-z0-9-]{2,}\\.(?:com|org|in|net|co|io|gov|edu|tv|app|dev|info)\\b")
         private val FINDS = Regex("(?i)\\b(?:search|find|look (?:for|up)|where to|looking for|discover|explore|query)\\b")
-        private val GLASS = Regex("(?i)^(?:tap to |click to )?(?:search|find)\\b|\\bsearch (?:button|icon|tab|bar|box|field)\\b|\\bsearch$|\\b(?:open|go to) (?:the )?search\\b|\\bsearch page\\b|magnif|^explore\\b")
+        private val GLASS = Regex("(?i)^(?:tap to |click to )?(?:search|find)\\b|\\bsearch (?:button|icon|tab|bar|box|field)\\b|\\bsearch$|\\b(?:open|go to) (?:the )?search\\b|\\bsearch page\\b|magnif|^explore\\b|^where (?:to|are you going)\\b|^(?:enter |set |choose |search )?(?:your )?(?:destination|drop(?:[ -]?off)?(?: location| point)?)$")
+        private val START = Regex("(?i)\\b(?:pick ?up|source|origin|from|current location|starting point)\\b")
         private val ASIDE = Regex("(?i)\\b(?:voice|mic|microphone|camera|image|photo|scan|lens|clear|history|recent|filter|settings|friends? to)\\b")
+        private val LASTS = Regex("(?i)\\d+ (?:hours?|minutes?|seconds?|mins?|secs?)\\b.{0,30}\\b(?:of|out of)\\b.{0,14}\\d+ (?:hours?|minutes?|seconds?|mins?|secs?)\\b|\\b\\d{1,2}:\\d{2} (?:of|/) \\d{1,2}:\\d{2}\\b")
         private val PLAYER = Regex("(?i)(?:^|_)(?:watch_player|(?:video_|exo_|media_)?player(?:_view|_container|_surface|_layout|_frame|_root)?|video_(?:view|surface|container|layout|frame)|exo_content_frame|surface_view|texture_view)$")
         private val ADVERT = Regex("(?i)\\b(sponsored|promoted|advertisement)\\b|^ad\\b")
         /** Words that fit whatever is in a list. "The first restaurant" has to be judged by what is really there. */
