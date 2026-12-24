@@ -181,7 +181,7 @@ open class AskActivity : Front() {
                         } else {
                             Press("Explain") { run(false, "Explain this simply.") }
                             if (q.text.length > 280) Press("Summarise") { run(false, "Summarise this in a few short lines.") }
-                            Press("Translate") { run(true, if (q.text.any { it.code in 0x0900..0x0DFF }) "Translate it into English" else if (prefs.language == "hi-IN") "Translate it into Hindi" else "If it is in English translate it into Hindi, otherwise translate it into English") }
+                            Press("Translate") { run(true, if (q.text.any { it.code in 0x0900..0x0DFF }) "Translate it into English" else "If it is in English translate it into Hindi, otherwise translate it into English") }
                             Press("Fix the grammar") { run(true, "Fix the spelling and grammar") }
                             Press("Politer") { run(true, "Make it sound polite") }
                             Press("Shorter") { run(true, "Make it shorter") }
