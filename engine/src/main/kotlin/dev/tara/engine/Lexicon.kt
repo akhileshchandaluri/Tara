@@ -4,12 +4,12 @@ data class AppName(val label: String, val id: String)
 data class Person(val name: String, val numbers: List<String> = emptyList(), val starred: Boolean = false)
 
 /** What this particular phone knows about: its apps, its people and the routines its owner has made. */
-class Lexicon(val apps: List<AppName>, val people: List<Person>, val routines: List<Routine>) {
+class Lexicon(val apps: List<AppName>, val people: List<Person>, val routines: List<Routine>, /** The apps things were last done in, newest first. */ val used: List<String> = emptyList()) {
     internal val appFinder = Finder(apps) { it.label }
     internal val peopleFinder = Finder(people) { it.name }
 
     companion object {
-        fun of(apps: List<AppName> = emptyList(), people: List<Person> = emptyList(), routines: List<Routine> = emptyList()) = Lexicon(apps, people, routines)
+        fun of(apps: List<AppName> = emptyList(), people: List<Person> = emptyList(), routines: List<Routine> = emptyList(), used: List<String> = emptyList()) = Lexicon(apps, people, routines, used)
     }
 }
 
@@ -53,7 +53,7 @@ object Names {
         "files|file manager|my files|files by google|filemanager", "playstore|google play store|google play|play store",
         "mail|gmail|email", "maps|google maps", "notes|keep|keep notes|google keep", "clock|google clock", "music|yt music|youtube music",
         "browser|chrome|google chrome", "contacts|people|google contacts", "camera|google camera", "calendar|google calendar", "x|twitter",
-        "mom|mum|mummy|mommy|maa|ma|mother|amma|ammi|aai|mamma", "dad|papa|daddy|father|appa|abba|baba|pitaji|paa",
+        "mom|mum|mummy|mommy|maa|ma|mother|amma|ammi|aai|mamma", "dad|papa|daddy|father|appa|abba|baba|pitaji|paa|nanna|naanna",
         "brother|bro|bhai|bhaiya|anna", "sister|sis|didi|akka|behen", "grandma|nani|dadi|grandmother|ajji", "grandpa|nana|dada|grandfather|ajja|thatha",
         "home|ghar", "office|work"
     ).flatMap { row -> row.split('|').let { all -> all.map { it to all.toSet() } } }
