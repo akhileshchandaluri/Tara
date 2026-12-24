@@ -1,0 +1,33 @@
+name: Numbers
+
+# Adds up how often the app was downloaded and how many phones use it, and puts both on the branch "numbers".
+# The badge in the README reads them from there. ./numbers.ps1 shows them on the maker's own computer.
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/numbers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$GH_REPO/releases?per_page=100" --paginate --jq '.[] | .assets[] | [.name, .download_count] | @tsv' > all.tsv
+          sum() { awk -F'\t' -v p="$1" '$1 ~ p { n += $2 } END { print n + 0 }' all.tsv; }
+          downloads="$(sum '^Tara-.*[.]apk$')"; phones="$(sum '^phones[.]txt$')"; month="$(sum "^$(date -u +%Y-%m)[.]txt$")"
+          mkdir out && cd out
+          jq -n --arg n "$downloads" '{schemaVersion: 1, label: "Downloads", message: $n, color: "B8431D"}' > downloads.json
+          jq -n --argjson d "$downloads" --argjson p "$phones" --argjson m "$month" --arg at "$(date -u +%FT%TZ)" '{downloads: $d, phones: $p, phones_this_month: $m, at: $at}' > numbers.json
+          git init -q -b numbers && git add . && git -c user.name=numbers -c user.email=numbers@users.noreply.github.com commit -q -m "Count"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" numbers
