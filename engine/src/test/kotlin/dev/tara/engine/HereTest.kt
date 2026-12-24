@@ -427,4 +427,12 @@ class HereTest {
         for (s in listOf("it's wrong I think you should read draw it", "the image you draw was wrong", "read draw the image properly accurately of an aeroplane", "draw it again", "redraw it")) assertEquals(s, "an aeroplane", (one(s, drawn) as? Act.Draw)?.what)
         assertFalse(one("open youtube", drawn) is Act.Draw); assertFalse(one("close all tabs") is Act.Press); assertTrue(one("take me home") is Act.Directions)
     }
+
+    /** Whoever says "now" doesn't want to wait for what she is at, or for anything in the queue. */
+    @Test fun nowMeansNow() {
+        val job = listOf<Act>(Act.Job("book two tickets for dune", "Show Time", "dev.show")); fun turn(s: String, a: Act) = Here.turn("book two tickets for dune", job, Reading(s, listOf(a)))
+        assertEquals(Here.When.AFTER, turn("open maps", Act.Open("Maps", "maps")))
+        for (s in listOf("open maps now", "open maps right now", "open maps immediately", "abhi maps kholo", "maps open cheyyi ippude", "eegale maps open maadu", "ippo maps open pannu")) { assertTrue(s, Here.atOnce(s)); assertEquals(s, Here.When.NOW, turn(s, Act.Open("Maps", "maps"))) }
+        for (s in listOf("what time is it now", "whats playing now", "now add a hat", "open maps", "i know the way")) assertFalse(s, Here.atOnce(s))
+    }
 }
