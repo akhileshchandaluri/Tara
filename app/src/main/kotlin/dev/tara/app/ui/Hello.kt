@@ -128,7 +128,7 @@ fun HelloView(prefs: Prefs, done: () -> Unit) {
                                 if (!ok && a.need != null) Steps(Allow.steps(a.need))
                                 if (!ok && (a.need == Need.HANDS || a.need == Need.NOTICES) && Allow.restricted(c)) { Words("If Android says “Restricted setting”", Modifier.padding(top = 16.dp), Type.strong); Steps(Allow.unlock()) }
                                 // Being understood starts with the right language.
-                                if (ok && a.need == Need.MIC) { Words("The language I understand", Modifier.padding(top = 14.dp), Type.strong); Choice(TONGUES.take(1), prefs.language) { v -> Tara.store.prefs.change { it.copy(language = v) } } }
+                                if (ok && a.need == Need.MIC) { Words("The language I understand", Modifier.padding(top = 14.dp), Type.strong); Choice(TONGUES.take(1), prefs.tongue) { v -> Tara.store.prefs.change { it.copy(language = v) } } }
                                 FlowRow(Modifier.padding(top = 18.dp), Arrangement.spacedBy(10.dp), Arrangement.spacedBy(8.dp)) {
                                     if (ok) Press("Next", tone = Tone.MAIN) { at = next(at) }
                                     else { Press(a.yes, glyph = a.glyph, tone = Tone.MAIN) { if (a.need == null) link = true else { if (!Allow.has(c, a.need)) (c as? Activity)?.let { Allow.ask(it, a.need) }; if (a.need == Need.MIC) Tara.wake(true) } }; Press("Not now", tone = Tone.QUIET) { at = next(at) } }
