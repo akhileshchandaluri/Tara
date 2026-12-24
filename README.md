@@ -96,7 +96,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 
 1. **[Download Tara](https://github.com/akhileshchandaluri/Tara/releases/latest)** on a phone with Android 9 or newer, and open the file. Android asks once whether your browser may install apps.
 2. **Open her.** She asks for the microphone, the screen, your notifications and permission to stay awake, one page each, with what to tap on *your* phone. You can skip any of them.
-3. **Connect FreeAI, if you like.** With a free key from [freeai.com](https://www.freeai.com/settings/api) she answers questions, writes, draws and finds her way through apps she has never seen. Without it, settings, timers, scrolling, media and many answers still work.
+3. **Connect FreeAI, if you like.** With a free key from [freeai.com](https://www.freeai.com/settings/api) she answers questions, writes, draws and thinks through long errands. Without it she still does most everyday things: messages, alarms, settings, selfies, film tickets, orders, scrolling, music and what's on the screen.
 4. **Talk.** That's all there is to it.
 
 <p align="center">
@@ -111,6 +111,7 @@ Android is stricter with apps that don't come from a store. This is needed once:
 
 - **“Restricted setting”:** open Tara's app info, tap the three dots at the top, choose **Allow restricted settings**, and turn the switch on again. Tara shows you the way when it happens.
 - **Samsung's Auto Blocker** stops every app from outside a store. You'll find it under **Settings › Security and privacy**. Turn it off to install Tara. While it's off, your phone lets other apps from outside a store in as well, and while it's on, it also blocks Tara's updates.
+- **Google Play Protect blocks her:** in India and a few other countries it stops apps from a browser or messenger that ask for screen access, and Tara needs that to help you. Google explains it [on this page](https://developers.google.com/android/play-protect/warning-dev-guidance). There's no trick around it in Tara, and there won't be one. Whoever has a computer can [build and install her](#build-her-yourself) from there.
 - **She stops listening after a while:** some makers put apps to sleep. Tara's page **Stay awake** shows which switch it is on your phone.
 
 </details>
@@ -139,7 +140,7 @@ What makes this work in other apps, too:
 
 - **She begins before you've finished.** “Open Show Time and…” is enough for the app to open.
 - **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
-- **She has a small model of her own.** It's 1 MB, lives in the app, and finds the steps in a sentence, in English and Hinglish and in words nobody planned for. On a laptop that takes 2 to 5 milliseconds. On a phone it hasn't been measured yet. [How it's made](tools/mind)
+- **She has two small models of her own.** Both live in the app, take 30 MB together and need no internet. One finds the wishes in a sentence, whatever the wording, in English, Hinglish and some Telugu. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
 - **She doesn't have to know an app.** Tara reads whatever is on the screen and works out what it's for, so she can use an app that came out yesterday. A few everyday apps have shortcuts that save time, and nothing depends on them.
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
@@ -170,24 +171,28 @@ What makes this work in other apps, too:
 
 ## How fast she is
 
-Measured on a Galaxy S22+ with Android 16 on 23 December 2026, with FreeAI's free models and in the real apps.
+Measured on a Galaxy S22+ with Android 16 on 23 and 24 December 2026, in the real apps.
 
 | You say | Until it's done |
 |---|---|
+| Understanding a sentence, in any wording, on the phone itself | 0.03 to 0.05 s |
+| “it's too dark in here”, and the torch is on | 0.1 s |
 | “stop the video”, over a loud trailer | 0.1 s |
 | “like it”, in Reels | 0.5 s |
-| “full screen”, on YouTube | 1.2 s |
+| “open BookMyShow” | 1 s |
+| “full screen”, on YouTube | 1.1 s |
 | a search inside an app: Play Store, LinkedIn, Zomato, Reddit | 1.1 to 2.8 s |
 | “close all apps” | 2.3 s |
-| a cab in Uber, up to choosing the ride | 25 s |
+| “make it four tickets”, in the middle of a booking on BookMyShow | 10 s |
+| a cab in Uber, up to choosing the car | 16 s |
+| a film ticket on BookMyShow, from one sentence to the payment button | 23 s |
 | a shirt on Myntra in the right size, up to the bag | 35 s |
 | a night bus on redBus, up to choosing the bus | 54 s |
-| a film ticket on BookMyShow, from one sentence to the payment page | 75 s |
-| a whole game of chess against Chess.com's computer, won | 95 s |
+| a whole game of chess against Chess.com's computer, won in 23 moves | 110 s |
 
-These were measured before version 1.3. Since then she takes clear steps by herself, and only an unclear one waits for FreeAI, which takes 2 to 7 seconds and at busy hours much longer. On the test phone, which is slower than a real one, the booking in the film went from 83 seconds to 15. Listening costs about 1 percent of the battery an hour.
+Everything down to the chess game went without FreeAI, except the shirt and the bus, which were measured with an older version. When she does need FreeAI, one answer takes 2 to 7 seconds, and at busy hours up to 30. Listening costs about 1 percent of the battery an hour.
 
-**What isn't proven yet:** posting pictures in the real LinkedIn, Instagram and WhatsApp, which so far is only tried with pretend ones, phones by other makers, the last steps of a few shops, and reading pictures through Google Lens on a real phone. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
+**What isn't proven yet:** posting pictures in the real LinkedIn, Instagram and WhatsApp, which so far is only tried with pretend ones, phones by other makers, the last steps of a few shops, and reading pictures through Google Lens on a real phone. Swiggy currently hides its pages from every helper app, so Tara can open a search there and nothing more. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
 ## Build her yourself
 
@@ -196,7 +201,7 @@ You need JDK 21 and the Android SDK 35. Android Studio brings both.
 ```bash
 git clone https://github.com/akhileshchandaluri/Tara.git
 cd Tara
-./gradlew :engine:test          # over 230 tests, no phone and no key needed
+./gradlew :engine:test          # over 240 tests, no phone and no key needed
 ./gradlew :app:installDebug     # onto the phone that's connected
 ```
 
@@ -205,7 +210,7 @@ cd Tara
 | [`engine/`](engine) | Plain Kotlin without Android: understanding, reading screens, the safety rules, games, drawings |
 | [`app/`](app) | The phone: microphone, hands, eyes, FreeAI, updates, and everything you see |
 | [`playground/`](playground) | Pretend apps to test with: a cinema, a shop with a checkout, networks to post on, games, a chat with a trap in it |
-| [`tools/`](tools) | The training of her small model, and a relay that adds your FreeAI key while you test, so it stays off the test phone |
+| [`tools/`](tools) | The training of her two small models, and a relay that adds your FreeAI key while you test, so it stays off the test phone |
 | [`news.json`](news.json) | The small file every Tara reads to learn about new versions |
 | [`release.ps1`](release.ps1) | Builds, signs and publishes a new version |
 
