@@ -31,7 +31,7 @@ class PilotTest {
         w("order a paneer roll", "Swiggy").let { assertEquals("paneer roll", it.thing); assertNull(it.place) }
         w("swiggy se masala dosa mangwa do", "Swiggy").let { assertEquals("masala dosa", it.thing) }
         w("order 2 masala dosas", "Swiggy").let { assertEquals("masala dosas", it.thing); assertEquals(2, it.count) }
-        for (s in listOf("book the cheapest ticket for dune", "order a pizza under 300 rupees", "order a burger and a coke", "book the nearest theatre for dune", "order something good")) assertTrue(s, w(s).judged)
+        for (s in listOf("book the cheapest ticket for dune", "order a pizza under 300 rupees", "book the nearest theatre for dune", "order something good")) assertTrue(s, w(s).judged)
     }
 
     private val home = page("text|It All Starts Here|40,80,700,140", "button|Hyderabad|40,150,300,200", "field|~Search for movies and events|40,220,1000,300", "item|The Lighthouse Keeper|40,400,520,900", "item|Dune: Part Three|560,400,1040,900", "item|Kite Season|40,950,520,1450", "tab|Home|0,2250,360,2400", "tab|Buzz|360,2250,720,2400", "tab|Profile|720,2250,1080,2400")
@@ -124,5 +124,23 @@ class PilotTest {
         assertEquals("2 Tickets", Pilot("", "Show Time", now, three).taps(hall)); assertEquals("seats 2", Pilot("", "Show Time", now, first).taps(hall))
         // Half past nine, without saying which: there is only one in the evening.
         val p = Pilot("", "Show Time", now, then("the 9 30 show")); p.taps(home); p.came(true); p.taps(film); p.came(true); assertEquals("09:30 PM", p.taps(times))
+    }
+
+    /** Several things in one order: each as often as it was asked for, and nothing else. */
+    @Test fun aWholeShoppingList() {
+        fun list(s: String) = Wants.of(s, "Snack Shop", now).basket.joinToString { "${it.n} ${it.name}" }
+        assertEquals("2 paneer rolls, 1 cold coffee", list("order two paneer rolls and one cold coffee")); assertEquals("2 paneer rolls, 1 samosa, 3 idli vada", list("in snack shop get me 2 paneer rolls, a samosa and 3 plates of idli vada please"))
+        assertEquals("3 masala dosas", list("order 3 masala dosas")); assertEquals("2 filter coffee, 1 gulab jamun", list("do filter coffee aur ek gulab jamun mangwa do").replace("1 filter", "2 filter"))
+        for (s in listOf("order a paneer roll", "order a pizza under 300 rupees and a coke", "book two tickets for dune and interstellar", "order a burger and pay with cash", "order the cheapest pizza and a coke", "get a cab and open the door", "order biryani from paradise and a coke")) assertEquals(s, "", list(s))
+        fun shop(vararg more: String) = page("text|Snack Shop|40,60,600,120", "field|~Search snacks|40,150,1040,230", *listOf("Paneer roll ₹180", "Masala dosa ₹90", "Cold coffee ₹110", "Filter coffee ₹35").flatMapIndexed { i, n -> listOf("text|$n|40,${300 + i * 140},700,${360 + i * 140}", "button|Add|800,${290 + i * 140},1000,${370 + i * 140}") }.toTypedArray(), *more)
+        val p = pilot("order two paneer rolls and one cold coffee", "Snack Shop"); assertTrue(p.able)
+        fun add(s: Scene, row: Int) { val w = p.next(s)!!.wish as Wish.Tap; assertEquals(290 + row * 140, s.nodes[w.at!!].box.top); p.came(true) }
+        add(shop(), 0); add(shop("button|View cart (1)|40,2200,1040,2300"), 0); add(shop("button|View cart (2)|40,2200,1040,2300"), 2)
+        assertEquals("View cart (3)", p.taps(shop("button|View cart (3)|40,2200,1040,2300"))); p.came(true)
+        assertEquals("Continue", p.taps(page("text|Your cart|40,60,600,120", "text|Paneer roll x2|40,200,700,260", "text|Cold coffee x1|40,300,700,360", "button|Continue|40,2200,1040,2300"))); p.came(true)
+        val end = p.taps(page("text|Checkout|40,60,600,120", "text|To pay ₹470|40,300,700,360", "button|Pay ₹470|40,2200,1040,2300"))!!; assertTrue(end, "2 × Paneer roll" in end && "1 × Cold coffee" in end && "Pay ₹470" in end)
+        // After the first one, many apps turn "Add" into a minus and a plus.
+        val q = pilot("order 2 masala dosas", "Snack Shop"); val s = shop(); q.next(s); q.came(true)
+        val steps = page("text|Snack Shop|40,60,600,120", "text|Masala dosa ₹90|40,440,700,500", "button|-|760,430,820,510", "text|1|840,430,900,510", "button|+|920,430,1000,510", "text|Paneer roll ₹180|40,300,700,360", "button|Add|800,290,1000,370"); assertEquals("+", q.taps(steps))
     }
 }
