@@ -1,98 +1,95 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-night.webp">
-    <img src="docs/images/hero-day.webp" width="100%" alt="Tara, a smiling golden star, flies five kites over the rooftops of a town. They say: Text Asha I'm late, Play chess for me, Skip this part, Wake me at 6:30, Draw a whale. Next to her: Say what you need. She does it on your phone.">
-  </picture>
+  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/hero.webp" width="100%" alt="Two eyes open in a dark hall. A phone as tall as a door lights up behind them, and Tara, a smiling golden star, comes out of it. The words say: Meet Tara."></a>
 </p>
 
-<h1 align="center">The open-source assistant that uses your phone for you</h1>
+<h1 align="center">Say it. She does it on your phone.</h1>
 
 <p align="center">
-  You say it the way you'd say it to a friend. Tara opens the app, taps, types, scrolls, plays and books.<br>
-  She listens in every app, never types a password, and stops before anything is paid.
+  Tara is an assistant for Android that uses your apps for you.<br>
+  She opens, taps, types, scrolls, plays and books. She never types a password, and she stops at Pay.
 </p>
 
 <p align="center">
-  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img alt="Download the newest release" src="https://img.shields.io/github/v/release/akhileshchandaluri/Tara?label=Download&color=E07A10&style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://github.com/akhileshchandaluri/Tara/releases"><img alt="Downloads so far" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakhileshchandaluri%2FTara%2Fnumbers%2Fdownloads.json&style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="Apache License 2.0" src="https://img.shields.io/badge/Licence-Apache_2.0-0A7A42?style=for-the-badge"></a>
-  <img alt="Android 9 and newer" src="https://img.shields.io/badge/Android-9_and_newer-2F43C6?style=for-the-badge">
-  <a href="https://github.com/akhileshchandaluri/Tara/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/akhileshchandaluri/Tara/build.yml?branch=main&label=Build&style=for-the-badge&color=00697F"></a>
+  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="340" alt="Download for Android"></a><br>
+  <sub>Free and open source. 30 MB, for Android 9 and newer, no account needed.</sub>
 </p>
 
 <p align="center">
-  <a href="#get-her-on-your-phone"><b>Get her</b></a> &nbsp;&nbsp;
+  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img alt="Newest release" src="https://img.shields.io/github/v/release/akhileshchandaluri/Tara?label=Newest&style=flat-square&labelColor=0B2236&color=E07A10"></a>
+  <a href="https://github.com/akhileshchandaluri/Tara/releases"><img alt="Downloads so far" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakhileshchandaluri%2FTara%2Fnumbers%2Fdownloads.json&style=flat-square&labelColor=0B2236&color=E07A10"></a>
+  <a href="https://github.com/akhileshchandaluri/Tara/actions/workflows/build.yml"><img alt="Build and tests" src="https://img.shields.io/github/actions/workflow/status/akhileshchandaluri/Tara/build.yml?branch=main&label=Build%20and%20tests&style=flat-square&labelColor=0B2236"></a>
+  <a href="LICENSE"><img alt="Apache License 2.0" src="https://img.shields.io/badge/Licence-Apache_2.0-E07A10?style=flat-square&labelColor=0B2236"></a>
+</p>
+
+<p align="center">
+  <a href="#see-her-work"><b>See her work</b></a> &nbsp;&nbsp;
   <a href="#what-you-can-say"><b>What you can say</b></a> &nbsp;&nbsp;
+  <a href="#get-her-on-your-phone"><b>Get her</b></a> &nbsp;&nbsp;
   <a href="#how-she-does-it"><b>How she does it</b></a> &nbsp;&nbsp;
   <a href="#your-data-and-freeai"><b>Your data</b></a> &nbsp;&nbsp;
-  <a href="#build-her-yourself"><b>Build her</b></a> &nbsp;&nbsp;
-  <a href="#use-her-in-your-own-project"><b>Use the code</b></a>
+  <a href="#build-her-yourself"><b>Build her</b></a>
 </p>
 
 ## See her work
 
+<p align="center">
+  <img src="docs/images/booking.webp" width="100%" alt="Somebody says one long sentence, and its words turn golden as Tara gets them done in BookMyShow: she opens the app, finds the film, the day, the 12 pm show and two seats side by side, and stops at Pay. Then: Make it four tickets.">
+</p>
+
+**One sentence, nine steps, 23 seconds.** Each word turns golden when it's done. No AI service was asked, she found her way through BookMyShow by herself. She stops at **Pay**, because that button is yours. And when you say *“make it four tickets”*, she changes it without starting over.
+
 <table>
   <tr>
-    <td width="25%"><img src="docs/images/selfie.webp" alt="Tara's camera counts down, the selfie lands in another app, a drawing is added after the fact, and it is posted after a yes"></td>
-    <td width="25%"><img src="docs/images/booking.webp" alt="Tara opens a ticket app while the sentence is still being spoken, picks the film, the show and two free seats, and stops at the Pay button"></td>
-    <td width="25%"><img src="docs/images/chess.webp" alt="Tara plays a game of chess in an app and moves the pieces herself"></td>
-    <td width="25%"><img src="docs/images/drawing.webp" alt="Tara draws a whale, line by line"></td>
+    <td width="33%"><img src="docs/images/little.webp" alt="Open calculator. Open Play Store. Open BookMyShow. It's too dark in here, and the torch is on. Volume 40 percent."></td>
+    <td width="33%"><img src="docs/images/chess.webp" alt="Play chess for me. Tara plays against the computer on Chess.com until it says checkmate"></td>
+    <td width="33%"><img src="docs/images/drawing.webp" alt="Draw a sailing boat at sunset. The picture appears line by line"></td>
   </tr>
   <tr>
-    <td valign="top"><b>One sentence, two apps</b><br>“Take a selfie and post it on Linkup.” Then, while she's at it: “Add some drawing to the picture.” She keeps the selfie, draws on it, and asks once more.</td>
-    <td valign="top"><b>One sentence, one booking</b><br>“In Show Time, book me two tickets for Dune at AMB for the 2 pm show.” The app is open before the sentence is over. She stops at <b>Pay</b>, because that button is yours.</td>
-    <td valign="top"><b>She plays, too</b><br>“Play this game for me.” Chess, 2048, sudoku, minesweeper and four more are worked out on the phone itself, not by a model.</td>
-    <td valign="top"><b>She draws</b><br>“Draw a whale.” Then “add a red sun”. Or let her draw with a finger in the app that's open.</td>
+    <td valign="top"><b>The little things</b><br>“It's too dark in here”, and the torch is on in a tenth of a second.</td>
+    <td valign="top"><b>She plays, too</b><br>“Play chess for me.” 23 moves later: checkmate, against the computer on Chess.com.</td>
+    <td valign="top"><b>She draws</b><br>“Draw a sailing boat at sunset.” Then “add a red balloon”, if you like.</td>
   </tr>
 </table>
 
-<sub>Filmed on an emulator with pretend apps from this repository. The person is drawn, and the waiting is cut short. Real times are <a href="#how-fast-she-is">further down</a>.</sub>
-
-## One sentence, several apps
-
-<p align="center">
-  <img src="docs/images/journey.webp" width="100%" alt="“Take a selfie and post it on Linkup.” The camera opens and counts down, the picture lies in the other app, and Tara asks before posting. “Add some drawing to the picture.” A halo and wings are on it, and the question is there again. Then it's posted.">
-</p>
-
-*“Take a selfie and post it on LinkedIn.”* The camera opens while you're still speaking, counts down, and closes. LinkedIn opens with the picture in it. Tara asks **Post this on LinkedIn?**, and only your yes sends it.
-
-**It's never too late to change something.** While she works, or while the question is open:
-
-| You say | What happens |
-|---|---|
-| “add some drawing to the picture” | It's drawn on, and the new picture lies ready in the app within a second |
-| “put a Santa hat on me”, “make it black and white”, “write good morning on it” | 44 stickers, filters and words. “A bit bigger”, “move it left” and “take the hat off” work as well |
-| “not LinkedIn, put it on Instagram” | It goes there instead, and everything that's done stays done |
-| “also send it to Mom” | That comes on top |
-| “stop and open Maps” | She puts the job aside and opens Maps |
-| “go on” | She goes on exactly where she stopped, in the same app, without a new selfie |
-
-This needs no model on the internet, and no app gets special treatment: Tara hands the picture over the way the share menu does and finds her way from there.
+<sub>Real apps on a real phone, a Galaxy S22+. The waiting is cut short, real times are <a href="#how-fast-she-is">further down</a>.</sub>
 
 ## What you can say
 
-Anything. There are no commands to learn. “Scroll scroll”, “okay stop playing the video”, “arre neeche karo” and “make it bigger like full screen” all do what you'd expect.
+Anything. There are no commands to learn. “Scroll scroll”, “okay stop playing the video”, “it's too loud” and “make it bigger like full screen” all do what you'd expect.
 
 | | For example |
 |---|---|
-| **Videos and reels** | “like this one”, “next”, “skip thirty seconds”, “full screen”, “click on the second video”, “find me those shoes he's wearing” |
-| **Messages** | “text Rahul I'm on my way”, “tell her I'll be there at six”, “no, delete all of it”, “send the screenshot to Asha” |
-| **Pictures** | “take a selfie and send it to Mom”, “post my last photo on Instagram saying golden hour”, “blur the background” |
-| **Tickets, cabs, food, shopping** | “book me a Dune ticket if there's a show at two”, “get me a bike to the station”, “order a paneer roll”, “this shirt in size 32” |
-| **Your phone** | “torch on”, “volume 40 percent”, “dark theme”, “turn off Wi-Fi at eleven”, “close all apps” |
+| **Tickets, cabs, food, shopping** | “book me a ticket if there's a show at two”, “get me a cab to the station”, “order a paneer roll”, “this shirt in size 32” |
+| **Videos and reels** | “like this one”, “next”, “skip thirty seconds”, “full screen”, “click on the second video” |
+| **Messages** | “text Rahul I'm on my way”, “tell her I'll be there at six”, “no, delete all of it”, “send my location to Dad” |
+| **Pictures** | “take a selfie and send it to Mom”, “put a crown on me”, “make it black and white”, “blur the background” |
+| **Your phone** | “torch on”, “volume 40 percent”, “dark theme”, “silent till four”, “close all apps” |
 | **Time** | “timer for ten minutes called pasta”, “wake me at 6:30”, “remind me tomorrow at nine to pay rent” |
 | **Games** | “play this for me”, “what's the best move”, “solve this sudoku” |
-| **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done”, “what did that popup say” |
+| **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done” |
 | **Questions and writing** | “why is the sky blue”, “make this email friendlier”, “draft a reply” |
 | **Herself** | “undo that”, “what did you do”, “from now on use Blinkit for groceries”, “private chat” |
 
-**Change your mind while she works.** Say “no, the evening one” and she takes that on board. Say “wait, first call Mom” and she does that, then goes on by herself. Say “stop”, or touch the screen, and she lets go at once.
-
 <p align="center">
-  <img src="docs/images/screens.webp" width="100%" alt="Four pages of the app: home, where kites suggest what to do next, a ten-minute timer for pasta that fills the page with pink, the volume standing at 40 percent like water in a glass, and the routines">
+  <img src="docs/images/screens.webp" width="100%" alt="Five phones stand in a dark hall and show pages of the app: routines, the volume at 40 percent like water in a glass, home with kites that suggest what to do next, a timer for pasta, and a drawing of a red balloon over the sea">
 </p>
 
+**Change your mind while she works.** It's never too late:
+
+| You say | What happens |
+|---|---|
+| “no, the evening one” | She takes that on board and goes on from there |
+| “open Maps now” | It happens at once, whatever else is waiting |
+| “wait, first call Mom” | She does that, then goes on by herself |
+| “add some drawing to the picture” | It's on the picture within a second, and everything done so far stays done |
+| “stop”, or a touch on the screen | She lets go at once |
+| “go on” | She goes on exactly where she stopped |
+
 ## Get her on your phone
+
+<p align="center">
+  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="280" alt="Download for Android"></a>
+</p>
 
 1. **[Download Tara](https://github.com/akhileshchandaluri/Tara/releases/latest)** on a phone with Android 9 or newer, and open the file. Android asks once whether your browser may install apps.
 2. **Open her.** She asks for the microphone, the screen, your notifications and permission to stay awake, one page each, with what to tap on *your* phone. You can skip any of them.
@@ -100,7 +97,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 4. **Talk.** That's all there is to it.
 
 <p align="center">
-  <img src="docs/images/setup.webp" width="100%" alt="The setup: Tara says hello, asks whether she may listen, understands English (India), and shows which switch to turn on, step by step">
+  <img src="docs/images/setup.webp" width="100%" alt="The setup: Tara says hello, asks whether she may listen, and shows which switch to turn on, step by step">
 </p>
 
 <details>
@@ -129,19 +126,23 @@ Android is stricter with apps that don't come from a store. This is needed once:
 
 **From a sentence to a seat.** This is what happened in the film above:
 
-1. *“In Show Time book…”* After four words the app is already opening, while the rest is still being said.
-2. The sentence ends. Two tickets, Dune, AMB and 2 pm are understood.
-3. Tara reads the screen. Dune stands there, so she taps it, and on the next page **Book tickets**. Of three cinemas with a show at 2 pm she takes the one under the heading AMB. Nobody has to be asked for that.
-4. Where it isn't clear what to press, she describes the screen to FreeAI in numbered lines, and the answer is one short step, `tap 7: Dune: Part Three`. Her own rules check it before she taps.
-5. The seat map has more than 100 seats. She finds two free ones side by side in the middle and checks that they're really marked.
+<p align="center">
+  <img src="docs/images/seat.webp" width="100%" alt="Five phones: BookMyShow opens while you talk, the 12 pm show, two tickets, seats side by side, and she stops at Pay">
+</p>
+
+1. *“In BookMyShow, book…”* After a few words the app is already opening, while the rest is still being said.
+2. The sentence ends. Two tickets, Avengers: Doomsday, AMB Cinemas Kapali, tomorrow and 12 pm are understood, in less than a twentieth of a second.
+3. She reads the screen and finds the film, then **Book tickets**. Asked for a language and a format, she takes all of them, so that no show is missed.
+4. She goes to tomorrow, and of all the cinemas with a show at 12 pm she takes the one under the heading AMB Cinemas Kapali.
+5. The hall has 260 seats, 167 of them free. She finds two side by side in a good place, F8 and F9, and checks that they're really marked.
 6. The next button says **Pay ₹600**. She stops there, because that button is yours.
 
 What makes this work in other apps, too:
 
-- **She begins before you've finished.** “Open Show Time and…” is enough for the app to open.
-- **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
-- **She has two small models of her own.** Both live in the app, take 30 MB together and need no internet. One finds the wishes in a sentence, whatever the wording. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
 - **She doesn't have to know an app.** Tara reads whatever is on the screen and works out what it's for, so she can use an app that came out yesterday. A few everyday apps have shortcuts that save time, and nothing depends on them.
+- **She has two small models of her own.** Both live in the app, take 30 MB together and need no internet. One finds the wishes in a sentence, whatever the wording. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
+- **She begins before you've finished.** “Open BookMyShow and…” is enough for the app to open.
+- **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
 
@@ -166,7 +167,7 @@ What makes this work in other apps, too:
 > You can also use Tara without it, with another service, or with a model on your own computer.
 
 <p align="center">
-  <img src="docs/images/pages.webp" width="100%" alt="Four more pages: what everyone should know before connecting FreeAI, the feedback page, the page that says who makes Tara, and a new version that is one tap away">
+  <img src="docs/images/pages.webp" width="100%" alt="Three phones: what everyone should know before connecting FreeAI, the page that says who makes Tara, and a new version that is one tap away">
 </p>
 
 ## How fast she is
@@ -228,7 +229,7 @@ If you give your own version to people, please give it its own name, and change 
 
 ## Made by
 
-**Akhilesh Chandaluri** &nbsp; [GitHub](https://github.com/akhileshchandaluri)
+**Made in India by Akhilesh Chandaluri** &nbsp; [GitHub](https://github.com/akhileshchandaluri)
 
 If Tara is useful to you, a star on this page helps others find her.
 
