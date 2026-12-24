@@ -281,6 +281,8 @@ object Here {
     fun turn(now: String, acts: List<Act>, said: Reading): When {
         val p = Names.plain(said.text); val n = Names.plain(now)
         if (said.acts.isNotEmpty() && said.acts.all { beside(it) || it is Act.Media && tune(said.text) }) return When.BESIDE
+        // "Open Maps now" waits for nothing, and neither does anybody who says so.
+        if (atOnce(said.text)) return When.NOW
         // A single word like "play" or "start" is the next button of what she is at.
         if (said.acts.singleOrNull() is Act.Media) return When.NOW
         // A game, a page that moves by itself and a look-out have no end to wait for.
@@ -292,6 +294,10 @@ object Here {
         if (loose && !orders(now) && !errand(now) || said.acts.singleOrNull() is Act.Ask && !orders(said.text) && !errand(said.text) && !Brain.asking(said.text)) return When.NOW
         return When.AFTER
     }
+    private val once = Regex("\\b(?:now|right away|straight away|immediately|at once|asap|abhi|turant|ippude|ippudu|ventane|eegale|eega|ippo|ippove|udane)\\b"); private val asks = Regex("^(?:what|whats|who|whos|how|when|where|which|why|is|are|am|do|does|now)\\b|\\bnow playing\\b")
+    /** Somebody wants it at once, and everything else can go. "What time is it now" only asks, and "now add a hat" is about what she is at. */
+    fun atOnce(text: String): Boolean = Names.plain(text).let { once.containsMatchIn(it) && !asks.containsMatchIn(it) }
+
     /** Without the "after that" in front, once it is its turn. */
     fun later(said: String): String = said.trim().split(' ').let { w -> val cut = then.find(Names.plain(said))?.value?.trim()?.split(' ')?.size ?: 0; if (cut in 1 until w.size) w.drop(cut).joinToString(" ") else said }
 
