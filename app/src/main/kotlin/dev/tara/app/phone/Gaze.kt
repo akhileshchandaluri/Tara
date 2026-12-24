@@ -38,7 +38,7 @@ class Gaze(private val h: Hands) {
     private val posts = ArrayList<Lookout>()
     private var job: Job? = null
     private var stirred = 0L
-    private var looked = 0L
+    private var looked = 0L; private var pictured = 0L
     private val tried = HashMap<String, Long>()
 
     private fun rules() = Tara.store.routines.value.routines.filter { it.on && it.trigger is Trigger.Seen }
@@ -61,7 +61,9 @@ class Gaze(private val h: Hands) {
     private suspend fun look() {
         looked = SystemClock.uptimeMillis()
         if (Door.showing.value || h.locked) { sight.value = null; return }
-        val s = withContext(Dispatchers.Default) { h.look()?.scene?.let { s -> if (s.offLimits() != null) null else s } }
+        // A page that is only a picture is read now and then, so she knows the names on it when somebody says one.
+        val anew = android.os.Build.VERSION.SDK_INT >= 34 && SystemClock.uptimeMillis() - pictured > 5000
+        val s = withContext(Dispatchers.Default) { h.look()?.let { l -> if (l.scene.blank && Tara.store.prefs.value.awake) h.wear(l, anew).also { if (anew) pictured = SystemClock.uptimeMillis() } else l }?.scene?.let { s -> if (s.offLimits() != null) null else s } }
         if (s?.app == h.packageName) return
         sight.value = s ?: return; last = s to SystemClock.uptimeMillis()
         withContext(Dispatchers.Default) { remember(s) }

@@ -49,6 +49,8 @@ class Look(val scene: Scene, private val real: List<AccessibilityNodeInfo>) {
     fun real(n: Node) = real[n.at]
     /** The same page with more known about some of its items. */
     fun with(change: (Node) -> Node) = Look(Scene(scene.app, scene.nodes.map(change), scene.width, scene.height, scene.keyboard), real)
+    /** The same page with what could be read in its picture. */
+    fun with(lines: List<dev.tara.engine.Painted>): Look { if (lines.isEmpty() || real.isEmpty()) return this; val s = scene.with(lines); return Look(s, real + List(s.nodes.size - real.size) { real[0] }) }
 }
 
 /**
@@ -123,6 +125,7 @@ class Hands : AccessibilityService() {
             }
         }
         recorder.hear(e)
+        if (leading && e.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && app != packageName) e.source?.let { s -> pressed = Rect().also(s::getBoundsInScreen) }
         if (app != packageName) gaze.stir()
     }
 
@@ -229,7 +232,24 @@ class Hands : AccessibilityService() {
 
     suspend fun <T> closely(f: suspend () -> T): T { listen(true); try { return f() } finally { if (!recorder.on) listen(false) } }
 
-    private suspend fun glance() = withContext(Dispatchers.Default) { look() }
+    private suspend fun glance() = withContext(Dispatchers.Default) { look()?.let { wear(it) } }
+
+    val glasses = Glasses(this)
+    private class Read(val app: String, val at: Long, val lines: List<dev.tara.engine.Painted>)
+    private var read: Read? = null
+    /**
+     * Some apps keep their page to themselves, and games never say a word. Then she reads the picture of the screen, on the
+     * phone and nowhere else. Never in apps that are none of her business. Without [anew] only what she has read before counts.
+     */
+    suspend fun wear(l: Look, anew: Boolean = true): Look {
+        val s = l.scene; if (!s.blank || home(s.app) || s.app == packageName || locked || !eyes.able || !glasses.able || s.offLimits() != null) return l
+        val t = SystemClock.uptimeMillis(); read?.takeIf { it.app == s.app && changed <= it.at && t - it.at < (if (anew) 900 else 20_000) }?.let { return l.with(it.lines) }
+        if (!anew) return l
+        val lines = eyes.photo()?.let { glasses.read(it) } ?: return l
+        read = Read(s.app, SystemClock.uptimeMillis(), lines)
+        // What the picture says can be private as well.
+        return l.with(lines).takeIf { it.scene.offLimits() == null } ?: l
+    }
     /** The screen, or what it becomes within a moment. An app that is only just opening shows nothing at first. */
     suspend fun patient(): Look? {
         val end = SystemClock.uptimeMillis() + 2600
@@ -266,6 +286,7 @@ class Hands : AccessibilityService() {
             }
             is Act.Zoom -> zoom(a, a.into, a.much)
             Act.ReadScreen -> read(a)
+            Act.Letters -> letters(a)
             is Act.Touch -> touch(a).first
             is Act.Drag -> drag(a)
             is Act.Seek -> seek(a)
@@ -320,6 +341,7 @@ class Hands : AccessibilityService() {
     private suspend fun press(l: Look, n: Node, hold: Boolean, other: Boolean = false): Boolean {
         val t = l.scene.touchable(n)
         buddy.fly(n.box.x, n.box.y)
+        if (n.painted) { poked = SystemClock.uptimeMillis() + 1500; read = null; finger(n.box.x, n.box.y, if (hold) 650 else 60); return true }
         val real = l.real(t); val own = l.real(n)
         if (!real.refresh() || !own.refresh()) return false
         val r = Rect().also(own::getBoundsInScreen)
@@ -673,6 +695,33 @@ class Hands : AccessibilityService() {
         return a.done(l.scene.name(hit).take(80).ifBlank { a.label }, "Here. Tara left it for you to press")
     }
 
+    /** Where the person has just pressed, while she is showing them something. */
+    @Volatile private var pressed: Rect? = null; /** She is showing somebody what to press, so their touch is what she waits for. */ @Volatile var leading = false; private set
+    /**
+     * Shows where the next press goes and waits for the person's own finger. If they press something else, that counts as
+     * well, and she goes on from wherever that has led.
+     */
+    suspend fun lead(a: Act, l: Look, n: Node, short: String, enough: () -> Boolean): Outcome {
+        val before = l.scene.print(); var box = n.box; val here = Tara.apps.label(l.scene.app)
+        pressed = null; leading = true; buddy.lead(box)
+        try {
+            val end = SystemClock.uptimeMillis() + 120_000; var looked = SystemClock.uptimeMillis(); var shown = looked
+            while (SystemClock.uptimeMillis() < end) {
+                delay(80); if (enough()) return a.done("Showing you $short", here)
+                pressed?.let { r -> buddy.lead(null); settle(220, 2600); return a.done(if (Rect.intersects(r, Rect(box.left, box.top, box.right, box.bottom))) "You tapped $short" else "You pressed something else", here) }
+                val t = SystemClock.uptimeMillis(); if (changed <= looked && t - looked < (if (n.painted) 1300 else 4000)) continue; looked = t
+                val s = glance()?.scene ?: continue
+                if (s.app != l.scene.app) { settle(200, 2000); return a.done("You tapped $short", here) }
+                if (s.print() == before) continue
+                // Something moved. If the button is still there, only the clock has ticked or the page was pushed a little.
+                val m = s.still(n) 
+                if (m == null || m.checked != n.checked || m.selected && !n.selected || m.text != n.text && n.role == Role.BUTTON) { settle(220, 2000); return a.done("You tapped $short", here) }
+                if (m.box != box || t - shown > 15_000) { box = m.box; shown = t; buddy.lead(box) }
+            }
+            return a.no("Nobody pressed “$short”. Ask her again whenever you like.")
+        } finally { leading = false; buddy.lead(null) }
+    }
+
     /** Presses the first video of a list in a video app. Returns what it is called, or null when none showed up in time. */
     suspend fun first(app: String): String? = closely {
         val end = SystemClock.uptimeMillis() + 9000
@@ -770,6 +819,20 @@ class Hands : AccessibilityService() {
         val s = l.scene
         val lines = lines(s, 60)
         return if (lines.isEmpty()) a.no("This screen has no readable text.") else a.done(Tara.apps.label(s.app), "${lines.size} pieces of text").copy(rows = lines.map { Row(it) })
+    }
+
+    /** The words in a picture, as text. A photo of a page, a poster or a business card, and even a screen that can't be marked. */
+    private suspend fun letters(a: Act): Outcome {
+        val l = patient(); l?.let { blocked(it) }?.let { return a.no(it) }
+        if (!eyes.able || !glasses.able) return a.no("Reading pictures needs Android 11 or newer.")
+        val p = eyes.photo() ?: return a.no(if (eyes.sealed) "This app doesn't allow pictures of its page." else "She couldn't get a picture of the screen.")
+        val s = l?.scene; val h = p.height.toFloat()
+        // The app's own buttons are no part of the picture. Without a picture of its own, the whole page counts.
+        val frame = s?.nodes?.filter { s.visible(it) && it.box.width > s.width / 2 && it.box.height > s.height / 5 && (it.role == Role.IMAGE || Regex("(?i)photo|image|picture").containsMatchIn(it.hint + " " + it.id.replace('_', ' '))) }?.maxByOrNull { it.box.area }?.box
+        val all = glasses.read(p).filter { it.sure > .6f && it.box.y > h * .035f && (frame == null || it.box.y in frame.top..frame.bottom) }.filter { x -> frame == null || s!!.nodes.none { n -> s.visible(n) && n.clickable && n.box.height < s.height / 9 && n.box.holds(x.box) && n.text.isNotBlank() } }
+        if (all.isEmpty()) return a.no("There are no words in this picture.")
+        val text = dev.tara.engine.Painting.page(all); if (dev.tara.engine.Guard.words(sequenceOf(text)) != null) return a.no("This looks private, so she leaves it alone.")
+        Tara.phone.copy(text); return a.done("Copied", "${text.lines().size} lines from the picture. Paste them wherever you like.").copy(rows = text.lines().map { Row(it) })
     }
 
     private fun typing() = runCatching { windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD } }.getOrDefault(false)

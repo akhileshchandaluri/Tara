@@ -62,7 +62,7 @@ class Eyes(private val h: Hands) {
             val box = Rect().also { r -> w?.getBoundsInScreen(r) }
             val alone = w != null && box.width() > 0
             // Newer Androids can picture one window by itself. Older ones picture everything, so Tara steps out for a moment.
-            if (!alone) { h.buddy.hide(420); delay(48) }
+            if (!alone) { withContext(Dispatchers.Main) { h.buddy.hide(420) }; delay(48) }
             val out = CompletableDeferred<Any>()
             val done = object : AccessibilityService.TakeScreenshotCallback {
                 override fun onSuccess(r: AccessibilityService.ScreenshotResult) {
