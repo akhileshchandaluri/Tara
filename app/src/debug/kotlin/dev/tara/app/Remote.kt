@@ -69,6 +69,7 @@ class Remote : BroadcastReceiver() {
             "ears" -> out("ears ${Tara.ears.state.value} words “${Tara.ears.words.value}” level ${Tara.ears.level.value} trouble ${Tara.ears.trouble.value}")
             "rehearse" -> { names = Regex("(?i)^(like|love|follow|subscribe|connect|repost|retweet|post|send|request|confirm|book (now|uber|ride|auto|cab)|place|add to (cart|bag|basket)|^add$|add item|save|install|join|accept|call)\\b|^like this|^double tap to like"); out("rehearsing") }
             "real" -> { names = null; out("for real") }
+            "clear" -> r.dismiss()
             "bare" -> { r.bare = true; out("no quick rules") }
             "full" -> { r.bare = false; out("with quick rules") }
             // Everything Android tells about the page, unfiltered.
@@ -88,6 +89,8 @@ class Remote : BroadcastReceiver() {
                 android.graphics.Bitmap.createBitmap(p, n, n, android.graphics.Bitmap.Config.HARDWARE).copy(android.graphics.Bitmap.Config.ARGB_8888, false).let { b -> java.io.File(c.filesDir, "icon.png").outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) } }; out("icon written") }
             "tune" -> Tara.scope.launch { val l = Tara.store.prefs.value.link; val k = Tara.vault.get(); if (l == null) { out("tune: no link"); return@launch }; val (o, bad) = Tara.talk.check(l.url, k); out("tune: ${o.size} offers, trouble $bad, " + o.joinToString(" ") { "${it.id}${if (it.free == true) "(free)" else ""}" }.take(900)); val b = Tara.talk.settle(l, k, o); out("tune: chat ${b.model} work ${b.work} spare ${b.spare} first ${b.first}") }
             "careful" -> Tara.store.prefs.change { it.copy(careful = !it.careful) }
+            "row" -> Tara.scope.launch { Hands.live?.let { h -> val p = h.eyes.still(1500); h.fresh(); val n = h.look()?.scene?.nodes?.firstOrNull { it.value != null }; if (p != null) java.io.FileOutputStream(java.io.File(c.cacheDir, "row.png")).use { p.bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+                out("row: picture ${p?.width}x${p?.height} at ${p?.left},${p?.top}, slider ${n?.box}, numbers ${if (p != null && n != null) dev.tara.engine.play.RowEye.marks(p.pixels(1), n.box.left - p.left, n.box.top - p.top, n.box.right - p.left, n.box.bottom - p.top) else null}") } }
             "see" -> Hands.live?.see0()?.let { s -> out("see ${s.app} thin ${s.thin} canvas ${s.canvas?.box} off ${s.offLimits()}\n" + s.brief().joinToString("\n") { "${it.first} ${it.second}" }) } ?: out("see: nothing")
             "past" -> out("past: " + Hands.live?.gaze?.past?.joinToString("\n") { "${it.app}: ${it.lines.take(6)}" })
             "live" -> r.live.value.let { l -> out("live: " + if (l == null) "nothing" else "busy ${l.busy} by ${l.by} text “${l.text}” saying ${l.saying} plan ${l.plan} held ${l.held} asks ${l.asks} check ${l.check?.big} pick ${l.pick?.ask} words ${l.words?.length} ms ${l.ms}\nsteps ${l.steps.joinToString(" | ") { "${it.ms} ${if (it.ok) "" else "FAILED "}${it.text}" }}\noutcomes ${l.outcomes.joinToString(" | ") { "${it.status} ${it.big} / ${it.small}" }}\nacts ${l.acts.joinToString("; ") { Say.line(it) }}") }
