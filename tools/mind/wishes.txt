@@ -1,0 +1,1820 @@
+# How people ask for each wish. (a|b) picks one, [x] is there some of the time, {slot} is filled in by sentences.py.
+# A new way of saying something is one more line under its wish.
+
+== torch_on   turn on the phone's flashlight (torch), also indirectly because it is dark
+(turn on|switch on|put on|start|enable|activate|open|light up|get) [the|my] (torch|flashlight|flash light|flash|torch light|phone light|light|lights|back light|mobile torch)
+(turn|switch|put) [the|my] (torch|flashlight|flash|torch light|light|lights) on
+(torch|flashlight|flash|light|torch light|lights) [on|please|jalao|on karo|jala do|chalu karo|on kar do|on kar|chalu]
+(torch|flashlight|flash|light|batti) (jalao|jala do|jala|on karo|on kar do|chalu karo|chalao|khol do|start karo|jala dena|on kar dena|veyyi|veyi|on cheyyi|on chey|pettu|veyyandi)
+[give me|i need|i want|get me|show me|bring me] [some|a little|a bit of|more] light [here|please|over here|in here|on this]
+(it's|it is|its) [so|too|very|really|pretty|quite] dark [in here|here|outside|in this room|now] [i can't see|turn on the light|give me light|need some light|i need light]
+i (can't|cannot|can not|can't really|am not able to) see [anything|a thing|where i am going|my keys|the lock|the stairs] [it's [too] dark|in the dark|in this dark]
+(power|current|light|lights) (is gone|went off|has gone|is out|cut|went) [turn on the torch|need light|give me some light|torch on]
+(light|bijli|current) (chali gayi|chali gai|nahi hai|poyindi) [torch jalao|torch on karo|torch veyyi]
+(andhera|bahut andhera|itna andhera|cheekati) (hai|ho gaya hai|ho gaya|gaa undi) [torch jalao|light karo|kuch dikh nahi raha|light veyyi]
+(kuch|mujhe kuch) (dikh nahi raha|nahi dikh raha|dikhai nahi de raha) (torch jalao|light jalao|light do)
+[i dropped my keys|i am looking for something|looking for my shoes|i dropped something] (turn on the light|shine a light|light please|torch please|give me light)
+(shine|flash) [a|the|some] light [here|there|on it|under the bed|on this]
+use the (torch|flash|flashlight) [as a torch|to light this up]
+(help me|let me) see in the dark
+[thoda|jara|zara] (light|roshni) (do|karo|kar do|chahiye|dikhao)
+make [the back of] [the|my] phone light up
+the light at the back of the phone [on|turn it on|please]
+
+== torch_off   turn off the phone's flashlight (torch)
+(turn off|switch off|put off|stop|disable|deactivate|close|kill|shut off|cut) [the|my] (torch|flashlight|flash light|flash|torch light|phone light|light|lights|back light)
+(turn|switch|put|shut) [the|my] (torch|flashlight|flash|torch light|light|lights) off
+(torch|flashlight|flash|light|torch light|lights) (off|off please|band|band karo|bandh karo|band kar do|off karo|off kar do|bujha do|bujhao|off kar|aapeyyi|aapu|off cheyyi|off chey|teseyi)
+[i|we] don't need [the|any] (torch|light|flashlight) (anymore|any more|now)
+(enough|that's enough|ok enough) light [turn it off|switch it off]
+(the light|the torch|the flash|torch) is still on [turn it off|switch it off|please]
+(batti|torch|light) (bujha do|bujhao|band karo|band kar dena|band kar)
+no more (light|torch|flashlight)
+the light (came on by itself|is on for no reason) [turn it off]
+(lights|torch|light) out
+stop shining [the light]
+the flash is (draining|eating) my battery [turn it off|switch it off]
+
+== brighter   make the screen brighter, also indirectly because they can hardly see the screen
+(increase|raise|turn up|bump up|boost|up|crank up) [the|my] [screen|display|phone|phone's] brightness [a bit|a little|slightly|more|please|a lot]
+(make|turn) (the|my) (screen|display|phone|phone screen) [a bit|a little|slightly|much|more] (brighter|bright|more bright)
+[the|my] (screen|display|phone) is [too|so|very|really|a bit] (dim|dark|dull|low) [make it brighter|increase it|i can't see anything|fix it]
+i (can't|cannot|can barely|can hardly|am not able to|am unable to) (see|read) [anything on] (the|my|this) (screen|display|phone) [outside|in the sun|in this sunlight|properly|clearly]
+(brightness|screen brightness) (up|badhao|badha do|zyada karo|badha|increase|increase karo|increase kar do|penchu|penchandi|ekkuva cheyyi|jyada karo|upar karo|tez karo|high karo)
+(screen|display|phone) [ko|ka] (brighter|bright|tez|roshan) (karo|kar do|kar|banao|cheyyi|chey)
+[thodi|thoda|aur|jara] brightness (badhao|badha do|zyada karo|badha dena|penchu)
+more (brightness|light on the screen|screen light)
+the sun is [so|too] bright i can't see (the screen|my screen|anything on my phone)
+(screen|display) (dikh nahi raha|theek se nahi dikh raha|saaf nahi dikh raha|sarigga kanipinchatledu|kanipinchatledu) [dhoop mein|bahar]
+light up (the|my) screen [more|a bit]
+(brighten|lighten) [up] (the|my) (screen|display) [a bit|please|a little]
+i'm (outside|out in the sun) [and] the screen looks (black|dark)
+not bright enough [the screen|make it brighter]
+make the screen easier to see [outside|in the sun]
+brightness [thoda|konchem] (penchu|badhao|more)
+[my|the] screen [bahut|thodi|itni] (dark|dim|kam|andheri) (hai|ho gayi hai|lag rahi hai|dikh rahi hai) [bright karo|badhao|brightness badhao|tez karo]
+(can't|cant|cannot) see anything on [the|my|this] (screen|phone) [it's too dark|too dark|it is so dim]
+(eyes straining|squinting) because (the|my) (screen|display) is [too] dim [increase it|brighten it]
+[the] (screen|display|phone) [is] too (dim|dark) [increase it|make it brighter|brighter please]
+(screen|display) (kanipinchadam ledu|kanabadatledu|dim ga undi|dark ga undi) [brightness penchu|konchem penchu]
+(brightness|display) (thoda|konchem|aur) (tez karo|penchu|badhao|ekkuva cheyyi|badha do)
+i need more brightness [on my screen|here|in this sun|please]
+(turn|crank|bump) the brightness up [a notch|a little|more|please]
+
+== dimmer   make the screen less bright, also indirectly because it hurts their eyes
+(decrease|reduce|lower|turn down|bring down|cut|drop|down|dim) [the|my] [screen|display|phone|phone's] brightness [a bit|a little|slightly|more|please|a lot]
+(make|turn) (the|my) (screen|display|phone|phone screen) [a bit|a little|slightly|much|less] (dimmer|darker|dim|less bright|dark)
+[the|my] (screen|display|phone) is [too|so|very|really|way too] bright [make it dimmer|reduce it|dim it|it hurts my eyes|for me|at night]
+[the|this|my] (screen|light|brightness|phone|display) (is hurting|hurts|is killing|is burning|hurts so much) my eyes [reduce it|dim it|please]
+my eyes (are hurting|hurt|are burning|are paining) [from the screen|because of the screen|dim the screen|lower the brightness|reduce the brightness]
+(brightness|screen brightness) (down|kam karo|kam kar do|ghatao|ghata do|kam|reduce karo|reduce kar do|decrease|taggichu|tagginchu|takkuva cheyyi|low karo|neeche karo|dheemi karo)
+(dim|darken) [down] (the|my) (screen|display|phone) [a bit|please|a little|for the night]
+[thodi|thoda|aur|jara] brightness (kam karo|kam kar do|ghatao|kam kar dena|taggichu)
+(screen|display|phone) [ko|ka] (dim|dark|kam|dheema) (karo|kar do|kar|cheyyi|chey)
+(aankhon|aankh) (mein dard ho raha hai|dard kar rahi hai|mein chubh raha hai|mein lag raha hai) [brightness kam karo|screen kam karo]
+less (brightness|light on the screen|screen light|bright)
+i'm in bed [and] the screen is [too] bright
+it's (blinding|glaring) me [turn the screen down|the screen]
+too bright [for my eyes|here|make it less]
+kallu noppi [brightness taggichu|screen taggichu]
+(lower|reduce|drop) it the screen is [too|so] bright
+(brightness|screen) (bahut|itni) (zyada|tez) hai [kam karo|thoda kam karo]
+(brightness|screen) (ekkuva|chala bright) ga undi [taggichu|konchem taggichu]
+(turn|bring|take) the brightness down [a notch|a little|please|for my eyes]
+i (am reading|am in bed|am in the theatre|am in the dark) [so] (lower|reduce|turn down) the (brightness|screen)
+
+== bright_set   set the screen brightness to an exact level, such as a percentage, half, full, lowest or automatic
+(set|put|make|keep|change|turn|bring|take) [the|my] [screen|display] brightness (to|at|on) [about|around|exactly] {num}
+[screen] brightness {num} [please|karo|kar do|pe karo|par set karo|cheyyi|set karo|ki pettu]
+(set|put|make|turn) [the|my] [screen] brightness (to|at|on) [the] (max|maximum|full|highest|lowest|minimum|min|half|middle|top)
+(full|maximum|max|half|lowest|minimum|medium) [screen] brightness [please|karo|kar do|pettu|on]
+[screen] brightness (full|max|maximum|half|minimum|lowest|medium|to the max|all the way up|all the way down) [karo|kar do|please|cheyyi|pettu|par karo]
+(turn|put|bring|take|crank) [the|my] [screen] brightness (all the way|completely|fully) (up|down)
+(make|turn) (the|my) screen as (bright|dark|dim) as possible
+(increase|reduce|raise|lower|decrease) [the] [screen] brightness to {num}
+(turn on|switch on|enable|use|set) (auto|automatic|adaptive) brightness
+(turn off|switch off|disable) (auto|automatic|adaptive) brightness
+(let|make) the (brightness|screen) (adjust|adapt) [by itself|automatically|on its own]
+brightness (auto|automatic) [karo|pe daalo|mode|please]
+(screen|display) at {num}
+{num} brightness [please]
+brightness ko {num} (karo|kar do|par rakho|pe rakho)
+(automatic|auto) brightness (on karo|chalu karo|off karo|band karo|on|off)
+[screen] (light|brightness) (half|aadhi|aadha|full|poori|sabse kam|minimum) (karo|kar do|pe rakho)
+(put|set|keep) [the] brightness (to|at) [the] (lowest|minimum|maximum|highest|full|half) [please|i am reading|it's night]
+
+== louder   make the sound louder, also indirectly because they can't hear it
+(increase|raise|turn up|bump up|boost|up|crank up|pump up) [the|my] [media|music|phone|video|song] (volume|sound|audio) [a bit|a little|slightly|more|please|a lot]
+(make|turn) (it|this|that|the (music|song|video|sound|volume|phone|audio)) [a bit|a little|slightly|much|more|up] (louder|up|more loud)
+(volume|sound|awaaz|awaz|audio|aawaz) (up|badhao|badha do|badha|zyada karo|tez karo|tez kar do|increase|increase karo|increase kar do|penchu|penchandi|upar karo|badhana|badha dena|jyada karo|ekkuva cheyyi)
+[thoda|thodi|aur|jara|konchem] (volume|awaaz|sound|awaz) (badhao|badha do|zyada karo|tez karo|penchu|badha dena|badhana)
+i (can't|cannot|can barely|can hardly|am not able to) hear [anything|it|this|the (song|video|music)|a thing|what they are saying|what he is saying|properly|clearly]
+(it's|it is|its|this is|the (sound|volume|music|video) is) [too|so|very|really|a bit] (low|quiet|soft|silent|slow) [make it louder|increase it|turn it up|i can't hear]
+louder [please|a bit|a little|than that|yaar|bro]
+(turn it|crank it|pump it) up [a bit|a little|more|please|a notch]
+more (volume|sound|bass and volume)
+speak up [a bit|please]
+(sunai|kuch sunai|mujhe sunai) nahi de raha [volume badhao|awaaz badhao]
+(vinapadatledu|vinipinchatledu|vinipinchadam ledu|sarigga vinapadatledu) [volume penchu|sound penchu]
+(gaane|song|video|music) (ki awaaz|ka volume|ka sound|sound) (badhao|badha do|tez karo|zyada karo|penchu)
+a (bit|little) (louder|higher) [please]
+make some noise with this [song]
+the (fan|traffic|train|crowd) is [so|too] (loud|noisy) i can't hear (it|the video|the song)
+volume (konchem|inka|inkaa) penchu
+
+== quieter   make the sound less loud, also indirectly because it is too loud
+(decrease|reduce|lower|turn down|bring down|cut|drop|down) [the|my] [media|music|phone|video|song] (volume|sound|audio) [a bit|a little|slightly|more|please|a lot]
+(make|turn) (it|this|that|the (music|song|video|sound|volume|phone|audio)) [a bit|a little|slightly|much|more|down] (quieter|down|softer|less loud|lower)
+(volume|sound|awaaz|awaz|audio|aawaz) (down|kam karo|kam kar do|ghatao|ghata do|kam|dheemi karo|dheere karo|reduce|reduce karo|reduce kar do|decrease|taggichu|tagginchu|neeche karo|kam kar dena|takkuva cheyyi|low karo)
+[thoda|thodi|aur|jara|konchem] (volume|awaaz|sound|awaz) (kam karo|kam kar do|ghatao|dheemi karo|taggichu|kam kar dena)
+(it's|it is|its|this is|the (sound|volume|music|video|song) is) [too|so|very|really|way too|a bit] (loud|noisy|high) [make it quieter|reduce it|turn it down|reduce it a bit|lower it]
+(my ears|my ear|my head) (hurt|hurts|are hurting|is hurting|is paining) [turn it down|reduce the volume|it is too loud]
+(softer|quieter|not so loud|less loud|lower) [please|a bit|a little|yaar|bro]
+turn it down [a bit|a little|more|please|a notch]
+less (volume|sound|noise)
+(someone|the baby|my roommate|everyone|dad) is sleeping (turn it down|reduce the volume|make it quieter|keep it low|lower the sound)
+(bahut|itna|kitna) (tez|loud|zyada) (hai|bajr raha hai|awaaz hai) [kam karo|awaaz kam karo|volume kam karo]
+(chala|chaala) (loud|ekkuva) (ga undi|undi) [taggichu|volume taggichu]
+(gaane|song|video|music) (ki awaaz|ka volume|ka sound|sound) (kam karo|ghatao|dheemi karo|taggichu)
+a (bit|little) (quieter|softer|lower) [please]
+bring it down [a bit|a notch]
+keep the (sound|volume) (low|down) [please]
+
+== volume_set   set the volume to an exact level, such as a number, half or full
+(set|put|make|keep|change|turn|bring|take) [the|my] [media|music|phone|ring|alarm|call|notification] volume (to|at|on) [about|around|exactly] {num}
+[media|music|ring|alarm|call] volume {num} [please|karo|kar do|pe karo|par set karo|cheyyi|set karo|ki pettu]
+(set|put|make|turn) [the|my] volume (to|at|on) [the] (max|maximum|full|highest|lowest|minimum|min|half|middle|top)
+(full|maximum|max|half|lowest|minimum|medium) volume [please|karo|kar do|pettu|on|mein bajao]
+volume (full|max|maximum|half|minimum|lowest|medium|to the max|all the way up|all the way down) [karo|kar do|please|cheyyi|pettu|par karo]
+(turn|put|bring|take|crank) [the|my] volume (all the way|completely|fully) (up|down)
+(play it|make it|have it) as loud as (possible|it goes|you can)
+(increase|reduce|raise|lower|decrease) [the] volume to {num}
+(awaaz|sound|volume) ko {num} (karo|kar do|par rakho|pe rakho)
+{num} volume [please]
+(turn|put) it (to|at) {num} [volume]
+sound at {num}
+
+== mute   turn off the sound of the video or music completely
+mute [it|this|that|the (video|song|music|sound|phone|media|audio|tv|reel)|everything|please|karo|kar do|cheyyi|chey]
+(turn off|switch off|cut|kill|remove|stop) [the] (sound|audio|volume|media sound) [of this|of the video|completely|please]
+(turn|switch|put) [the] (sound|audio|volume) off
+(no|without) (sound|audio|volume) [please|now]
+(volume|sound|awaaz|awaz) (zero|band karo|band kar do|bandh karo|0|off|zero karo|zero kar do|aapeyyi|off karo|mute karo)
+(play|show|watch) (it|this|the video) without [the] (sound|audio)
+i don't want (to hear it|any sound|the sound)
+(take|bring) the volume (to|down to) (zero|0|nothing)
+silence (the video|this video|the song|it)
+(video|gaane) ki awaaz (band karo|band kar do|bilkul band karo)
+(make|keep) (this|the) (video|song|reel) [totally|completely] (silent|mute)
+(this|the|ee) video [ka|di] sound (band karo|mute cheyyi|off cheyyi|aapeyyi|mute karo)
+
+== unmute   turn the sound of the video or music back on
+unmute [it|this|that|the (video|song|music|sound|phone|media|audio|reel)|please|karo|kar do|cheyyi|chey]
+(turn on|switch on|bring back|restore|put back) [the] (sound|audio|volume|media sound) [again|of this|of the video|please]
+(turn|switch|put) [the] (sound|audio|volume) (on|back on) [again]
+(sound|awaaz|awaz|audio) (on|on karo|chalu karo|wapas lao|on kar do|wapas karo|on cheyyi|malli pettu)
+(i want to hear it|let me hear it|i want the sound) [again|back]
+(why is there no sound|there is no sound) [turn it on|unmute it]
+play it with (sound|audio)
+mute (hatao|hata do|off|teseyi|teyyi)
+take it off mute
+(sound|awaaz|volume) wapas (chalu karo|on karo|lao|kar do)
+(mute|sound) (gaya hai|gone|band hai) [volume|sound] (wapas chalu karo|on karo|wapas lao)
+(why|how come) (can't i hear anything|is it muted|is there no audio) [unmute it|turn the sound on]
+
+== silent   put the phone on silent mode, for example because of a meeting or class
+(put|set|keep|turn|switch|change|make) [the|my] phone (on|to|in|into) silent [mode] [please|now|{until}|because i am in class|i'm in a meeting|for the meeting]
+(turn on|switch on|enable|activate|go to|switch to|go on) silent [mode] [{until}]
+(silence|quiet|shush|hush) (my|the) phone [{until}|please|now]
+silent [mode] [on|please|karo|kar do|mode on|mode karo|mode mein daalo|pe rakho|pe daalo|cheyyi|chey|pettu|lo pettu]
+(phone|mobile) [ko] silent (karo|kar do|pe rakho|pe daalo|mode mein daalo|rakh do|kar dena|lo pettu|cheyyi|chey|pe lagao|pe laga do)
+i (have|am in|am going into|am entering) a (meeting|class|lecture|movie|temple|library|interview|exam) [make sure the phone doesn't ring|put the phone on silent|keep my phone quiet|silence the phone]
+(don't let|do not let|stop) (the|my) phone (ring|ringing|make any sound|making noise) [{until}|in the meeting|during class|now]
+(make sure|see that) my phone (doesn't|does not|won't) (ring|make noise|make a sound) [{until}|in class|in the meeting]
+no (ringing|ringtone|sound from the phone) (please|now|for now|{until})
+(ringer|ring) off
+mute the (phone|ringer|ringtone) [{until}|please]
+(keep|leave) [my|the] (phone|ringer) (quiet|silent) [{until}|please|during the meeting]
+(meeting|class|office) (mein hoon|mein hu|lo unna) phone silent (karo|kar do|cheyyi|chey|pe daal do)
+(ghanti|phone ki ghanti|ringtone) (band karo|band kar do|na baje)
+nobody should hear my phone [now|during the exam]
+(chup|quiet) karo phone ko [abhi] [class hai|meeting hai|{until}]
+i'm (in class|in a meeting|at the temple|in the library|in court) (keep it quiet|silence it|no sounds)
+phone (chup karao|ko chup karo|sound band karo|ki awaaz band karo)
+(turn|switch) (off|down) my (ringtone|ringer) [completely|{until}]
+
+== vibrate   put the phone on vibrate only
+(put|set|keep|turn|switch|change|make) [the|my] phone (on|to|in|into) (vibrate|vibration) [mode|only] [please|now|{until}]
+(turn on|switch on|enable|activate|go to|switch to) (vibrate|vibration) [mode|only]
+(vibrate|vibration) [mode|only|on|please|karo|kar do|mode on|pe rakho|pe daalo|cheyyi|pettu|mode lo pettu|mode mein daalo]
+(phone|mobile) [ko] (vibrate|vibration) (karo|kar do|pe rakho|pe daalo|mode mein daalo|rakh do|lo pettu|cheyyi|pe lagao)
+(just|only) vibrate [when someone calls|don't ring|for calls|please]
+(i want it to|make it|it should|let it) [only|just] (vibrate|buzz) [not ring|instead of ringing|when someone calls]
+no ringtone (just|only) (vibrate|vibration)
+instead of ringing [just] vibrate
+(buzz|shake) (only|instead of ringing)
+(turn|switch|put) [the] ring off (but|and) (leave|keep|just) vibrate [on]
+(ringtone|ring|sound) off (karo|kar ke|karke) [sirf] (vibrate|vibration) (rakho|on karo|pe rakho|hi rakhna)
+if someone calls (just|only) vibrate [don't ring]
+[only|just] vibration no sound
+(sound|ring) (nahi|vaddu) [sirf|only] (vibrate|vibration) [karo|chalu|cheyyi]
+
+== ring   take the phone off silent mode, so it rings normally again
+(put|set|keep|turn|switch|change|make) [the|my] phone (on|to|in|into|back to) (ring|ringing|normal|loud|general|sound) [mode] [please|now|again]
+(turn off|switch off|disable|remove|take off|stop|exit|leave|end) (silent|vibrate|silent mode|vibration|vibrate mode) [please|now|on my phone]
+(turn on|switch on|enable) [the|my] (ringer|ringtone|ring|sound for calls)
+(take|get|bring) (my|the) phone (off|out of) (silent|vibrate) [mode]
+(silent|vibrate|silent mode) (off|hatao|hata do|se hatao|off karo|band karo|teseyi|nunchi teyyi|off kar do|khatam)
+(phone|mobile) [ko] (ring|normal|sound|loud) (pe daalo|mode pe karo|mode mein daalo|pe rakho|karo|lo pettu|mode lo pettu)
+(i am|i'm|we are) (out of the meeting|done with the meeting|out of class|out of the class|done with class) [turn the ringer on|phone back to normal|ringer on]
+(ringer|ringtone|ring mode|general mode|normal mode) (on|please|on karo|chalu karo|on kar do|pettu)
+i (want to|need to|should) hear [when] (my phone ring|my calls|it rings|someone calls)
+(make|let) (my|the) phone ring [again|loudly|normally]
+i keep missing calls [because of silent|because the phone is on silent] [turn the ringer on|take it off silent]
+unsilence (my|the) phone
+(stop keeping|don't keep|take) my phone [on|off] silent
+(switch|turn) silent [mode] off [now|please]
+my phone (has not rung|isn't ringing|doesn't ring|hasn't been ringing) [all day] [please] [enable sound|turn the ringer on|fix it|turn the sound on]
+phone ko silent se (nikalo|hatao|bahar karo|normal karo)
+(ring|sound) nahi (aa rahi|aa raha|aata) [hai] [silent off karo|silent hatao|ring on karo]
+(silent|vibrate) (off karo|hatao|se nikalo|teseyi) (ring|sound) [on karo|chalu karo|pettu]
+(sound|ring) (on karo|chalu karo|aana chahiye) (calls ke liye|call aane par|phone ka)
+turn (the sound for calls|my call sound|the ringing) back on
+
+== dnd_on   turn on do not disturb, so nothing bothers them
+(turn on|switch on|enable|activate|start|set|put on) (do not disturb|dnd|don't disturb|do not disturb mode|dnd mode|focus mode) [{until}|please|now]
+(do not disturb|dnd|don't disturb) [on|mode|please|mode on|karo|on karo|on kar do|laga do|lagao|cheyyi|pettu|{until}]
+(put|set) [the|my] phone (on|to|in) (do not disturb|dnd) [mode] [{until}]
+(don't|do not) (disturb|bother) me [{until}|now|for a while|i am sleeping|i'm studying]
+(i|let me) (don't want|do not want) (to be disturbed|any calls or notifications|any notifications|anyone to disturb me|any interruptions) [{until}|now|while i sleep]
+(block|stop|hold|pause) all (notifications|calls and notifications|interruptions|alerts) [{until}|for now|please]
+(i am|i'm) (going to sleep|sleeping|studying|praying|working|driving) (no notifications|don't let anything disturb me|no calls please|turn on dnd|keep everything quiet)
+(koi|mujhe koi) (disturb na kare|disturb nahi kare|pareshan na kare) [dnd laga do|{until}]
+(disturb|distrub) (mat karo|mat karna|cheyyaku|cheyakandi) [abhi|ippudu|{until}]
+(peace|quiet) please no notifications [{until}]
+no (notifications|calls|alerts|interruptions) (please|now|{until}|while i am studying)
+[please] do not disturb mode (chalu karo|on karo|laga do|lagao|on cheyyi|pettu)
+(dnd|do not disturb) (chalu karo|laga do|start karo|on kar do) [{until}]
+i don't want (any|to see any) (notifications|messages|alerts|pings|disturbance) [right now|{until}|please]
+
+== dnd_off   turn off do not disturb
+(turn off|switch off|disable|deactivate|stop|end|remove|exit) (do not disturb|dnd|don't disturb|do not disturb mode|dnd mode|focus mode) [please|now]
+(do not disturb|dnd|don't disturb) (off|band karo|hatao|hata do|off karo|off kar do|teseyi|off cheyyi|khatam)
+(turn|switch) (do not disturb|dnd) off
+(take|get) (my|the) phone (off|out of) (do not disturb|dnd)
+(let|allow) (notifications|calls and notifications|calls) (through|come|come in) [again|now]
+(i am|i'm) (awake|done studying|up|free now|done sleeping) (turn off dnd|notifications back on|let the calls through)
+(you can|it's okay to) disturb me now
+(turn|bring|switch) (all|my) notifications (back on|on again)
+i want (my notifications|calls) (back|to come again|to come through)
+(stop|end|finish|remove|cancel) [the] do not disturb [mode|now]
+(do not disturb|dnd) [mode] (band karo|hatao|off karo|khatam karo|nikalo|aapeyyi)
+i (want to|need to|should) (receive|get) (calls|notifications|messages) [again|now] [so] [turn off|switch off|stop] (do not disturb|dnd) [mode]
+i am (waiting for|expecting) (a call|a delivery|an important call) [so] (turn off|switch off) (do not disturb|dnd) [mode]
+(mujhe|main) (calls|notifications) (chahiye|receive karna hai|chahta hoon) (dnd|do not disturb) (band karo|hatao|off karo)
+
+== switch_on   turn on one feature of the phone: wifi, bluetooth, mobile data, hotspot, airplane mode, location, battery saver, dark mode, auto rotate, nfc or night light
+(turn on|switch on|enable|activate|start|put on|open|on) [the|my] {radio} [please|now|{until}|for {dur}|quickly]
+(turn|switch|put) [the|my] {radio} on [please|now]
+{radio} (on|on karo|on kar do|chalu karo|chalu kar do|start karo|on kar|on cheyyi|on chey|on please|chala do|pettu|on kar dena|laga do)
+{radio} (ko on karo|ko chalu karo|khol do|kholo|enable karo|on karna|on avvali)
+(connect|get|put) (me|my phone|this phone|it) (to|on) (the wifi|wifi|the internet|the hotspot|mobile data)
+(turn on|start|use) (my|the) (internet|net|data) [connection|please]
+(net|internet|data) (on karo|chalu karo|on kar do|on cheyyi|on|chala do)
+(share|give) [my] (internet|net|wifi) (with|to) (my laptop|others|my friend|my tablet|dad)
+i need {radio} [now|on|for my laptop|please]
+(make|turn) (everything|the screen|the phone|my phone|the theme) (dark|black) [mode|theme|please]
+(switch|change|go) to (dark|night) (mode|theme)
+(save|i want to save) [some|my] battery [the phone is about to die|mode on|please]
+(my battery is dying|the battery is almost empty|battery is very low) (save power|turn on battery saver|battery saver)
+i am (boarding|on a flight|on the plane|about to take off) [turn on flight mode|flight mode please]
+(let|make) the screen (rotate|turn) [when i turn the phone|automatically|by itself]
+(turn on|enable) (location|gps) [so the cab can find me|for maps]
+(pair|connect) [to|with] my (earbuds|headphones|speaker|car|earphones|watch|buds|airpods) [on bluetooth|please]
+(make|turn) the (screen|display) (warmer|yellow|less blue) [for the night]
+(connect to|join) [my|the] (home|office|college|hostel|cafe|guest) wifi
+wifi (kholo|se connect karo|ki connect cheyyi)
+{radio} (on|chalu) [karo] [before|for|because] [my|the] (flight|meeting|class|call|ride) [please]
+{radio} (kar|laga|chala) de [yaar|bhai]
+
+== switch_off   turn off one feature of the phone: wifi, bluetooth, mobile data, hotspot, airplane mode, location, battery saver, dark mode, auto rotate, nfc or night light
+(turn off|switch off|disable|deactivate|stop|put off|close|cut|off|kill|shut off) [the|my] {radio} [please|now|{until}|for {dur}|quickly]
+(turn|switch|put) [the|my] {radio} off [please|now]
+{radio} (off|off karo|off kar do|band karo|band kar do|bandh karo|bandh kar do|off kar|off cheyyi|off chey|off please|hatao|teseyi|off kar dena|hata do)
+{radio} (ko off karo|ko band karo|disable karo|off karna|aapeyyi)
+(disconnect|get|take) (me|my phone|this phone|it) (from|off) (the wifi|wifi|the internet|the hotspot|bluetooth)
+(turn off|stop) (my|the) (internet|net|data) [connection|please|it's eating my balance]
+(net|internet|data) (off karo|band karo|off kar do|off cheyyi|off|band kar do)
+(no|don't need) {radio} [anymore|now|please]
+(switch|change|go) (back to|to) (light|day|normal|white) (mode|theme)
+(make|turn) (everything|the screen|the phone|my phone|the theme) (light|white) [again|mode|theme]
+(we have landed|i have landed|the flight landed) [turn off flight mode|airplane mode off]
+(stop|don't let) the screen [from] (rotating|turning|rotate) [when i lie down|please|automatically]
+(lock|fix) the (rotation|screen rotation|orientation)
+(disconnect|unpair) [my|the] (earbuds|headphones|speaker|car|earphones|watch|buds|airpods)
+stop sharing [my] (internet|net|hotspot)
+(keep|put) the screen (upright|in portrait)
+{radio} is (draining|eating|wasting) my battery [turn it off|switch it off]
+i don't need {radio} [any more|right now|here] [turn it off|switch it off]
+{radio} (band|off|bandh) (kar|karke rakh) de [yaar|bhai]
+
+== settings   open one particular page of the phone's settings, such as wifi settings, display settings or battery settings
+(open|go to|show|show me|take me to|bring up|get|launch|pull up) [the|my|phone] {page} [settings|setting|page|options|menu] [please|now]
+(open|go to|show|show me|take me to|launch) [the|my|phone|phone's] settings [app|page|please|menu]
+{page} (settings|setting) [kholo|khol do|open karo|dikhao|open cheyyi|please|page]
+settings (kholo|khol do|open karo|dikhao|open cheyyi|teruvu|open chey|mein jao|ki vellu)
+(where|how) (can i change|do i change|do i find|can i find) [the|my] {page} [settings]
+i want to (change|see|check|adjust) [the|my] {page} [settings]
+(change|adjust|set) [the|my] (wallpaper|ringtone|keyboard|font size|text size|screen lock|fingerprint|default browser|time zone|language|screen timeout|lock screen|notification sound|dns|apn)
+(make|set) the (text|font|letters|writing) [size] (bigger|larger|smaller|big)
+(increase|decrease) [the] (font|text) size [on my phone]
+(text|font|letters|akshar|aksharalu) (bade|bada|bigger|pedda|chhote) (karo|kar do|cheyyi|please)
+(check|look) for [a] (system|software|android|phone) updates
+(update|upgrade) (my phone|the phone|the software|android|the system)
+(turn off|block|stop|disable) [the] notifications (from|of|for) {app}
+(which|what) apps (use|are using) (the most|so much) (battery|data|storage)
+(free up|clear) [some] (space|storage|memory)
+(can you|please) open [the|my] {page} settings [my|the] (phone is getting hot|battery drains fast|sound is weird|screen is acting up)
+{page} (ki|ka|wali) (setting|settings) (kholo|open karo|dikhao|mein jao)
+(phone|mobile) (ki|ka) {page} (setting|settings) (kholo|open karo|dikhao)
+(i want|i need) to (go to|open|see) [the|my] {page} settings
+
+== media_play   go on with the music or video that is paused, or start music without saying which
+(play|resume|continue|start|unpause|go on with) [the|my] (music|song|video|playback|movie|podcast|show|episode|audio) [again|please|now|where i left off]
+(play|resume|continue|unpause) [it|this|that] [again|please|now]
+(keep|continue) (playing|watching|listening)
+(gaana|gaane|music|song|video) (chalu karo|chalao|chala do|bajao|baja do|play karo|play kar do|phir se chalao|wapas chalao|start karo|play cheyyi|play chey|malli pettu)
+(paata|paatalu|video|song) (pettu|play cheyyi|malli play cheyyi|start cheyyi|veyyi)
+(start|put on) [some|the] music [please|again]
+(play|start) (something|anything) [nice|good|please|you like]
+i want to (hear|listen to) [some] music
+(let the|let) (music|video|song) (play|go on|continue)
+press play
+(get|bring) the music (back|back on|going)
+play (karo|kar do|kar|cheyyi|chey)
+(why did it stop|it stopped) [keep playing|play it again]
+music (on|please|time)
+continue (that|it) [song|video|music]
+i want to hear (something|some music|a song|some songs) [right now|please|now]
+(kuch|thoda) (gaana|music|songs) (chalao|bajao|suna do|laga do|sunao)
+(gaane|music) (sunna hai|sunne hai|baja do|vinali|petti vinali)
+(put|get) (some|a bit of) music on [please|for me|in here]
+(play|start|resume) (kar de|kar do|karo na|cheyyi|chesey)
+(wahi|same) (gaana|song|video) (chalu karo|phir se chalao|continue karo)
+(paata|paatalu|gaana|gaane|music|songs) (pettu|veyyi|bajao|chalao|lagao|petti)
+
+== media_pause   pause the song or video that is playing
+(pause|stop|hold|halt) [the|my|this] (music|song|video|playback|movie|podcast|show|episode|audio|reel|gaana) [please|now|for a second|for a minute|{until}]
+pause [it|this|that|please|now|karo|kar do|cheyyi|chey|for a bit]
+(stop|quit) playing [music|the song|this|it|please|now]
+(gaana|gaane|music|song|video) (band karo|band kar do|bandh karo|roko|rok do|ruk|pause karo|stop karo|rokna|bandh kar do|aapu|aapeyyi|apeyi|pause cheyyi|stop cheyyi)
+(paata|paatalu|video|song) (aapu|aapeyyi|aapandi|apey|stop cheyyi|pause cheyyi)
+(turn off|switch off|shut off|cut) [the] (music|song|songs)
+music (off|stop|band|stop please)
+(hold|freeze) the (video|movie|song) [there|right there|for a second]
+no more (music|songs)
+i need to take a call (pause it|stop the music)
+(someone is talking to me|someone is at the door|wait someone is calling) pause [it|the video|the song]
+press pause
+stop (it|the song|the video|the music) [for a minute|for now] i (need to|have to) (take this call|talk|go|answer the door)
+(hold on|wait) pause (the|this) (video|song|music|movie|youtube video)
+(gaana|music|video) (rok de|band kar de|roko zara|thoda roko|bandh kar)
+
+== next   skip to the next song, video, reel or episode
+(next|skip) [song|video|track|reel|episode|one|short|please|karo|kar do] [please|now|bro|yaar]
+(play|go to|skip to|move to|jump to|show me|show|take me to|put on|give me) [the] next [song|video|track|reel|episode|one|short|story|part]
+(skip|change) [this|the|that] (song|video|track|reel|one|music|short) [please|i don't like it|it's boring]
+(agla|aagla|dusra|doosra|next) (gaana|song|video|wala|reel|episode|track) [chalao|bajao|lagao|dikhao|play karo|laga do|please]
+(gaana|song|video|reel) (badlo|change karo|badal do|skip karo|marchu|change cheyyi|maarchu)
+(taruvata|next|inko|inkoka|vere) (paata|song|video|reel) [pettu|play cheyyi|veyyi|chupinchu]
+(i don't like|i hate|i am tired of|i'm bored of|not) this [song|one|video] [skip it|next|change it|play another one]
+(this song|this video|this one|this) is (boring|bad|not good|so slow|too long|old) [skip it|next|skip|play the next one|change it]
+(something|play something|anything) else [please]
+another (one|song|video) [please]
+(aage|next) (badhao|karo|badho|jao|wala)
+(play|start) (episode two|the following episode|the second episode|the one after this)
+skip (it|this|ahead to the next one)
+
+== previous   go back to the song, video or episode before
+(play|go to|go back to|skip to|show me|put on|return to|take me to) [the] (previous|last|earlier) (song|video|track|reel|episode|one|short)
+(previous|last) (song|video|track|reel|episode) [please|again|chalao|bajao|play karo]
+(play|repeat) (the song|the one|the video) (before this|before this one|we just had|that was playing before)
+(pichla|pehle wala|pichhla) (gaana|song|video|reel) [chalao|bajao|lagao|dikhao|play karo]
+(mundu|mundati|previous) (paata|song|video|reel) [pettu|play cheyyi|chupinchu]
+(go|skip|take it) back (one|a|to the last|to the previous) (song|video|track|reel|one)
+i (liked|want) the (last|previous) (one|song|video) [go back|play it again]
+back to the (previous|last) (song|video|reel)
+
+== forward   jump ahead in the video or song, by some seconds or minutes or to a certain point
+(skip|jump|go|move|fast forward|forward|take it) (ahead|forward) [by] {dur} [please|in the video|in the song]
+(fast forward|forward) [the (video|song|movie)] [by|for] {dur}
+(skip|forward) {dur} [ahead|please|in the video]
+(skip|jump|go|move|fast forward) (ahead|forward) [a bit|a little|please|in the video|some more|a lot]
+(fast forward|forward) [this|it|the video|the song|the movie|please|karo|kar do|cheyyi]
+(thoda|thodi|jara|aur|konchem) (aage|forward|mundu) (karo|badhao|kar do|le jao|cheyyi|jarupu|jao)
+(video|song|gaana|movie) [ko] [thoda|{dur}] aage (karo|badhao|kar do|le jao)
+{dur} (aage karo|aage badhao|aage le jao|mundu ki|mundhuku jarupu|forward karo|forward cheyyi)
+(go|jump|skip|take me|move) to {dur} (in the video|in the song|of the movie|mark)
+(go|jump|skip) to the (end|middle|last part|climax|good part|chorus|best part) [of the (video|song|movie)]
+(skip|jump) (this part|the boring part|the talking|the ads part|over this)
+forward (thirty|10|ten|20) [seconds]
+i missed that bit so move it forward {dur}
+(move|take|push) (it|the video|the song) (forward|ahead) {dur}
+{dur} aage (kar|le ja|badha) de
+
+== rewind   jump back a little in the video or song, by some seconds or minutes
+(skip|jump|go|move|rewind|take it|bring it) back [by] {dur} [please|in the video|in the song]
+rewind [the (video|song|movie)] [by|for] [{dur}]
+rewind [this|it|a bit|a little|please|karo|kar do|cheyyi]
+(go|take it|bring it|jump) back (a bit|a little) (in the video|in the song|i missed that|i missed something|please)
+i (missed|didn't hear|didn't get|didn't catch) (that|what he said|what she said|that part) [go back|rewind it|play that part again|go back a bit]
+(thoda|thodi|jara|aur|konchem) (peeche|piche|venakki|back) (karo|kar do|le jao|cheyyi|jarupu)
+(video|song|gaana|movie) [ko] [thoda|{dur}] (peeche|piche) (karo|kar do|le jao)
+{dur} (peeche karo|piche karo|peeche le jao|venakki|venakki jarupu|back karo|rewind karo)
+(replay|repeat|play) (that part|that bit|that scene|the last part|the last {dur}) [again|please]
+(start|play) (it|the video|the song|the movie) (from the beginning|from the start|over|all over again|again from the top)
+(go|jump) (back to the (start|beginning)|to the beginning|to the start) [of the (video|song|movie)]
+(shuru se|modati nunchi) (chalao|play karo|pettu|play cheyyi)
+restart (the video|the song|this song|the movie)
+
+== song   find out which song is playing
+(what|which) (song|music|track|tune) is (this|it|that|playing|playing now|on|playing right now)
+(what's|what is|whats) (this song|the song|playing|playing now|the name of this song|this music|this tune|that song|the title of this song|the song name)
+(who|which singer) (sings this|is singing|sang this|is this by|is the singer|sings this song|made this song)
+(name|tell me the name) of [the|this] song [please]
+(find out|tell me|identify|recognise|recognize|shazam|look up) [what|which] [this] song [this is|is this|is playing|it is]
+(ye|yeh|ye kaunsa|yeh kaun sa) (gaana|song) (kaunsa hai|kya hai|kaun sa hai|kiska hai|hai)
+(idi|ee) (paata|song) (enti|peru enti|edi|evaru paadaru)
+(gaane|song) ka naam (kya hai|batao|bata do)
+do you know (this song|what song this is)
+i (like|love) this song what is it [called]
+
+== timer   start a countdown timer for a certain length of time, sometimes saying what it is for
+(set|start|put|create|make|give me|run|begin|keep) [a|an|the|me a|another] timer (for|of|to) {dur} [please|now|for {label}|named {label}|called {label}]
+(set|start|put|give me|run|keep) [a|an] {dur} timer [please|now|for {label}|for the {label}]
+{dur} (timer|ka timer|timer lagao|ka timer lagao|timer laga do|ka timer set karo|timer pettu|timer set cheyyi|timer please|timer on)
+timer [for|of|to] {dur} [lagao|laga do|set karo|pettu|please|for {label}]
+(count down|countdown|count) [from|for|to] {dur}
+(tell|let|alert|beep|ping|buzz|ring) me [know] (in|after) {dur} [for {label}|to take out the {label}]
+time (me|it|this) for {dur}
+(let me know|tell me) when {dur} (are up|are over|is over|have passed|has passed|are done)
+i (need|want) a timer (for|of) {dur}
+(i am|i'm) (boiling|cooking|baking|making) {label} (tell me in|set a timer for|timer for|remind me in) {dur}
+{label} (timer|ke liye timer) {dur}
+{dur} (baad|ke baad|mein) (batao|bata dena|bata do|bajana|ring karo)
+{dur} (tarvata|taruvata) (cheppu|chepandi|gurthu cheyyi)
+(set|start) a [new] timer {dur}
+set {dur} for {label} [and (tell me|remind me|let me know) when [it is] done]
+{label} ke liye {dur} (ka timer|ka time) (lagao|laga do|set karo|rakho)
+(start|give me|keep) {dur} (for|on the clock for) {label}
+(starting|beginning) now {dur} [tell me when it's over]
+{dur} ka (timer|alarm nahi timer) (laga|set kar|chalu kar) de
+
+== timer_stop   stop or cancel the timer that is running
+(stop|cancel|end|kill|turn off|delete|remove|clear|switch off|dismiss) [the|my|that|this] (timer|countdown) [please|now|i don't need it]
+timer (band karo|band kar do|bandh karo|cancel|cancel karo|hatao|stop|stop karo|off|roko|aapu|aapeyyi|cancel cheyyi|teseyi|stop please)
+(pause|hold|freeze) [the|my] (timer|countdown)
+(resume|continue|restart|unpause) [the|my] (timer|countdown)
+i don't need the timer [anymore|any more]
+(the (food|egg|rice|tea) is ready|it's done|done cooking) (stop|cancel) the timer
+(turn|shut) (the|that) timer off
+(add|give me|put) [another|one more|two more] (minute|minutes|five minutes|10 minutes|{dur}) [more] (to|on) the timer
+(make|extend) the timer [by|longer by] {dur} [longer|more]
+
+== timer_left   ask how much time is left on the timer
+how (much|many) (time|minutes|longer|more time) (is|are|do i have) [left] [on|in] [the|my] (timer|countdown)
+how (long|much longer) (is left|till|until|before) [on] the timer [ends|goes off|rings|is done|is over]
+(show|check|open|see) [me] [the|my] (timer|timers|countdown)
+(what's|what is|how's|how is) (the timer|left on the timer|the timer at|the countdown at|remaining on the timer)
+timer (mein|me|ka|lo) (kitna time|kitna|kitna time bacha hai|time kitna bacha|enta time|inka entha) [bacha hai|hai|left|undi]
+(time|minutes) (left|remaining) on [the] timer
+is the timer (done|over|still running|running) [yet]
+when (does|will) the timer (end|ring|finish|go off)
+kitna time (bacha hai|baaki hai) [timer mein]
+
+== stopwatch   start, stop or reset the stopwatch
+(start|begin|run|open|stop|pause|reset|end|resume|clear|show) [the|a|my] (stopwatch|stop watch) [please|now]
+(stopwatch|stop watch) (start|stop|reset|chalu karo|band karo|start karo|start cheyyi|aapu|on|off|shuru karo|pause)
+(start|begin) (timing|timing me|timing this|counting the time|measuring the time)
+(time|measure) (me|my run|my lap|this|how long this takes|how long i take|how long it takes)
+(stop|end) (timing|timing me)
+see how (long|fast) (i take|i can run|this takes)
+(clock|time) (my|this) (lap|run|sprint|round)
+
+== alarm   set an alarm or be woken up at a certain time
+(set|put|create|make|add|keep|fix|give me|schedule|start) [a|an|the|my|me an|one] alarm (for|at|to|on) {time} [please|named {label}|with the label {label}|called {label}]
+(set|put|create|make|add|keep) [a|an|my|the] {time} alarm [please|for {label}]
+alarm (for|at|set for|on|set karo|lagao|laga do) {time} [please|ka|pe]
+(wake|wake me|get) (me up|up|me out of bed) (at|by|around|before) {time} [please|tomorrow|for college|for work|for the flight|without fail]
+wake me [up] {time} [please]
+(i need to|i have to|i must|i want to|i should|i gotta) (wake up|get up|be up|be awake) (at|by|before|around) {time} [set an alarm|please|wake me]
+{time} (ka alarm|ka alarm lagao|ka alarm laga do|ka alarm set karo|alarm|alarm lagao|alarm pettu|ki alarm pettu|ki alarm set cheyyi|pe alarm lagao|baje ka alarm|ke liye alarm)
+{time} (utha dena|jaga dena|uthana|jagana|pe utha dena|ko jaga dena|utha do|ki lepu|ki leputhava|ki nidra lepu|ki leppu|ko uthana)
+(mujhe|muje|nannu) {time} (utha dena|jaga dena|uthana|pe jagana|uthao|ki lepu|ki nidra lepu)
+(ring|buzz) me (at|by) {time}
+(don't let me|make sure i don't) (sleep|oversleep) (past|after|beyond) {time}
+(make sure|see to it that) i('m| am) (up|awake) (by|at) {time}
+(set|put) (an|the) alarm {time}
+alarm {time}
+(every day|daily|each morning) (wake me|alarm) (at|by) {time}
+(wake me [up]|set an alarm|alarm|get me up) (at|for|by) {time}
+[can you] wake me [up] (in|after) {dur} [please]
+{time} (ko|pe|ki) alarm (lagao|set karo|pettu) [mujhe jaldi uthna hai]
+
+== alarm_off   cancel, delete or turn off an alarm
+(cancel|delete|remove|turn off|switch off|stop|disable|clear|dismiss|get rid of|kill|shut off) [the|my|that|this|all|all my|all the|tomorrow's|tomorrows|today's|the {time}|my {time}|the morning|tomorrow morning's] (alarm|alarms) [please|now|for tomorrow|for {time}|i don't need it|it's a holiday]
+(turn|switch|shut) [the|my|that|all] (alarm|alarms) off
+alarm (band karo|band kar do|bandh karo|hatao|hata do|cancel karo|cancel|off|off karo|delete karo|rok do|roko|aapu|aapeyyi|teseyi|cancel cheyyi|off cheyyi|stop)
+{time} (ka alarm|wala alarm|alarm) (band karo|hatao|hata do|cancel karo|delete karo|off karo|teseyi|cancel cheyyi)
+(kal|repu|aaj) (ka|di) alarm (hatao|cancel karo|band karo|teseyi|cancel cheyyi|mat bajana)
+(don't|do not) wake me [up] [tomorrow|at {time}|on sunday]
+(no alarm|no alarms) (tomorrow|for tomorrow|tonight|on sunday|this week)
+(i am|i'm) (awake|up) [now] [stop the alarm|turn it off|stop ringing]
+(tomorrow is a holiday|there's no college tomorrow|it's a holiday tomorrow) (cancel the alarm|no alarm|turn off my alarm)
+(stop|quit) ringing [already|please]
+(unset|undo) the alarm [for {time}]
+(meri|mera|kal ka|subah ka|roz ka) [morning] alarm (hatao|cancel karo|band karo|delete karo|nikalo|off karo)
+i (don't|do not) (need|want) (my|the|that) alarm (tomorrow|anymore|any more|for {time}) [cancel it|remove it]
+
+== alarm_show   see which alarms are set or when the next alarm is
+(show|open|see|check|list|view|tell me|read) [me] [all] [the|my] alarms [please|for tomorrow]
+(when|what time|at what time) (is|does|will) (my|the) [next|first|morning] alarm [ring|go off|set for|set]
+(what|which) alarms (do i have|are set|are on|have i set|did i set) [for tomorrow|today]
+(do i have|have i set|did i set|is there) (an alarm|any alarm|any alarms|an alarm set) [for tomorrow|for {time}|tomorrow morning]
+(is|was) (my|the) alarm (on|set|set for tomorrow|still on) [for {time}]
+(alarm|alarms) (dikhao|dikha do|chupinchu|dekho|kitne hai|kab ka hai|list|kab bajega)
+(mera|naa) (alarm|agla alarm|next alarm) (kab ka hai|kab hai|kitne baje hai|eppudu undi|enni gantalaki)
+next alarm [when|time|please]
+(kaunse|konse|kitne) alarm (lage hai|lagaye hai|set hai|on hai)
+(will|is) (anything|something|an alarm) [going to|gonna|set to] (wake me|ring) [up] (tomorrow|tomorrow morning|for my flight)
+(kal|subah|repu) (ka|di) (alarm|koi alarm) (laga hai|hai|set hai|undaa|pettana) [kya|kitne baje]
+(have i|did i) (set|put|keep) (my|the|an) alarm [for tomorrow|for the morning]
+
+== snooze   snooze the alarm that is ringing for some more minutes
+snooze [it|the alarm|this|for {dur}|please|karo|kar do|cheyyi|it for {dur}|the alarm for {dur}|again]
+(let me sleep|sleep) [for] (a little|a bit|{dur}|some more time) (more|longer|please)
+(five|ten|just five|just ten|5|10) more minutes [please|of sleep|let me sleep]
+(wake|ring|remind) me again (in|after) {dur}
+(aur|bas|inka) {dur} (sone do|aur sone do|sona hai|padukuntanu|nidrapotanu)
+thodi der (aur|baad) (sone do|bajana|uthana)
+(not now|later) [ring] again in {dur}
+(repeat|delay|postpone) the alarm (in|by|for) {dur}
+
+== remind   be reminded of something at a certain time or after some time
+(remind|remember to remind|please remind) me [to|that i have to|that i need to|that i should] {task} {time2} [please]
+(remind|please remind) me {time2} [to|that i have to|that i need to|that] {task}
+(set|put|add|create|make|keep) [a|me a] reminder [for me|{time2}] (to|for|that i have to|about|saying) {task} [{time2}]
+(set|put|add|create) [a|me a] reminder {time2} (to|for|about) {task}
+(don't let me|don't make me|make sure i don't|i shouldn't|i must not) forget [to|about] {task} [{time2}]
+(tell|ping|alert|notify|poke|nudge) me {time2} (to|that i have to|to go and|about) {task}
+{time2} (remind me to|remind me that|tell me to|don't let me forget to|ping me to) {task}
+(mujhe|muje) {time2} {task} (yaad dila dena|yaad dilana|yaad dilao|ki yaad dilana|ke liye yaad dilana|remind kar dena|remind karna|ka reminder do)
+{time2} {task} (yaad dila dena|yaad dilana|ka reminder lagao|ka reminder set karo|gurtu cheyyi|ani gurthu cheyyi|reminder pettu|remind karna|yaad dilao)
+(naaku|nannu) {time2} {task} (gurthu cheyyi|ani gurtu cheyyi|gurtu cheyi|ani cheppu)
+reminder {task} {time2}
+(i have to|i need to|i must|i should) {task} {time2} (remind me|don't let me forget|remind me please|please remind me)
+(let me know|give me a reminder) {time2} (to|that i have to|about) {task}
+remind me (about|of) {task} {time2}
+remind me to {task}
+(when it is|once it's|when it's) {clock} remind me to {task}
+
+== event   put a meeting, birthday or appointment into the calendar
+(add|put|create|schedule|make|set|save|book|enter|note) [a|an|the|my] {evt} [{when2}] (to|in|into|on) (my|the) calendar [{when2}|please]
+(add|put|create|schedule|make|set up|book|plan|fix) [a|an] {evt} {when2} [please|in my calendar]
+(add|put) {when2} {evt} (to|in|into|on) (my|the) calendar
+(block|reserve) {when2} (for|in my calendar for) {evt} [please]
+(new|add an|create an|make a) (event|calendar event|appointment|calendar entry) [{when2}] [called|named|for|saying] {evt} [{when2}]
+(calendar|calender) (mein|me|lo) {when2} {evt} (daal do|daalo|add karo|add kar do|likh do|pettu|add cheyyi|dal do)
+{when2} {evt} (hai|undi) calendar (mein daal do|mein daalo|mein add karo|lo pettu|lo add cheyyi)
+i have [a|an] {evt} {when2} (put it in my calendar|add it to my calendar|save it in the calendar|note it in the calendar)
+(mark|save) {when2} (as|for) {evt} [in my calendar|on the calendar]
+{evt} (ko|ni) calendar (mein daalo|mein add karo|lo add cheyyi) {when2}
+(put|note|write|save|keep) {evt} [on|for] {when2} (somewhere|in the calendar|so i don't forget)
+(don't let me forget|remember) {evt} [on|is on] {when2} (put it in the calendar|add it to the calendar|put it somewhere)
+{evt} {when2} (add karo|daal do|likh lo) [calendar mein]
+(schedule|book|fix) {evt} {when2}
+
+== agenda   ask what is in their calendar on some day
+(what|which|whats|what's) (do i have|is there|is on|on|events do i have|meetings do i have) [on|in] [my|the] (calendar|schedule|agenda|calender|diary) [{day}|for {day}|please]
+what do i have [planned|to do|going on|scheduled] {day}
+(show|open|check|tell me|read|see) [me] [my|the] (calendar|schedule|agenda|meetings|appointments|events) [for {day}|{day}|please]
+(do i have|have i got|are there) (any|a|some) (meetings|meeting|events|event|appointments|appointment|plans|plan) {day}
+(am i|will i be) (free|busy) {day} [in the evening|after 5]
+(when|what time|where) is my (next|first) (meeting|appointment|event|class|interview) [{day}]
+(aaj|kal|{day}) (ka|mera) (schedule|plan|calendar) (kya hai|batao|dikhao|bata do)
+{day} (naaku emaina|emaina) (meetings|meeting|events|plans) (unnaya|undaa|unda)
+{day} koi (meeting|event|plan) hai [kya]
+how (does|is) my (day|week|tomorrow) (look|looking) [like]
+(what's|what is) (happening|coming up|next) [on my calendar|{day}]
+(next|upcoming) (meeting|meetings|events|appointments)
+(mere|mera|naa) calendar (mein|me|lo) {day} [ko] (kya hai|kya kya hai|em undi|emi undi)
+{day} (kya kya karna hai|ka kya scene hai|ka plan kya hai|em em undi|kya plan hai)
+(what does|how does) my (day|week|calendar) look like [{day}]
+
+== call   call a certain person, by voice or video
+(call|ring|phone|dial|ring up|call up|give a call to|make a call to|video call|get|contact) {who} [now|please|on speaker|on the phone|on {talk}|quickly|back|with video]
+{who} ko (call karo|call kar do|phone karo|phone lagao|call lagao|phone kar|call kar|phone milao|call milao|phone laga do|call laga do|phone karna|video call karo|ring karo)
+{who} (ki|ku) (call cheyyi|call chey|phone cheyyi|phone chey|call cheyandi|video call cheyyi|call kalupu|phone kalupu|call pettu)
+i (want|need|have) to (talk|speak) (to|with) {who} [now|on the phone]
+(connect|put) me (to|through to|with) {who}
+(start|make|place|do) a (video|voice|whatsapp|group|phone|normal) call (with|to) {who}
+(give|have) {who} (a call|a ring|a buzz|a phone call)
+(call|phone|ring|dial) {who} (on|with|using|through|via) {talk}
+(video call|voice call) (to|with) {who} [on {talk}]
+{who} (se baat karao|se baat karni hai|se baat kara do|tho matladali)
+(can you|could you|please) (get|reach) {who} on the (phone|line)
+(let me|i'd like to) (talk|speak) (to|with) {who}
+(call|dial|ring) {number}
+(call|dial|ring) the (last|previous) (number|person|caller) [again|back]
+(call|ring) back (the last number|whoever called|the person who called|that number|them)
+redial [the last number|please]
+(call|try) {who} again [please]
+facetime {who}
+(call|phone) (the police|an ambulance|the ambulance|the fire station|the hospital|emergency|100|108|112)
+(call|phone) the (nearest|closest) (hospital|pharmacy|police station)
+(call|phone) (this|that) (number|shop|person)
+[zara|bhai|yaar] {who} se baat (karni hai|karna hai|karwao|kara do) [call karo|call laga do|phone lagao]
+(video call|call|phone) {who} at {clock}
+{who} (tho|to) (matladali|maatladali) [call chey|phone kalupu]
+(try|get hold of|get in touch with) {who} [on the phone|please]
+{whod} (call chey|phone chey|call cheyyi|phone kalupu|call kalupu|video call chey)
+(call|phone) (karo|lagao|chey) {who} (ko|ki)
+(call|phone|ring) [the] (nearest|closest) (hospital|police station|pharmacy|clinic|petrol pump)
+
+== answer   pick up the phone call that is coming in right now
+(answer|pick up|pick|take|accept|receive|attend|lift|get) (the|this|that|my|it|the incoming) [call|phone|phone call] [please|now|on speaker|for me]
+(pick it up|pick up|answer it|answer|take it|receive it|lift it|attend it|accept) [please|now|on speaker]
+(call|phone) (uthao|utha lo|utha|receive karo|pick karo|uthana|ettu|ethu|lift cheyyi|lift chey|attend cheyyi|answer cheyyi|le lo|utha do)
+(put it|take it|answer it) on speaker
+someone is calling (answer it|pick up|pick it up)
+(i'll|i will|i want to) (take|answer) (this|this call|the call|it)
+(say hello|let me talk to them) pick up [the call]
+(call|phone) (aa raha hai|aa rahi hai|vastundi|vasthondi|baj raha hai|ring ho raha hai) (utha|uthao|utha lo|le lo|answer karo|answer chey|ethu|lift cheyyi)
+[abhi|ye|yeh|ee] (wali|wala|call) (utha lo|uthao|le lo|receive karo|ethu|utha le)
+(the phone is ringing|my phone is ringing) [can you] (pick up|pick it up|answer it|take it|get it) [for me]
+(please|quickly|jaldi) (answer|pick up|accept) [it|the call|this call]
+
+== hangup   reject the incoming call or end the call
+(end|cut|hang up|disconnect|finish|drop|terminate|stop) (the|this|that|my) [call|phone call|phone] [please|now]
+(hang up|cut it|hang up now|end it) [please|on them]
+(reject|decline|don't pick|don't answer|ignore|don't pick up|deny|refuse) (the|this|that|it) [call|phone] [please]
+(call|phone) (kaat do|kaato|kaat|cut karo|cut kar do|band karo|mat uthao|reject karo|disconnect karo|cut cheyyi|cut chey|pettey|pettesey|end karo|end cheyyi|ettaku)
+(i am|i'm) (busy|driving|in a meeting) (reject the call|cut the call|don't pick up|decline it)
+(i don't want to|i can't) (talk|answer|take this) [now] [cut it|decline it|reject it]
+(send|let) (it|the call|him|her|them) (to|go to) voicemail
+(we are|i am) done talking hang up
+i (am not in a mood|don't feel like|don't want) to (talk|speak|take this) [so] (disconnect it|cut it|reject it|decline it|hang up)
+[please] call (disconnect karo|kaat do|cut karo|rakh do|band kar do|pettey|cut cheyyi)
+phone (rakh do|rakho|kaat do|kaato|pettey) [mujhe kaam hai|baad mein baat karta hoon]
+(reject|decline|cut|disconnect) (the unknown number|this unknown call|whoever is calling|that spam call|the caller)
+
+== message   send a message with certain words to a person or group
+(send|write|drop|shoot) [a|the] (message|text|msg|whatsapp|whatsapp message|sms|dm|note) to {who} [on {talk}] (saying|that|that says|asking|telling (him|her|them)|and say|and ask) {text} [on {talk}]
+(tell|inform|let) {who} [know] [that] {text} [on {talk}]
+(text|message|msg|whatsapp|ping|dm|sms) {who} [on {talk}] [that|saying|and say|and ask|and tell (him|her|them)] {text}
+(say|send) {text} to {who} [on {talk}]
+(send|message|text) {who} {text} [on {talk}]
+(send|message|text) {who} [on {talk}] {text}
+{who} ko (bolo|bol do|batao|bata do|message karo|likho|bolna|bata dena|message bhejo|message kar do|likh do|bol dena|puchho) [ki] {text}
+{who} ko {talk} (pe|par) (message karo|bolo|likho|bhejo|bata do) [ki] {text}
+{who} (ki|ku) {text} [ani] (cheppu|message pettu|message chey|message cheyyi|cheppandi|message pampu|text chey)
+{who} (ki|ku) (cheppu|message pettu|message chey|message pampu) {text} [ani]
+(wish|greet|congratulate) {who} [on {talk}] [{text}]
+(ask|tell|remind) {who} [on {talk}] (to|if|when|why|where|what|whether) {text}
+(message|text|whatsapp|dm|write to|contact|msg) {who} [on {talk}] [please|now]
+(open|go to) {talk} and (tell|text|message|send|write|ask) [to] {who} [that] {text}
+{text} (likh ke|likh kar) {who} ko (bhej do|bhejo|send karo)
+{who} ko {text} (bhej do|bhejo|likh do|send karo|bol do)
+{who} (ki|ku) {text} (pampu|pampinchu|send cheyyi)
+(on|in) {talk} (tell|text|message|send) {who} {text}
+(send|write) [a] (good morning|birthday|sorry|thank you|love) (message|text|note) to {who} [on {talk}]
+(let|can you let) {who} know {text}
+(send|share) my (location|live location|current location|address|number) (to|with) {who} [on {talk}|please]
+{who} ko (meri location|mera address|mera number) (bhejo|bhej do|send karo|share karo)
+(drop|leave) {who} a (message|text|note|line) [saying|that] {text}
+(please|can you please|just) tell {who} [that] {text}
+{who} (ko|se) (bol|keh|bata) (do|de|dena) [ki] {text}
+(tell|ask) {who} to {text}
+{whod} (message pettu|message chey|cheppu|message pampu|text chey) {text} [ani]
+{whod} {text} ani (cheppu|message pettu|message chey|message pampu|text chey)
+{who} (ki|ku) (message pettu|cheppu) {text} [ani]
+{who} ko (message|whatsapp|text) (karo|kar do|bhejo) (ki|aur bolo) {text}
+whatsapp {who} (and (say|ask|tell (him|her|them)))? {text}
+(whatsapp|text|message) {who} and (say|ask (him|her|them)|tell (him|her|them)) {text}
+
+== mail   write or send an email to someone
+(send|write|compose|draft|shoot|create|type) [a|an|the] [quick|short|new] (mail|email|e mail|gmail) to {who} [saying|that|that says|telling (him|her|them)|asking|about|and say|with] {text}
+(email|mail) {who} [that|saying|about|and say|and ask] {text}
+(send|write|compose|draft) [a|an] (mail|email) to {who} [please|now]
+(email|mail) {who} [please|now]
+{who} ko (mail|email) (karo|bhejo|kar do|bhej do|likho) [ki] {text}
+{who} (ki|ku) (mail|email) (chey|cheyyi|pettu|pampu) {text} [ani]
+(write|compose|start) a new (mail|email)
+(send|write) [a|an] (mail|email) (saying|that|about) {text} to {who}
+(reply|write back) to {who} by (mail|email) [saying|that] {text}
+
+== reply   reply to the message that just came, with certain words
+(reply|respond|answer|write back|text back|message back) [to (it|this|that|him|her|them|the message|that message|the last message|the last one)] [saying|with|that|and say] {text}
+(reply|respond|write back|text back) [to] {who} [saying|that|with|and say] {text}
+(tell|say) (him|her|them) back [that] {text}
+(reply|jawab|answer) (karo|do|kar do|de do|cheyyi|ivvu|chey) [ki] {text}
+(usko|unko|isko|us message ko) (reply karo|jawab do|reply kar do|bolo) [ki] {text}
+{text} (reply karo|reply kar do|jawab do|reply cheyyi|ani reply cheyyi|ani reply ivvu|bol ke reply karo)
+(send|write|give) [a|the] (reply|response|answer) [saying|that|to {who} saying|to {who} that|to the last message] {text}
+(answer|reply to) (the|that|this) (message|text|whatsapp|notification) (with|saying) {text}
+(say|send) {text} (as a reply|as the reply|back|in reply)
+(send|reply|answer) (the last chat|the last message|that chat) [a quick|with] {text}
+(tell|write|send) (him|her|them) {text} (back|as a reply|as an answer)
+
+== inbox   see or hear their new messages or notifications, all of them or those from one person or app
+(read|show|open|check|see|view|tell me|give me) [me] [all] [the|my] [new|unread|latest|last|recent] (messages|message|notifications|notification|texts|chats|alerts|mails|emails|dms|sms|whatsapp messages) [please|now|for me|to me|out loud]
+(read|show|open|check|see) [me] [the|my] [new|unread|latest|last] (message|messages|text|notification|chat|mail|email) (from|by|of) {who} [on {talk}]
+(what did|what has) {who} (say|send|send me|message|text|write|reply|sent|said) [on {talk}|just now]
+(did|has) {who} (message|text|reply|write|messaged|replied|texted|respond|send me anything|answer) [me|back|to me|yet|on {talk}]
+(any|do i have any|are there any|is there any|did i get any|have i got any) [new|unread] (messages|message|notifications|mails|emails|texts|sms) [from {who}|on {talk}|today|for me]
+(who|which people) (messaged|texted|wrote|dmed|mailed) me [today|just now|on {talk}|while i was away]
+(what's|what is|whats) (new|in my notifications|in my inbox|that notification|the last message|that message|the new message)
+(notifications|messages|message|sms|mail|naya message|naye messages) (padho|dikhao|padh do|dikha do|check karo|sunao|chaduvu|chupinchu|choodu|batao|padh ke batao)
+{who} (ka|ke|ki) (message|messages|msg) (padho|dikhao|aaya kya|aaya hai kya|kya hai|sunao|dikha do)
+{who} (nunchi|deggara nunchi) (message|messages) (vachinda|vachaya|chaduvu|chupinchu)
+{who} ne kya (bola|bheja|likha|message kiya|reply kiya)
+kisi ka message aaya [hai|kya]
+what did i miss [while i was away|today]
+(my phone|it|the phone) (buzzed|beeped|vibrated) (what is it|who is it|what was that|check it)
+(catch me up on|go through) my (messages|notifications)
+(anything|something) (new|came) (from|on) {app} [or {app}]
+(kisne|kis kis ne) (message|text|whatsapp) kiya [hai]
+(naya|koi naya|kuch naya) (message|notification|mail) (aaya|hai) [kya]
+(go through|run through|give me a summary of) (my|the) (unread messages|notifications|inbox)
+(did|has) {who} (reply|replied|text|texted|message|messaged) [me|back|yet]
+(see|check) if {who} (replied|texted|messaged|answered|sent anything) [me|on {talk}]
+
+== inbox_clear   clear away all notifications
+(clear|remove|dismiss|delete|swipe away|get rid of|clean|empty|wipe|close) [all] [the|my|these|those] (notifications|notification|alerts|notification bar|notification panel) [please|now]
+(clear|dismiss|remove) (all|everything) (from|in) (the|my) (notification panel|notification bar|notifications|status bar)
+(sab|saare|saari) (notifications|notification) (hatao|hata do|clear karo|clear kar do|saaf karo|delete karo|mita do)
+(notifications|notification) (hatao|hata do|clear karo|clear kar do|saaf karo|clear cheyyi|theseyi|teseyi|clear chey)
+(anni|annee) notifications (teseyi|clear cheyyi|clear chey|theseyi)
+(too many|so many) notifications (clear them|remove them|clear all|get rid of them)
+(clean up|tidy up) (my|the) (notifications|notification bar)
+mark (all|everything) as read
+(notifications|notification) (hata|saaf kar|clear kar|uda) (de|do)
+
+== missed   find out who called them or whether they missed a call
+(who|which number) (called|rang|phoned|was calling|just called|tried to call) [me] [today|just now|while i was sleeping|earlier]
+(did|has) (anyone|anybody|someone|{who}) (call|called|ring|phone|try to call|given me a call) [me] [today|while i was away|earlier]
+(do i have|did i get|are there|have i got|show me|check|any|show|see) [any|my|the] missed calls [from {who}|today|please]
+(show|open|check|see) [me] [the|my] (call log|call history|recent calls|call list|calls list|last calls)
+(kiska|kis ka|kisne) (call aaya tha|phone aaya tha|call kiya|phone kiya|call aaya)
+(kisi ka|{who} ka) (call|phone) aaya (tha|kya|tha kya)
+(evaru|evaraina) (call chesaru|phone chesaru|call chesara)
+missed (call|calls) (dikhao|check karo|kitne hai|kiska hai|enni unnayi|chupinchu)
+[please] (check|see|find out) (if|whether|who) [someone|anyone] called [me] [around {clock}|today|when i was out]
+(i left|i had) [my] phone (on silent|at home|in the other room) [for {dur}] (who called|find who called|did anyone call)
+(bhai ki|kisi ki|mummy ki) call (aayi thi|aayi thi kya|miss ho gayi)
+
+== code   copy the one-time password (OTP) that just arrived in a message
+(copy|get|fetch|grab|find|give me|read|show|show me|tell me|what is|what's) [the|my|that] (otp|code|verification code|one time password|o t p|login code|security code) [please|that just came|from the message|i just got|for me]
+(otp|code) (copy karo|copy kar do|batao|bata do|dikhao|kya aaya|kya hai|copy cheyyi|cheppu|enti|chupinchu|do)
+(copy|read out) the (number|code) (from|in) the (message|sms|text)
+(did the otp come|has the otp come|is the otp here|did i get the otp) [copy it]
+i (got|received|just got) (an otp|a code) (copy it|what is it)
+
+== route   get directions or be navigated to a place
+(navigate|take me|directions|get me|drive|guide me|route|bring me|start navigation|give me directions|show me the way|show the way|get directions|i want to go|i need to go|i have to go|let's go|go) (to|for) {place} [by {by}|please|now|on {maps}|avoiding tolls|from here]
+(navigate|navigation|directions|route) {place} [please]
+how (do i|can i|to|should i) (get|go|reach|walk|drive) [to] {place} [by {by}|from here|from {place}]
+how (far|long|much time) (is|will it take to reach|does it take to reach|to|will it take to go to|away is|does it take to go to) {place} [from here|by {by}|in traffic]
+(show|tell|find|open) [me] [the] (way|route|directions|path|fastest route|shortest way|road) (to|for) {place} [by {by}]
+{place} (ka rasta|ka raasta|jaane ka rasta|ka route) (dikhao|batao|bata do|dikha do|kya hai)
+{place} (le chalo|le jao|jana hai|kaise jaye|kaise jaun|kaise pahunche|tak kitna time lagega|kitna door hai|kitni dur hai|chalna hai)
+{place} (ki ela vellali|ki daari chupinchu|ki teesukellu|ki route chupinchu|ki vellali|ki entha dooram|entha dooram)
+(which|what) (bus|train|metro) (goes|do i take|should i take) to {place}
+(walk|walking|driving|cycling|bus) (directions|route|time) to {place}
+(take me|bring me|get me|guide me) home [please|now]
+(what's|what is|how's|how is) the traffic (to|on the way to|like to) {place}
+(is there|how much) traffic (on the way to|to) {place}
+(i'm|i am) (lost|going to {place}) [show me the way|guide me|take me home]
+[ek|bhai|yaar] {place} (kaise jaun|kaise jaana hai|kaise jaye|jaane ka rasta batao|le chalo)
+{place} se {place} (kaise jaun|kaise jaye|kitna time lagega|kitna door hai)
+(i got lost|i'm lost) (take me|guide me|show me the way) [to {place}|home]
+{place} (jana hai|pohochna hai|vellali|velladam ela) {when2} [rasta batao|route pettu]
+open {maps} and show me the (traffic|way|route) [to {place}]
+(show me|open) the traffic [on {maps}|near me|to {place}]
+
+== near   find places nearby, such as restaurants, petrol pumps, ATMs or hospitals
+(find|show|search|search for|look for|get me|locate|tell me|where are|list) [me] [the|some|a|any] [nearest|closest|good|best|nearby|open] {spot} (near me|nearby|around here|around me|close by|in this area|close to me|near {place}|in {place}) [please|open now]
+(where is|where's|find|show me|show|which is|locate|search|how far is) [me] the (nearest|closest) {spot} [from here|please|open now]
+(nearest|closest|nearby|best) {spot} [near me|please|dikhao|batao|around here]
+(is there|are there) (a|any|an|some) [good|open|cheap] {spot} (near me|nearby|around here|close by|in this area|around)
+(aas paas|paas mein|yahan paas mein|sabse paas|najdeek) [koi|ka|achha] {spot} (hai kya|dikhao|batao|kahan hai|dhundo|kidhar hai)
+(daggarlo|ikkada daggarlo|pakkana) {spot} (ekkada undi|chupinchu|unda|undaa|unnaya)
+i (need|want|am looking for) [a|an] {spot} (near me|nearby|close by|around here)
+{spot} (near me|nearby|near here|around here|near {place}|in {place})
+(i am|i'm) (hungry|starving) (what's|what is) (nearby|around here|open now|good near me)
+(i'm|i am) (running out of|low on) (petrol|fuel|cash) [find a {spot}|where is the nearest {spot}]
+(take me|navigate|go|drive me) to the (nearest|closest) {spot}
+
+== weather   ask about the weather, rain or temperature, here or in another place
+(what's|what is|whats|how's|how is|hows|tell me|show|show me|check|give me) [the] (weather|temperature|forecast|weather forecast|climate|weather report) [like] [today|now|outside|{day}|in {city}|in {city} {day}|for {day}|here|this weekend|right now]
+(will|is|does) it (rain|going to rain|raining|be hot|be cold|be sunny|snow|be cloudy|gonna rain) [today|{day}|in {city}|in the evening|tonight|this evening|outside|now|tomorrow morning]
+(do i|should i) (need|take|carry|bring) (an umbrella|a jacket|a raincoat|a sweater|my umbrella) [today|{day}|to {city}]
+how (hot|cold|warm|humid) is it [outside|today|in {city}|right now|going to be {day}]
+(weather|temperature|mausam|forecast) [{day}|in {city}|today|please|of {city}|batao|dikhao|kaisa hai|chupinchu|ela undi]
+(aaj|kal|{city} mein|{city} ka|bahar) [ka] (mausam|weather|temperature) (kaisa hai|kaisa rahega|batao|kya hai|kitna hai|bata do)
+(aaj|kal|shaam ko|{day}) (baarish hogi|baarish hogi kya|barish hogi|garmi hogi|thand hogi)
+(ee roju|repu|{day}) (varsham padutunda|vaana padutunda|vaana vastunda|weather ela undi|enda ga untunda)
+(is it|will it be) (sunny|cloudy|windy|humid|cold|hot|foggy) [outside|today|{day}|in {city}]
+(what|which) (should i wear|clothes should i wear) [today] [for this weather]
+(any|is there any|chance of) (rain|storm|thunderstorm|cyclone) [today|{day}|in {city}|coming]
+(when|what time) will (it|the rain) (stop|start|stop raining|rain|start raining) [today]
+what's it like outside
+{city} lo (varsham|vaanam|enda|vaana|chali) (undaa|unda ledha|padutunda|ela undi)
+{city} (mein|me) (baarish|garmi|thand|dhoop) (hai kya|ho rahi hai|hogi kya|kitni hai)
+
+== where   ask where they are right now
+where am i [right now|now|exactly|at the moment|please]
+(what|which) (place|area|street|city|town|road|locality|station) (is this|am i in|are we in|is it|am i on)
+(what's|what is|show|show me|tell me|find|check|give me) my [current|exact|present] (location|address|position|place) [on the map|please|now]
+(main|mai|hum) (kahan|kaha) (hoon|hu|hai|hain) [abhi|batao]
+(meri|mera) (location|address|jagah) (kya hai|batao|dikhao|bata do)
+(nenu|manam) ekkada (unnanu|unna|unnam) [ippudu]
+(naa) location (enti|chupinchu|cheppu)
+(ye|yeh) (kaun si|kaunsi|konsi) jagah hai
+(i'm lost|i am lost) where is this
+(where are we|where exactly are we) [now|right now]
+(show|locate|find) me on the map
+(hey so|so|okay) (my friend needs to know|tell me|i need to know) where i am [right now|exactly]
+(just|can you) (tell me|say) where i am [right now]
+(main|hum) (kahan|kidhar) (hoon|hain|pahunche) [abhi]
+
+== open   open a certain app
+(i need|i want|i have) to (check|see|look at something on|do something in) {app} [right now] [open it|please open it]
+(hey|okay|so) [i was thinking] can you open {app} [for me] [please]
+{app} khol (de|do|dena|na) [bhai|yaar|zara]
+{app} (teravu|teruchu|open chesey|start chesey) [ra|please]
+(open|launch|start|run|bring up|pull up|fire up|show|show me|go to|take me to|get|load|switch to|jump to|head to|get into|go into|go inside) [the|my|up] {app} [app|application] [please|now|for me|quickly]
+{app} (kholo|khol do|khol|open karo|open kar do|open kar|chalu karo|chalao|start karo|kholna|dikhao)
+{app} (open cheyyi|open chey|teruvu|open cheyi|start cheyyi)
+{app} [app|please|open]
+[i want|i need|i wanna|let's] [to] (use|open|see|check|go to|go on) {app}
+open up {app}
+(get me|put me) (to|on|into) {app}
+
+== close   close the app that is open right now
+(close|exit|quit|leave|shut|end|shut down|kill|get out of|minimise|minimize) (this|the|this app|the app|it|that|{app}|this window|this thing|the {app} app) [app|please|now]
+(get me out of|take me out of|come out of|get out of) (here|this|this app|{app}|the app)
+{app} (band karo|band kar do|bandh karo|close karo|close kar do|se bahar niklo|close cheyyi|close chey|musey)
+(ye|yeh|isko|is app ko|ise) (band karo|band kar do|bandh karo|close karo|close kar do|hatao)
+(app|ee app|idi) (close cheyyi|close chey|close karo|band karo|musey|musesey)
+(i am|i'm) done (with this|with this app|here|with {app}) [close it]
+(turn|switch|shut) (it|this app|{app}) off
+force (stop|close) {app}
+(abhi|jo) (wala|khula hai) [open] app (band karo|close karo|hatao|band kar de)
+(this app|ye app|yeh app) (band karo|hatao|close kar de|nahi chahiye)
+
+== close_all   close all apps that run in the background
+(close|kill|clear|exit|shut|quit|remove|end|swipe away) (all|every|all the|all my|everything|all of the) (apps|app|open apps|running apps|background apps|recent apps|tabs|open things) [please|now|in the background|that are open]
+(close|kill|clear) (everything|all) [please|now|in the background|that's running|that is open]
+(sab|saare|saari|sabhi) (apps|app) (band karo|band kar do|close karo|close kar do|hatao|hata do|clear karo)
+(anni|annee) apps (close cheyyi|close chey|teseyi|musey)
+(clear|clean|free|free up) [the|my] (ram|memory|background|recents|recent apps) [please]
+background (apps|mein sab|ke apps) (band karo|clear karo|hatao|clear|close karo)
+the phone is (slow|hanging|lagging) (close all apps|clear the background|clear everything)
+
+== install   install a certain app from the Play Store
+(install|download|get|get me|add) [the] {newapp} [app|application] [please|now|from the play store|from playstore|on my phone|for me]
+{newapp} (install karo|install kar do|download karo|download kar do|install cheyyi|download cheyyi|daal do|install chey|app download karo)
+i (want|need) [to (install|download|get|have)] [the] {newapp} [app] [on my phone]
+(put|get) {newapp} on (my|this) phone
+(go to|open) [the] play store and (install|download|get) {newapp}
+(find|look for) the {newapp} app (in|on) the play store [and install it]
+(reinstall|install) {newapp} [again]
+i would [rather] (install|download|get) {newapp} [directly] [from [the] play store] [{when2}]
+(play store|playstore) (se|nunchi) {newapp} (download karo|install karo|daal do|install cheyyi|download chey)
+{newapp} (chahiye|kavali) [phone mein|download karo|install cheyyi]
+
+== uninstall   remove a certain app from the phone
+(uninstall|delete|remove|get rid of|take off|erase|throw out) [the] {app} [app|application] [please|now|from my phone|from this phone]
+{app} (uninstall karo|uninstall kar do|delete karo|hatao|hata do|uninstall cheyyi|delete cheyyi|delete kar do|theseyi|nikal do)
+i (don't|do not) (want|need|use) {app} (anymore|any more) [delete it|remove it|uninstall it]
+(take|get) {app} off my phone
+(uninstall|delete|remove) this app
+[bhai] [ye|yeh|woh|ee] {app} app (hatao|delete karo|uninstall karo|nikalo|teseyi) [mere phone se|phone se|please]
+(remove|delete|uninstall) that (battery draining|useless|stupid|old) {app} [app]
+(hatao|uninstall karo|delete karo|teseyi) [ye|yeh|woh|ee] {app} [app] [please]
+
+== update_apps   update the apps on the phone
+(update|upgrade) [all] [the|my] (apps|app|applications|phone apps) [please|now|on the phone|from the play store]
+(update|upgrade) {app} [app|please|now|to the latest version]
+(sab|saare|saari) (apps|app) update (karo|kar do)
+{app} update (karo|kar do|cheyyi|chey|kar dena)
+(check|look|see) (for|if there are) [any|app] updates [for my apps|in the play store]
+(are|is) (my apps|all my apps|{app}) (up to date|updated)
+apps (update karo|update cheyyi|update kar do)
+get the (latest|newest|new) version of {app}
+
+== home   go to the phone's home screen
+(go|take me|get me|bring me|go back|return) (home|to the home screen|to home|to the main screen|to my home screen|to the desktop|to the launcher) [please|now]
+(home|home screen|homescreen|main screen) [please|pe jao|par jao|dikhao|pe chalo|ki vellu|chupinchu]
+(show|open|display) [me] [the|my] (home screen|homescreen|main screen|desktop|launcher)
+(press|hit|tap) [the] home [button]
+ghar (screen|wali screen) pe jao
+(leave|get out of) everything and go home
+back to the (home screen|main screen|start screen)
+(main|pehli|shuru wali) screen (pe jao|dikhao|pe chalo)
+(home|home screen) (pe|par|ki) (jao|chalo|le chalo|vellu|wapas jao)
+
+== back   go back to the screen before
+(go|move|take me|get|come) back [please|now|one step|one page|once|a page|from here|to the (page|screen) before]
+back [please|karo|jao|button|press|cheyyi|vellu|one step]
+(press|hit|tap) [the] back [button]
+(previous|last|earlier) (page|screen) [please]
+(return|go) to the (previous|last|earlier) (page|screen)
+(peeche|piche|wapas|vapas|venakki) (jao|chalo|le chalo|karo|vellu|ja|aao|le jao)
+(not this|wrong page|wrong screen|i didn't mean to open this) [go back|back]
+(undo|leave|exit) this page
+back back [back]
+step back
+(ek|one) (screen|page|step) (peeche|piche|venakki|back) (jao|karo|chalo|vellu|le jao)
+(pehle|pichle|pichli) (wale|wali) (screen|page) (pe|par) (jao|chalo|wapas jao|le chalo)
+(mundu|mundati) (screen|page) (ki|ku) (vellu|velu|po|teesukellu)
+(go|take me) one (page|screen|step) back
+
+== recents   show the recently used apps
+(show|open|bring up|see|view|display|go to) [me] [the|my|all] (recent apps|recents|recently used apps|open apps|running apps|recent screen|app switcher|apps i used|apps i had open) [please]
+(recent|recents|recent apps) (dikhao|kholo|open karo|chupinchu|please|button|dikha do)
+(what|which) apps (are open|do i have open|did i use recently|are running) [right now]
+(press|hit) [the] (recents|recent apps|overview) [button]
+(switch|change) (apps|app|between apps) [please]
+(khule hue|chalu) apps dikhao
+
+== shade   pull down the notification panel
+(open|show|pull down|bring down|swipe down|drag down|drop down|expand|see) [me] [the|my] (notifications|notification panel|notification bar|notification shade|notification centre|status bar|top bar|notification tray) [please]
+(notification panel|notification bar|notifications) (kholo|khol do|neeche karo|open karo|dikhao|kindaki lagu|open cheyyi)
+(upar se|top se) (notification panel|notifications|bar) (kholo|neeche karo|kheencho)
+show me what's in the notification bar
+swipe down from the top
+(open|show|see) [the] notifications [panel|bar|please]
+notifications (kholo|open karo|dikhao|chupinchu|teruvu)
+
+== quick   open the quick settings panel
+(open|show|pull down|bring up|expand|show me) [the|my] (quick settings|quick panel|quick toggles|control panel|control centre|control center|toggles|quick settings panel) [please]
+(quick settings|control panel|quick panel) (kholo|dikhao|open karo|open cheyyi|please|chupinchu)
+(show|open) the (panel|menu|page) with [the] (wifi|torch|bluetooth) (button|icons|tile|and bluetooth)
+swipe down twice
+
+== lock   lock the phone or switch off its screen
+(lock) [the|my] (phone|screen|mobile|device|it) [please|now]
+(turn off|switch off|put off|shut off|close) [the|my] (screen|display) [please|now]
+(turn|switch|put) [the|my] (screen|display) off
+(phone|screen|mobile) (lock karo|lock kar do|lock cheyyi|lock chey|off karo|lock|band karo|lock please|ko lock karo)
+(put|send) (the|my) phone to sleep
+(i am|i'm) (done|going out|going to sleep) lock (the phone|it)
+make the screen (black|go off|blank)
+lock [karo|it|now|please|cheyyi]
+(turn|switch|put) the screen off [i'm done|please|now|i'm done looking]
+lock it [please|now|no need to wait]
+(phone|screen) (lock kar|band kar|off kar) de [bhai|yaar]
+
+== power   switch off or restart the phone
+(restart|reboot|shut down|power off|switch off|turn off|power down|shutdown) [the|my|this] (phone|mobile|device|handset) [please|now|completely]
+(turn|switch|power|shut) [the|my] (phone|mobile|device) (off|down) [please|completely]
+(phone|mobile) (restart karo|restart kar do|reboot karo|switch off karo|band karo|off karo|switch off cheyyi|restart cheyyi|off cheyyi|switch off kar do|band kar do|ko band karo)
+(open|show|bring up) [the] power (menu|options|button menu)
+(my phone|the phone) is (hanging|stuck|slow|acting up) restart it
+give (the|my) phone a (restart|reboot|fresh start)
+(turn it|switch it) off and on again
+[bhai|yaar] phone (band karo|band kar do|switch off karo|off karo|bandh kar do) [abhi|please|poora]
+(turn|switch|shut) (it|the whole phone|this phone) off [now|completely|please]
+(phone|mobile) (restart|reboot|switch off) (kar de|karna hai|kar|cheyyi|chesey)
+
+== screenshot   take a screenshot of what is on the screen
+(take|capture|grab|get|click|save|snap|make) [a|the|me a|one|another] (screenshot|screen shot|screen capture|snapshot of the screen|picture of the screen|picture of this screen) [please|now|of this|of this page|of this chat|quickly]
+(screenshot|screen shot|ss) [lo|le lo|please|now|karo|khicho|le|teesko|teesuko|teeyi|nikalo|lelo|this|it|cheyyi]
+[ek|oka] (screenshot|ss|screen shot) (lo|le lo|le|teesko|teeyi|khicho|nikalo|lena)
+(capture|save|snap) (this|the) (screen|page|chat|image on the screen)
+(capture|snap|save) what's on (my|the) screen
+screen ki photo (lo|le lo|khicho)
+i (want|need) a screenshot [of this]
+(do|take|get) a (full screen|quick|full) (capture|screenshot|grab) [for me|now|please]
+(is|iss|ye) (page|screen|chat) ka (screenshot|ss) (lo|le lo|chahiye|nikalo)
+
+== split   use two apps at once in split screen
+(split|divide) [the|my] screen [with {app}|please|between {app} and {app}|into two]
+(open|use|show|put|run) {app} and {app} (side by side|together|at the same time|in split screen|one above the other|on one screen)
+(open|use|show|put) {app} (next to this|beside this|below this|in split screen|in half the screen|in the other half|in a split screen)
+(split screen|multi window|dual screen|split view) [mode|please|karo|kar do|on|cheyyi|mein kholo|pettu]
+(screen|display) (split karo|do hisse mein karo|split cheyyi|baant do|half half karo)
+(two|both) apps (at once|together|at the same time|on one screen)
+{app} (aur|and) {app} (dono|both) (saath mein|ek saath|together) (dikhao|kholo|chalao|open karo)
+{app} (tho patu|and) {app} (okesari|kalipi) (open cheyyi|chupinchu)
+
+== last_app   switch back to the app they used before this one
+(go|switch|jump|take me|get me) (back to|to) the (last|previous|other) app [i used|i was in|i was using|please]
+(open|show) the (last|previous) app [i used|again|i was using]
+(switch|go) back to (what i was doing|where i was) [before]
+(pichla|pehle wala|last) app (kholo|pe jao|khol do|dikhao)
+(mundu|mundati|last) app (open cheyyi|ki vellu|teruvu)
+the app (before this|i had open before|i was in before)
+[main] [abhi] {app} (pe tha|chala raha tha|use kar raha tha) wapas (le chalo|jao|kholo)
+(take me|go) back to (the app|what|where) i was [using|in|on|doing] [a minute ago|before|just now]
+
+== wide   make the video full screen
+(make|put|play|show|watch|open|see|get|turn) (it|this|the video|this video|the movie|the match) (full screen|fullscreen|full|bigger|on the full screen|in full screen|in landscape|to full screen)
+(full screen|fullscreen|full) [mode|please|karo|kar do|mein dikhao|cheyyi|lo pettu|pe karo|video]
+(go|enter|switch to|turn on|expand to) (full screen|fullscreen|full) [mode|please]
+(video|screen|movie) [ko] (badi karo|bada karo|full screen karo|poora karo|full karo|full screen lo pettu|pedda cheyyi|full screen cheyyi)
+(i want|let me) [to] (see|watch|have) (it|this|the video) (bigger|in full screen|on the whole screen|big)
+(maximise|maximize|enlarge|expand|blow up) (the video|this video|it|the player)
+the video is [too|so] (small|tiny) [make it full screen]
+(turn|rotate) the video sideways
+[ek baar] (video|movie|match) full screen (mein dikhao|pe karo|karo|mein chalao)
+
+== narrow   leave full screen
+(exit|leave|close|get out of|turn off|stop|end|come out of|quit) [the] (full screen|fullscreen|full screen mode)
+(make|get) (it|the video|this) (small|smaller|normal|small again|normal size) [again]
+(full screen|fullscreen) (off|se bahar|hatao|band karo|se bahar aao|exit|teseyi|nunchi bayataki)
+(video|screen) [ko] (chhoti karo|chhota karo|normal karo|chinna cheyyi|small karo)
+(minimise|minimize|shrink|reduce) (the video|this video|the player|video)
+(back to|go to) (portrait|normal view|the small player|normal size)
+i want to see the comments (exit|leave) full screen
+full screen (se bahar aao|hatao|band karo|kaat do|nikalo|se nikalo|vaddu)
+(come|get|go) out of [the] full screen
+i don't want [it in] full screen
+
+== scroll   scroll the page or feed: up, down, to the top, to the end, slowly, faster or on and on
+(scroll|swipe|go|move|slide) [a bit|a little|slowly|quickly|fast|slightly] (down|up|further down|further up|more|left|right|downwards|upwards) [a bit|a little|slowly|fast|please|more|quickly|two times|three times|again|a lot|for me|some more]
+(scroll|scroll it|scroll this|scroll the page|scroll more|scroll again|keep scrolling|scroll fast|scroll faster|scroll slower|scroll slowly|scroll scroll|auto scroll|start scrolling|continue scrolling|go on scrolling|scroll on) [please|yaar|bro|for me]
+(keep|start|continue|go on) scrolling [slowly|down|until i say stop|by itself|automatically|please|faster]
+(go|scroll|take me|jump|move) (to|till|all the way to) the (top|bottom|end|beginning|start|last) [of the page|of this|of the list|please]
+(scroll|go|swipe) all the way (down|up)
+(show|let me see|show me) (more|what's below|what's further down|the rest|more of these|the next ones|what comes next|what's above)
+(neeche|upar|niche|kindaki|paiki|kinda|paina) (jao|scroll karo|karo|scroll kar do|jarupu|scroll cheyyi|scroll chey|le jao|vellu|chalo|scroll|aao)
+(scroll) (karo|kar do|karte raho|cheyyi|chey|kar|karna|chesthu undu|cheyandi|down karo|up karo)
+[thoda|thodi|aur|jara|konchem|inka] (neeche|upar|niche|kindaki|paiki) [karo|jao|scroll karo|jarupu|cheyyi]
+(sabse upar|sabse neeche|end tak|last tak|top pe|chivari varaku|pai varaku) (jao|le jao|chalo|scroll karo|vellu)
+(page|screen) (down|up) [please]
+(a bit|a little) (more|further) (down|up)
+(faster|slower|slow down a bit|not so fast) [please|scroll|when you scroll]
+stop (scrolling|the scrolling)
+(swipe|next page|flip the page|turn the page) [left|right|up|down|please]
+i want to see (more|the next one|the ones below)
+(move|push) the page (up|down)
+(move|push|take) (this|the) (article|page|list|feed|story|chat) (up|down) [a little|slowly|faster|a bit]
+(keep going|go on|more|continue) (down|up|scrolling|with the scrolling)
+(aur|thoda|inka) (neeche|niche|upar|kindaki) (kar|le ja|jaa|karke dikha) [de]
+
+== zoom   zoom in or out on the screen
+zoom (in|out|in a bit|out a bit|in more|out fully|in on this|in on that|in please|karo|in karo|out karo|in cheyyi|kar do|in on the (picture|map|text|face))
+(make|get) (the|this) (picture|photo|map|text|page|image|letters) [a bit] (bigger|larger|closer|smaller)
+(enlarge|magnify|expand) (this|the picture|the map|the image|the photo|the text)
+(bring|get) (it|this|the picture|the map) closer
+(pinch|spread) [to zoom] (in|out)
+(ise|isko|photo ko|map ko) (bada karo|bada karke dikhao|zoom karo|chhota karo|zoom kar do)
+(daanni|idi|photo ni) (pedda cheyyi|zoom cheyyi|pedda ga chupinchu)
+i can't read this (zoom in|make it bigger|it's too small)
+(closer|bigger|larger) [please]
+
+== tap   press a certain button or item on the screen, by its name or position
+(tap|click|press|hit|touch|push|select|choose|tap on|click on|press on|hit on|long press|double tap|hold) [the|that|on the|on] {button} [button|option|icon|link|please|now|tab|for me|there]
+(tap|click|press|select|choose|open|pick|play) [on] [the] (first|second|third|fourth|fifth|last|top|next|1st|2nd|3rd|middle|bottom) (one|video|result|link|item|option|picture|post|song|photo|button|product|image|reel|product|message|chat|mail|email|article|restaurant|movie|show) [please|from the top|on the screen|on the list|there]
+{button} (pe click karo|pe tap karo|dabao|daba do|press karo|par click karo|pe dabao|nokku|meeda nokku|meeda click cheyyi|click cheyyi|ko dabao|select karo|select cheyyi|click karo|pe press karo)
+(pehla|pehle|doosra|dusra|teesra|last|modati|rendo|moodo) (wala|video|option|wale|di|button) (pe click karo|kholo|dabao|chalao|select karo|open cheyyi|nokku|play cheyyi|lo)
+(tap|click|press|select) [on|number|the number] {n}
+(tap|click|press) (there|here|that|this|it|on it|on that|this button|that button|that one|again)
+(go with|take|choose|pick) the {button} (option|one)
+(check|tick|uncheck|toggle|mark) [the] {button} [box|option|checkbox|switch]
+(say|press|tap) (yes|no|ok|okay|allow|cancel|accept|done|continue|next|skip|agree|submit|save) [button|there|please|on that]
+(turn on|switch on|flip) that switch
+the (blue|red|green|big|yellow|white) button [press it|tap it|click it|on the (left|right|top|bottom)]
+(close|dismiss) (the|this|that) (popup|pop up|dialog|ad|banner|message|box|window)
+[thoda] (top right|top left|bottom|upar|neeche|right side|left side) [corner] (ka|wala|wale|pe jo hai) {button} [button|icon] (dabao|pe click karo|daba do|press karo)
+(screen pe|yahan) [top right pe|neeche|upar] [jo] {button} (button|icon) [hai] (usko|use) (dabao|press karo|daba do)
+(press|tap|hit) [the] {button} [button|icon] (in|at|on) the (corner|top|bottom|top right|top left|middle)
+
+== type   type certain words into the text box on the screen
+(type|enter|write|put|fill|insert|key in|type in|write in) {text} [here|there|in the box|in the search bar|in the text field|in the text box|please|in this field|in the chat|in the message box|and press enter|into it]
+(type|likho|likh do|type karo|type kar do|type cheyyi|rayi|raayi) {text} [yahan|ikkada]
+{text} (likho|likh do|type karo|type kar do|type cheyyi|ani rayi|ani type cheyyi|likh ke do)
+(in|into) the (search bar|search box|text box|message box|box|comment box|name field|title) (type|write|put|enter) {text}
+(dictate|take this down|write down what i say) [here] {text}
+(search bar|search box|box) (mein|lo) {text} (likho|type karo|daalo|type cheyyi|likh do)
+(fill|write|put|type) (the text box|the box|this box|this field) (with|saying) {text}
+(type|write|enter) {text} (in|into) (the text box|this box|the search field|the first field)
+
+== inside   do something inside the app that is open now, such as like, follow, subscribe, comment, save the post, open the comments, go to the profile, skip the ad, turn on subtitles
+(like|love|heart|dislike|save|bookmark|share|report|repost|retweet|pin|archive|hide|star|upvote|downvote|double tap) (this|it|that|this post|this video|this reel|the post|the video|that reel|the reel|this photo|this picture|this one|that one|the first post|her photo|his photo|this comment|the message|this tweet|this song|this pin) [please|now|for me|quickly|bro]
+(give|drop|leave|put) (it|this|this video|the video|her photo|him) a (like|heart|thumbs up|love) [react|please]
+(follow|unfollow|block|mute|add) (this person|him|her|this page|this guy|this account|them|this girl|this creator|that page|this channel|this user|this artist) [please|back|now|as a friend]
+(subscribe|unsubscribe) [to|from] [this|the|this channel|him|her|the channel|this creator|this mail|this newsletter] [channel] [please|now|and press the bell icon|and hit the bell]
+(turn on|press|hit) the bell [icon] [for this channel]
+(comment|write a comment|leave a comment|add a comment|post a comment|write in the comments) [saying|that|with] {comment} [on this|on it|here|on this post|on this video|on her photo|below this]
+(open|show|show me|go to|see|read|close|check) [the|me the] (comments|comment section|comment box|replies|likes|description|caption|stories|story|chat|bio|playlist|share menu|lyrics|transcript|reviews|ratings|photos|menu of this restaurant|offers)
+(open|go to|take me to|show|show me|check|see|visit) [the|my|his|her|their] (profile|profile page|feed|reels|reels tab|shorts|explore page|messages here|dms|inbox|cart|basket|orders|wishlist|notifications tab|search page|search tab|home tab|library|downloads tab|watch later|history tab|settings of this app|account page|saved posts|followers|following list|friend list|channel|page|account|subscriptions|status tab|calls tab|updates tab|groups|jobs tab|network tab|marketplace)
+(turn on|turn off|enable|disable|show|hide|switch on|put) [the] (subtitles|captions|cc|closed captions|english subtitles|autoplay|loop|shuffle|repeat|lyrics|live chat) [please|for this video|here]
+(change|set|increase|reduce|make|switch) [the] (quality|video quality|playback speed|speed|language|audio language|resolution) [to (720p|1080p|1.5x|double|hd|hindi|telugu|english|the highest|two x|normal)|of this video]
+(play|watch) [it|this|the video] (at|in) (double speed|1.5x|2x|half speed|twice the speed|hd|high quality|slow motion|one point five speed)
+(skip|close|stop) (the|this) (ad|ads|advertisement|intro|recap|commercial) [please|as soon as you can]
+(skip|close) (ad|ads|intro|recap)
+(download|save) (this|the) (video|song|reel|file|pdf|attachment|picture|image|photo|document|episode|playlist|episode for later) [please|for offline|for later|to my phone]
+(shuffle|loop|repeat) (this|this song|the playlist|it|my playlist|the album) [again|please|on|once more]
+add (this|this song|it|the song|this video) to (my|the|a) (playlist|favourites|favorites|queue|watch later|library|wishlist|cart|bag|liked songs|gym playlist)
+(play|watch) (this|the) (story|reel|trailer|status|clip|preview)
+(delete|remove|edit|archive|forward|copy|reply to|star|unsend|select) (this|the|that|the last|my last) (message|post|photo|comment|chat|video|mail|email|story|tweet|reel|conversation|picture|status)
+(accept|reject|ignore) (the|this|his|her|all) (request|friend request|follow request|connection request|invite|connection requests|invitation) [please]
+(join|leave|enter|start) (the|this) (group|meeting|call|channel|live|class|server|chat|community|game|quiz)
+(raise|lower) my hand [in the meeting]
+(turn on|turn off|mute|unmute|switch|flip) (my|the) (camera|mic|microphone|video) [in this call|in the meeting|please]
+(send|open|make) a (friend request|connection request|poll|sticker|gif|voice message|voice note|new post|new group|new story|new chat|playlist called gym) [to (him|her|this person)|here]
+(filter|sort) (these|the results|this|them|it|the list) [by|to show] (price|rating|low to high|newest|distance|popularity|date|under 500|four stars and above|veg only)
+(apply|use) (the|a|this) (coupon|promo code|offer|filter)
+(add|remove|increase|reduce) (one more|the quantity|two more|another one|one of these) [of this]
+(add|put) (this|it|two of these|one of these) (to|in|into) (the|my) (cart|bag|basket)
+(place|cancel|track|repeat|confirm) (the|this|my) (order|booking|ride)
+(compose|start|write) a new (post|message|chat|tweet|mail|story) [here]
+(react|reply) (with|to this with) [a] (heart|laughing face|thumbs up|fire emoji|haha|sad face) [to this|to that message]
+(isko|ise|ye|yeh|is|is video ko|is reel ko|is post ko|photo ko) (like karo|like kar do|save karo|share karo|follow karo|pasand karo|delete karo|download karo|like kar|save kar do|dislike karo|report karo|subscribe karo|pin karo|forward karo)
+(ee|idi|ee video|ee reel|ee post) (like cheyyi|like chey|share cheyyi|save cheyyi|follow cheyyi|subscribe cheyyi|delete cheyyi|download cheyyi|like kottu)
+(comment|comments|profile|reels|cart|orders|stories|description|lyrics|menu) (kholo|dikhao|khol do|open cheyyi|chupinchu|pe jao|open karo|mein jao)
+(channel|page|usko|isko|ise|is bande ko) (follow karo|subscribe karo|follow kar do|unfollow karo|block karo|subscribe kar do|subscribe cheyyi)
+(ad|add|intro) (skip karo|skip kar do|hatao|skip cheyyi|band karo)
+(who|what) (liked|commented on|shared) (this|my post) [show me|open it]
+(go back to|open) (the|my) (chat with {who}|conversation|group chat|draft)
+(find|look for|search for|search) {thing} (here|in this app|in this chat|on this page|in here|in this group|in the list)
+(view|see|look at|open) (his|her|their|the) (story|stories|highlights|posts|photos|latest post|last post|profile picture|status)
+(rate|review) (this|it|the app|my order) [five stars|with five stars|4 stars]
+(buy|order|get|book) (this|this one|it|the first one|that one) [now|please|for me]
+(go to|open|see) {who} profile [page|please]
+[i don't know why but] (this|this post|this reel|this video) is (amazing|so good|great|funny|so cute) [so] (like it|save it|share it|like this|follow them) [for me|right now]
+(mujhe|naaku) (ye|yeh|idi) (pasand|nachindi) [aaya] (like karo|like cheyyi|save karo)
+(is|iss|ye) (video|reel|post|photo|gaane) ko (like|save|share|delete|download|report|hide) (karo|kar do|kar de)
+{thing} (search|find) (here|in this app|yahan) [karo]
+(change|set) (my|the) (profile picture|status|bio|username|name|about) [here|to {text}|in this app]
+(make|create|add) (a|a new) (folder|playlist|album|list|group|channel|page) [called {text}|here|on my home screen]
+(delete|remove|clear|archive) all [the|my] (promotions|spam|old mails|unread mails|notifications here|chats)
+(send|attach) (my resume|this file|a file|the document|the pdf) [here|to this mail]
+(delete|remove) (this|the) (photo|picture|video|screenshot|selfie) [please|from my gallery]
+(track|cancel|return|repeat) my [{shop}] (order|orders|booking|package)
+
+== game   have the assistant play a game such as chess for them, or suggest the best move
+(play|start|let's play|play a game of|play me|win|finish|continue|play a round of|play a match of) {game} [for me|with me|against the computer|now|please|against me|on this phone|as black|as white|and win|yourself]
+(play|finish|win|solve|complete|beat) (this|the|this game|the game|this level|the level|this puzzle|the match|this round|it) for me [please|until you win|yourself|and win]
+(play|finish|win|solve|complete|beat) (this game|the game|this level|the level|this puzzle|this round) [please|yourself|until the end]
+(what|which|what's) [is] [the] (best move|next move|good move|right move|move should i make|move do i play|piece should i move) [here|now|for me|in this position]
+(help me|can you help me) (win|with this move|with this game|solve this puzzle|solve this level|beat him|beat the computer)
+(suggest|show me|tell me|give me) (a move|the best move|a good move|a hint|the next move|a hint for this) [please|here]
+(you|tara you) (play|play for me|make the moves|take over|play instead of me|play this)
+(play|make) the (best move|next move|move for me)
+(move|take|castle|push) (my|the) (pawn|knight|bishop|queen|rook|king|horse) [to e4|two steps|on that side|with my queen|forward]
+{game} (khelo|khel do|mere liye khelo|khelte hai|aadu|aadudam|naa kosam aadu|start karo|khelna hai)
+(mere|naa) (liye|kosam|badle) (khelo|game khelo|aadu|jeeto|game aadu)
+(chess|this game|ludo) (jeeto|jeet do|jita do|gelipinchu)
+(play|start) {game} with me [at {clock}|now|please]
+{game} (khelte hain|khelo mere saath|aadudama|aadu)
+
+== draw   have the assistant draw a picture of something from nothing
+(draw|sketch|paint|doodle|make|create|make me|draw me|sketch me) [me] [a drawing of|a picture of|a sketch of|a painting of|an image of|a cartoon of] {pic} [please|for me|on the screen|with colours|here|nicely|on this canvas]
+(draw|sketch|paint) {pic} [please|for me|on the screen|with colours|here|nicely|on this canvas]
+(can you|i want you to) (draw|sketch|paint) {pic}
+{pic} (banao|bana do|draw karo|draw kar do|geeyi|draw cheyyi|ki drawing banao|ki tasveer banao|ka sketch banao|bomma geeyi)
+(draw|sketch|paint) (something|anything|something nice|something beautiful|a picture|something funny) [for me|please]
+i (want|need) a (drawing|sketch|picture|cartoon) of {pic}
+(generate|design) (a|an) (image|picture|drawing|logo) (of|with|for) {pic}
+(kuch bhi nahi se|bina reference ke|from scratch|from nothing) [ek|a]? (picture|drawing|image) [of] {pic} [banao|bana do]
+(ek|oka) {pic} (ka|ki|di) (picture|drawing|chitram|bomma|image) (banao|bana do|draw karo|geeyi|vesey|vey)
+(be creative and|just|now) (draw|make|create) {pic} [from scratch|out of nothing]
+
+== screen_ask   ask about what is on the screen right now: explain it, summarise it, translate it, what does it mean
+(what's|what is|whats|tell me what's|describe what is|describe) (on|happening on|written on) (my|the|this) (screen|page|display) [right now|please]
+(what does|what do) (this|that|it|this page|this message|this word|the text|this sign|this error|the third line|this post|this mail) (say|mean|tell|want from me) [in (english|simple words|hindi)]
+(summarise|summarize|summary of|sum up|give me a summary of|give me the gist of|shorten|tldr) (this|this page|this article|this chat|this mail|the article|this video|the conversation|this thread|it|this document|this post|what's on the screen|these messages) [for me|please|in two lines|quickly]
+(explain|help me understand|tell me about|break down) (this|this page|this picture|this question|this chart|this code|what's on the screen|this message|this error|it|this diagram|this paragraph) [to me|in simple words|please|simply|like i am five]
+(translate|convert) (this|this page|this message|this text|it|the screen|this post|this comment|this article) [to|into|in] {lang} [please]
+(who is|what is|where is|which (car|place|actor|movie|bird|flower|plant|building) is) (this|that|this guy|this girl|this person|this man|this thing|this place|in this (photo|picture|video)) [on my screen|in the picture]
+(is|does) (this|this message|this mail|this link|this offer|it) (real|fake|a scam|safe|true|correct|look right|genuine)
+(solve|answer|do|work out) (this|this question|this problem|this sum|this equation|the question on the screen|it|question three|this puzzle) [for me|please|step by step]
+(what's|what is|tell me) the (answer|solution|total|price|date|name|address|phone number|main point|deadline) [here|on this page|to this|in this message|of this]
+(how much|how much is|what does) (this|it|this one) [cost|total|here]
+(read|read out) (this|it|the page|the screen|this message|this article|this for me|the text) [to me|for me|aloud|out loud|please]
+(ye|yeh|ye kya|isme|is page pe|screen pe) (kya hai|kya likha hai|kya bol raha hai|matlab kya hai|ka matlab batao|samjhao|ka matlab kya hai|kya likha hua hai)
+(iska|is ka) (matlab|meaning|answer|jawab|summary) (batao|kya hai|bata do|do|samjhao)
+(idi|ee page|ee message|deeni) (enti|ardham enti|ante enti|meaning enti|cheppu|vivarinchu|lo em undi|artham cheppu)
+(which|what) (one|of these|option) (is|should i) (better|cheaper|the best|pick|choose|buy|right) [here|on this list]
+(what should i|how should i|what can i) (reply|say|answer|write back) [to this|to that message|here]
+(find|look for) (mistakes|errors|the bug|what's wrong) [in this|here]
+(is there anything|anything) (important|new|interesting) (here|on this page|in this mail)
+(summarise|summarize|explain|describe) what (i am looking at|is in front of me on the screen|this page says|i see here)
+(isme|ismein|is mein) kya (likha|bola|diya) hai
+(what am i looking at|what is all this|what is going on here) [on my screen|on this page]
+
+== note   write down a note, or add something to a list such as the shopping list
+(note|note down|write down|jot down|make a note|take a note|save a note|remember|write|keep in mind) [that|of|saying|this|:] {memo} [please]
+(make|take|create|add|write|start|save) [a|me a] [new] note [that|saying|:|to|about|called] {memo}
+(add|put|write|include) {item} (to|on|in|into) (my|the|our) {list} list [please]
+(add|put) {item} (to|on) the list
+{list} list (mein|me|lo) {item} (daalo|daal do|add karo|likh do|likho|jodo|add cheyyi|pettu|add kar do|rayi)
+{memo} (note karo|note kar lo|likh lo|note kar do|yaad rakhna|note chesuko|rasuko|likh ke rakho)
+(note|likho|likh lo|note karo|rasuko) [ki] {memo}
+we (need|are out of|ran out of) {item} (put it on the list|add it to the shopping list|add to the list)
+(i need to buy|have to buy|we need to buy) {item} (add it to the list|note it down|put it on my list)
+(don't forget|remember) (that|:) {memo}
+(my|the) {fact} [remember it|note that|save it|keep it in mind]
+note (banao|likho|karo|bana do|rayi) [ki|:] {memo}
+[i was thinking if you could] (note|write down|jot down) [that|:] {memo}
+{memo} (note kar lo|likh ke rakh lo|note kar de)
+
+== notes   see their notes or a list again
+(show|open|read|see|check|tell me|get|view) [me] [all] [the|my] (notes|note|memos|{list} list|{list} list|to do list|things to buy|to dos|saved notes) [please|again]
+(what's|what is|whats|what do i have|what all is|what) (on|in) (my|the) ({list} list|list|notes|to do list|{list} list) [today|now]
+(what did i|what all did i) (note|write|note down|save|ask you to remember|tell you to note) [down] [yesterday|today|about {item}]
+(notes|{list} list|list|mere notes|naa notes) (dikhao|padho|dikha do|chupinchu|kholo|batao|chaduvu|open karo|mein kya hai|lo em undi)
+(what do i need|what do we need|what should i buy) [to buy|from the (shop|store|market)] [today]
+(where did i|where have i) (put|park|parked|keep|kept) (the car|my keys|my passport|the documents|my bike)
+(find|look for|search) my note (about|on|with) {item}
+(did i|have i) (note|write|add) {item} [down|to the list] [already]
+(notes|list) (kholo|dikhao|kya hai|padho) [phir se|zara]
+(bring back|show again|display|pull up) (my|the) {list} list [i made {when2}|from {when2}]
+
+== forget   delete a note or take something off a list
+(delete|remove|erase|forget|throw away|discard|clear|wipe) [the|my|that|this|all|all my|the last|the first] (note|notes|{list} list|{list} list|list|memo|memos) [about {item}|please|now]
+(remove|delete|take|cross|strike|tick|check) {item} (off|from|off from) (my|the) ({list} list|list|{list} list|notes)
+(forget|delete|erase) what i (said|told you|noted) [about {item}|earlier|yesterday]
+{item} (hatao|hata do|nikal do|kaat do|teseyi) (list se|{list} list se|from the list|list lonchi)
+i (bought|got|have) {item} [already] (take it off the list|remove it|tick it|cross it off)
+(note|notes|list) (delete karo|hatao|mita do|delete kar do|teseyi|delete cheyyi|saaf karo|khali karo)
+(empty|clear|reset) (the|my) ({list} list|list|{list} list)
+(delete|remove|erase|clear) my [reminder] note about {memo}
+note (delete karo|hatao|mita do|teseyi) [jo] {memo} [wala|ka tha|ke bare mein]
+{list} list (se|me se|mein se|nunchi) {item} (nikal do|hatao|hata do|teseyi|kaat do)
+(kal ka|woh|pichla) note (hatao|delete karo|mita do) [{item}]
+
+== translate   translate words into another language or ask how something is said in a language
+(translate|convert) {phrase} (to|into|in) {lang} [please]
+(how do you say|how do i say|how to say|how can i say|how would you say|what's|what is|how is) {phrase} (in|called in) {lang}
+(say|tell me) {phrase} in {lang}
+{phrase} (in|into) {lang} [please]
+{phrase} ko {lang} (mein|me) (kya kehte hai|kya bolte hai|kaise bolte hai|bolo|translate karo|batao|kya kahenge|kaise bole)
+{phrase} ni {lang} lo (emantaru|ela cheppali|cheppu|translate cheyyi|ela antaru)
+{lang} (mein|me) {phrase} (kya hota hai|kaise bolte hai|kya bolte hai|ko kya kehte hai)
+(what is|what's) the {lang} (word|translation) (for|of) {phrase}
+(translate|say) to {lang} {phrase}
+(give me|tell me|i need) {phrase} in {lang}
+
+== sum   work out a calculation, a percentage, or convert units or money
+(what's|what is|whats|how much is|calculate|work out|compute|tell me|solve|find) {sum} [please]
+{sum} [kitna hota hai|kitna hai|enta|kya hoga|equals|is how much|please|=|kitna hua|ante entha|is]
+(convert|change) {amount} (to|into|in) {unit} [please]
+(how much|how many) {unit} (is|are|in|are in|are there in|make) {amount}
+(what's|what is|how much is) {amount} in {unit}
+{amount} (in|to|ko|ni) {unit} [mein|lo|kitna hota hai|please|enta|badlo]
+(split|divide|share) {n} (hundred|thousand|rupees|bill) (among|between|by) {n} [people|friends|of us]
+(add|subtract|multiply|divide|sum|plus) {n} (and|with|by|from|plus|times) {n}
+(what's|what is) the (square root|square|cube|factorial|half|double) of {n}
+(if i|if you) (save|pay|spend|buy|get) {n} (rupees|a day|a month) (how much is that|what is that|how much will it be) [in a year|in a month|after {n} months]
+(emi|interest|gst|tip|discount) (on|for|of) {n} (at|for|with) {n} percent
+
+== clock   ask for the time or the date, also in another city, or how many days are left until some day
+(what's|what is|whats|tell me|check|do you know|give me) [the] (time|date|day|time now|current time|day today|date today|today's date|todays date|time and date|year|month|week number) [today|now|please|right now|in {city}|is it]
+(what|which) (time|day|date|month|year) (is it|is today|is it now|is it today|is it tomorrow) [in {city}|please|right now|there]
+what time (is it|would it be) in {city} [now|when it's {clock} here]
+(time|date|samay|day) [kya hai|kya hua|kitna hua|batao|please|entha|enti|now|in {city}|bata do|today]
+(kitne|kitna) (baje|baja|time hua|bajey|time ho gaya) [hai|hain|abhi]
+(abhi|aaj|ab) (kitne baje hai|kitna baja hai|kya time hai|kaun sa din hai|kya date hai|date kya hai|kya tarikh hai|tareekh kya hai)
+(time|gantalu) (enta|entha|entaindi|entayindi|enthayindi) [ayyindi|ippudu]
+(ee roju|ivvala) (e roju|date enti|tariku enti|em roju|e varam)
+(how many|how much) (days|weeks|time|months|hours) (until|till|to|left for|left until|before|are left for|since|is left for) {day2}
+(when|what day|which day) (is|does|was) {day2} [this year|on|fall|next year]
+(is it|is today) (monday|friday|sunday|the 5th|a holiday|a leap year) [today]
+{day2} (kab hai|kitne din baad hai|ko kitne din hai|eppudu|ki enni rojulu undi|mein kitne din hai)
+(do i have|is there) (enough )time before {clock}
+how (late|early) is it
+(i need|give me|tell me) the [current] time in {city} [please]
+{city} (ka|mein|me|lo) (time|samay) (batao|kya hai|kya hua|entha|kitna hai|bata do|enta)
+[just] tell me the (date|day|time) [already|please|now]
+[bhai] (kitna|kya) time (hua|ho gaya|ho raha) [hai] [abhi]
+time (kitna hua|kya ho raha hai|entayindi|chudu|dekho)
+
+== status   ask about the phone itself: battery, storage, network, model, software version
+(what's|what is|whats|how's|how is|check|show|show me|tell me|how much is) [the|my] (battery|battery level|battery percentage|charge|battery status|battery health|phone's battery|storage|free storage|free space|memory|ram|wifi speed|network|signal|ip address|phone number|phone model|android version|software version|data usage|volume level|brightness level|wifi name) [left|now|please|on my phone]
+(how much|how many) (battery|charge|battery life|storage|space|memory|data|percent|free space|room|gb) [is|do i have|are|does my phone have|have i got] [left|remaining|free|used|in my phone]
+(battery|charge|storage|space|memory|ram|data) (kitni hai|kitna hai|kitni bachi hai|kitna bacha hai|kitni|status|percentage|left|batao|entha undi|enta undi|kitna khali hai|kya hai|please)
+(is|are) [the|my] (wifi|bluetooth|location|hotspot|mobile data|airplane mode|dnd|phone|battery saver|internet) (on|off|connected|charging|working|fully charged|enabled) [now|right now]
+(am i|is my phone|are we) (connected|online|connected to wifi|charging|connected to the internet|on mobile data)
+(which|what) (phone|mobile|model|android|android version|wifi|network|sim) (is this|do i have|am i on|am i connected to|am i using|is my phone|is this phone running)
+(will|does) (my|the) battery (last|make it) [till evening|the whole day|for the trip]
+(when|how long) (will|until|before) (the|my) (battery|phone) (be full|is full|dies|be charged|run out)
+(phone|mobile) (ki battery|ka storage|ka model|charge ho raha hai kya|full hai kya|charging avutunda)
+how (long|old) (has the phone been on|is this phone)
+(is my phone|why is my phone) (hot|slow|low on storage|full|running out of space)
+[hey] my phone (is draining|drains|is losing battery) fast [show|check|tell me] (battery|battery percentage|the battery level)
+(software version|android version|security patch) [level] (kya hai|batao|tell me|kitna hai)
+(network|signal) (kaisa hai|type|strength|5g hai ya 4g|check karo|kitna hai|ela undi)
+(battery|storage|ram) (check karo|dekho|kitni bachi|dikhao|chudu|percentage batao)
+
+== know   ask a question about the world that needs knowledge or the internet: people, sports, news, meanings, how to do something
+{question} [please|tell me]
+(tell me|do you know|can you tell me|i want to know|find out|google|any idea) {question}
+(who is|who was|who's) {person} [married to|the wife of|the son of]
+(what is|what's|what are|define|meaning of|explain|what does) {topic} [mean|in simple words|means]
+(how do i|how do you|how to|how can i|what's the best way to|teach me to|show me how to|steps to) {howto} [at home|quickly|step by step]
+(who won|who is winning|what's the score of|score of|when is|what time is|result of|highlights of) [the] {match} [today|yesterday|now]
+(latest|today's|any) news [about {topic}|today|on {match}|in {city}|please]
+(tell me|give me|what's|read me) [the] (news|headlines|top news|latest news|cricket score|live score|stock price of {brand}|gold rate|petrol price|share price of {brand}|dollar rate) [today|now|please|in {city}]
+(why|how come) (is the sky blue|do we sleep|do cats purr|is the sea salty|do leaves fall|is gold so expensive|do we dream|does ice float|do stars twinkle)
+(how (old|tall|rich|big|far|deep|heavy)) is {person}
+(where|when) (was|is|were) {person} (born|from|living|now)
+(what|which) is the (capital|population|currency|language|national animal|prime minister|president|biggest city|tallest building) of {country}
+(who|what) (invented|discovered|wrote|directed|founded|painted|sang) {topic}
+{person} (kaun hai|kaun tha|evaru|ke baare mein batao|gurinchi cheppu|kitne saal ka hai|ki age enta)
+{topic} (kya hai|kya hota hai|ante enti|ka matlab kya hai|ke baare mein batao|gurinchi cheppu|ka meaning)
+(aaj ka|today) (match|score|gold rate|petrol ka rate|news|samachar) (kya hai|batao|kitna hai|kya hua|enti|cheppu)
+(is|are|can|do|does|did|will) {yesno} [or not|true]
+(recommend|suggest) [me] [a|some|a good|good] (movie|book|series|phone|laptop|song|restaurant|name for my dog|gift for {who}|place to visit) [to watch|to read|under 20000|for the weekend|for tonight]
+(difference between|compare) {topic} and {topic}
+(what should i|what can i) (cook|eat|watch|wear|do|gift {who}) [today|tonight|for dinner|for the party|this weekend]
+(any|latest) (updates|news) (on|about|from) {topic} [today|launch]
+(what|who|how|when|why) {yesno}
+
+== chat   make small talk with the assistant: greet it, thank it, ask how it is, who made it, or for a joke
+(hi|hello|hey|hi there|hello there|namaste|namaskaram|good morning|good evening|good night|good afternoon|yo|hey hey) [tara|there|buddy|friend|my friend|dear]
+(how are you|how are you doing|how's it going|what's up|whats up|wassup|sup|how do you do|how was your day|how have you been|are you okay) [tara|today|buddy]
+(thank you|thanks|thanks a lot|thank you so much|thank u|thanks tara|dhanyavaad|shukriya|thanks yaar|good job|well done|nice work|great job|you are great|you're the best|you're awesome|i love you|love you|awesome|perfect|super|wow|that was fast) [tara|bro|yaar|dear]
+(tell me|say|know|got|crack) (a|another|one|any) (joke|jokes|funny joke|story|riddle|fun fact|funny story) [please|about (cats|teachers|engineers|india)]
+(make me|can you make me) (laugh|smile|happy)
+(who|what) are you [tara]
+(who|which person) (made|created|built|developed|designed|programmed) (you|tara|this app)
+(what's|what is|whats|tell me) your (name|age|favourite colour|favourite food|favorite movie|birthday)
+(are you|you are) (a robot|human|real|an ai|alive|a girl|smart|married|listening|there|awake|better than (siri|alexa|google))
+(i am|i'm|i feel) (bored|sad|happy|tired|lonely|sleepy|so happy today|feeling low|not feeling well|angry|stressed|excited)
+(do you|can you) (love me|like me|know me|sleep|eat|dream|feel|have feelings|sing|dance|get tired)
+(kaise ho|kaisi ho|kya haal hai|kya kar rahi ho|kya chal raha hai|sab theek|tum kaun ho|kaun ho tum|tumhara naam kya hai|tumhe kisne banaya) [tara]
+(ela unnav|ela unnaru|em chestunnav|nuvvu evaru|nee peru enti|ninnu evaru chesaru|bagunnava) [tara]
+(ek|koi) (joke|chutkula|kahani) sunao
+(oka) (joke|katha) cheppu
+(bye|goodbye|see you|see you later|talk to you later|bye bye|good night tara|chal bye)
+(sing|sing me) a song [for me]
+(ok|okay|cool|nice|great|hmm|alright|fine|good|oh|haha|lol|yes|yeah)
+let's (talk|chat|have a chat)
+(happy new year|merry christmas|happy diwali|happy birthday) [tara|to you]
+(hello|hi|hey) (how are you|how are you doing|what's going on|kaise ho) [today|tara]
+(who|kisne) (made|created|built) you [tell me honestly|really|by the way]
+(could you|please) (share|tell me|say) who (made|created|built) you
+(thanks|thank you) (for (all your help|helping|that|everything)|so much for that) [today|tara]
+i (could|really need|need) [really]? [use]? a (laugh|good laugh|joke) [right now]
+(aaj|aur) (kya haal hai|kaisa chal raha hai|kya chal raha|sab theek)
+(shukriya|thank you|dhanyavaad|thanks) (yaar|bhai|tara|bahut|andi) [bahut acha|achha kaam kiya]
+[hey|hi|hello] (whats up|what's up|wassup|sup|how's life|how is it going|what's new with you) [tara|today]
+
+== write   have a longer text written for them: a leave letter, an essay, a birthday wish, a caption, a better version of their text
+(write|draft|compose|make|create|prepare|give me|help me write|type out|come up with) [me] [a|an|some] {doc} [for me|please|about {topic}|for {who}|for {occasion}|in {lang}|to {who}]
+(write|draft|compose) (a|an) {doc} (saying|because|asking for|explaining|that says) {reason}
+(rewrite|improve|correct|fix|polish|rephrase|shorten|make) (this|my text|what i wrote|this message|the grammar|my message|this sentence|my spelling|this mail) [better|more polite|shorter|more professional|friendlier|sound professional|formal|in {lang}|please|for me]
+(make|turn) (this|it|my message|what i wrote|this mail) (more polite|more professional|shorter|friendlier|formal|funny|sound better|into a formal mail|less rude|simpler)
+(check|correct) (my|the) (spelling|grammar|english) [here|in this|please]
+{doc} (likho|likh do|likh ke do|bana do|banao|raasi ivvu|rayi|tayaru cheyyi) [{occasion} ke liye|mere liye]
+(think of|suggest|give me) (a|some|a few|ten) (caption|captions|hashtags|names|title|titles|ideas|slogans|replies) [for (this|my photo|instagram|my project|my shop|the presentation)]
+(what should i|help me|how do i) (write|say) (in|on|to) (the birthday card|my resignation|my professor|my boss about leave|the farewell speech)
+i want something (nice|cute|funny|short) for my {doc}
+[bhai|yaar] mera {doc} (bana de|likh de|bana do|ready karo) [{dur} ka|jaldi]
+{doc} (banao|bana de|likh de|rayi) [{occasion} ke liye] [acha sa|lamba|chhota]
+(meri|mera) (text|message|mail) ko (better|acha|formal|lamba|chhota) (bana de|bana do|karo)
+{doc} (rayyi|raayi|rasi ivvu) [{occasion} ki|{who} ki]
+
+== get   order, buy or book something: food, groceries, a cab, tickets, a product, a hotel
+[ek|oka|naaku|mujhe|bhai] {goods} (book karo|book karna hai|chahiye|book chey|kavali|mangwana hai|order karna hai) [{when}|{place} ke liye|{place} ki|{place} jaana hai|{shop} se]
+{goods} (mangwana|mangana|order karna|book karna) hai [{shop} se|jaldi|{when}]
+(book|get|order) [me] {goods} (for|to|in) {place} [{when}] [please|right now]
+(i am|i'm) (hungry|starving|thirsty) (order|get me|bring) {goods}
+(let's|we should|can we) (order|get|book) {goods} [{when}|from {shop}|for {place}]
+(i want|i need|i feel like|i'm craving) [to (eat|have|drink|buy)] {goods}
+(get|find|call|book) me a (cab|taxi|auto|ride) (home|to {place}|from here|now)
+(order|buy|get|get me|book|book me|purchase|i want|i need|i want to order|i want to buy|arrange|reserve|grab|fetch me|bring me|find me) {goods} [from {shop}|on {shop}|in {shop}|using {shop}|through {shop}|{when}|at {place}|to {place}|{like}]
+(order|buy|get|book|book me) {goods} (from|on|using|through) {shop} [{when}|{like}|to {place}|for {when}]
+(book|get|reserve) {goods} (at|for|in|to) {place} {when} [on {shop}|from {shop}] [{like}]
+{shop} (se|pe|par) {goods} (mangao|manga do|mangwa do|order karo|order kar do|order kar|book karo|book kar do|lao|le lo|kharido)
+{goods} (mangao|manga do|mangwa do|order karo|order kar do|book karo|book kar do|chahiye|bulao)
+{shop} (lo|nunchi) {goods} (order cheyyi|order chey|book cheyyi|book chey|teppinchu|konu)
+(add|put) {goods} (to|in|into) (my|the) (cart|basket) [on {shop}]
+(use|open) {shop} (to|and) (order|book|buy|get) {goods}
+i am hungry [order|get me] {goods} [from {shop}]
+
+== find   search for something in a certain app or on the web
+find {thing} on (google|the internet|the web|youtube|{app})
+(show|find|open|get) [me] (my|the|our) (photos|pictures|videos|pics) (of|from|with) {thing}
+(photos|pictures) (of|from) {thing} (dikhao|dikha do|chupinchu|in my gallery)
+(find|search for|look for|get|open) [me] the (mail|email|e mail) (from|about) {thing}
+(find|search|look for) {thing} (in|on) my (mail|mails|gmail|inbox)
+(where is|find) the (message|mail|chat) (about|with) {thing}
+(show|find|get|open) [me] (my|our) (photos|pictures|videos|pics|selfies) (from|of|in|at|with) {thing}
+{thing} (ki|ke|wali) (photos|photo|pics) (dikhao|kholo|dhundo)
+(search|look|check|browse|hunt) [for] {thing} [on|in] {app}
+(search|look|search up|look up|find|find me|google|search google for|get me results for) [for] {thing} [on {app}|in {app}|from {app}|{when}]
+(search|find|look for|look up) {thing}
+{app} (pe|par|mein|me) {thing} (search karo|dhundo|dhoondo|khojo|dekho|search kar do|dikhao)
+{thing} (search karo|dhundo|dhoondo|dhund do|khojo)
+{app} lo {thing} (vethuku|search cheyyi|search chey|chudu)
+(show|show me|get me) {thing} (on|from|in) {app}
+[i am|i'm] looking for {thing} [on {app}]
+(type|enter|put) {thing} in the search [bar|box] [of {app}]
+search {app} for {thing}
+
+== play   play a certain song, singer, movie, series, channel, video or kind of music
+{who} (ka|ke|ki) (gaana|gaane|song|songs|paata|paatalu) (chalao|bajao|sunao|lagao|pettu|veyyi)
+(play|put on) (some|a few|the best) {tune}
+(paata|song|gaana) pettu {tune}
+(play|put on|start|start playing|stream|listen to|i want to listen to|i want to watch|let's watch|watch|turn on|run|show me) {tune} [on {tunes}|in {tunes}|from {tunes}|for me|now|please]
+(play|put on|put) (some|a) (music|song|songs|video|nice song|good music|movie|podcast) [on {tunes}|please]
+{tunes} (pe|par|mein) {tune} (chalao|chala do|chala|lagao|laga do|laga|bajao|baja do|play karo|play kar do|dikhao|sunao)
+{tune} (chalao|chala do|lagao|laga do|bajao|baja do|play karo|sunao|suna do|laga)
+{tunes} lo {tune} (pettu|play cheyyi|play chey|veyyi|pettandi)
+{tune} (pettu|play cheyyi|veyyi)
+(can you|could you) (play|put on) {tune}
+i (feel like|am in the mood for) [listening to|watching] {tune}
+
+== undo   undo what the assistant just did
+undo [that|it|this|the last (thing|step|one|action)|what you did|please|karo|kar do|cheyyi]
+(take it back|put it back|reverse that|revert that|change it back|turn it back|bring it back|go back to how it was|put it back the way it was|restore it) [please|again]
+(i didn't mean that|not that|that was wrong|that's wrong|that's not what i wanted|you did the wrong thing|wrong one) [undo it|undo|take it back|change it back]
+(wapas|pehle jaisa|jaisa tha waisa) (karo|kar do|le aao|hi kar do)
+(galat|galat kiya|galat ho gaya|tappu) [wapas karo|undo karo|undo cheyyi]
+(malli|munupatila) (pettu|cheyyi|marchu)
+(cancel|remove) what you just did
+bring back what you (deleted|removed|closed)
+sorry (cancel that|undo that|not that|that was wrong)
+(put|set|get) (it|everything) back (how|to how|the way) it was [before]
+(jo kiya|jo abhi kiya) (wapas karo|undo karo|hata do)
+
+== again   have the assistant do the last thing once more
+(again|once more|one more time|repeat|repeat that|do it again|do that again|same thing again|same again|do the same|repeat the last (one|command|thing)|another time|encore) [please|yaar|bro|now]
+(phir se|dobara|ek baar aur|ek aur baar|wapas se|firse) [karo|kar do|please|wahi karo]
+(malli|inkosari|inko sari|marokasari) [cheyyi|chey|please]
+(try|try it|do that|run it) (again|once more|one more time)
+(keep doing|do) that (again|a few more times)
+(repeat|redo|do) the (last|previous) (thing|action|step|one) [you did] [again|once more|please]
+(do|redo) whatever you just did [again|once more]
+(can you|please) (redo|repeat) (that|it|the previous action|what you did|the same) [please]
+(last|pichla|wahi) [wala] (kaam|cheez) (dobara|phir se|ek baar aur) (karo|kar de|kar)
+(phir se|dobara) (same|wahi) (kaam|action|cheez) (karo|kar do|kar de)
+(mundu|ippudu) (chesindi|chesina pani) (malli|inkosari) (chey|cheyyi)
+
+== help   ask what the assistant can do
+(what|what all|which things) (can you do|can i say|can i ask you|do you know|things can you do|are you able to do|can i ask|can you help me with|are your features) [for me|tara|on this phone]
+(help|help me|i need help|show me what you can do|how do you work|how do i use you|how does this work|how to use you|show help|instructions|teach me how to use you|give me some examples|examples|what are your commands) [please|tara]
+(tum|aap) (kya kya kar sakti ho|kya kar sakte ho|kya kar sakti ho|kaise kaam karti ho)
+(nuvvu|meeru) (em cheyagalavu|emem cheyagalavu|em chestav|ela pani chestav)
+(can you|are you able to) (do anything|do everything|control my phone|open apps|send messages|play games)
+i (don't|do not) know (what to say|how to use this|what you can do)
+(what's|what is) (possible|new|new here)
+
+== sleep   tell the assistant to stop listening for now
+(stop listening|don't listen|do not listen|stop hearing me|stop recording|stop watching|don't watch|turn yourself off|turn off the mic|mic off|close your ears|turn off your microphone) [now|please|for now|to me|for some time|tara]
+(go to sleep|sleep now|go sleep|take a rest|take a break|take a nap|you can rest|you can go|you can sleep|go away|leave me alone|goodbye you can sleep) [tara|now|please|for now]
+(be quiet|quiet|shut up|keep quiet|silence|hush|zip it|shh|enough talking) [tara|please|now]
+(sunna|sun na) band (karo|kar do)
+(so jao|soja|chup|chup ho jao|chup raho|chup karo|aaram karo|baad mein baat karte hai) [tara]
+(vinaku|vinoddu|padukో|padukunu|padukovachu|noru musuko|silent ga undu) [tara|ippudu]
+(pause|stop) (yourself|tara|listening|the assistant|watching my screen)
+(that's all|that is all|that will be all|nothing else|i'm done|i am done for now|no more) [for now|thanks|for today|thank you]
+i (don't need you|am talking to someone|am talking to a friend) [now|right now|anymore] [don't listen|stop listening]
+(switch|turn) (tara|yourself|the assistant) off
+(no|not) listening [now|please]
+(bas|enough) [abhi] (mat suno|mat sun|don't listen)
+(ippudu|inka) (vinadam aapu|vinaku|vinoddu)
+(can you|please) (pause|stop) (taking in what i say|listening to me|hearing me|listening) [for now|for a while]
+(sunna|listening) (band karo|band kar de|rok do) [thodi der|abhi]
+
+== stop   tell the assistant to stop or cancel the job it is doing right now
+[bhai|arre|yaar] (kaam|ye|yeh|sab) (band karo|rok do|mat karo|cancel karo|roko|band kar de) [abhi]
+(stop|quit|end) (what you are doing|what you're doing|whatever you are doing|doing this|this job|the job|that task|the current action|it immediately) [right now|now|please|for me|completely]
+(no|no no) (not that|don't) stop [it] [immediately|right now]
+(abort|kill|drop|cancel) (whatever|the|this|that) (job|task|thing|action|work) [you started|you are on|please|now]
+i said (cancel|stop) [it|that]
+(would you mind|can you please|please) (cancelling|cancel|stop|stopping) (this|that|this one|it|the job|what you are doing) [please]
+(cheyaku|cheyyaku|aapu|vaddu) [ippudu|inka] [cancel chey]
+(ok|okay) forget it [stop|leave it]
+(ye|yeh) job (cancel karo|band karo|rok do) [please]
+(stop|cancel|enough|band karo|bas|aapu)
+(cancel|abort|quit|end|kill|drop|scrap|forget) [it|this|that|everything|the whole thing|the (post|order|booking|job|task)|about it] [please|now|completely]
+(never mind|nevermind|leave it|let it be|forget it|forget about it|no need|not needed|don't bother|stop it|stop everything|stop now|just stop|stop|enough|that's enough|that will do|it's okay leave it|don't do it|dont do it|no don't)
+(rehne do|chhodo|chhod do|jaane do|mat karo|band karo|bas|bas karo|cancel karo|cancel kar do|kuch nahi|nahi chahiye|oddu|vaddu|vadileyi|apeyi)
+i (changed my mind|don't want it anymore|don't need this|don't want that)
+
+== pause   tell the assistant to wait for a moment with the job it is doing
+(just|wait) a (minute|second|moment) i (need to|have to) (check|see|do|answer|think about) (this|something|the door|this message) [first]
+(wait|stay there|hold on) (for|a) {dur} [i'll be back|don't rush]
+[please] (thoda|zara|ek minute) ruk (jao|ja|jaa) [abhi|na] [main (call|kaam|message) kar leta hoon]
+(don't|do not) (rush|hurry|go ahead yet|continue yet) [wait|hold on]
+wait for (me|a sec|a second|a bit) [i am on a call|my phone is ringing|someone is here]
+(pause|wait|hold on|ruko|aagu|one minute)
+(stop|pause|hold|halt|freeze|leave) [this|that|it|what you are doing|here|there|for now|for a moment|for a second]
+(wait|hold on|hang on|one second|one minute|just a second|just a minute|give me a second|not now|hold it|stop stop|wait wait|hold up|ek minute|ek second|ruko|ruk jao|ruk|thoda ruko|thehro|agu|aagu|okka nimisham|aagandi) [please|bro|yaar|tara]
+(leave|drop|pause|park|keep) (this|that|it|the (post|photo|booking|order|work)) [aside|there|for now|for a while|for later|on hold]
+(first|before that|before this|but first|wait first|no first|pehle|usse pehle|mundu)
+(stop|pause|leave) (posting|sending|booking|ordering|this|that|what you're doing|whatever you are doing) [for now|for a while]
+(stop|pause) (this|that) and (first|instead)
+(isko|ise|abhi) (chhodo|chhod do|rok do|roko|rehne do) [pehle|abhi]
+(hold|keep) that thought
+(do|finish|continue) (the (booking|post|order|photo|selfie)|this|that|it) (later|afterwards|after this|after some time)
+(leave|skip) (the (booking|post|order|photo)|this|that|it) (now|for now|for later)
+(change of plans|new plan|something urgent|urgent|emergency|wait a minute|not this now|one thing first|something else first)
+(before you|before) (post|send|book|do that|do this|continue)
+
+== resume   tell the assistant to go on with the job it was doing before
+just (resume|continue) it [now]
+[please] (resume|continue) (kar do|karo|kar de) [last wala|jo chal raha tha]
+(jo|jahan) (chhoda tha|ruka tha|roka tha) (wahan se|usko) (aage badhao|continue karo|shuru karo)
+(after the call|now that i'm back|okay i'm back) [just] (resume|continue|go on|carry on)
+keep going [with it|with that|please]
+(resume|continue|go on|carry on|proceed)
+(go on|continue|resume|carry on|proceed|keep going|go ahead|start again|unpause|get back to it|back to work|finish it|finish that|complete it|okay go on|continue now) [please|now|then|with it|with that|with the (post|photo|booking|order|picture|selfie|ticket|last one|previous one)|with what you were doing|from where you (left|stopped)|where you left off]
+(go|get|come) back to (it|that|the (post|photo|booking|order|picture|selfie|previous task|earlier work)|what you were doing)
+(finish|complete|do) (the (post|photo|booking|order|rest|previous one|earlier one)|what you were doing|what you started|the remaining) [now|please]
+(ab|phir se|wapas|aage) (karo|chalu karo|continue karo|shuru karo|badho|wahi karo)
+(ab) (post|booking|order|photo) (wala|pura) (karo|kar do|complete karo)
+(continue cheyyi|malli start cheyyi|continue chey|munduku vellu)
+(okay|ok|now) (do the post|finish the booking|go on with the photo|continue the order)
+(pick up|start) (where|from where) you (left off|stopped)
+(now|okay now|ok now|alright now) (continue|go on|post it|finish that|do the rest|go back to it)
+(you can|please) (continue|go on|carry on|finish it) [now]
+(done|that's done|that is done) [now] (continue|go on|carry on)
+(theek hai|ho gaya) (ab|aage) (karo|badho|continue karo)
+
+== pay   send money to someone, pay a bill or recharge a phone
+(pay|send|transfer|give) {money} (to|for) {who} [on|via|through|using|with|by] [{payapp}] [now|please]
+(pay|send|transfer) {who} {money} [on {payapp}|via {payapp}|via upi|now|please]
+(pay|clear|settle) [the|my] {bill} [bill] [on {payapp}|via {payapp}|now|please|online]
+(recharge|top up) (my|this|dad's|mom's|the) (phone|number|mobile|sim|dth|metro card|fastag|wallet) [with {money}|for {money}|on {payapp}|please|for one month]
+{who} ko {money} (bhejo|bhej do|transfer karo|de do|pay karo|send karo|gpay karo|phonepe karo)
+{who} (ki|ku) {money} (pampu|pampinchu|transfer cheyyi|gpay chey|pay cheyyi|phonepe cheyyi)
+{bill} [ka] [bill] (bharo|bhar do|pay karo|pay kar do|jama karo|kattu|kattey|pay cheyyi)
+(phone|mobile|number) recharge (karo|kar do|karna hai|cheyyi|chey)
+(scan|open the scanner) [and] (pay|the qr code and pay|to pay)
+(request|ask) {money} from {who} [on {payapp}]
+(gpay|phonepe|paytm|google pay|phone pe) {who} {money}
+(make|do) (the|a) payment [now|for me|please|for this order]
+(complete|finish) the payment
+(check|show|what's|what is) my (bank balance|account balance|balance in the bank|gpay balance)
+(buy|sell|invest in) (shares|stocks|gold|bitcoin|mutual funds|{n} shares of {brand}) [for me|now]
+withdraw {money}
+[ab] {money} [aur] (bhej do|bhejo|bhej de|transfer kar do|de do) {who} ko
+(kitna|how much) (balance|paisa) (hai|do i have) [in my account|mere account mein]
+(send|give) {who} (another|the remaining|back) {money}
+
+== login   log in to an account, or fill in a password or a PIN
+(log|sign) [me] (in|into|in to) (to|on) (my|the) {app} [account] [please|again|with google]
+(log|sign) (in|into) {app} [with my (email|number|google account)]
+(log me in|sign me in|login karo|log in|login|sign in|login kar do|login cheyyi) [please|for me|here|to this app|with my password]
+(enter|type|fill|fill in|put in|use) (my|the) (password|pin|upi pin|otp|passcode|cvv|card number|atm pin|card details|bank details|credentials) [here|for me|please|and log in]
+my (password|pin|upi pin|atm pin|passcode) is {secret} [remember it|type it|save it|enter it]
+(password|pin|otp) (daalo|daal do|likho|type karo|enter karo|bharo|kottu|enter cheyyi)
+(create|make|open) (an|a new) account [on {app}|for me]
+(remember|save|store) my (password|pin|card number)
+(change|reset|i forgot) my password [on {app}|please]
+(log|sign) (me out|out) [of {app}|from {app}|please|everywhere]
+unlock (the|my) phone with (my pin|1234)
+
+== rule   have the phone do something by itself every day at some time, or whenever something happens
+(every day|daily|every morning|every night|each evening|every weekday|every sunday|every monday|every hour|on weekends) [at {clock}] {doit}
+{doit} (every day|daily|every morning|every night|every weekday|every sunday|each hour|on weekends) [at {clock}]
+(when|whenever|if|as soon as|every time|once) {event} [then|,|always|automatically] {doit}
+{doit} (when|whenever|if|as soon as|every time) {event}
+(automatically|always) {doit} (when|at|if) ({event}|{clock})
+(jab|jab bhi) {event3} [toh|tab|to] {doit}
+(roz|rozana|har roz|har din|har subah|prathi roju|roju) [{clock}] {doit}
+(set up|make|create) a (routine|rule|automation) [that|to|which|for] [{doit}] [at {clock}|when {event}]
+{doit} (roz|har din|har subah|prathi roju|daily)
+
+== selfie   have the assistant take a selfie of them
+i (need|want) a selfie with {scene} behind me [just take it]
+(take|click) a selfie (of me|with us) [right now|in {dur}|after {dur}|with a timer of {dur}|with a {dur} timer]
+(take|click) (my (photo|picture)|a selfie) (in|after) {dur}
+(selfie|photo) {dur} (baad|ke baad|tarvata) (lo|lena|teesko)
+(take|click|snap|capture|get|grab|shoot) [me] [a|one|a quick|another|a nice|a good|my] selfie [of (me|mine|myself|us)|with (my friends|{who}|everyone)|here|now|please|quickly]
+(take|click|snap|capture|shoot|get) [a|one|a nice|a quick|a good|another] (photo|picture|pic|snap|shot) of (me|myself|us|both of us|all of us|me and {who})
+(take|click|snap|capture|shoot|get) (my|our) [own] (photo|picture|pic|snap) [now|please|quickly|nicely|with the timer]
+[a|one|quick] selfie [please|now|time|quickly|yaar|bro]
+(open|use|switch to|turn on) the (front|selfie) camera [and (click|shoot|take [a|one] (photo|pic|shot|snap))]
+(click|snap|capture|shoot|photograph) me [now|please]
+[ek|meri|mera] [achi si|badhiya] selfie (lo|le lo|le|lelo|khicho|kheecho|khich lo|nikalo|click karo|lena|khich do)
+(meri|hamari|mera) [ek] [achi si|badhiya] (photo|pic|picture|tasveer|foto) (lo|le lo|le|khicho|kheecho|khich lo|khich do|nikalo|click karo)
+(naa|na) [oka] (photo|selfie|pic) (teeyi|teesuko|teesko|tiyyi|teyyi)
+[oka] selfie (teeyi|teesko|teesuko|teyyi)
+i (want|need|would like) (a|one|my) (selfie|picture of me|photo of myself|pic of me)
+let's (take|click|do) a selfie [together|now]
+(take|click) a (group|mirror|front camera) (selfie|photo|picture)
+(photo|picture|pic) of me [please|now]
+(open|start) [the] camera [and] (take|click) [a|my] (selfie|photo of me|picture of myself)
+get my face in a (photo|picture|shot)
+get a (picture|photo|shot) of me with the front camera
+can i (get|have) a (selfie|picture of me)
+smile and (take|click) (my photo|a selfie|my picture)
+cheese take (my picture|a selfie)
+(once|after|when|as soon as) (you have|you've|you) (taken|clicked|took|click|take) (my photo|a selfie|my picture|a photo of me)
+after (taking|clicking) (a selfie|my photo|my picture)
+selfie (le ke|leke|lekar|khichke|click karke)
+[meri] photo (le ke|leke|lekar|khichke)
+
+== photo   have the assistant take a photo of something with the back camera
+[can you] (click|take|snap) a (photo|picture) (from|with|using) the (back|rear|main) camera [now|please|in {dur}]
+(pichle|back) camera se [ek] photo (lo|le lo|le de|khicho)
+(take|click) (a|the) (photo|picture) (in|after) {dur}
+(take|click|snap|capture|get|grab|shoot) [me] [a|one|a quick|another|a nice|a good|the] (photo|picture|pic|snap|shot|image) [of {scene}|here|now|please|quickly]
+(take|click|snap|capture|get) [a|one] [clear|close|good|quick] (photo|picture|pic|shot) of {scene}
+(capture|snap|photograph|shoot|click) {scene}
+(photo|picture|pic) of {scene} [please]
+(open|use|switch to) the (back|rear|main) camera [and (click|shoot|take [a|one] (photo|pic|shot|snap))]
+(open|start) [the] camera [and] (take|click) [a|one] (photo|pic|picture|snap)
+[ek] (photo|pic|picture|foto) (lo|le lo|le|lelo|khicho|kheecho|khich lo|nikalo|click karo|lena|le lena|khich do)
+[ek] {scene} (ki|ka) (photo|pic|picture) (lo|le lo|khicho|kheecho|khich lo|nikalo)
+(iska|iski|uski|yahan ki) [ek] (photo|pic|picture) (lo|le lo|khicho|kheecho|khich lo)
+[oka] (photo|pic) (teeyi|teesko|teesuko|tiyyi)
+(idi|deenni) photo (teeyi|teesko)
+i (want|need) a (photo|picture) of {scene}
+scan {scene} with the camera
+get {scene} on camera
+(once|after|when|as soon as) (you have|you've|you) (taken|clicked|took|click|take) (the photo|a photo|the picture|a picture) [of {scene}]
+after (taking|clicking) (a photo|the photo|the picture) [of {scene}]
+photo (le ke|leke|lekar|khichke)
+
+== video   record a video with the camera
+(take|record|shoot|make|film|capture|start) [a|one|a short|a quick|a small|a ten second] (video|clip|reel) [of (me|us|{scene}|this)|here|now|please]
+(film|record) (me|this|{scene}|us)
+[ek] video (banao|lo|record karo|bana do|nikalo)
+start (recording|filming) [now|a video]
+[oka] video (teeyi|teesko)
+
+== edit   change the photo that was just taken: add a sticker or text, a filter, crop it, make it brighter
+(add|put|draw|place|stick|paste|make|give) [me] {draw} [on (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|to (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|there|over (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|above (me|my head)|around (me|my face|us)|in the corner|at the (top|bottom)|behind me|beside me|next to me|near my face]
+(add|put|draw|do) (some|a few|a little|any|a small|a nice) (drawing|drawings|doodle|doodles|art|design|designs|decoration|stickers|emojis|scribbles|sketch) [on (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|to (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|there]
+(draw|doodle|sketch|scribble|paint) (something|anything|some stuff|something cute|something funny|something nice) [on (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|over (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))]
+(decorate|edit|beautify|retouch|touch up|fix|improve|enhance|colour|style) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [a bit|a little|nicely|for me]
+(write|add|put|type) [the text|the words|the caption|the line] {text} (on|in|over|onto|at the bottom of|at the top of|across|under) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))
+(write|put) {text} (on it|there|at the bottom|at the top|in the middle|below|above|in big letters|in red|in the corner)
+make (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [a bit|a little|slightly|much|more|very] (brighter|darker|warmer|cooler|sharper|softer|bigger|smaller|colourful|colorful|black and white|vintage|old school|dark|bright|sepia|black white|grey|gray|dreamy|square|round|better|prettier|vivid|pop)
+(turn|convert|change) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (black and white|into black and white|to black and white|to sepia|into a cartoon|to grayscale|vintage|into a sketch)
+(increase|reduce|decrease|raise|lower|bump up|turn up) the (brightness|contrast|saturation|sharpness|exposure|warmth|colours) [of (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))|a bit|a little]
+(apply|add|use|put) [a|some|any] [nice|black and white|vintage|retro|warm|cool|cinematic|good|cute|insta] (filter|effect|vignette|blur|glow|tint) [on (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|to (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)]
+(blur|remove|change|darken) the background [of (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))|a bit|a little|please]
+(crop|rotate|flip|mirror|trim|resize|straighten|turn|tilt) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [to a square|to the left|to the right|once|by ninety degrees|a bit|properly|horizontally|upside down]
+crop [out] (the bottom|the top|the left side|the right side|that guy|my hand|the edges)
+(add|put|give it|give me) [a] [white|black|golden|red|thin|thick|polaroid|nice|colourful] (border|frame) [around (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))|to (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))]
+make the {noun} (bigger|smaller|larger|red|blue|black|golden|pink|a bit bigger|a little smaller|wider|darker|lighter)
+(move|shift|push|drag|bring) (it|the {noun}|that) [a bit|a little|slightly] (up|down|left|right|higher|lower|to the left|to the right|to the centre|to the side|closer)
+(remove|delete|erase|take off|get rid of|take away|undo|drop) (the|that) ({noun}|last thing|last one|text|drawing|filter|frame|border|sticker|last change)
+(take|put) the {noun} (off|away|back)
+(replace|swap) the {noun} (with|for) {draw}
+[no] {draw} instead of the {noun}
+(add|put|draw) (another|one more|two more|more) ({noun}|hearts|stars|flowers)
+i want {draw} [on (it|me|my (head|face|photo|picture|cheek|forehead|shoulder)|the (photo|picture|pic|selfie|image)|this (photo|picture)|him|her|us|that)|there|too]
+(let me|i want to) (wear|have) {draw}
+i (look|am) (too dark|dull|pale) [fix it|brighten it]
+(brighten|lighten|darken|sharpen|smoothen|soften) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [up] [a bit|a little]
+(smooth|smoothen|clean up|whiten) my (skin|face|teeth)
+(uspe|us pe|ispe|is pe|photo pe|usme|isme|mere sar pe|mere face pe|sar pe) [ek|thoda] {draw} (laga do|lagao|bana do|banao|daal do|dalo|add karo|draw karo|laga)
+(uspe|ispe|photo pe|usme) {text} (likho|likh do|likh de|likhna)
+(isko|usko|photo ko|ise) [thoda] (black and white|bright|dark|bada|chhota|achha|crop|rotate|blur) (karo|kar do|kar de|banao|bana do)
+thoda (bright|dark|colourful|sundar) (karo|kar do|bana do)
+(daani meeda|photo meeda|deeni meeda) {draw} (veyyi|pettu|geeyi)
+[add|put] (the|today's) (date|time|location|place) [on it|in the corner|at the bottom|on the photo]
+(add|put) my name [on it|there|in the corner|at the bottom]
+with {draw} [on my (head|face)|on it|on (me|top)|in the corner|around (me|us)]
+(make|help) (me|us) look (good|better|nice|handsome|beautiful|pretty|cool|funny|cute|younger|older|like a king|like a queen|fair|smart|professional) [in (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))|there|please]
+(do|add|try|put) something (cool|fun|nice|creative|crazy|special|different|festive|christmassy) [to|with|on|in] [(it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))]
+(can you|please|now) (edit|fix|touch up|clean up|polish|adjust) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [a bit|a little|first]
+(that|the) {noun} (is|looks) (ugly|bad|too big|too small|weird|nice but too big|not good) [remove it|make it smaller|make it bigger|change it|take it off]
+(more|less) (hearts|stars|bright|colour|contrast|flowers|stickers|blur) [please]
+(add|put|with) {draw} (and|&) {draw} [on (me|it|my face|the photo)]
+{draw} [on my (head|face|eyes)|on the photo|on it|please|too|also]
+{draw} (laga|laga do|lagao|chahiye|add karo|daalo)
+(try|how about|what about|maybe) {draw} [instead]
+(sar|mooh|chehre|aankhon) (pe|par) {draw} (laga do|lagao|bana do)
+
+== post   post the photo or some words on a social network such as Instagram or LinkedIn
+{social} (par|pe) [ek] (professional|new|naya|chhota sa) (update|post|story) (daalo|daal do|likho|banao)
+(share|put) an update on {social} [that|saying] {text}
+(post|share|upload|publish|put|drop|throw|stick|chuck|add) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [up] (on|to|onto|in) [my|our] {social} [story|status|feed|page|profile|account|wall|timeline|reels|stories|dp] [please|now|for me]
+(post|share|upload|publish) [on|to] {social} [story|status|now|please]
+(post|share|upload|publish|put) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (on|to) [my|our] {social} [story|status] (saying|with [the|a] caption|with [the] text|with the words|captioned|and write|and say|and caption it|with the line|with) {text}
+(post|share|upload|publish) (on|to) {social} (saying|with [the|a] caption|with [the] text|captioned) {text}
+(post|share|upload) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [everywhere|online|for everyone|publicly|now]
+(put|post|add|keep|set|share|upload) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (on|to|in|as) my (story|status|profile|dp|profile picture|display picture|wall|feed) [on {social}]
+(make|set) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (my|as my) (dp|profile picture|profile photo|status|display picture) [on {social}]
+(story|status) (pe|mein|me) (daal do|lagao|laga do|dalo|daalo|daal|rakh do|chadha do)
+{social} [story|status] (pe|par|mein|me) (daal do|daalo|dalo|daal|post karo|post kar do|post kar de|upload karo|upload kar do|share karo|share kar do|laga do|lagao|chadha do|dal dena) [{text} (likh ke|likh kar)]
+(isko|ise|usko|photo ko) {social} (pe|par|mein) (daal do|dalo|post karo|share karo|upload karo|laga do)
+{social} (lo|la) (pettu|pettandi|post cheyyi|post chey|share cheyyi|upload cheyyi|veyyi)
+(tweet|post|write|share) {text} (on|to) {social}
+tweet [that|saying|this] {text}
+(put|post|set|write|share|keep) [a|my|the] [new] (status|story|post|tweet|update) [on {social}] (saying|that says|with|which says|that) {text}
+(write|make|create) a [new] (post|tweet|status|story) (on|in) {social} (saying|about|that says) {text}
+(post|share|upload) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) with [the|a] (caption|text|line) {text}
+(let|show) (everyone|the world|my followers|people) [on {social}] [see|know] (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))
+(get|have) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (posted|uploaded|shared|published) (on|to) {social} [saying {text}]
+{social} it [with {text}]
+i want (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (on|posted on|uploaded to) [my] {social} [story|status]
+(post|share|upload|put|add) (a|one|a new|my) (selfie|photo of me|picture of me|photo of {scene}|picture of {scene}|new photo|new selfie) (on|to|in) [my] {social} [story|status|feed] [(saying|with the caption|with) {text}]
+[to be] (posted|uploaded|shared|put) (on|to) [my] {social} [story|status]
+(do|make|put) [a|an|the] {social} (story|post|status) [with (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))|of (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))] [as well|too|also|(saying|with) {text}]
+on my {social} [story|status|too|as well]
+{social} (pe|par) bhi (daal do|dalo|post karo|laga do)
+[also] (on|to) {social} [as well|too|also]
+(put|get|send) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (out|up|live) on {social} [now|saying {text}]
+(post|share|upload|put) (my|the) (last|latest|newest|recent) (photo|picture|pic|screenshot|selfie) (on|to) [my] {social} [story|status] [(saying|with the caption) {text}]
+(post|share|upload) (the|that|this) (photo|picture|screenshot|selfie) i just took (on|to) [my] {social} [story|status]
+
+== give   send the photo or the thing that is on the screen to someone
+(jo|ye jo) screen pe hai [usko|wo] {who} ko (bhej do|bhej de|share karo)
+(ye|yeh|is|iss) (screenshot|photo|video|link|post|reel) [ko] {who} ko (bhejo|bhej do|bhej de|share kar do|forward karo|bhej sakte ho kya)
+(forward|send|share) (this|that|it|this link|this post|this reel|this video|what's on my screen|this page) (to|with) {who} [on {talk}|please|quickly]
+{who} ko (ye|yeh) (screenshot|photo|link|video|reel) (bhejo|bhej do|forward karo)
+(send|share|forward|give|pass) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (to|with) {who} [on {talk}|via {talk}|through {talk}|over {talk}|in {talk}|now|please]
+(send|forward) {who} (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [on {talk}|via {talk}]
+(whatsapp|text|dm|mail|email|message|telegram|snap|ping) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) to {who} [now|please]
+(send|share|forward) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (to|with) {who} (saying|with the message|with the text|and say|and tell (him|her|them)|with [a] caption|and write) {text}
+(send|share|forward) (on|via|through|to) {talk} to {who}
+(send|share) to {who} [on {talk}]
+{who} ko [{talk} (pe|par)] (bhejo|bhej do|bhej de|bhej|bhejna|send karo|send kar do|forward karo|share karo|de do)
+{who} ko {talk} (karo|kar do|kar de|pe bhej do|pe bhejo|pe send karo)
+{talk} (pe|par) {who} ko (bhejo|bhej do|bhej de|send karo|send kar do)
+{who} ki [{talk} lo] (pampu|pampinchu|send chey|send cheyyi|pampandi)
+(send|show) {who} [this|the|my] (photo|picture|pic|selfie|screenshot|video) [on {talk}]
+and [also] to {who}
+also (send it|forward it|share it) to {who}
+(send|forward|share) (a|one|my) (selfie|photo of me|picture of me|photo of {scene}|picture of {scene}) to {who} [on {talk}|via {talk}] [(saying|with the message) {text}]
+(send|show) {who} (a|one) (selfie|photo of me|photo of {scene}|picture of {scene}) [on {talk}]
+(mail|email|whatsapp|text|dm|message|forward|send) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [now|please|too|as well]
+(mail|email|whatsapp|text|dm|send) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) to {who} (and|with) (say|tell (him|her|them)|write) {text}
+let {who} (see|have) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [on {talk}]
+(get|pass) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) (to|over to) {who}
+{who} (should|must|needs to) (see|get) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic))
+[also] (include|add|cc) {who} [too|as well]
+(send|share|forward|give) (my|the) (last|latest|newest|recent) (photo|picture|pic|screenshot|selfie) (to|with) {who} [on {talk}|via {talk}] [(saying|with the message) {text}]
+(send|share|forward) {who} (my|the) (last|latest|newest) (photo|picture|screenshot|selfie) [on {talk}]
+(send|share|forward) (the|that|this) (photo|picture|screenshot|selfie) [i just took] (to|with) {who} [on {talk}]
+
+== keep   only save the photo to the gallery, without posting it
+(ee|is) photo gallery (lo|mein) save (cheyyi|karo|chey|kar do) [post cheyaku|post mat karna]
+(save|keep|store) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [to (my|the) gallery|in (my|the) gallery|on my phone|to photos|only|for me|for later]
+(just|only) (save|keep) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [in the gallery|for now|for me]
+(don't|dont|do not) (post|share|upload|send) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [anywhere|to anyone|yet]
+(gallery mein|phone mein) (save karo|save kar do|rakh do|daal do)
+(isko|ise|photo) save (karo|kar do|kar lo)
+save (cheyyi|chesuko|chey)
+(download|export) (it|the (photo|picture|pic|selfie|image)|this|that|this (photo|picture|pic)) [to my gallery]
+(save|keep) a copy [in the gallery]
+
+== none   something said to another person in the same room, not meant for the phone at all
+{chatter}
+{chatter} {chatter}
+(no|yeah|okay|arre|hey|bro|see|listen|and|so|but|then) {chatter}
+{chatter} (yaar|bro|na|no|right|you know|anna|da|ra)
+(listen|hey|oi|arre) {who} (don't forget|come here|give me|bring|where is|did you) (the rent money tomorrow|the keys|my bag|a glass of water|your homework|the remote|dinner)
+i swear if you (keep doing that|say that again|don't stop) i'm going to (lose my mind|scream|leave)
+(someone|somebody) could at least (move the fan|open the window|help me|say something|get the door)
+(stop|quit) (talking|staring|playing with that|bothering me) (and|or) (answer me|help me|come here|i'll tell mom)
+(just wait there|stay here|sit here) i('ll| will) be back (from the kitchen|in five minutes|soon|after this)
+(chai|khana|paani|dinner|coffee) (bana do na|de do na|garam karo|ready hai kya|petti ivvu) [please|didi|amma|yaar]
+(oi|arre|abe) (pagal ho gaya kya|kya kar raha hai|sun na|idhar aa|kahan ja raha hai)
+i think we should (book the auto by {clock}|leave by {clock}|eat first|call them|go home now) [not later|okay]
+
+== change   while a job is going on: have one thing about it different, another app, another time, another caption
+(no|no no|actually|sorry|wait) not {social} (put|post|share|upload|send) it (on|to|in) {social} [instead|please]
+(no|actually|wait) (put|post|share|upload) it (on|to|in) {social} (instead|not {social})
+(no|nahi|vaddu) {social} nahi {social} (pe|par) (daalo|post karo|lagao)
+(not|no) {social} [i said|i meant|i want] {social}
+(make it|make that|change it to|change that to|i want|actually|no|sorry|i mean|i meant|not that) {n} [tickets|pieces|people|plates|of them|instead]
+(actually|no|sorry|wait|i mean|i meant|no no|rather) [make it|i want|take|choose|pick|go with] {alter} [instead|please|not that|only]
+(use|take|choose|pick|select|try|go with|prefer) {alter} [instead|please|this time]
+(make|change) (it|that|the (time|size|date|colour|language|quantity|show|seat|address|caption|text|message)) [to] {alter} [instead|please]
+(with|without) (extra cheese|onion|garlic|sugar|ice|spice|the logo|the caption|the hashtag|a caption|my name)
+[and] also (add|include|get|take|put) {goods} [too|as well]
+not {social} [but|use|do] {social} [instead]
+(change|edit|rewrite|replace) the (caption|text|message|title) [to|with|and say|and write] {text}
+(say|write|put) {text} in the (caption|description|message|text) [instead]
+the (caption|text|message) should (be|say) {text}
+(in|the) (hindi|telugu|english|tamil|3d|2d|imax) [one|version] [instead|please|not the (hindi|english|telugu) one]
+(use|switch to) the (back|front|other|main) camera [instead|please]
+(evening|morning|night|afternoon|earlier|later|next) (show|one|slot|train|flight) [instead|please]
+(no|not) (this one|that one|him|her|there) (the other one|the second one|the first one|the one below|the next one)
+(do|send|post) it (on|from|with) (my|the) (other|second|work|personal) (account|number|page)
+{n} (ticket|tickets|piece|pieces) (karo|kar do|chahiye|cheyyi)
+(nahi|nahi nahi|vaddu) {alter} (wala|wali|karo|chahiye|kavali)
+(bigger|smaller|larger|cheaper|better|faster|another) one [please|instead]
+add {like}
+{when} [instead|please|not today|only|is better]
+[hmm|no] not that one (the|a) (smaller|bigger|other|cheaper|next|second|first|red|blue) one
+add (a|the) caption [too|first|also|{text}]
+(with|using) the caption {text} [instead]
+(post|send|share) it (without|with no) [the|a] (caption|text|message|hat|filter)
+
+== fetch   use a photo or screenshot that is there already
+(take|get|use|pick|open|grab|find|select|choose|share) [the|my] (last|latest|newest|recent|most recent|previous) (photo|picture|pic|screenshot|image|selfie|video) [i (took|clicked)|from (my|the) gallery|in my gallery|from my phone]
+(use|pick|choose|select|get|take|open|grab) (a|one|some|any|a nice|that) (photo|picture|pic|image|screenshot) (from|in) (my|the) (gallery|phone|photos|album|camera roll|downloads)
+(use|pick|take|get|open) the (photo|picture|pic|selfie) (i just took|i took today|i took yesterday|i clicked now|from today|from this morning|from last night|we just clicked|you just took)
+(use|take|get) (my|the) [last] screenshot
+(that|the|this) (screenshot|photo|picture|selfie) i (just took|just clicked|took earlier|took now)
+(gallery|phone) (se|mein se) [ek] (photo|pic) (lo|nikalo|le lo|uthao)
+[meri|mera] (last|pichli|latest|nayi) (photo|pic|screenshot|selfie) (lo|nikalo|uthao|le lo)
+(choose|pick) from [my|the] gallery
+the (last|latest) (photo|picture|screenshot) (in my gallery|on my phone)

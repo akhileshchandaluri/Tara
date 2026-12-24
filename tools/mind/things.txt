@@ -1,0 +1,234 @@
+# What there is to press in everyday apps: name | where | what it is called there | how people ask for it | what leads there when it isn't in sight
+# where: v video, s social, c chat, m music, o shop, f food, r rides, t tickets and travel, g mail, p photos, n meetings, b browser, y phone settings, * anywhere
+like | vsm | Like;Like;like this video along with {n} other people;Like button;React;React Like;Love;Like {who}'s post;Like, {n} likes;Add to Liked Songs;Heart;Like reel;Upvote | (like|love|heart) (this|it|that|this video|this post|the reel|her photo|this song) [please|for me];give (it|this) a (like|heart|thumbs up);(hit|press|tap) [the] like [button];(isko|ise|ye) like (karo|kar do|kar de);like (kottu|cheyyi|karo|kar do);double tap this;like;i (like|love) this [one] | -
+unlike | vsm | Liked;Unlike;Remove like;Remove from Liked Songs;Liked, double tap to unlike | (unlike|remove my like from|take back the like on) (this|it|that|the post);like (hatao|hata do|teseyi);i don't like it anymore | -
+dislike | v | Dislike this video;Dislike;Dislike this;Downvote | dislike (this|it|the video);give it a thumbs down;(ye|yeh) pasand nahi [aaya] [dislike karo] | -
+comments | vs | Comments;Comments {n};Comment;View all {n} comments;Comment button;Open comments;{n} comments;Comments section;Add a comment;Comment on {who}'s post | (open|show|show me|read|see|view|go to) [the|me the] comments [section|please];what are people saying [about this];comments (kholo|dikhao|chupinchu|open cheyyi);see what others (say|think|wrote);(comment|write a comment|leave a comment) [on this|here];i want to comment | -
+share | vsmpobt | Share;Share this video;Share button;Share post;Send post;Share to;Share {thing} | share (this|it|the video|the link|this post) [with someone|please];(send|forward) (this|it) to (someone|a friend);(isko|ise) share (karo|kar do);open the share (menu|options) | more
+save | vsob | Save;Add to Saved;Save to playlist;Bookmark;Save post;Add to Watch later;Save this job;Bookmark this page | (save|bookmark|keep) (this|it|this post|the video|this for later);save (karo|kar do|cheyyi);add (this|it) to (my saved|saved|bookmarks) | more
+saved | vsob | Saved;Saved posts;Saved items;Bookmarks;Your saved | (open|show|show me|go to) [my|the] (saved|saved posts|bookmarks|saved things|things i saved) | profile,menu,settings
+repost | s | Repost;Retweet;Repost {n};Reshare | (repost|retweet|reshare) (this|it|that);share (it|this) on my (feed|wall|timeline) | -
+follow | sm | Follow;Follow {who};+ Follow;Follow back;Follow this account | follow (this|her|him|this person|this page|this account|them|{who}) [back|please];(isko|page ko|usko) follow (karo|kar do|cheyyi) | -
+unfollow | sm | Following;Unfollow;Following {who};Unfollow {who} | (unfollow|stop following) (this|her|him|this person|this page|them|{who});unfollow (karo|kar do|cheyyi) | -
+subscribe | v | Subscribe;Subscribe to {who}.;Subscribe to this channel | subscribe [to] [this|this channel|him|her|them|the channel] [please];(channel|isko) subscribe (karo|kar do|cheyyi) | -
+unsubscribe | vg | Subscribed;Unsubscribe;Unsubscribe from {who}. | unsubscribe [from] [this|this channel|the channel|these mails|this newsletter];(stop|end) [my] subscription [to this];i don't want (these mails|this channel) anymore | more
+bell | v | Current setting is personalized notifications. Tap to change;Notifications for this channel;Bell icon;All notifications | (turn on|press|hit|tap) the bell [icon];(notify|tell) me when (they|he|she) (post|uploads|posts something new) | -
+profile | vsocftmrg | Profile;You;Me;Account;My profile;Go to your profile;Your profile;Account and settings;My account;Account menu;You, tab 5 of 5;Profile tab | (open|go to|show|show me|take me to) [my] (profile|account|page|profile page|account page);my (profile|account);(meri|mera) (profile|account) (kholo|dikhao);naa profile (chupinchu|open cheyyi) | menu
+home_tab | vsocftmr | Home;Home, tab 1 of 5;Home tab;Feed;For you;Start page | (go to|open|take me to|back to) [the] (home tab|feed|main page|home page of this app|home feed|timeline);show me my feed;home (tab|feed) (pe jao|kholo) | -
+search | vsocftmbpgr | Search;Search and explore;Search YouTube;Search for products;Search tab;Magnifying glass;Search for dishes;Search or type web address;Search mail;Search chats;Search for movies, events;Where to?;Search for "biryani";Search Google Maps;Search here | (open|go to|tap|press) [the] search [bar|box|page|icon|tab];(search|find|look for) (something|{thing}) [here|in this app];i want to (search|find|look for) (something|{thing});{thing} (dhundo|search karo|vethuku);(where can i|let me) search | home_tab
+activity | vso | Notifications;Activity;Notifications, {n} new;Alerts;Bell;Updates for you;Activity, {n} new notifications | (open|show|show me|check|go to) [my|the] (notifications|activity|alerts|notification tab) [here|in this app];who (liked|commented on|reacted to) my (post|photo|reel|story);what's new here | home_tab
+dms | sc | Messenger;Messages;Direct;Direct message, {n} new;Chats;Inbox;Messaging;Message requests;DM;Message | (open|go to|check|show me) [my|the] (messages|dms|inbox|chats|direct messages|message box);(messages|dm) (kholo|dikhao);who messaged me here | home_tab
+reels | sv | Reels;Shorts;Reels tab;Shorts, tab 2 of 5;Reels, tab 4 of 5;Watch reels;Short videos | (open|go to|show|show me|watch) [the|some] (reels|shorts|short videos|reels tab);reels (kholo|dikhao|chalao|pettu|chupinchu) | home_tab
+stories | s | Your story;{who}'s story;Story;Stories;Add to story;{who}'s story, unseen | (open|see|watch|show me|view) (the stories|the first story|someone's story|{who}'s story);(stories|story) (dikhao|chalao|chupinchu) | home_tab
+my_story | s | Your story;Add to story;Add to your story;Create story;Add story;New story | (add|post|put up|make|create) (a|my|a new) story;(open|see|check) my [own] story;story (lagao|daalo|pettu) | newpost,home_tab
+newpost | sv | Create;New post;Post;Start a post;Compose;Add post;Create a post;What's on your mind?;+;New;Upload;Create, tab 3 of 5 | (create|make|write|start|add|upload|compose) (a|a new|something) (post|video|tweet|reel|thread) [here];(naya|new) post (banao|karo|daalo);post something [new];i want to post (something|a photo) | home_tab
+cart | of | Cart;Go to cart;View cart;Basket;Bag;Shopping cart, {n} items;My bag;View basket;Cart, tab 4 of 5;{n} items in cart;1 item added, View cart | (open|go to|show|show me|check|view) [my|the] (cart|basket|bag|shopping cart);cart (kholo|dikhao|mein jao|open cheyyi);what's in my (cart|bag);what have i added [so far] | -
+orders | of | Your Orders;My orders;Orders;Past orders;Order history;Your orders;Orders, tab 3 of 4;Bookings;Your bookings | (open|go to|show|show me|check|see) [my|the|all my] (orders|past orders|order history|old orders|bookings|purchases);where is my (order|package|food|parcel);what did i (order|buy) [last time];(mere|naa) orders (dikhao|chupinchu) | profile,menu
+track | of | Track package;Track order;Track;Track your order;Where is my order | (track|follow) (my|the|this) (order|package|food|parcel|delivery);where is (it|my order|my food|the delivery boy|my package);order (kahan hai|ekkada undi) | orders,profile,menu
+reorder | of | Buy it again;Reorder;Order again;REORDER;Buy again | (order|buy|get) (it|this|that|the same) again;(reorder|repeat) (this|it|my last order|the last one);(phir se|malli) order (karo|cheyyi) | orders,profile
+wishlist | oft | Wishlist;Wish List;Favourites;My favourites;Add to Wishlist;Add to wish list;Saved for later;Favorites | (open|show me|go to) [my] (wishlist|wish list|favourites|favorites);(add|put) (this|it) (to|in|on) [my] (wishlist|wish list|favourites) | profile,menu
+settings | vsocfmtgpbyrn | Settings;Settings and privacy;Settings and activity;Preferences;App settings;Gear;Settings & privacy;Open settings;Account settings | (open|go to|show|show me) [the] settings [of this app|here|page|in this app|please];(this app's|app) settings;settings (kholo|dikhao|open cheyyi) | profile,menu,more
+menu | vsocftmgbpr | Menu;Open navigation drawer;More;Main menu;Navigation menu;Hamburger menu;Show navigation drawer;Open menu;Side menu;See more | (open|show|show me) [the] (menu|side menu|main menu|drawer|sidebar|navigation);menu (kholo|dikhao|open cheyyi);the three lines | -
+more | vsocftmgbprn | More options;More;Options;Overflow menu;Action menu;More actions;Three dots;Show more options;Menu, more | (open|show|show me|press|tap) [the] (more options|options|three dots|three dot menu|other options|extra options);(teen dot|moodu chukkalu) (dabao|nokku);what else can i do here | -
+back | * | Navigate up;Back;Close;Go back;Back button | (press|tap) [the] (back arrow|arrow|back button) [at the top];(go|take me) back [in the app];close this (page|screen) | -
+close | * | Close;Dismiss;X;Close button;Not now;No thanks;Skip;Cancel;Collapse;Close sheet | (close|dismiss|get rid of|remove) (this|it|the popup|this popup|this box|the ad|this banner|that thing|the pop up);(isko|ye popup) (band karo|hatao|close karo);(cut|cross) it;(not now|no thanks|maybe later) | -
+language | votm | Language;App language;Change language;Languages;Select language | change the [app] language [to {lang}];(use|make) (this app|it) in {lang};language (badlo|marchu|change karo) | settings,profile,menu
+dark | vsmbo | Dark theme;Appearance;Dark mode;Theme;Display and appearance | (turn on|switch on|enable|use) dark (mode|theme) [here|in this app];make this app (dark|black);change the (theme|appearance) | settings,profile,menu
+logout | vsocfmgr | Log out;Sign out;Logout;Log out of all accounts;Sign out of this account | (log|sign) [me] out [of this app|of this account|please];logout (karo|kar do|cheyyi) | settings,profile,menu
+login | vsocfmgrt | Log in;Sign in;Login;Sign In;Log in or sign up;Sign in to continue | (log|sign) [me] in;login (karo|kar do|cheyyi);(open|go to) the login page | profile,menu
+help | ofrtvg | Help;Help & Support;Customer Service;Help Centre;Contact us;Support;Chat with us;Need help?;Help and feedback | (contact|call|talk to|chat with) (customer care|support|customer service|someone);(open|show me|go to) [the] (help|help page|help centre|support);i (need help|have a problem) with (this|my order|the payment) | profile,menu,settings
+play | vm | Play;Play video;Play button;Resume;Play {thing};Play all;Watch now;Continue watching;Play S1 E1 | (play|start|resume|continue) (it|this|the video|the song|the movie|the episode|all of them);press play;(chalao|play karo|pettu|chala do);watch (it|this) [now] | -
+pause | vm | Pause;Pause video;Pause button | (pause|stop|hold) (it|this|the video|the song|the movie);(roko|pause karo|aapu) | -
+nexttrack | vm | Next;Next video;Next song;Skip to next;Next track;Next episode;Play next | (next|skip to the next) (one|song|video|track|episode);(play|start) the next (one|song|video|episode);agla (chalao|gaana|video) | -
+prevtrack | vm | Previous;Previous video;Previous song;Skip to previous;Previous track | (previous|last) (one|song|video|track);go back to the (previous|last) (song|video);pichla (gaana|video) (chalao|lagao) | -
+shuffle | m | Shuffle;Enable shuffle;Shuffle play;Shuffle is off;Smart Shuffle | (shuffle|mix) (this|it|the songs|the playlist|my playlist);turn on shuffle;(play|give me) them in random order | -
+repeat | m | Repeat;Enable repeat;Repeat off;Loop;Repeat one | (repeat|loop) (this|it|this song|the song) [again and again|forever];(play|keep playing) this (over and over|on loop|on repeat);turn on repeat | more
+lyrics | m | Lyrics;Show lyrics;View lyrics;See lyrics;Lyrics preview | (show|open|show me|see) [the] (lyrics|words) [of this song];lyrics (dikhao|chupinchu);what is he singing exactly | more
+queue | m | Queue;Up next;Go to queue;Next in queue;Add to queue | (show|open|see) [the] (queue|what's next|up next);add (this|it) to [the] queue | more
+playlistadd | mv | Add to playlist;Save to playlist;Add to a playlist;Add to library;+ | (add|put|save) (this|it|this song|the song) (to|in|into) (a|my|the) [gym|new|favourite]? (playlist|library|favourites);playlist (mein|lo) (daalo|add karo|pettu) | more
+library | mv | Your Library;Library;Playlists;My music;Collections;Your playlists;My library | (open|go to|show me) [my|the] (library|playlists|playlist|music|collection|albums);(mere|naa) playlists (dikhao|chupinchu) | profile
+speed | v | Playback speed;Speed;Playback speed Normal;1x;Speed 1.0x | (change|set|increase|reduce) [the] (speed|playback speed) [to (1.5|2x|double|normal)];play (it|this) (faster|slower|at 2x|at double speed|in slow motion);(speed badhao|fast chalao) | gear
+quality | v | Quality;Video quality;Quality Auto (720p);Quality Auto (480p);Streaming quality | (change|set|increase|improve) [the] [video] quality [to (1080p|720p|hd|the best|high)];(play|show) (it|this) in (hd|high quality|1080p|4k);(why is it so blurry|it's blurry) [make it hd];quality (badhao|badlo|penchu) | gear
+captions | v | Captions;Subtitles/closed captions;Closed captions;Subtitles;CC;Captions Off;Audio & subtitles;Turn on captions;Subtitles & audio | (turn on|show|put on|enable|switch on) [the] (subtitles|captions|cc|subtitle) [please|in {lang}];subtitles (chalu karo|on karo|pettu|lagao);i can't understand what they're saying [show subtitles] | gear
+gear | v | Settings;More options;Video settings;Player settings;Additional settings | (open|show) [the] (video|player) settings;(open|press) the gear [icon] | -
+fullscreen | v | Enter fullscreen;Full screen;Enter full screen;Fullscreen;Maximise;Zoom to fill | (full screen|make it full screen|go full screen|watch it in full screen);make (it|the video) bigger;(poora|full) screen (karo|kar do|cheyyi) | -
+exitfull | v | Exit fullscreen;Exit full screen;Minimise;Exit fullscreen mode | (exit|leave|close) full screen;make (it|the video) small again;full screen (hatao|band karo) | -
+minimise | v | Minimise;Minimize;Collapse;Picture-in-picture;Miniplayer | (minimise|minimize|shrink) (it|the video|the player);play it in a small window | -
+cast | vm | Cast;Cast to device;Play on TV;Cast. Disconnected;Connect to a device | (cast|play|show|send) (this|it|the video) (on|to) [the|my] (tv|television|big screen|chromecast);tv (pe|par|lo) (chalao|dikhao|pettu) | -
+skipad | v | Skip ad;Skip Ads;Skip;Skip ad in 3;Skip advertisement | skip (the|this) (ad|ads|advertisement);skip (it|this) [as soon as you can];(ad|add) (skip karo|hatao|skip kar do|skip cheyyi);get rid of the ad | -
+skipintro | v | Skip intro;Skip Intro;Skip recap;Skip opening | skip (the|this) (intro|recap|opening|beginning part);intro (skip karo|hatao|skip cheyyi) | -
+download | vmops | Download;Download video;Download this episode;Download button;Save offline;Make available offline;Save to device | download (this|it|this video|the song|this episode|the file) [please|for later|for offline];(isko|ye) download (karo|kar do|cheyyi);save (it|this) (offline|for offline|to my phone) | more
+downloads | vmb | Downloads;My downloads;Downloaded;Offline downloads | (open|show me|go to) [my|the] downloads;(show|see) what i (have downloaded|downloaded) | profile,library,menu
+history | vb | History;Watch history;Recent tabs;View history;Recently watched | (open|show me|go to|see) [my|the] (history|watch history|browsing history);what (did i watch|was i watching) [yesterday|last] | profile,menu
+watchlater | v | Watch later;Watch Later playlist;My List;Watchlist | (open|show me|go to) [my] (watch later|my list|watchlist) [list];(add|put) (this|it) (to|in) [my] (watch later|list|watchlist) | profile,library,more
+trending | vs | Trending;Explore;What's hot;Discover;Popular | (show me|open|go to) (what's trending|trending|explore|the explore page|popular videos|what's hot) | home_tab
+live | v | Live;Watch live;LIVE;Live now;Go live | (watch|show me|open) [it] (live|the live stream|the live match);live (dikhao|chalao|chupinchu) | -
+channel | vs | {who}, channel;Go to channel;{who};View channel;{who}, {n} subscribers | (open|go to|show me|visit) (the|his|her|this|their) (channel|page|profile|creator's page);who (made|posted|uploaded) this [open it];see (more from|other videos of) (him|her|this channel) | -
+describe | vo | Description;Show more;...more;Read more;Expand description;Product details;About this item;See more | (open|show|read|expand) [the] (description|details|more|full text|product details|rest of it);(show|read) more;aur (dikhao|padho) | -
+reviews | oft | Reviews;Ratings & reviews;{n} ratings;Customer reviews;See all reviews;Ratings and Reviews;4.2 stars, {n} reviews | (open|show|show me|read|see|check) [the] (reviews|ratings|customer reviews);what do (people|others) (say|think) about (it|this product);(is it|is this) any good;reviews (dikhao|padho|chupinchu) | -
+addcart | of | Add to cart;ADD;Add to Cart;Add to bag;ADD TO BAG;Add item;Add +;Add to basket;Add 1 item | (add|put) (this|it|this one|that) (to|in|into) [my|the] (cart|bag|basket);(isko|ise|ye) cart mein (daalo|daal do|add karo);cart lo (veyyi|pettu|add cheyyi);i'll take (it|this|this one);add (it|this) [please] | -
+buynow | o | Buy Now;Buy now;BUY NOW;Order now | (buy|order|get) (this|it) [now|right away|please];(isko|ye) (khareed lo|kharido|le lo|order karo);(idi|deenni) (konu|order cheyyi) | -
+plus | of | Increase quantity;+;Add one more;Increase;Plus;Increment | (add|give me|i want) (one|1) more [of this|of these];(increase|raise) the (quantity|number);(ek|one) (aur|more) [add karo] | -
+minus | of | Decrease quantity;-;Remove one;Decrease;Minus;Reduce quantity | (remove|take out|reduce) one [of them|of these];(decrease|reduce|lower) the (quantity|number);ek (kam karo|hatao) | -
+remove | of | Remove;Delete;Remove item;Delete from cart;Remove {thing} | (remove|delete|take out) (this|it|{thing}) [from (the|my) (cart|bag|list)];(isko|ise) (hatao|nikaal do|cart se hatao);i don't want (this|it) anymore | -
+checkout | of | Proceed to Buy;Checkout;Proceed to checkout;Continue;Place order;Proceed;Continue to payment;Buy now ({n} items);Proceed to Pay;Go to checkout | (check out|checkout|proceed|go to checkout|go to the payment|proceed to buy|place the order);(finish|complete) the order;(aage badho|order place karo|order kar do) [checkout] | cart
+address | ofr | Change address;Deliver to Home;Delivering to {place};Change;Select address;Add new address;Deliver to {who} - {place} | (change|edit|pick|select) [the|my] (address|delivery address|delivery location|location);deliver (it|this) (to|at) (my office|home|another place|{place});address (badlo|change karo|marchu) | -
+coupon | ofrt | Apply coupon;Offers;View all offers;Have a promo code?;Apply promo code;Coupons;Use coupons;Apply Coupon;View offers | (apply|use|add) [a|the|my] (coupon|promo code|offer|coupon code|discount);(show|see|are there) [me] [any|the] (offers|coupons|discounts);(coupon|offer) (lagao|dikhao|pettu) | -
+filter | oft | Filter;Filters;Sort & Filter;Filter results;All filters;Show filters | (open|show|use|apply|add) [the|a|some] filter[s];filter (these|the results|it|them);filter (lagao|kholo|pettu) | -
+sort | ofg | Sort;Sort by;Sort: Featured;Sort by: Relevance;Sort results | sort (these|them|the results|it|the list) [by (price|rating|date|distance|popularity)];(open|change) the sort[ing];sort (karo|kar do|cheyyi) | filter
+lowprice | of | Price -- Low to High;Price: low to high;Low to high;Cost: Low to High;Price low to high;Lowest price | (cheapest|lowest price|low to high|cheap ones) first;sort by price;(sasta|sabse sasta) pehle [dikhao];show me the cheap[est] (ones|one) | sort,filter
+highrate | oft | Rating 4.0+;4 Stars & Up;Customer ratings;Rating;Top rated;Avg. Customer Review;Ratings 4.0+;Highest rated | (show me|only show|give me) (the best rated|top rated|well rated|good) (ones|things|restaurants)?;(best|top) rated (first|only);four stars and above;sort by rating | filter,sort
+veg | f | Veg;Pure Veg;VEG MODE;Veg only;Pure veg;Vegetarian | (only|just|show me only) (veg|vegetarian) [food|items|please];(veg|pure veg) (only|filter|dikhao|mode on karo);i am vegetarian | filter
+book | t | Book tickets;Book now;Book;BOOK TICKETS;Book Now;Reserve | (book|get|reserve) (tickets|a ticket|this|it|a show|seats) [for this|please|now];(ticket|tickets) (book karo|book kar do|book cheyyi) | -
+bookride | r | Uber Go;Ride;Auto;Moto;Bike;Request a ride;Book ride;Confirm Uber Go;Book Auto;Mini;Cab Economy | (book|get|call|request) [me] (a ride|a cab|an auto|a bike|the cheapest ride|the first one);(cab|auto|bike) (book karo|bulao|book cheyyi) | -
+pickup | r | Confirm pickup;Pickup location;Confirm pick-up;Set pickup location;Edit pickup;Confirm location | (confirm|set|change|edit) [the|my] (pickup|pick up|pickup point|pickup location);(pick me up|i am) (here|at the gate|at {place}) | -
+cancelride | ro | Cancel ride;Cancel trip;Cancel order;Cancel booking;Cancel request | cancel (the|my|this) (ride|trip|cab|order|booking);(ride|order|cab) cancel (karo|kar do|cheyyi) | orders,more
+calldriver | rf | Call driver;Contact driver;Call {who};Call delivery partner;Call | (call|phone|ring) (the driver|him|the delivery boy|the delivery partner|the rider|the restaurant);driver ko (call karo|phone lagao) | -
+city | tf | {place};Change city;Select city;{place}, change location;Select location | change [the|my] (city|location) [to {place}];(show me|find) (movies|events|restaurants|things) in {place};i am in {place} [now] | -
+directions | br | Directions;Get directions;Directions to {place} | (get|show me|give me) [the] directions [there|to this place];how do i get there;(rasta|daari) (dikhao|batao|chupinchu) | -
+startnav | r | Start;Start navigation;Start ride;Start driving | (start|begin) [the] (navigation|navigating|driving|route|journey);(let's go|shuru karo|start cheyyi) | directions
+mylocation | r | My location;Re-centre map to your location;Your location;Recenter | (where am i|show my location|show me where i am|go to my location) [on the map];center the map on me | -
+compose | g | Compose;New email;New message;Write;Compose email | (compose|write|start|send) (a|a new|an) (mail|email|message);(naya|new) mail (likho|karo|rayi) | -
+reply | gc | Reply;Reply to message;Reply to {who} | (reply|respond|write back) [to (this|it|him|her|this mail|{who})];(isko|ise) (reply karo|jawab do);reply (ivvu|cheyyi|karo) | more
+replyall | g | Reply all;Reply to all | reply to (all|everyone|all of them);(sabko|andariki) reply (karo|cheyyi) | more
+forward | gc | Forward;Forward message;Forward email | forward (this|it|this mail|this message|that) [to (someone|{who})];(isko|ise) forward (karo|kar do) | more
+archive | gcp | Archive;Archive chat;Move to archive | archive (this|it|this mail|this chat|the conversation) | more
+delete | gcpsn | Delete;Move to Trash;Delete chat;Bin;Move to bin;Delete conversation;Remove;Delete post | (delete|remove|trash) (this|it|this mail|this photo|this message|this post|the chat);(isko|ise|ye) (delete karo|delete kar do|hatao);(idi|deenni) (delete cheyyi|teseyi) | more
+unread | gc | Mark as unread;Mark unread | mark (this|it) (as unread|unread) | more
+star | gc | Star;Add star;Mark as important;Star message;Starred;Starred messages | (star|mark) (this|it|this mail|this message) [as important];(show me|open) [the|my] (starred|starred messages|important mails) | more,menu
+promos | g | Promotions;Promotions, {n} new;Social;Updates | (open|show me|go to|check) [the] (promotions|promotions tab|social tab|offers mails) | menu
+spam | g | Spam;Junk;Report spam;Move to spam | (open|check|show me) [the|my] (spam|junk|spam folder);(report|mark) (this|it) as spam | menu,more
+sent | g | Sent;Sent items;Outbox | (open|show me|check) [my|the] (sent|sent mails|sent items|mails i sent) | menu
+drafts | gs | Drafts;Draft | (open|show me|check) [my|the] drafts | menu,profile
+attach | cg | Attach;Attach file;Attachment;Add files;Attach files;Plus;Add attachment | (attach|add|send) (a file|a photo|something|a document|an image|a picture);(open|press) [the] (attach|attachment|paperclip|pin) [button|icon] | -
+gallery | cs | Gallery;Photos;Photo and video library;Choose from gallery;Photo library;Select from gallery | (choose|pick|select|send|add) (a photo|a picture|one|an image) from [my|the] (gallery|photos|library);(open|go to) the gallery;gallery (se|kholo|nunchi) [lo|chuno] | attach,newpost
+camera | csp | Camera;Open camera;Take photo;Take a photo;Camera icon | (open|use) the camera [here|in this app];(take|click) a (photo|picture) [here|and send it];camera (kholo|open cheyyi) | attach
+location | c | Location;Share location;Send your current location;Share live location;Current location | (send|share) (my|the|my current|my live) location [here|to him|to her|please];(meri|naa) location (bhejo|pampu|share karo) | attach
+document | c | Document;Files;Browse other docs | (send|share|attach) (a document|a pdf|a file|my resume);document (bhejo|pampu) | attach
+send | cgs | Send;Send message;Send now;Post;Reply;Send button;Send email | (send|post) (it|this|the message|now);(bhejo|bhej do|send karo|pampu|send cheyyi);(ok|okay|yes) send [it] | -
+voicemsg | c | Voice message;Hold to record;Record voice message;Voice message, button;Record audio | (record|send) (a|an) (voice message|voice note|audio|audio message);voice (note|message) (bhejo|pampu) | -
+videocall | cs | Video call;Start video call;Video chat;Video Call {who} | (video call|start a video call with|make a video call to) [him|her|them|this person|{who}];video call (karo|lagao|chey) | more
+voicecall | cs | Voice call;Audio call;Call;Start call;Phone call | (call|ring|voice call) (him|her|them|this person|this number|{who}) [from here|now];(isko|ise) (call karo|phone karo);call (chey|cheyyi) | more
+emoji | c | Emoji;Emojis;Emoji button;Stickers;GIF;Stickers, emoji and GIFs | (open|show) [the] (emojis|emoji|stickers|gifs|sticker panel);(send|add) (a|an) (emoji|sticker|gif) | -
+newchat | c | New chat;Send message;New message;Start chat;Message someone new;New conversation | (start|open|begin) a new (chat|conversation|message);(naya|new) chat (kholo|start karo);(message|chat with) someone new | dms
+newgroup | c | New group;Create group;New group chat | (create|make|start) a [new] group [chat|with my friends];(naya|new) group (banao|bana do|create cheyyi) | more,newchat
+calls | c | Calls;Calls, tab 4 of 4;Call history;Recent calls | (open|show me|go to) [the|my] calls [tab];who called me here;calls (dikhao|kholo) | -
+status | c | Updates;Status;Status updates;Updates, tab 2 of 4;My status | (open|show me|go to|see|check) [the|my|everyone's] (status|statuses|updates|status tab);(status|updates) (dikhao|kholo|chupinchu) | -
+archived | c | Archived;Archived, {n};Archived chats | (open|show me) [the|my] (archived|archived chats|hidden chats) | dms
+contact | c | {who};View contact;{who}, last seen today at 9:41;Contact info;Group info;{who}, online | (open|show me|see|view) (his|her|their|the|this) (contact|contact info|profile|profile picture|details|group info|dp) | more
+mute | cs | Mute notifications;Mute;Mute conversation;Turn off notifications;Mute {who} | mute (this|him|her|this chat|this group|the group|this person|notifications from this);(is group ko|isko|ise) mute (karo|kar do) | more,contact
+block | cs | Block;Block {who};Block user;Block this contact;Block account | block (this|him|her|this person|this number|this account|{who});(isko|ise) block (karo|kar do|cheyyi) | more,contact
+report | csv | Report;Report this;Report post;Report video;Report account | report (this|it|this post|this account|this video|this person) | more
+wallpaper | c | Wallpaper;Chat wallpaper;Wallpaper and sound;Chat theme | change (the|this) (chat|)? wallpaper;(set|put) a [new] wallpaper [here|for this chat] | more,contact
+network | s | My Network;Network;Friends;Friend requests;Connections;Grow;Invitations | (open|show me|go to) [my|the] (network|connections|friends|friend requests|invitations|requests);who wants to (connect|be my friend) | -
+connect | s | Connect;Invite {who} to connect;Add friend;Connect with {who} | (connect with|add) (him|her|this person|them|{who}) [as a friend];send (a|an) (connection request|friend request|invite) [to (him|her|this person)] | more
+accept | sd | Accept;Confirm;Accept {who}'s invitation;Approve;Confirm request | (accept|approve|confirm) (it|this|the request|his request|her request|the invitation|{who}'s request);(request|invite) accept (karo|kar do) | network,activity
+message | sco | Message;Message {who};Send message;Chat | (message|text|dm|write to) (him|her|this person|them|{who}|the seller) [from here];(isko|ise) message (karo|bhejo) | -
+jobs | s | Jobs;Job search;Jobs, tab 5 of 5;Recommended jobs | (open|show me|go to|find) [the] (jobs|jobs tab|job section|jobs for me) | -
+apply | s | Easy Apply;Apply;Apply now;Apply on company website | apply (to|for) (this|it|this job|the job);(is job ke liye|deeniki) apply (karo|cheyyi) | -
+views | sv | Who viewed your profile;Profile viewers;{n} profile views;Analytics;Views;Insights | (who|how many people) (viewed|saw|visited|looked at) my (profile|page|post);(show me|open) (my|the) (views|analytics|insights) | profile
+followers | s | {n} followers;Followers;Following;{n} following;Followers list | (show me|open|see|check) [my|his|her|the] (followers|following|follower list|who follows me);how many followers (do i have|does he have) | profile
+editprofile | s | Edit profile;Edit;Edit public profile;Edit intro | (edit|change|update) my (profile|bio|name|photo|profile picture|details|about) | profile
+joincall | n | Join;Join now;Join meeting;Ask to join;Join with a code | (join|enter) (the|this) (meeting|call|class);(meeting|class) (join karo|join cheyyi) | -
+leavecall | nc | Leave call;End call;Leave;End;Leave meeting;Hang up | (leave|end|exit|quit) (the|this) (meeting|call|class);(hang up|cut the call);(call|meeting) (kaato|se niklo|cut karo) | -
+micoff | nc | Mute;Turn off microphone;Mute microphone;Mic on;Microphone, on | (mute me|mute my mic|turn off my mic|mute myself|mic off);(mic|mike) (band karo|off karo|off cheyyi) | -
+micon | nc | Unmute;Turn on microphone;Unmute microphone;Mic off;Microphone, off | (unmute me|unmute my mic|turn on my mic|unmute myself|mic on);(mic|mike) (chalu karo|on karo|on cheyyi) | -
+camoff | nc | Stop video;Turn off camera;Camera on;Video on | (turn off|stop|switch off) my (camera|video);(camera|video) (band karo|off karo) | -
+camon | nc | Start video;Turn on camera;Camera off;Video off | (turn on|start|switch on) my (camera|video);(camera|video) (chalu karo|on karo) | -
+flip | ncp | Switch camera;Flip camera;Flip | (flip|switch|turn) the camera [around];use the (other|back|front) camera | more
+raise | n | Raise hand;Raise your hand;Lower hand;Reactions | raise my hand;(lower|put down) my hand;haath (uthao|upar karo) | more
+chatcall | n | Chat;In-call messages;Chat with everyone;Open chat | (open|show me) the (chat|in call messages|meeting chat);(write|say) something in the chat | more
+people | n | Participants;People;Show everyone;{n} participants;See who is here | (who is|who's) (here|in the meeting|in this call);(show|see) [me] the (participants|people|attendees) | -
+sharescreen | n | Share screen;Present now;Present;Share | (share|present|show) my screen;screen share (karo|cheyyi) | more
+newtab | b | New tab;Open new tab;Switch or close tabs;Add tab | (open|start) a new tab;(naya|new|kotha) tab (kholo|open cheyyi) | more
+tabs | b | Switch or close tabs;Tabs;{n} open tabs;View open tabs | (show|show me|see|open) [all] [my|the] (open)? tabs;switch tabs;tabs (dikhao|kholo) | -
+refresh | bo | Refresh;Reload;Refresh page;Retry;Try again | (refresh|reload) (this|the page|it|this page);(page|ise) (refresh karo|reload karo|refresh cheyyi);(try|load it) again | more
+incognito | b | New Incognito tab;Private tab;New private tab | (open|start) (an|a) (incognito|private) (tab|window) | more
+address_bar | b | Search or type web address;Address bar;Search or type URL;Search Google or type a URL | (go to|open|visit) (a website|another site|{thing} dot com);(type|enter) a (link|web address|url|website) | -
+editphoto | p | Edit;Edit photo;Enhance | (edit|crop|enhance|fix|touch up) (this|the|it) [photo|picture];(isko|photo) edit (karo|kar do|cheyyi) | -
+lens | pb | Lens;Google Lens;Search with Lens;Visual search | (use|open) [google] lens [on this|here];what is (this|in this photo) [search it|use lens];(search|find) (this|with this) (picture|image) | -
+albums | p | Albums;Collections;Library;Folders | (open|show me|go to) [my|the] (albums|folders|collections);albums (dikhao|kholo) | -
+favs | p | Favourites;Favorites;Add to favourites;Favourite | (open|show me) [my|the] (favourites|favorite photos);(mark|add) (this|it) (as a favourite|to favourites) | albums
+shots | p | Screenshots;Screenshots, {n} items | (open|show me|go to) [my|the] screenshots [folder|album] | albums
+ok | * | OK;Okay;Got it;I understand;Done;Allow;Yes;Agree;Accept;Continue;Next;Confirm | (press|say|tap) (ok|okay|yes|done|continue|next|got it);(yes|okay|sure|haan|avunu) [go ahead|do it|continue];(confirm|agree|accept|allow) [it];theek hai | -
+no | * | Cancel;No;Don't allow;Not now;No, thanks;Deny;Later;Skip for now;Maybe later | (press|say|tap) (cancel|no|not now|later);(no|nope|nahi|vaddu) [cancel it|not now|don't];(deny|refuse|cancel) (it|this) | -
+nextstep | * | Next;Continue;Proceed;Done;Submit;Get started;Save and continue;Go | (go to|take me to) the next (step|page);(next|continue|proceed|submit) [please|now];(submit|send) (the form|it);(aage badho|aage chalo|mundhuku vellu) | -
+selectall | gpo | Select all;Select;Select all items;Choose all | select (all|everything|all of them|all of these);(sab|anni) select (karo|cheyyi) | more
+update | y | Update;Update all;Update now;Check for updates;Install update | (update|upgrade) (it|this|all|everything|all of them|now);(sab|anni) update (karo|cheyyi) | -
+install | o | Install;Get;Open;Install app | (install|get) (this|it|this app|the app);(isko|ye app) install (karo|kar do|cheyyi) | -
+wifi | y | Wi-Fi;Internet;Network & internet;Connections;Wi-Fi, JioFiber;WLAN | (open|go to|show me) [the] (wifi|wi fi|internet|network|connection) [settings|page];(connect to|choose) another (wifi|network) | -
+bluetooth | y | Bluetooth;Connected devices;Pair new device;Bluetooth, On | (open|go to) [the] bluetooth [settings|page];(pair|connect) (a new device|my headphones|my earbuds) | -
+display | y | Display;Display & touch;Screen;Brightness | (open|go to) [the] (display|screen) settings;change the (brightness|screen timeout|font size) here | -
+battery | y | Battery;Battery and device care;Battery usage;Device care | (open|go to|show me) [the] battery [settings|page|usage];what is (eating|draining|using) my battery | -
+sound | y | Sounds and vibration;Sound & vibration;Sound;Ringtone;Volume | (open|go to) [the] (sound|volume) settings;change (the|my) (ringtone|notification sound) | -
+storage | y | Storage;Storage, 84% used;Files and storage;Free up space | (open|go to|show me) [the] storage [settings|page];(free up|clear) [some] (space|storage) | battery
+apps | y | Apps;App management;See all apps;Manage apps;Apps & notifications | (open|go to|show me) [the] (apps|app settings|app list|all apps);(manage|see) (all my|the installed) apps | -
+about | y | About phone;Software information;About device;Software update;System | (open|go to|show me) [the] (about phone|software info|phone details|system) [page];which android version is this | -
+layers | r | Layers;Map type;Map details;Satellite;Map layers | (change|open|show) the (map type|map view|map layers|layers|map style);(show|switch to) [the] (satellite|satellite view|terrain|traffic) [view|on the map];satellite (dikhao|view) | -
+nearplaces | r | Restaurants;Petrol;Gas;Hotels;Groceries;Coffee;ATMs;Hospitals;Things to do;Attractions | (show me|find|where are) [the] (places to eat|petrol pumps|hotels|shops|atms|hospitals) [near me|around here|nearby];(khane ki jagah|petrol pump|hotel) dikhao | search
+savedplaces | r | Saved;Your places;Saved places;Lists | (open|show me) [my] (saved places|places|saved list|favourite places) | menu,profile
+contribute | ro | Contribute;Write a review;Add a review;Rate this place;Rate and review | (write|add|leave) a review [here|for this place];(rate|review) (this|this place|it) | -
+voicesearch | vrob | Voice search;Search with your voice;Search by voice;Microphone;Speak | (search|look) (with|by|using) (my voice|voice|speaking);(use|open|press) the (mic|microphone) [to search];bolkar search karo | -
+alarmtab | k | Alarm;Alarms;Alarm tab | (open|show me|go to) [my|the] alarms [tab|page];alarms (dikhao|kholo|chupinchu) | -
+addalarm | k | Add alarm;New alarm;Create alarm;+ | (add|set|create|make) (a|a new|another) alarm [here];(naya|new) alarm (lagao|pettu) | alarmtab
+timertab | k | Timer;Timers;Timer tab | (open|show|go to|set) [the|a] timer [tab|page];timer (kholo|dikhao) | -
+watchtab | k | Stopwatch;Stopwatch tab | (open|start|go to) the stopwatch;stopwatch (kholo|chalao) | -
+worldclock | k | World clock;Clock;Add city;Add clock | (add|show) (a|another) (city|time zone);(what time is it|show the time) in other (places|cities) | -
+bedtime | k | Bedtime;Sleep;Sleep mode | (open|set|show) [my|the] (bedtime|sleep schedule|sleep mode|sleep time) | -
+startbtn | kv | Start;Begin;Go;Start timer;Start workout | (start|begin) (it|now|the timer|counting);(shuru|start) karo | -
+stopbtn | k | Stop;Pause;Reset;Lap | (stop|pause|end) (it|the timer|counting|the stopwatch);(band|stop) karo | -
+newevent | k | Create new event;New event;Add event;Create;+ | (add|create|make) (an|a new) (event|meeting|appointment|entry);(naya|new) event (banao|daalo|add karo) | -
+today | k | Jump to Today;Today;Go to today;Go to current date | (go|jump|take me) (to|back to) (today|today's date);aaj (pe jao|ka dikhao) | -
+monthview | k | Month;Month view;December;Week;Day;Schedule;Change view | (show|open|switch to) [the] (month|month view|week|week view|day view|schedule);(poora|whole) month dikhao | menu
+newnote | k | New note;Take a note…;Create note;Add note;New text note;+ | (write|create|make|take|start|add) (a|a new) note [here];(naya|new) note (likho|banao|rayi) | -
+newlist | k | New list;Checklist;Add list;Tick boxes;Create a task;New task;Add task | (make|create|start|add) (a|a new) (list|checklist|task|to do) | -
+dialpad | h | Keypad;Dial pad;Key pad;Dialpad | (open|show) [the] (dial pad|keypad|number pad|dialer);let me type a number | -
+contactstab | hc | Contacts;Contacts tab;People | (open|show me|go to) [my|the] contacts;contacts (kholo|dikhao) | -
+recentcalls | h | Recents;Recent;Call history;Recents tab | (show|open|see) [me] [my|the] (recent calls|call history|recents|last calls);who called [me] [last] | -
+addcontact | h | Create contact;Add contact;New contact;Create new contact;Add to contacts;+ | (add|create|save|make) (a|a new|this) (contact|number) [as a contact];(naya|new) contact (banao|add karo) | contactstab
+favcontacts | h | Favourites;Favorites;Starred | (open|show) [my] (favourites|favourite contacts|starred contacts) | -
+callbtn | h | Call;Call button;Voice call;Dial | (call|dial) (it|this number|now);(call|phone) (lagao|karo|chey) | -
+hold | h | Hold call;Hold;Mute;Speaker;Add call;Merge calls | (put|turn on|switch to) [the] (speaker|call on speaker|loudspeaker);(put|keep) (them|him|her|the call) on hold;add (another|one more) person to the call | -
+shutter | a | Shutter;Take picture;Take photo;Capture;Shutter button | (take|click|snap) (the|a) (photo|picture|pic) [now];(photo|picture) (lo|khicho|teesko);capture it | -
+flipcam | a | Switch camera;Flip camera;Switch to front camera;Switch to selfie camera | (switch|flip|turn|change) (the camera|to the front camera|to selfie|to the back camera);selfie camera (kholo|on karo) | -
+videomode | a | Video;Video mode;Record video;Record | (switch to|open|start) [the] video [mode];(record|start recording) [a video] | -
+portrait | a | Portrait;Portrait mode;Night;Night mode;Food;Pro;More | (use|switch to|turn on) (portrait|night|food|pro) [mode] | -
+flash | a | Flash;Flash off;Flash auto;Turn on flash | (turn on|turn off|use) [the] flash;flash (on|off) karo | -
+bookmarks | b | Bookmarks;Open bookmarks;Bookmark manager | (open|show me) [my|the] bookmarks;bookmarks (kholo|dikhao) | more
+findpage | b | Find in page;Search in page | (find|search for) (a word|something|{thing}) (on|in) this page | more
+desktop | b | Desktop site;Request desktop site | (show|open|switch to) [the] desktop (site|version|view) | more
+translatepage | b | Translate…;Translate;Translate page | translate (this|the) page [to {lang}];(ise|page) translate karo | more
+homepage | b | Open the home page;Home;Home page | (go to|open) [the] (browser home|home page);home page (kholo|pe jao) | -
+addhome | b | Add to Home screen;Install app;Create shortcut | (add|put) this [page|site|app]? (to|on) my home screen;install this [web app] | more
+readlang | b | Language;Languages;Read in another language;文A;Other languages | (read|show|open) (this|it|the page|the article) in ({lang}|another language) | menu
+pdf | bw | Download PDF;Save as PDF;Export as PDF;Print | (download|save|export|get) (this|it) as [a] pdf;(print|make a pdf of) (this|it) | more
+getapp | bo | Open;Get the app;Install;Download the app;Open in app;Use app | (open|show) (this|it) in the app;(get|install|download) (the|their) app | -
+schedule | of | Schedule;Schedule order;Schedule for later;Choose delivery slot;Delivery time;Select slot | (schedule|book) (it|this|the order|the delivery) for (later|tomorrow|the evening);(change|choose|pick) the (delivery time|slot|delivery slot) | -
+brand | o | Brand;Brands;Shop by brand;Popular brands | (choose|pick|select|show) (a|the|another) brand;(sort|filter|only show) by brand | filter
+size | o | Size;Select size;Size 8;M;L;XL;UK 9;Choose size | (choose|pick|select) (a|the|my) size;(size|in) (medium|large|small|m|l|xl|8|9|10);(what|which) sizes are there | -
+colour | o | Colour;Color;Select colour;Black;Blue;Red;White | (choose|pick|select|change) (a|the|another) colour;(show|get) (it|this) in (black|blue|red|white|another colour) | -
+gender | o | Gender;Men;Women;Kids;For men;For women | (only|just|show) [for] (men|women|kids|boys|girls);(ladies|gents|men's|women's) (section|ones|only|wala) | filter
+subcat | of | Categories;All categories;Shop by category;Open All Categories Menu;Browse categories;Cuisines | (show|open|see|browse) [all|the] (categories|departments|sections|cuisines) | menu
+prime | o | Prime;Prime Filter;Free delivery;Fast delivery;Express delivery;Delivery in 2 days | (only|show only|filter by) (prime|free delivery|fast delivery|express) [items|ones] | filter
+cod | o | Cash on Delivery;Pay on delivery;Cash on delivery available | (pay|i'll pay) (cash|when it comes|on delivery);cash on delivery | -
+seats | t | Select seats;Choose seats;Pick seats;Seat layout;Select Seats | (choose|pick|select|show) [the|my|our] seats;seats (chuno|dikhao|select karo) | -
+trailer | tv | Watch trailer;Trailer;Trailers;Play trailer | (play|watch|show me|open) the trailer;trailer (dikhao|chalao|pettu) | -
+movies | t | Movies;Movies tab;Now showing;In cinemas | (show me|open|go to|see) [the] (movies|films|what's playing|movies tab);movies (dikhao|kholo) | home_tab
+events | t | Events;Live events;Plays;Sports;Concerts | (show me|open|find) [the] (events|concerts|shows|plays|sports) | home_tab
+passengers | t | Travellers;Passengers;1 Adult;Add traveller;Travellers & class | (change|add|set) [the] (passengers|travellers|number of people);(two|three|2|3) (people|adults|passengers) | -
+swap | t | Swap;Swap origin and destination;Reverse | (swap|switch|reverse|exchange) (them|the cities|from and to|the stations) | -
+fromto | t | From;To;Leaving from;Going to;Source;Destination | (change|set|enter) (where i start|the source|the destination|from|where i am going) | -
+datepick | t | Date;Travel date;Departure;Select date;Tomorrow;Check-in | (change|choose|pick|set) the (date|day|travel date);(for|on) (tomorrow|another day|the weekend) | -
+schedulemail | g | Schedule send;More send options;Discard;Confidential mode | (send|schedule) (it|this) later;(discard|throw away) (this|the draft|the mail) | more
+allmail | g | All mail;Primary;All inboxes;Inbox | (show|open|go to) [my|the] (inbox|primary|all mail|main inbox) | menu
+newfolder | xg | New folder;Create folder;Folder;New | (make|create|add) (a|a new) folder;(naya|new) folder (banao|kholo) | more,plusfab
+plusfab | xk | Create;New;+;Add;Create new | (create|add|make) (something|a new one|one|new) [here];(naya|new) (banao|kholo) | -
+rename | xp | Rename;Edit name;Change name | (rename|change the name of) (this|it|the file) | more
+move | xp | Move;Move to;Move to folder;Add to album;Copy to | (move|copy|put) (this|it) (to|in) (another|a|my) (folder|album) | more
+trashbin | pxg | Bin;Trash;Recycle bin;Recently deleted | (open|show me) [the] (bin|trash|recycle bin|deleted photos|deleted files);(bring back|restore) what i deleted | menu,albums
+videospage | px | Videos;Video;Video library | (show|open) [me] [my|the] videos [only];sirf videos dikhao | albums
+map3 | p | Places;Map;Your map | (show|open) [me] (where|the places|the map) [i took them|of my photos] | albums
+selectpics | p | Select;Select photos;Select items | (select|choose|pick) (some|a few|many|multiple) [photos|pictures|items];(kuch|2 3) photos select karo | more
+insights | m | Made for you;Discover Weekly;Daily Mix 1;Recommended for you;Recently played | (play|open|show me) (something made for me|my mix|the daily mix|what i played recently|recently played) | -
+artist | m | {who};Go to artist;View artist;Artist | (open|show me|go to) [the|this] (artist|singer|singer's page|artist page);(more|other) songs (by|from) (him|her|this singer) | more
+sleeptimer | m | Sleep timer;Set sleep timer | (set|turn on) (a|the) sleep timer;stop (the music|playing) after (a while|30 minutes) | more

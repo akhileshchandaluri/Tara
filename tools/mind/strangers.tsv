@@ -1,0 +1,2908 @@
+torch_on	mixed	turn on the torch
+torch_on	mixed	please turn on flashlight i cant see anything
+torch_on	mixed	oh its so dark here switch on torch please
+torch_on	mixed	bhai flashlight on kar na andhera hai yahan
+torch_on	mixed	yeh room bahut dark hai torch on karo
+torch_on	mixed	dark hai yar flashlight on
+torch_on	mixed	torch on cheyandi room chala dark ga undi
+torch_on	mixed	switch on torch now i cant find my keys
+torch_on	mixed	hey can you please turn on the flashlight because the power is out and its completely dark in the hallway and i need to get to the kitchen
+torch_on	mixed	could you turn on the torch please its a bit dark
+torch_on	mixed	its so dark in here can we get some light from torch
+torch_on	mixed	andhere mein torch on kar de please
+torch_on	mixed	flashlight on kar do jaldi
+torch_on	mixed	its 9 pm and pitch dark here turn on torch
+brighter	mixed	make screen brighter
+brighter	mixed	cant see anything its too dark
+brighter	mixed	could you please increase screen brightness
+brighter	mixed	brightness up now
+brighter	mixed	i am sitting in auto rickshaw and sun is not even there but i cant read my phone screen please make it brighter right now
+brighter	mixed	screen brightness badha de yaar nothing visible
+brighter	mixed	bhai screen bahut dark hai bright kar de
+brighter	mixed	please screen thoda bright karo main dekh nahi pa raha
+brighter	mixed	aaram se screen brightness badha do
+brighter	mixed	screen brightness penchuko naku kanipinchadam ledu
+brighter	mixed	eyes straining because display too dim increase it
+brighter	mixed	while using maps make my screen brighter please
+brighter	mixed	in metro at rajiv chowk screen too dim
+brighter	mixed	its 9 am and screen still dark make it brighter
+brighter	mixed	sorry to bother but could you turn up screen brightness i am trying to read message from amina but cant see
+dimmer	mixed	lower the screen brightness my eyes are killing me
+dimmer	mixed	dim the display a bit my eyes hurt
+dimmer	mixed	please reduce brightness it is too harsh for my eyes
+dimmer	mixed	screen is too bright and my eyes are burning
+dimmer	mixed	make it darker my eyes cant take this light
+dimmer	mixed	turn down brightness eyes are straining
+dimmer	mixed	brightness down a little my eyes are tired
+dimmer	mixed	soften the screen light hurts my eyes
+dimmer	mixed	screen ki brightness kam kar meri aankhen dard kar rahi hain
+dimmer	mixed	brightness thoda kam kar yaar aankhein jal rahi hain
+dimmer	mixed	display dim kar do please meri aankhein hurt ho rahi
+dimmer	mixed	screen ka light kam kar meri aankhen theek nahi hain
+dimmer	mixed	brightness down kar do aankhon mein dard ho raha
+dimmer	mixed	display brightness tagginchu naa kannulu nopputunnayi
+bright_set	mixed	set screen brightness to 60 percent
+bright_set	mixed	could you please set the display brightness to half
+bright_set	mixed	make the screen full brightness now
+bright_set	mixed	my screen is too dim can you set it to automatic
+bright_set	mixed	i am reading at night and my eyes hurt please set brightness to lowest
+bright_set	mixed	hey can you bump screen brightness to 25 percent
+bright_set	mixed	brightness 80 percent pe set kar do
+bright_set	mixed	screen light half kar do jaldi
+bright_set	mixed	automatic brightness on kar de bhai
+bright_set	mixed	lowest brightness set kar do please
+bright_set	mixed	screen brightness full karo
+bright_set	mixed	screen brightness 40 percent ki set cheyandi
+bright_set	mixed	please turn brightness down to 10 percent for me
+bright_set	mixed	could you set display brightness to automatic for me
+volume_set	mixed	set volume to 50 percent
+volume_set	mixed	please make volume half
+volume_set	mixed	put the volume at 80
+volume_set	mixed	i need volume full right now
+volume_set	mixed	can you set ringtone volume to 30
+volume_set	mixed	volume 25 please
+volume_set	mixed	make phone volume maximum
+volume_set	mixed	set sound to 10
+volume_set	mixed	turn volume down to 40 exactly
+volume_set	mixed	volume ko 60 par set kar do
+volume_set	mixed	bhai volume full kar
+volume_set	mixed	mujhe volume 35 chahiye
+volume_set	mixed	sound half pe rakh
+volume_set	mixed	volume ni 70 ki pettu
+quieter	mixed	too loud
+quieter	mixed	volume kam kar de
+quieter	mixed	speaker is blasting please lower it slightly
+quieter	mixed	my ears hurt because of this noise make it quieter
+quieter	mixed	abhi awaaz bahut zyada hai kam kar
+quieter	mixed	volume thoda kam karo please
+quieter	mixed	awaaz ekkuvaga undi volume taggiddi
+quieter	mixed	it is too loud please turn the sound down
+quieter	mixed	bhai this music is very loud reduce it now
+quieter	mixed	could you please make the volume a little lower it is too loud
+quieter	mixed	noise too much please reduce sound
+quieter	mixed	awaaz bahut high hai thoda kam kar
+quieter	mixed	volume taggiddi please
+quieter	mixed	make the volume a bit lower it is too loud now
+louder	mixed	increase the volume please i can't hear anything
+louder	mixed	can you make it a bit louder i'm struggling to hear
+louder	mixed	volume up please i can barely hear the audio
+louder	mixed	turn the sound up this is too quiet for me
+louder	mixed	i can't hear a thing please make it louder
+unmute	mixed	turn the volume back on
+unmute	mixed	can you unmute this video please
+unmute	mixed	i accidentally muted it 5 minutes ago make the sound come back
+unmute	mixed	ab video ka sound off hai usko wapas on kar do
+unmute	mixed	please turn the audio back on for the song playing
+unmute	mixed	mute gaya hai volume wapas chalu karo bhai
+unmute	mixed	why is this music silent turn it back on now
+unmute	mixed	tumhe pata hai
+silent	mixed	put my phone on silent
+silent	mixed	please silence my phone i am going into a meeting now
+silent	mixed	arre phone silent kar de meeting hai bhai
+silent	mixed	meeting mein hun phone silent karde
+silent	mixed	chup kar phone ko abhi class hai
+silent	mixed	phone ko silent kardo yaar
+silent	mixed	class ka time hai phone silent kar do
+silent	mixed	phone nu silent mode lo pettu meeting lo unnanu
+silent	mixed	hey i need the phone silenced right now
+silent	mixed	can you make my phone silent for the next hour
+silent	mixed	i am in a lecture please put it on silent
+silent	mixed	silent mode on please
+silent	mixed	turn off the ringer for the meeting
+silent	mixed	i hate ringing phones put mine on silent
+vibrate	mixed	put my phone on vibrate only
+vibrate	mixed	please set the mobile to vibrate only
+vibrate	mixed	switch my handset to vibration only
+vibrate	mixed	vibrate only please
+vibrate	mixed	i want just vibration no sound for calls
+vibrate	mixed	mute the ringer but keep vibrate on
+vibrate	mixed	can you put this phone on vibrate only right now
+vibrate	mixed	if someone calls just vibrate dont ring
+vibrate	mixed	turn ringtone off but leave vibrate on
+vibrate	mixed	vibrate mode only
+vibrate	mixed	phone ko vibrate pe hi rakh de
+vibrate	mixed	sirf vibrate mode on kar do phone ka
+vibrate	mixed	ringtone off kar ke sirf vibrate rakh
+vibrate	mixed	phone ni vibrate mode lo pettu return to the assistant? no. final only.put my phone on vibrate only
+vibrate	mixed	please set the mobile to vibrate only
+vibrate	mixed	switch my handset to vibration only
+vibrate	mixed	vibrate only please
+vibrate	mixed	i want just vibration no sound for calls
+vibrate	mixed	mute the ringer but keep vibrate on
+vibrate	mixed	can you put this phone on vibrate only right now
+vibrate	mixed	if someone calls just vibrate dont ring
+vibrate	mixed	turn ringtone off but leave vibrate on
+vibrate	mixed	vibrate mode only
+vibrate	mixed	phone ko vibrate pe hi rakh de
+vibrate	mixed	sirf vibrate mode on kar do phone ka
+vibrate	mixed	ringtone off kar ke sirf vibrate rakh
+vibrate	mixed	phone ni vibrate mode lo pettu
+ring	mixed	turn off silent mode
+ring	mixed	make my phone ring again
+ring	mixed	stop keeping my phone on silent
+ring	mixed	please turn off silent mode so it rings normally
+ring	mixed	it is on silent fix it so it rings
+ring	mixed	put ringer back on
+ring	mixed	switch silent off now
+ring	mixed	my phone has not rung all day please enable sound
+ring	mixed	silent mode hata de bhai
+ring	mixed	phone ko silent se nikal de
+ring	mixed	ring nahi aa rahi silent off kar de
+ring	mixed	meri ringtone chalao phone silent hai off kar
+ring	mixed	silent off kar do jaldi
+ring	mixed	phone silent lo undi ring normal ga undali
+dnd_on	mixed	turn on do not disturb now
+dnd_on	mixed	could you please enable do not disturb for me
+dnd_on	mixed	just turn on do not disturb im in a meeting
+dnd_on	mixed	i need to focus for the next two hours please turn on do not disturb so no calls or messages bother me
+dnd_on	mixed	i dont want any notifications right now can you put my phone on silent
+dnd_on	mixed	turn on do not disturb till 5 pm
+dnd_on	mixed	do not disturb on kar do please
+dnd_on	mixed	bhai do not disturb on kar abhi
+dnd_on	mixed	mere liye do not disturb on kar do thoda
+dnd_on	mixed	ek ghante ke liye do not disturb on kar
+dnd_on	mixed	please do not disturb mode chalu kar de
+dnd_on	mixed	do not disturb on cheyandi please
+dnd_on	mixed	activate do not disturb my baby is sleeping
+dnd_on	mixed	please keep my phone quiet for one hour turn on do not disturb
+dnd_off	mixed	turn off do not disturb
+dnd_off	mixed	turn off do not disturb now
+dnd_off	mixed	please turn off do not disturb for me
+dnd_off	mixed	i need to receive calls so turn off do not disturb
+dnd_off	mixed	i am waiting for a delivery at 5 pm so turn off do not disturb mode
+dnd_off	mixed	stop do not disturb mode
+dnd_off	mixed	disable do not disturb
+dnd_off	mixed	can you turn off do not disturb mode
+dnd_off	mixed	do not disturb band kar do
+dnd_off	mixed	please do not disturb off kar de
+dnd_off	mixed	abhi do not disturb band kar
+dnd_off	mixed	dnd off kar de jaldi
+dnd_off	mixed	main calls receive karna chahta hoon to do not disturb band kar
+dnd_off	mixed	do not disturb off cheyyandi
+switch_on	mixed	please turn on wifi for this hotel
+switch_on	mixed	switch bluetooth on immediately
+switch_on	mixed	can you enable mobile data now
+switch_on	mixed	turn on hotspot i need to share with ravi
+switch_on	mixed	airplane mode on before 6 pm flight
+switch_on	mixed	turn location on for maps
+switch_on	mixed	battery saver on low battery
+switch_on	mixed	dark mode on at night
+switch_on	mixed	auto rotate on for video
+switch_on	mixed	wifi on cheyandi
+switch_on	mixed	hotspot chalu kar do bhai
+switch_on	mixed	mobile data on kar de
+switch_on	mixed	location on karo abhi
+switch_on	mixed	night light on kar do
+switch_off	mixed	turn off wifi for me
+switch_off	mixed	band kar bluetooth
+switch_off	mixed	data off karo please
+switch_off	mixed	stop hotspot
+switch_off	mixed	turn off airplane mode now
+switch_off	mixed	location disable kar do
+switch_off	mixed	battery saver band kar
+switch_off	mixed	dark mode off kar
+switch_off	mixed	auto rotate off
+switch_off	mixed	nfc off please
+switch_off	mixed	night light band karo
+switch_off	mixed	wifi band kar do bhai
+switch_off	mixed	please turn off bluetooth
+switch_off	mixed	wifi off cheyandi
+media_play	mixed	play
+media_play	mixed	resume it
+media_play	mixed	continue that
+media_play	mixed	i was listening to that song but it stopped can you continue it please
+media_play	mixed	could you resume the music for me
+media_play	mixed	just play already
+media_play	mixed	i want to hear something right now
+media_play	mixed	start playing something
+media_play	mixed	open spotify and play
+media_play	mixed	play my favourite playlist
+media_play	mixed	resume the video na
+media_play	mixed	chalu kar de music
+media_play	mixed	bhai play kar de
+media_play	mixed	music play chey ra
+settings	mixed	open wifi settings now
+settings	mixed	my battery drains too fast please open battery settings for me
+settings	mixed	could you open display settings
+settings	mixed	just open bluetooth settings
+settings	mixed	wifi settings open cheyyi
+settings	mixed	wifi settings kholo jaldi
+settings	mixed	display settings ka page khol do please
+settings	mixed	battery settings dikhao mere phone pe
+settings	mixed	arre bhai mera phone bahut garam ho raha hai to battery usage settings open karo na
+settings	mixed	i think my screen brightness is low can you open display settings
+settings	mixed	take me straight to sound settings
+settings	mixed	i want to check storage space open
+media_pause	mixed	pause this song please
+media_pause	mixed	can you pause the video right now
+media_pause	mixed	stop it for a minute i need to take this call from priya
+media_pause	mixed	hey i am in the kitchen in mumbai at 7 30 can you just pause whatever is playing on spotify
+media_pause	mixed	wait no not stop fully just pause the movie for two minutes
+media_pause	mixed	hold on hold on pause the youtube video before the ad starts
+media_pause	mixed	i think we should pause this music for a
+previous	mixed	play previous track
+previous	mixed	go back to the last song
+previous	mixed	previous video yaar
+previous	mixed	can you play the one before this episode
+previous	mixed	skip to previous bhai
+previous	mixed	take me back to the song that was playing earlier
+previous	mixed	pehle wala song lagao
+previous	mixed	replay previous video please
+previous	mixed	mundu episode play chey
+previous	mixed	i want the episode before this one
+previous	mixed	last song chalao na
+previous	mixed	go to previous episode
+previous	mixed	the one before this song play it
+previous	mixed	back to last video
+next	mixed	play next song
+next	mixed	skip to the next video please
+next	mixed	next reel on instagram
+next	mixed	move on to next episode of stranger things
+next	mixed	can you play the next track now
+next	mixed	bhai next song laga de
+next	mixed	yaar skip kar next reel pe
+next	mixed	next episode play kar jaldi
+next	mixed	spotify next song now
+next	mixed	skip this and play next one
+next	mixed	ippudu next paata pettu please
+next	mixed	i am bored of this song please just go to the next one right now
+next	mixed	skip skip next video
+next	mixed	this song is over play something next
+rewind	mixed	go back 10 seconds
+rewind	mixed	rewind the youtube video by 2 minutes please
+rewind	mixed	thoda peeche 30 sec kar de
+rewind	mixed	skip back half a minute in song
+rewind	mixed	bro back 15 seconds in this spotify track
+rewind	mixed	arre thoda peeche 45 seconds kar na
+rewind	mixed	go back like 2 minutes in the movie on mx player
+rewind	mixed	minute peeche karo
+rewind	mixed	ee song lo 15 seconds back chey
+rewind	mixed	could you jump back about a minute in this video
+rewind	mixed	just go back 8 seconds man
+rewind	mixed	replay last 30 seconds of podcast on wynk
+rewind	mixed	move back 1 minute on hotstar
+rewind	mixed	thoda sa peeche 12 seconds
+song	mixed	what song is this
+song	mixed	tell me the song name right now
+song	mixed	i keep hearing this tune and have no idea what it is can you figure it
+timer_stop	mixed	stop timer
+timer_stop	mixed	cancel the timer
+timer_stop	mixed	please stop the timer
+timer_stop	mixed	timer off now
+timer_stop	mixed	could you stop the timer please
+timer_stop	mixed	i need you to stop the 5 minute timer
+timer_stop	mixed	the timer for dinner is done cancel it
+timer_stop	mixed	please cancel the timer for the rice
+timer_stop	mixed	stop the timer right now
+timer_stop	mixed	timer band kar do
+timer_stop	mixed	bhai 5 minute ka timer cancel kar
+timer_stop	mixed	please timer stop kar do na
+timer_stop	mixed	mera timer off kar de
+timer_stop	mixed	timer aapesko
+timer	mixed	set a timer for 10 minutes for chai
+timer	mixed	start countdown 20 minutes for my eggs
+timer	mixed	please begin 30 minute countdown for parking meter
+timer	mixed	minute ka timer chahiye biryani ke liye
+timer	mixed	just set 2 minute timer now
+timer	mixed	i need a countdown for 15 minutes because my maggi is boiling
+timer	mixed	set 8 minutes for stretching and remind me when done
+timer	mixed	mujhe 5 minute ka timer lagao biryani ke li
+timer_left	mixed	how much time is left on the timer
+timer_left	mixed	timer kitna time bacha hai
+timer_left	mixed	batao timer ka kitna time remaining hai
+timer_left	mixed	can you tell me how much time is left on the timer
+timer_left	mixed	i need to know how much time is left on my pasta timer
+timer_left	mixed	how much time is remaining on the timer please
+timer_left	mixed	kitna time bacha hai timer mein
+timer_left	mixed	check the timer and tell me how much time is left
+timer_left	mixed	how much time left on timer now
+timer_left	mixed	tell me the remaining time on the timer
+timer_left	mixed	timer lo entha time undi
+timer_left	mixed	what is the timer showing right now
+timer_left	mixed	bhai timer ka kitna time reh gaya hai
+timer_left	mixed	please let me know how much time is left on the cooking timer
+stopwatch	mixed	start stopwatch
+stopwatch	mixed	stop the stopwatch now
+stopwatch	mixed	reset stopwatch to 0
+stopwatch	mixed	stopwatch start kar do
+stopwatch	mixed	stopwatch rok do
+stopwatch	mixed	stopwatch reset kar de
+stopwatch	mixed	stopwatch start chey
+stopwatch	mixed	can you start my stopwatch please
+stopwatch	mixed	stopwatch jaldi start kar
+stopwatch	mixed	stopwatch band kar de abhi
+stopwatch	mixed	stopwatch dubara zero par set kar
+stopwatch	mixed	hey i need the stopwatch running from now could you start it
+stopwatch	mixed	stopwatch please stop now
+stopwatch	mixed	stopwatch ko reset kar do
+alarm	mixed	set alarm for 6 am
+alarm	mixed	wake me up at 7 30 tomorrow
+alarm	mixed	please set an alarm for 5 45 in the morning
+alarm	mixed	could you wake me at 9
+alarm	mixed	i need an alarm at 4 15 because of my flight
+alarm	mixed	just set my alarm for 8 am now
+alarm	mixed	can you make sure i am up by 6 30
+alarm	mixed	set an alarm so i wake up at 5
+alarm	mixed	kal subah 6 baje alarm lagao
+alarm	mixed	please 7 baje uthane ka alarm set kar
+alarm_off	mixed	turn off my alarm
+alarm_off	mixed	cancel the alarm now
+alarm_off	mixed	could you please delete the alarm for tomorrow morning
+alarm_off	mixed	hey i set an alarm earlier for 7 30 but i dont need it anymore so can you just cancel it please
+alarm_off	mixed	i dont want to wake up at 6 am anymore so please remove that alarm
+alarm_off	mixed	alarm band kar do
+alarm_off	mixed	yaar vo alarm jo maine subah ke liye lagaya tha woh delete kar de
+alarm_off	mixed	meri morning alarm hata de
+alarm_off	mixed	alarm cancel kar jaldi
+alarm_off	mixed	alarm ni delete chey
+alarm_off	mixed	i think i overslept anyway so no need for that alarm just turn it off
+alarm_off	mixed	delete alarm
+alarm_off	mixed	if its not too much trouble could you cancel the 6 am alarm i set last night
+alarm_off	mixed	cancel my alarm right now
+alarm_show	mixed	show my alarms
+alarm_show	mixed	what time is my next alarm
+alarm_show	mixed	list all alarms currently set on this phone
+alarm_show	mixed	when does the next alarm go off at 6 15 am
+alarm_show	mixed	could you tell me which alarms are set right now
+alarm_show	mixed	just show me my next alarm please
+alarm_show	mixed	i set alarms last night for work and gym and now i cannot remember which ones are active so show all of them
+alarm_show	mixed	i need to know if anything will wake me up tomorrow morning for my delhi flight
+alarm_show	mixed	mere phone pe kaunse alarms set hain dikhao
+alarm_show	mixed	next alarm kab bajega bhai
+alarm_show	mixed	alarm check karo please
+alarm_show	mixed	abhi kitne alarms lage hain
+alarm_show	mixed	naku set chesina alarms annitiki time cheppu
+alarm_show	mixed	tell me the next alarm time for my 7 am office alarm
+snooze	mixed	snooze alarm 5 minutes
+snooze	mixed	please snooze the ringing alarm for ten more minutes
+snooze	mixed	snooze it for 7 minutes i need a little more sleep
+snooze	mixed	can you snooze this alarm for 5 minutes please
+snooze	mixed	just snooze alarm 10 minutes i am not ready to wake
+snooze	mixed	alarm snooze kar do 5 minute
+snooze	mixed	ye alarm 10 minute ke liye snooze kar
+snooze	mixed	bhai alarm snooze kar de 7 minutes aur
+snooze	mixed	please alarm ko 5 minute ke liye snooze kar do
+snooze	mixed	alarm abhi snooze kar 10 minute
+snooze	mixed	alarm ni 5 minutes snooze chey
+snooze	mixed	snooze the alarm that is ringing for 15 minutes
+snooze	mixed	i need 5 more minutes snooze the alarm
+snooze	mixed	could you snooze ringing alarm for 10 minutes
+remind	mixed	remind me at 8 pm to take my medicines
+remind	mixed	can you please set a reminder for tomorrow 9 am about the rent payment
+remind	mixed	in twenty minutes remind me to check the cake
+remind	mixed	yaar 5 baje uncle ko call karne ka reminder laga de
+remind	mixed	bhai thoda time baad mujhe meeting join karna yaad dila
+remind	mixed	can you remind me after one hour to switch off the gas
+remind	mixed	remind me at 630 am to go for a walk tomorrow
+remind	mixed	eppudu 7 gantala ki vaccination appointment reminder pettu
+remind	mixed	please remind me on friday evening 7 pm to buy groceries
+remind	mixed	yaad dila de na after ten minutes khana rakhna hai
+remind	mixed	remind me in 15 minutes to take the laptop off charge
+remind	mixed	dost se milne ka reminder 4 pm pe laga de
+remind	mixed	i need a reminder at 930 tonight to drink water
+remind	mixed	minute baad mujhe report bhejna hai yaad dila dena
+call	mixed	call mom now
+call	mixed	could you please make a video call to ramesh on whatsapp
+call	mixed	just call anita quickly
+call	mixed	i need to talk to suresh please dial him
+call	mixed	actually if you dont mind could you call my brother on telegram video maybe now
+call	mixed	papa ko phone lagao
+call	mixed	bhaiya please amit ko whatsapp video call karo
+call	mixed	jaldi se neha ko call kar
+call	mixed	suno zara meenakshi se baat karni hai call kar do
+call	mixed	can you connect me to rajesh on phone
+call	mixed	amma ki video call cheyandi
+call	mixed	my friend priya is waiting can you reach out to her by voice call
+call	mixed	video call dad at 7
+call	mixed	ring auntie on facetime please
+event	mixed	put moms birthday in calendar
+event	mixed	could you please add a meeting with rajesh on tuesday at 4 pm in the office calendar
+event	mixed	kal subah 10 baje meeting add kar de calendar me
+event	mixed	please mummy ka birthday calendar pe daal de 5 march
+event	mixed	i need to remember an appointment with dr sharma next monday at 11 30 so can you just put it in my calendar
+event	mixed	dont let me forget priyas birthday on 20 january put it somewhere
+event	mixed	naaku monday morning 9 gantalu meeting calendar lo add chey
+event	mixed	calendar add dentist appointment 3 pm tomorrow
+event	mixed	yaar ek kaam kar kal shaam 6 baje rohit ke birthday dinner ka calendar me entry kar de
+event	mixed	fast add project meeting friday 2 pm
+event	mixed	would you mind scheduling a birthday party for ananya on saturday at 6 pm into the calendar
+event	mixed	i should keep track of my appointment with mr gupta thursday 10 am can you note it in calendar
+event	mixed	calendar me doctors appointment add kar 15 march 11 baje
+event	mixed	schedule meeting with team on monday 9 am in calendar
+agenda	mixed	what do i have tomorrow
+agenda	mixed	calendar batao kal
+agenda	mixed	tell me my schedule for monday
+agenda	mixed	naliki calendar lo em undi
+agenda	mixed	kal ke events batao
+agenda	mixed	what's on my calendar friday
+agenda	mixed	batao aaj calendar me kya hai
+agenda	mixed	do i have anything scheduled this weekend
+agenda	mixed	next week monday par kya kya hai
+agenda	mixed	mere calendar me saturday ko kya hai
+agenda	mixed	schedule batao for 5 may
+agenda	mixed	kal ka agenda chahiye
+agenda	mixed	what are my appointments on 14 may
+agenda	mixed	tomorrow ka schedule kya hai
+answer	mixed	answer the call
+answer	mixed	call utha le bhai
+answer	mixed	hey there is a call coming in right now can you please pick it up for me
+answer	mixed	answer it now
+answer	mixed	someone is calling please get that
+answer	mixed	abhi call aa raha hai utha le
+answer	mixed	ippudu call vastundi answer chey
+answer	mixed	could you please answer this incoming call
+answer	mixed	call aa raha hai pick up kar
+answer	mixed	i am busy but the phone is ringing can you pick up for me right now
+answer	mixed	that ringing is for me please take it
+answer	mixed	bhai call aa raha hai utha
+answer	mixed	get the call
+answer	mixed	abhi wali call utha le please
+message	mixed	send message to priya saying coming soon
+message	mixed	could you please send a whatsapp message to amma saying i will be late
+message	mixed	just message rahul now that the meet is cancelled
+message	mixed	hey i need you to send a message to the family group on whatsapp with the text we are reaching by 830
+message	mixed	can you let neha know i am stuck in traffic through a message
+message	mixed	bhai ravi ko message bhej de ki main 10 minute late aaunga
+message	mixed	please tell the office group am coming in 20 minutes
+message	mixed	tell mom text i reached safe
+message	mixed	send whatsapp to ankit saying pick up milk
+message	mixed	mummy ko bol do message bhej kar main raat ko aunga
+message	mixed	yaar group mein message daal de party cancel ho gayi
+message	mixed	aap jaldi karo message bhejo rohit ko ki meeting 3 baje hai
+message	mixed	venkatesh ku message pampu cheppu nenu late ga vultanu
+message	mixed	can you ping the college group saying assignment due tomorrow
+hangup	mixed	hang up now
+hangup	mixed	could you please end this call for me right now
+hangup	mixed	just cut the call already
+hangup	mixed	i am not in a mood to talk so disconnect it
+hangup	mixed	reject the call from sunita at 8 30
+hangup	mixed	call cut kar
+hangup	mixed	please call disconnect kar do
+hangup	mixed	yaar abhi phone rakh de mujhe bahut kaam hai
+hangup	mixed	bas kar call cut kar
+hangup	mixed	mujhe baat nahi karni isse reject kar de
+hangup	mixed	please end the call with rahul now
+hangup	mixed	decline this incoming call while i am at the office
+hangup	mixed	i want to reject the unknown number ringing now
+hangup	mixed	ee call reject chey
+mail	mixed	email rajesh about yesterdays meeting
+mail	mixed	send an email to my boss saying im running late
+mail	mixed	can you write a mail to anita asking about invoice number 4521
+mail	mixed	i need to email college regarding fee payment urgent
+mail	mixed	draft a mail to vendor tom about delivery date change to 5 may
+mail	mixed	send mail to hr
+mail	mixed	please compose email to mom with birthday wishes
+mail	mixed	quickly mail client about rescheduled call at 4 pm
+mail	mixed	priya ko email bhej do about tomorrows plan
+reply	mixed	reply to the last message saying i'll be there in 10 minutes
+reply	mixed	send the last chat a quick ok coming now
+reply	mixed	just reply to that with haan bhai aa raha hoon
+reply	mixed	tell them not now with a reply to latest message
+reply	mixed	could you please reply to the message that just came with thanks i got it
+reply	mixed	bhai last message ka reply bhej de okay done
+reply	mixed	cheppu last message ki reply ok raa
+reply	mixed	i got the text just now can you answer it with will call later
+reply	mixed	send a reply to the one that just arrived saying bro got it
+reply	mixed	arre please bhej do last msg ko reply got it thanks
+reply	mixed	reply to recent message with sure thank you so much
+reply	mixed	the last one needs an answer tell them sure send photos later
+reply	mixed	just send reply to newest message haan thik hai
+reply	mixed	can you message back on the latest one with on my way be there by 8
+inbox	mixed	read my new messages
+inbox	mixed	play all notifications from today
+inbox	mixed	i need to hear my whatsapp messages from rahul
+inbox	mixed	can you show me any new alerts
+inbox	mixed	tell me what notifications came in after 6 pm
+inbox	mixed	hurry up show me all my unread messages please
+inbox	mixed	anything new from swiggy or paytm
+inbox	mixed	um i was at the market and my phone buzzed a lot so can you please read out all the messages and notifications i missed
+inbox	mixed	bhai mere naye messages sunao
+inbox	mixed	kya koi new notification aaya hai mera
+inbox	mixed	whatsapp pe jo message aaya hai priya se wo padh do
+inbox	mixed	please mere saare unread notifications batao
+inbox	mixed	zara instagram ke naye alerts suna de
+inbox	mixed	naku kotta messages vinipinchu
+inbox_clear	mixed	clear all notifications
+inbox_clear	mixed	please clear away every notification on my phone
+inbox_clear	mixed	can you just wipe out all these notifications quickly
+inbox_clear	mixed	get rid of all the notifications now
+inbox_clear	mixed	i am tired of these alerts please remove everything in notification shade
+inbox_clear	mixed	dismiss all notifications from the screen right now
+inbox_clear	mixed	can you clear the entire notification panel for me
+inbox_clear	mixed	please clean up all notifications from my lock screen
+inbox_clear	mixed	sab notifications clear kar do
+inbox_clear	mixed	phone ke saare notifications hata do please
+inbox_clear	mixed	bhai notification shade ko saaf kar de sab remove
+inbox_clear	mixed	all notifications mita de jaldi
+inbox_clear	mixed	mujhe phone ke saare notifications hatane hain clear kar
+inbox_clear	mixed	anni notifications clear cheyandi
+missed	mixed	who called me
+missed	mixed	did i miss any calls
+missed	mixed	show missed calls on my phone
+missed	mixed	please check if someone called me around 3 15 pm
+missed	mixed	i was in meeting and think phone rang who was it
+missed	mixed	kya mere phone pe koi call aaya
+missed	mixed	bhai batao missed call kaunsa pada
+missed	mixed	mere missed calls dikhao abhi
+missed	mixed	kya miss call aaya hai
+missed	mixed	can you see if priya called while i was driving
+missed	mixed	did i miss a call from amma today
+missed	mixed	missed call konni unnaya naaku cheppu
+missed	mixed	i left phone on silent for 2 hours find who called
+missed	mixed	was there any missed call between 10 am and 11 am
+route	mixed	take me to indiranagar
+route	mixed	um yeah so i need to go to phoenix mall whitefield like right now because i'm meeting a friend there and my battery is dying so please just show me the way
+route	mixed	could you please give me directions to the nearest petrol pump
+route	mixed	directions to the airport now
+route	mixed	i'm lost and need to get to cubbon park somehow
+route	mixed	bhai mujhe mg road jaana hai rasta bata
+route	mixed	arey yaar bta na kaise jaau main hsr layout se electronic city 2 baje ka interview hai mera
+route	mixed	directions de do koramangala ke liye
+route	mixed	kaise pahunche airport please batao
+route	mixed	airport ki ela veltam directions cheppu
+route	mixed	navigate to mysore road
+route	mixed	hey so i have a dinner at 8 pm at toit indiranagar but i'm currently at marathahalli and traffic is crazy so please find me the fastest route
+route	mixed	just show the route to the temple
+route	mixed	how do i reach the metro station from here
+code	mixed	copy the otp from the message that just came
+code	mixed	copy that code from my last message
+code	mixed	otp jo abhi aaya hai usko copy kar
+code	mixed	please copy the one time password from latest sms
+code	mixed	latest message ka otp copy kar do bhai
+code	mixed	hey can you copy the otp from that message only
+code	mixed	copy the otp from hdfc message please
+code	mixed	abhi aane wale message ka otp copy karo
+code	mixed	message me jo code aaya hai use copy kar
+code	mixed	can you just copy the otp from newest message please
+code	mixed	kotta message lo vachina otp copy chey
+code	mixed	copy the otp that just arrived
+code	mixed	that otp jo message me aaya hai copy kar do
+code	mixed	copy code from the sms that just popped up
+near	mixed	show restaurants and petrol pumps near me
+near	mixed	need an atm and hospital close by
+near	mixed	where can i find food petrol or atm near here
+near	mixed	find nearby hospital urgent
+near	mixed	can you list restaurants petrol pumps atms hospitals around my area
+near	mixed	im looking for places to eat or withdraw cash nearby
+near	mixed	help me get a petrol pump and atm near by please
+near	mixed	show me all restaurants petrol stations atms and clinics nearby
+near	mixed	bhai paas ke restaurants aur petrol pumps dikhao
+near	mixed	mere aas paas atm aur hospital kahan hai
+near	mixed	nearby mein kuch khane ki jagah petrol pump ya atm find karo
+near	mixed	paas ke hospital aur atm chahiye urgent
+near	mixed	yahan ke restaurants petrol pump aur hospital dikhao please
+near	mixed	naaku paas lo restaurant petrol pump atm hospital kanipettandi
+weather	mixed	whats the weather today
+weather	mixed	will it rain in mumbai tomorrow
+weather	mixed	tell me temperature in delhi right now
+weather	mixed	hey i'm going to chennai this evening will there be rain there
+weather	mixed	kya aaj bangalore mein barish hogi
+weather	mixed	hyderabad ka weather batao please
+weather	mixed	pune mein kitna temperature hai abhi
+weather	mixed	could you check if it's going to be hot in goa next weekend
+weather	mixed	i need to know rain forecast for kolkata this afternoon
+weather	mixed	bhai aaj jaipur mein mausam kaisa hai
+weather	mixed	is there any chance of rain in lucknow tonight
+weather	mixed	suno aaj ahmedabad ka temp kya hai
+weather	mixed	hyderabad lo vannam unda ledha
+weather	mixed	please tell me whether it will rain in surat later today
+where	mixed	ask where i am right now
+where	mixed	could you please ask me where i am right now
+where	mixed	just ask where i am right now
+where	mixed	i need you to ask where i am right now
+where	mixed	hey so um my friend needs to know where i am right now so ask me where i am
+close	mixed	close the app that is open right now
+close	mixed	please close whatever app is on screen right now
+close	mixed	can you close the app i am using
+close	mixed	shut down the app that is open
+close	mixed	i want to exit the app currently running
+close	mixed	close this application for me
+close	mixed	can you please exit the app open on my screen
+close	mixed	exit the app that is currently running
+close	mixed	jo app abhi open hai usko close kar do
+close	mixed	abhi jo app khula hai band kar de
+close	mixed	current app band karo please
+close	mixed	jo app screen pe hai use close karna hai
+close	mixed	abhi wala open app band karo
+close	mixed	eppudu open ayina app ni close chey
+close_all	mixed	close all apps running in background
+close_all	mixed	please shut everything open in background
+close_all	mixed	hey phone just kill all background apps now
+close_all	mixed	i need to free up memory so close all background apps please
+close_all	mixed	stop all apps in background and clear them
+close_all	mixed	just shut down all background apps yaar
+close_all	mixed	bhai saare background apps band kar de
+close_all	mixed	arre phone background me chale apps sab band kar
+close_all	mixed	thoda jaldi sab background apps close kar do
+close_all	mixed	mere phone ke background apps sab band karo
+close_all	mixed	background lo run avutunna apps anni close cheyandi
+close_all	mixed	can you close everything that is still running in the background
+close_all	mixed	i want all background apps closed immediately
+close_all	mixed	kill all the apps that are running behind
+uninstall	mixed	uninstall cricket fantasy app
+uninstall	mixed	please delete the zoom app from my phone
+uninstall	mixed	just get rid of that shopping app right now
+uninstall	mixed	i think we can remove make my trip
+uninstall	mixed	i installed duolingo 2 weeks ago and never used it so delete it
+uninstall	mixed	bhai ye olx app hata de meri phone se
+uninstall	mixed	please jio tv app uninstall karo mere phone se
+uninstall	mixed	ye app kaam ka nahi hai delete kar do
+uninstall	mixed	naa phone nundi swiggy app delete cheyandi
+uninstall	mixed	remove that battery draining cleaner app
+uninstall	mixed	i don't need dream11 anymore take it off
+uninstall	mixed	brother kindly uninstall that 4gb game app
+uninstall	mixed	hatao ye lakshya app please
+uninstall	mixed	google maps bhi nahi chahiye remove it
+install	mixed	install swiggy from play store
+install	mixed	hey i need you to install google maps from play store on my phone because my old one stopped working today at 9 am
+install	mixed	please download instagram from the play store whenever you get a chance
+install	mixed	just install paytm from play store now
+install	mixed	i want spotify on my phone so get it from play store
+install	mixed	play store se whatsapp install kar do
+install	mixed	bhai mere phone mein amazon app nahi hai play store se install kar do jaldi
+install	mixed	please flipkart play store se download kar do
+install	mixed	zomato play store se install karna hai
+install	mixed	play store nundi truecaller install chey
+install	mixed	install makemytrip from play store
+install	mixed	can you install hotstar from play store for me today evening 6
+install	mixed	download truecaller app from play store right now
+install	mixed	my friend sent a link but i would rather install telegram directly from play store tonight at 8
+update_apps	mixed	update all the apps on my phone now
+update_apps	mixed	can you please update the apps on this phone
+update_apps	mixed	just update the apps on my phone please
+update_apps	mixed	update apps on phone
+update_apps	mixed	please update all apps installed on this device
+update_apps	mixed	hey can you check for app updates and update everything on my phone
+update_apps	mixed	i want to update the apps on my phone
+update_apps	mixed	app updates please install them on my phone
+update_apps	mixed	update my apps on phone right now
+update_apps	mixed	could you update apps on this phone for me
+update_apps	mixed	phone ke sab apps update kar do
+update_apps	mixed	mere phone ke apps update karo please
+update_apps	mixed	apps update kar do jaldi
+update_apps	mixed	phone lo apps update cheyandi
+home	mixed	go home
+home	mixed	take me to the home screen
+home	mixed	please open the main home screen
+home	mixed	i just want to go back to the home screen now
+home	mixed	could you put me on the phone home screen please
+home	mixed	stop this and show the home screen
+home	mixed	home screen par le jaao
+home	mixed	bhai home screen dikhao jaldi
+home	mixed	ab phone ka home screen open karo please
+home	mixed	kripya main home screen pe jaao
+home	mixed	phone home screen chupinchu
+home	mixed	open the phone home page
+home	mixed	yar i got lost here take me home
+home	mixed	simple home screen dikhao na
+back	mixed	go back to the previous screen
+back	mixed	can you go back to the screen before
+back	mixed	take me back to the screen before
+back	mixed	i want the screen before
+back	mixed	please go to previous screen
+back	mixed	back to the screen before
+back	mixed	could you please return to the previous page
+back	mixed	i need to get back to the earlier screen
+back	mixed	ek screen peche jao
+back	mixed	pichhla page wapas le aao
+back	mixed	previous screen pe laa jaldi
+back	mixed	pehle wale screen pe jaa
+back	mixed	back kar previous screen pe
+back	mixed	mundu screen ki velu
+recents	mixed	show recently used apps
+recents	mixed	please show me recently used apps
+recents	mixed	open the list of apps i used recently
+recents	mixed	can you show recently used applications
+recents	mixed	i need to see apps i opened just now
+recents	mixed	show recent apps please
+recents	mixed	display apps i was using a minute ago
+recents	mixed	just show the recent apps list for me
+recents	mixed	bhai recent apps dikha
+recents	mixed	recently used apps dikhao na
+recents	mixed	mere haal ke used apps dikha zara
+recents	mixed	last used apps list open kar do
+recents	mixed	apps jo maine abhi use kiye hain dikhao
+recents	mixed	naku recently used apps chupinchandi
+shade	mixed	pull down notifications
+shade	mixed	pull down the notification panel
+shade	mixed	open notifications
+shade	mixed	show my notifications
+shade	mixed	can you pull down notification shade please
+shade	mixed	i need to see notifications
+shade	mixed	hey bring down the top bar with notifications
+shade	mixed	pull the notification panel down right now
+shade	mixed	i am checking if any alerts came can you pull down notifications bar
+shade	mixed	notification panel neeche karo
+shade	mixed	upar wali notification bar ko pull down karo bhai
+shade	mixed	notifications dekhne hain neeche pull kar do
+shade	mixed	notification panel khol de zara
+shade	mixed	notification panel kinda taravandi
+lock	mixed	lock the phone now
+lock	mixed	hey can you please switch off the screen thanks
+lock	mixed	turn off the screen right now please
+lock	mixed	just lock this phone for me
+lock	mixed	screen ko band kar do
+lock	mixed	bhai phone lock kar de abhi
+lock	mixed	phone ko lock karna hai
+lock	mixed	screen off kar do please
+lock	mixed	nenu phone lock cheyandi
+lock	mixed	could you lock the screen before i put it in pocket
+lock	mixed	please turn the screen off i'm done looking
+lock	mixed	lock it please no need to wait
+lock	mixed	screen ko off kar do bas
+lock	mixed	switch off phone screen now
+power	mixed	please switch off the phone
+power	mixed	turn it off now
+power	mixed	could you restart my phone please
+power	mixed	hey my phone is hanging please restart it
+power	mixed	restart the device right away
+power	mixed	i want to shut down this phone
+power	mixed	can you power off the mobile
+power	mixed	please reboot my android phone
+power	mixed	phone band kar do
+power	mixed	mobile restart kar
+power	mixed	bhai phone band kar de abhi
+power	mixed	please phone off kar do
+power	mixed	restart kar na phone ko
+power	mixed	phone off cheyyi
+screenshot	mixed	take a screenshot of what is on the screen
+screenshot	mixed	screenshot this screen now
+screenshot	mixed	please capture the screen for me
+screenshot	mixed	i need a screenshot of this page right now
+screenshot	mixed	capture whatever is showing on the display please
+screenshot	mixed	screen ka screenshot le lo
+screenshot	mixed	is screen ka screenshot chahiye
+screenshot	mixed	abhi screen ka screenshot le
+screenshot	mixed	screenshot le screen ka please
+screenshot	mixed	ek screenshot le is screen ka
+screenshot	mixed	screen ki screenshot teesuko
+screenshot	mixed	can you take a screenshot of the current screen at 9 pm
+screenshot	mixed	i want a quick screenshot of this thing on the phone
+screenshot	mixed	do a full screen capture for me now
+last_app	mixed	switch to last app
+last_app	mixed	go back to previous app
+last_app	mixed	can you open the app i was using before this
+last_app	mixed	i want to return to the last app
+last_app	mixed	please take me back to the app i had open
+last_app	mixed	just switch back to previous app now
+last_app	mixed	i was just checking something in maps and got distracted open the app i was on before this
+last_app	mixed	previous app pe wapas jao
+last_app	mixed	jo app pehle tha usme switch karo
+last_app	mixed	back karo last app me
+last_app	mixed	bhai main abhi instagram pe tha wapas le chalo
+last_app	mixed	mundu app ki tirigi vellu
+last_app	mixed	i think i left something in the other app can you go there
+last_app	mixed	show me the app before this one
+wide	mixed	make the video full screen
+wide	mixed	please make this video full screen
+wide	mixed	can you make the video full screen right now
+wide	mixed	i want the video to take the whole screen
+wide	mixed	just make it full screen already
+wide	mixed	this video is too small please make it full screen
+wide	mixed	enlarge the video to full screen
+wide	mixed	put the video on full screen for me
+wide	mixed	i am watching cricket highlights and the video is so small please make it full screen
+wide	mixed	video ko full screen karo
+wide	mixed	is video ko poora screen pe karo
+wide	mixed	yaar video full screen kar do
+wide	mixed	please is video ko full screen mode me karo
+wide	mixed	ee video ni full screen cheyi
+split	mixed	open youtube and whatsapp in split screen
+split	mixed	put instagram and chrome side by side on screen
+split	mixed	can you split the screen with maps and spotify
+split	mixed	i want two apps at once maps and zomato split screen
+split	mixed	open calculator and browser together side by side
+split	mixed	split screen with netflix and instagram please
+split	mixed	hey could you run flipkart and paytm together in split view
+split	mixed	arre youtube and whatsapp side by side khol de
+split	mixed	ek screen pe instagram and chrome dono chahiye
+split	mixed	maps aur spotify split screen me open kar
+split	mixed	youtube aur whatsapp dono saath me dikhao
+split	mixed	youtube mariyu whatsapp split screen lo open chey
+split	mixed	just split screen youtube and whatsapp now
+split	mixed	i am cooking and need recipe on one side and video call on other put youtube and whatsapp split screen
+narrow	mixed	exit full screen
+narrow	mixed	ab full screen band kar
+narrow	mixed	can you please get out of full screen
+narrow	mixed	just leave full screen bro
+narrow	mixed	i want to exit full screen now
+narrow	mixed	full screen se nikalo mujhe
+narrow	mixed	is there a way to leave full screen please
+narrow	mixed	band kar yaar full screen chhod de
+narrow	mixed	please leave full screen mode
+narrow	mixed	take me out of full screen right now
+narrow	mixed	ek baar full screen kaat do
+narrow	mixed	dude turn off full screen i'm done
+narrow	mixed	nenu full screen nunchi velipe
+narrow	mixed	please exit full screen as soon as possible
+scroll	mixed	scroll down slowly
+scroll	mixed	take me to the top of this page fast
+scroll	mixed	keep scrolling on and on until it stops
+scroll	mixed	scroll page ko upar karo slowly
+scroll	mixed	end tak le jao please
+scroll	mixed	ee page ni top ki move cheyyi slowly
+scroll	mixed	going through feed too fast slow down a bit
+scroll	mixed	move this article up a little then faster
+scroll	mixed	oh just scroll down more and more please
+scroll	mixed	keep going keep going
+scroll	mixed	scroll up till the first post
+scroll	mixed	slowly scroll to bottom of page
+scroll	mixed	news feed ko down keep scrolling slowly
+scroll	mixed	page aur neeche scroll karte raho fast
+zoom	mixed	zoom in on the screen
+zoom	mixed	zoom out on the screen please
+zoom	mixed	can you zoom in on the screen for me
+zoom	mixed	zoom out quickly i cant see anything
+zoom	mixed	make the screen zoom in please
+zoom	mixed	screen ko zoom in karo
+zoom	mixed	screen ko zoom out kar do
+zoom	mixed	thoda screen zoom in karo please
+zoom	mixed	abhi screen zoom out karna urgently
+zoom	mixed	ee screen zoom chey
+zoom	mixed	i want to zoom in on the screen right now
+zoom	mixed	could you please zoom out the screen a bit
+zoom	mixed	zoom in on screen by 2
+zoom	mixed	screen pe zoom out karo bhai
+tap	mixed	press the red submit button at the bottom
+tap	mixed	arre bhai wo left wala button daba de
+tap	mixed	can you please tap on the accept terms checkbox
+tap	mixed	yaar abhi kaunsa button hai screen pe top right pe usko dab
+tap	mixed	press it the blue one next to the search bar
+tap	mixed	tap the item labeled install now
+tap	mixed	idhar pay now wala button click kar do
+tap	mixed	thoda top right corner ka menu icon dabao
+tap	mixed	just press the second option from the left
+tap	mixed	could you kindly click the continue button in orange
+tap	mixed	press the back arrow on top left
+tap	mixed	woh settings gear icon pe tap karo
+tap	mixed	screen pe neeche wala sign in button dabana hai
+tap	mixed	screen lo top right lo unna menu button ni tap chey
+type	mixed	type ram kumar in the text box
+type	mixed	please write hello world into that text box
+type	mixed	box mein mera naam type kar do
+type	mixed	screen par jo text box hai usmein meeting at 5 likh do
+type	mixed	can you enter my phone number in the text box
+type	mixed	just type thanks a lot in the text box
+type	mixed	mujhe text box mein my address type karna hai
+type	mixed	text box lo hello world type cheyandi
+type	mixed	quickly put the word urgent in the text box
+type	mixed	arey text box mein 500 rupees type kar de
+type	mixed	i want you to type good morning in the text box on screen
+type	mixed	please fill the text box with my email id
+type	mixed	text box mein likh do please call me later
+type	mixed	just write my name into that text box now
+inside	mixed	like this post now
+inside	mixed	can you save this reel for me please
+inside	mixed	open comments section
+inside	mixed	skip ad quickly
+inside	mixed	turn on subtitles for this video
+inside	mixed	go to priya sharma profile
+inside	mixed	comment great job on this
+inside	mixed	subscribe to tech with rohit channel
+inside	mixed	follow this account please
+inside	mixed	i dont know why but this post is amazing so like it for me right now
+inside	mixed	is post ko like kar do
+inside	mixed	comments kholo please
+inside	mixed	ad skip kar de bhai
+inside	mixed	ee video ki subtitles on cheyyi
+game	mixed	play chess with me at 8 pm
+game	mixed	start a chess game please
+game	mixed	can you suggest my next move in chess
+game	mixed	i want you to play ludo against me now
+game	mixed	um can you help me win this chess match by telling best move
+game	mixed	hey im stuck in chess what should i play next
+game	mixed	play a game of chess for me on lichess
+game	mixed	suggest the best chess move right now
+game	mixed	chess game shuru karo please
+game	mixed	mujhe chess mein best move batao
+game	mixed	ek game play karo with me
+game	mixed	suggest best move in chess abhi
+game	mixed	chess khelna hai can you play
+game	mixed	chess aadu cheppu best move emit ante
+note	mixed	add milk to shopping list
+note	mixed	hey can you write this down somewhere please i need to buy apples and bananas on saturday
+note	mixed	could you please add butter to my shopping list
+note	mixed	quickly add eggs shopping list now
+note	mixed	remind me to get bread later
+note	mixed	shopping list mein daal do paanch kilo chawal
+note	mixed	note banao kal subah 7 baje doctor appointment
+note	mixed	list me add karo namak aur mirch
+note	mixed	bhai ek note likh lo electricity bill pay 10th ko
+note	mixed	shopping list ki add chey pappu and rice
+note	mixed	i was thinking if you could note that we need to pick up the kids from school at 4
+note	mixed	note down wifi password at home
+note	mixed	just add tomatoes to the list
+note	mixed	i should remember to buy onions
+forget	mixed	remove grocery list item milk
+forget	mixed	please delete the note titled meeting ideas
+forget	mixed	take bananas off my shopping list
+forget	mixed	i need to delete that note from yesterday about rent
+forget	mixed	hey remove onions from list
+forget	mixed	can you delete the note called project plan please
+forget	mixed	take eggs off shopping list
+forget	mixed	delete my reminder note about doctor appointment at 4 pm
+forget	mixed	remove the last note
+forget	mixed	list se milk hata do
+forget	mixed	note delete karo jo kal ka tha about bijli bill
+forget	mixed	shopping list me se onions nikal do please
+forget	mixed	kal ka note hatao project
+translate	mixed	how do you say good morning in hindi
+translate	mixed	bhai please tell me translation of bank balance in marathi
+translate	mixed	what is the word for doctor in bengali
+translate	mixed	can you help me say where is the nearest hospital in telugu
+translate	mixed	aaj mujhe office ke liye late hone ka excuse chahiye telugu mein kaise bole
+translate	mixed	arre yaar translate this phrase i am lost to punjabi quickly
+translate	mixed	please let me know how to pronounce thank you in japanese
+translate	mixed	tell me equivalent of umbrella in gujarati
+translate	mixed	i want to know how locals say what time is it in malayalam
+translate	mixed	kal 9 baje how do i say i will be there in tamil
+translate	mixed	suno translate sorry to french right now
+translate	mixed	yaar how to say i need water in bengali batao
+translate	mixed	please translate my address to telugu for auto driver
+translate	mixed	excuse me ante telugu lo ela cheppali
+know	mixed	what is the capital of france
+know	mixed	how to fix a leaky tap
+know	mixed	latest news about monsoon in mumbai
+know	mixed	who is narendra modi
+know	mixed	meaning of bittersweet
+know	mixed	tell me today's cricket score please
+know	mixed	i want to know how to bake a cake
+know	mixed	arre bhai kya chal raha hai olympics mein
+know	mixed	kuch batao stock market ke baare mein
+know	mixed	ye entropy ka kya matlab hota hai
+know	mixed	aa roju news enti cheppandi
+know	mixed	just tell me who won yesterday match
+know	mixed	i was wondering if you could explain photosynthesis
+know	mixed	any updates on isro launch today
+get	mixed	book a cab to airport now
+get	mixed	i need groceries delivered by 7 pm from blinkit
+get	mixed	please book a room at taj hotels hyderabad for tonight
+get	mixed	get me 1 ticket to delhi on indigo tomorrow morning
+get	mixed	buy iphone 15 from amazon please
+get	mixed	ek pizza mangao dominos se
+get	mixed	ek cab book karo airport jaana hai
+get	mixed	groceries mangwana hai blinkit se jaldi
+get	mixed	ek ticket book karo mumbai ka kal
+get	mixed	hotel book karna hai bangalore mein
+get	mixed	naku oka cab book chey airport ki
+get	mixed	hey i really need you to order me a biryani from swiggy right now i'm super hungry
+get	mixed	could you please get me a train ticket to chennai for next friday and also book a hotel near central station
+get	mixed	just book a cab already i'm getting late for office
+write	mixed	can you write a leave letter for 2 days
+write	mixed	i need a longer message for my boss saying i cannot come tomorrow because of fever and make it professional
+write	mixed	please write an essay on climate change for my school homework
+write	mixed	just give me a good birthday wish for my friend
+write	mixed	i want something nice for my instagram caption about sunset
+write	mixed	improve my text about project update and make it longer
+write	mixed	bhai mera leave letter bana de 3 din ka
+write	mixed	please ek birthday wish likh de meri mummy ke liye long wala
+write	mixed	caption bana de travel photo ke liye acha sa long
+write	mixed	meri text ko better bana de and thoda lamba kar de
+write	mixed	essay likh de independence day par
+write	mixed	naaku birthday wish rayyi long ga friend ki
+write	mixed	draft a longer caption for my trip to goa
+write	mixed	rewrite this paragraph longer and better for my assignment
+undo	mixed	undo that please
+undo	mixed	that was wrong go back
+undo	mixed	cancel what you just did
+undo	mixed	oops wrong one undo it
+undo	mixed	actually don't do that undo
+undo	mixed	take back the last command
+undo	mixed	go back to how it was before
+undo	mixed	remove the thing you added
+undo	mixed	rollback last action
+undo	mixed	sorry cancel that
+undo	mixed	abhi jo kiya usko undo kar do
+undo	mixed	pichla action wapas le lo
+undo	mixed	galat hua undo kar dena
+undo	mixed	ippudu chesinadini undo cheyyandi
+find	mixed	search for pizza places near koramangala on google maps
+find	mixed	open instagram and search aarav fashion reels
+find	mixed	yaar flipkart pe gaming chair search karo
+find	mixed	could you please look up train tickets to lucknow on irctc
+find	mixed	just quickly find weather in pune on chrome
+find	mixed	bhai youtube pe python tutorial search karo
+find	mixed	is there any way to search hotels in goa on booking dot com
+find	mixed	chrome lo vizag beach photos search chey
+find	mixed	look on amazon for 1499 rupee earbuds
+find	mixed	can you search swiggy for biryani near 6 block koramangala
+find	mixed	zomato pe momos search karo yaar
+find	mixed	find cricket score india vs australia on google
+find	mixed	please search rent apartments in bangalore on magicbricks app
+find	mixed	amazon pe 2 litre water bottle search karo fast
+play	mixed	play arijit singh songs
+play	mixed	can you please play the movie kabhi khushi kabhi gham on netflix
+play	mixed	i want to listen to some jazz music right now
+play	mixed	play telugu movie bahubali on hotstar at 8 pm
+play	mixed	ek gaana chala de arijit ka
+play	mixed	bhai thoda purana kishore kumar ka gaana laga de youtube pe
+play	mixed	please zara shreya ghoshal ka song play kar do
+play	mixed	chal jaldi se diljit ka track laga
+play	mixed	arijit singh song play chey
+play	mixed	just play despacito already
+play	mixed	i feel like hearing some lofi beats tonight
+play	mixed	my friend sent me this playlist yesterday and i want you to play it now on spotify while i cook dinner
+play	mixed	could you play the new taylor swift album please
+play	mixed	play mrbeast latest video on youtube
+again	mixed	do that again
+again	mixed	repeat the last thing you did
+again	mixed	can you redo the previous action please
+again	mixed	just do the same thing one more time
+again	mixed	do whatever you just did again
+again	mixed	run the last command again
+again	mixed	could you perform that last step once more
+again	mixed	please redo the thing you did before
+again	mixed	do that exact thing again
+again	mixed	jo abhi kiya woh phir se kar de
+again	mixed	last wala kaam dobara kar
+again	mixed	jo last kiya tha woh repeat kar
+again	mixed	phir se same action kar please
+again	mixed	mundu cheyindi inka okasari chey
+help	mixed	what can you do
+help	mixed	tell me everything you're able to help with
+help	mixed	i just got this phone so what all tasks can you handle
+help	mixed	please show me the list of things you can do
+help	mixed	hurry up
+stop	mixed	bhai abhi kaam band kar
+stop	mixed	stop what you are doing right now
+stop	mixed	ippudu cheyaku cancel chey
+stop	mixed	can you please cancel the current task
+stop	mixed	nahi nahi ye mat kar abhi rok de
+stop	mixed	no not that stop it immediately
+stop	mixed	arre maine bola tha na cancel kar de ye sab
+stop	mixed	hey actually never mind cancel that
+stop	mixed	i said cancel it not do it come on
+stop	mixed	thoda sunn zara ye job cancel kar do please
+stop	mixed	abort whatever job you started
+stop	mixed	band kar de bhai ye jo kar raha hai
+stop	mixed	would you mind cancelling this one please
+stop	mixed	ok forget it stop the current action please
+pause	mixed	just a minute i need to check this message first
+pause	mixed	hold on hold on dont finish that yet
+pause	mixed	wait for a sec my phone is ringing from rohit
+pause	mixed	can you pause whatever youre doing right now for a bit
+pause	mixed	um sorry just give me a moment before you continue
+pause	mixed	dont rush it stay there for 2 minutes
+pause	mixed	just wait there i will be back from the kitchen in 5 minutes
+pause	mixed	pause this task for now and stay on standby
+pause	mixed	bas ek minute ruk ja thoda kaam ka wait kar
+pause	mixed	arre ruk ja na abhi kal ka plan check kar lunga
+pause	mixed	please thoda ruk jaa main driver ko call kar leta hoon
+pause	mixed	ek second hold kar le bhai
+pause	mixed	ruk ja zara mere bhai ki call aayi hai
+pause	mixed	konchem wait chey anduke ippudu work aapaku
+resume	mixed	continue what you were doing earlier
+resume	mixed	please carry on with the last task
+resume	mixed	just resume it now
+resume	mixed	keep going with that amazon order
+resume	mixed	okay continue from where you stopped
+resume	mixed	aage badho jo pehle kar rahe the
+resume	mixed	wahi kaam continue karo
+resume	mixed	jo chhor aaye ho usko aage badhao
+resume	mixed	please resume kar do last wala
+resume	mixed	ab chalo wahi kaam karo
+resume	mixed	mundu chesina pananu continue cheyandi
+resume	mixed	after the call just resume that reminder for 5 pm
+resume	mixed	dont stop now finish the thing you started before
+resume	mixed	resume the list for saturday party at 8 pm
+login	mixed	log me in to my account now
+login	mixed	please type my pin 4321 for the bank app
+login	mixed	can you fill my password for amazon
+login	mixed	i want to sign in quickly
+login	mixed	enter otp 876543
+login	mixed	bhai mera account login kar de abhi
+login	mixed	password daal de meri taraf se please
+login	mixed	pin enter kar na jaldi
+login	mixed	gpay mein sign in karna hai
+login	mixed	mera password fill kar do
+login	mixed	na password type chey for gmail
+login	mixed	could you please log me into spotify
+login	mixed	just use my saved password and get in
+login	mixed	i am locked out please type my pin
+rule	mixed	turn off wifi every night at 11
+rule	mixed	please make my phone mute itself automatically at
+selfie	mixed	take a selfie
+selfie	mixed	just take my selfie now
+selfie	mixed	could you please take a selfie of me
+selfie	mixed	i am at marine drive with rahul waiting for sunset and my hair looks nice so take a selfie of me right now
+selfie	mixed	capture a picture of me facing the camera
+selfie	mixed	selfie le le
+selfie	mixed	meri ek selfie le lo please
+selfie	mixed	bhai marine drive pe khada hu mausam bhi acha hai ek selfie le le jaldi
+selfie	mixed	na selfie teesko please
+selfie	mixed	click a selfie of me at 6 pm
+selfie	mixed	can you snap a selfie for me fast
+selfie	mixed	i need a selfie with the eiffel tower behind me actually just take it
+selfie	mixed	please click my photo like a selfie
+selfie	mixed	hey open camera and take my selfie quick
+photo	mixed	take a photo with the back camera
+photo	mixed	please snap a picture using the rear camera
+photo	mixed	can you click a photo from the back camera now
+photo	mixed	i need a quick shot from the back camera
+photo	mixed	hey take a picture on back camera of this thing
+photo	mixed	this looks nice maybe take a picture with back camera
+photo	mixed	could you snap it from the back camera for me
+photo	mixed	capture this using the rear camera please
+photo	mixed	camera kholo aur ek photo lo back camera se
+photo	mixed	please back camera wala photo le lo
+photo	mixed	yaar please pichle camera se photo le de
+photo	mixed	back camera se ek
+video	mixed	take a video
+video	mixed	record video with camera now
+video	mixed	camera record a video please
+video	mixed	need to film something real quick
+video	mixed	start recording video on camera
+video	mixed	bhai camera se video record kar
+video	mixed	phone ka camera video record karo
+video	mixed	abhi video record karna hai
+video	mixed	camera ko video recording mode me daal
+video	mixed	chalo ek video record kar lo
+video	mixed	camera tho video record chey please
+video	mixed	can you please record a video using camera
+video	mixed	hurry make a video on camera
+video	mixed	i want to capture a video with camera now
+pay	mixed	send 200 to anita right now
+pay	mixed	could you please pay my jio recharge of 199 for 9876543210
+pay	mixed	i want to transfer 1500 to priya sharma from my savings account
+pay	mixed	yaar mummy ka bsnl recharge kar do 149 wala
+pay	mixed	current bill pay cheyi 750 rupees
+pay	mixed	pay the tata power bill due today 2340 rupees
+pay	mixed	bhai jaldi se 1000 rupay ravi ko bhej
+pay	mixed	can i somehow settle this wifi bill before tomorrow evening 889 rupees
+pay	mixed	please recharge my father's vi number with 479 rupees valid for 84 days
+pay	mixed	mujhe ek urgent transfer karna hai 2500 rupees sunita aunty ko
+pay	mixed	kuch der pehle 50 bhej diya tha ab 200 aur bhej de mohan ko
+pay	mixed	recharge amma's phone with 99 rupees today only
+pay	mixed	pay my credit card bill 12450 rupees by 5 pm
+pay	mixed	dost ko 350 bhej
+edit	mixed	open the photo i just took and add a sticker and some text and a filter and crop it and make it brighter
+edit	mixed	edit recent pic add sticker text filter crop brighten
+edit	mixed	yaar jo photo abhi li woh edit karo sticker text filter crop brightness badhao
+edit	mixed	make this latest photo brighter crop add filter and sticker text
+edit	mixed	bhai recent click wala photo crop karo aur sticker text filter laga and brightness increase
+edit	mixed	can you edit the picture taken 1 minute ago add sticker text filter crop increase brightness please
+edit	mixed	just edit last clicked photo and brighten crop filter sticker text quick
+edit	mixed	i want to change photo from just now add some text sticker filter crop and make it brighter
+edit	mixed	recent photo ko edit kar sticker text filter crop and brightness badhao na
+edit	mixed	could you please modify the photo i clicked 2 minutes ago add sticker text filter crop brighten
+edit	mixed	hey edit the new photo add sticker and text filter crop and brightness
+edit	mixed	abhi wala photo edit kar sticker text filter crop brightness badhao bhai
+edit	mixed	ippudu teesina photo edit chey sticker text filter crop brightness pench
+edit	mixed	change the just taken image with sticker text filter crop and brighten
+post	mixed	post this photo on instagram now
+post	mixed	can you upload this selfie to my instagram feed please
+post	mixed	i want to share these words on linkedin with everyone
+post	mixed	please put this picture on instagram for me
+post	mixed	post the photo with caption saying great day at work on linkedin
+post	mixed	so i just clicked a nice photo near marine drive and i want it posted on instagram with maybe that caption happy evening
+post	mixed	bhai instagram pe ye photo turant post kar de urgent
+post	mixed	linkedin par ek professional update daal do please
+post	mixed	post kar do na ye photo insta pe abhi
+post	mixed	can you please post these words on my linkedin profile
+post	mixed	just upload this picture on instagram quickly
+post	mixed	mujhe ye pic instagram pe post karni hai
+post	mixed	ee photo ni instagram lo post chey fast ga
+post	mixed	i need this photo shared on linkedin right now
+give	mixed	send this to mom
+give	mixed	could you please send this screenshot to anika
+give	mixed	hurry up and send this image to rahul now
+give	mixed	i just took this thing on my screen and i need you to send it to priya before 3 pm
+give	mixed	can you get this photo over to amit
+give	mixed	ye jo screen pe hai usko bhaiya ko bhej de
+give	mixed	bhai please ye screenshot utha kar mere office group pe 5 minutes mein bhej de warna late ho jayega
+give	mixed	screen lo unna photo ni ravi ki pampu
+give	mixed	can you forward whatever is showing here to my boss
+give	mixed	just share this screen pic with sana please
+give	mixed	i need this exact picture sent to neha fast
+give	mixed	arre ye photo kisi ko bhi send kar de jaldi
+give	mixed	please get this on screen image across to vikram
+give	mixed	kya tum ye screen shot maa ko bhej sakte ho
+keep	mixed	just save this photo to gallery and don't post it anywhere
+keep	mixed	please only save the picture in my gallery no posting
+keep	mixed	save this to gallery only i don't want it posted
+keep	mixed	gallery only save kar do baki kahin mat post karo
+keep	mixed	bhai photo gallery me save karo bas post mat karo
+keep	mixed	only gallery save karo post nahi karna
+keep	mixed	just gallery me save karna hai post avoid karo
+keep	mixed	ee photo gallery lo save cheyi post cheyaku
+keep	mixed	save the pic to gallery only not post on insta
+keep	mixed	can you keep this photo in gallery without sharing
+keep	mixed	ek baar gallery me save kar do post skip karo
+keep	mixed	i want only gallery save for this photo avoid posting
+keep	mixed	save it to gallery only no social media post
+keep	mixed	store this photo just in gallery please don't post it
+none	mixed	hey amma close the window ya it's getting too cold
+none	mixed	arre rahul pass me the remote please
+none	mixed	bhai kitna time hua hai abhi
+none	mixed	can you please tell mom i'll be late for dinner
+none	mixed	listen sharma ji don't forget the rent money tomorrow
+none	mixed	i swear if you keep scrolling on that phone instead of helping me with these bags i'm going to lose my mind
+none	mixed	stop talking to your screen and answer me
+none	mixed	someone could at least move the fan a little to the left
+none	mixed	please remind me later if i forget to call priya
+none	mixed	arre didi mere ko chai bana do na please
+none	mixed	amma nenu ippudu vellali late ayipoyindi
+none	mixed	oi pagal ho gaya kya
+none	mixed	tell the kids to wash their hands before eating
+none	mixed	i think we should book the auto by 6 30 not later
+torch_on	talker	um can you just turn on the torch because the room is completely dark right now
+torch_on	talker	okay so it is really dark in the parking lot turn on the flashlight for me
+torch_on	talker	actually i cannot see anything in the kitchen can you switch on the torch
+torch_on	talker	um the electricity went off and it is dark please turn on the flashlight
+torch_on	talker	so i am walking in the lane at 9 pm and it is pitch black turn on torch
+torch_on	talker	can you just turn on the flashlight because my phone light is the only thing i have
+torch_on	talker	um it got dark suddenly in the bedroom please turn on the torch now
+torch_on	talker	okay the corridor is dark and i dropped my keys turn on flashlight
+torch_on	talker	actually it is very dark near the temple gate can you turn on the torch
+torch_on	talker	um i need to find my slippers and the room is dark turn on flashlight
+torch_on	talker	so the street light is not working and it is dark here turn on torch
+torch_on	talker	can you just switch on the flashlight because i cannot find the door
+torch_on	talker	um it is dark outside after 10 pm turn on the torch please
+torch_on	talker	okay i am scared of the dark in this alley turn on flashlight now
+torch_off	talker	can you just turn off the torch please
+torch_off	talker	um okay so actually turn off the flashlight now
+torch_off	talker	please turn off the phone torch i am done
+torch_off	talker	so can you turn the flashlight off now
+torch_off	talker	actually i want the torch turned off
+torch_off	talker	okay turn off the flashlight thanks
+torch_off	talker	um please switch off the torch
+torch_off	talker	can you just switch off the flashlight
+torch_off	talker	so actually please turn the torch off now
+torch_off	talker	i am done so turn off flashlight please
+torch_off	talker	okay can you turn off torch now
+torch_off	talker	um actually please turn off the phone flashlight
+torch_off	talker	so turn off torch please
+torch_off	talker	can you just turn off flashlight thanks
+brighter	talker	um i can hardly see the screen so can you just make it brighter please
+brighter	talker	okay so the screen is too dark and i can barely see it can you make it brighter
+brighter	talker	actually i can hardly see anything on the screen can you turn the brightness up
+brighter	talker	so um it's really dim and i can barely see the screen can you make it brighter
+brighter	talker	i can hardly see the screen right now so could you just make it brighter
+brighter	talker	um can you make the screen brighter because i can barely see anything
+brighter	talker	okay the screen is too dark i can hardly see it can you brighten it
+brighter	talker	so i can barely see the screen can you just turn brightness up
+brighter	talker	actually i can hardly see the screen so please make it brighter
+brighter	talker	um okay i can barely see the screen can you make it brighter for me
+brighter	talker	i can hardly see the screen so can you turn up the brightness
+brighter	talker	so um the screen is dim and i can barely see it make it brighter
+brighter	talker	okay i can hardly see anything on screen can you just brighten it
+brighter	talker	um actually i can barely see the screen so make it brighter please
+dimmer	talker	um can you just turn the screen brightness down a bit because it is hurting my eyes
+dimmer	talker	okay so my eyes are hurting can you make the screen a little less bright
+dimmer	talker	actually the screen is too bright and my eyes hurt please lower it
+dimmer	talker	so um the brightness is hurting my eyes can you turn it down
+dimmer	talker	can you just dim the screen a bit my eyes are hurting
+dimmer	talker	um okay the screen light is too much for my eyes reduce brightness
+dimmer	talker	actually can you lower screen brightness my eyes hurt
+dimmer	talker	so um screen is too bright and hurting my eyes please make it dimmer
+dimmer	talker	okay can you just make screen less bright because my eyes hurt
+dimmer	talker	um my eyes hurt from screen can you turn brightness down
+dimmer	talker	actually it hurts my eyes can you dim screen
+dimmer	talker	so can you reduce screen brightness because eyes hurt
+dimmer	talker	okay um screen brightness is too high hurting eyes lower it
+dimmer	talker	can you make screen less bright my eyes hurt
+bright_set	talker	um can you just set the screen brightness to 50 percent
+bright_set	talker	okay so make the brightness full
+bright_set	talker	actually set screen brightness to lowest
+bright_set	talker	can you just set brightness to automatic
+bright_set	talker	um please set screen brightness to half
+bright_set	talker	okay change brightness to 75 percent
+bright_set	talker	so can you set the display brightness to 10 percent
+bright_set	talker	actually make screen brightness automatic for me
+bright_set	talker	um set the brightness to 100 percent
+bright_set	talker	can you just adjust screen brightness to 20 percent
+bright_set	talker	okay set brightness to lowest
+bright_set	talker	so make the screen brightness half
+bright_set	talker	actually turn screen brightness to full
+bright_set	talker	um can you set brightness to automatic now
+volume_set	talker	um okay so can you just set the volume to half please
+volume_set	talker	actually set the volume to full right now
+volume_set	talker	hey can you make the volume 30 percent
+volume_set	talker	so um set the speaker volume to 12 please
+volume_set	talker	i want the volume at exactly 70 percent
+volume_set	talker	can you just turn the volume down to 25
+volume_set	talker	okay set the media volume to full
+volume_set	talker	um actually make the volume half
+volume_set	talker	please set the ringer volume to 6
+volume_set	talker	so can you put the volume on 90
+volume_set	talker	just set the volume level to 100 percent
+volume_set	talker	hey um set the call volume to 4
+volume_set	talker	okay actually turn the volume up to 80
+volume_set	talker	can you set the volume to 15 percent now
+quieter	talker	hey can you just turn the volume down a bit its way too loud right now
+quieter	talker	um actually the sound is super loud can you lower it please
+quieter	talker	okay this is too loud can you make it quieter
+quieter	talker	so the volume is too high please reduce it a little
+quieter	talker	wait the audio is blasting can you turn it down
+quieter	talker	um my ears are hurting because the volume is too high please lower it
+quieter	talker	actually the music is too loud can you decrease the sound
+quieter	talker	okay please make the speaker volume less because its too loud
+quieter	talker	so can you lower the volume its really loud
+quieter	talker	um the video sound is too loud please make it quieter
+quieter	talker	actually this ringtone volume is too high can you reduce it
+quieter	talker	okay the sound is way too loud can you turn it down please
+quieter	talker	so please lower the volume a bit because its blasting
+quieter	talker	um can you make the audio softer its too loud right now
+mute	talker	um can you just mute the youtube video completely right now
+mute	talker	okay so turn off the sound of this song in spotify completely
+mute	talker	actually please mute the music playing in gaana fully
+mute	talker	can you just turn off the audio from this instagram reel completely
+mute	talker	um mute the video sound on hotstar completely please
+mute	talker	so turn the sound of this movie off completely for me
+mute	talker	actually can you just mute the music in wynk completely
+mute	talker	okay turn off the sound of that youtube short completely
+mute	talker	um can you mute the background music completely now
+mute	talker	so actually mute this spotify playlist completely
+mute	talker	okay can you just turn off sound of this video on youtube completely
+mute	talker	um please mute the song playing in jiosavvn completely
+mute	talker	so turn off the audio of this instagram video completely
+mute	talker	actually can you mute the music from this movie scene completely
+louder	talker	can you just make it a bit louder i can barely hear anything
+louder	talker	okay so the volume is too low actually can you turn it up
+louder	talker	um i cant really hear what its saying please make the sound louder
+louder	talker	so yeah um please increase the volume i cant hear it properly
+louder	talker	actually i can barely hear anything can you turn the sound up
+louder	talker	can you just turn it up a little i cant hear
+louder	talker	okay so make it louder please i am not able to hear
+louder	talker	um actually the sound is too low can you make it louder
+louder	talker	so can you just increase the volume i cant hear it clearly
+louder	talker	okay i cant hear anything can you turn the volume up please
+louder	talker	um so make the sound louder i cant hear you
+louder	talker	actually can you just make it louder i am unable to hear
+louder	talker	can you turn it up a bit i cant hear anything clearly
+louder	talker	okay so um please make it louder i cant hear properly
+unmute	talker	okay can you just turn the sound back on for this video
+unmute	talker	um so the music got muted actually please turn it back on
+unmute	talker	can you unmute the youtube video playing right now
+unmute	talker	okay actually turn the audio back on for the spotify song
+unmute	talker	so um the whatsapp video has no sound can you turn it on
+unmute	talker	um could you just put the sound back on for this track
+unmute	talker	actually turn the music sound back on for me
+unmute	talker	okay so please unmute whatever video is playing
+unmute	talker	um can you turn audio back on in the movie
+unmute	talker	so i want the sound back on for this youtube clip
+unmute	talker	okay actually unmute the music playing right now
+unmute	talker	um can you just turn the video sound back on
+unmute	talker	so please bring the audio back on for the song
+unmute	talker	actually can you turn the sound back on for this playlist
+silent	talker	um can you just put my phone on silent mode for this meeting
+silent	talker	okay so i have class now please put it on silent
+silent	talker	actually can you put the phone on silent because of my meeting at 2
+silent	talker	so um put my phone on silent mode for office meeting
+silent	talker	can you just silence my phone for the next 1 hour class
+silent	talker	um okay put it on silent my class starts at 9
+silent	talker	actually so put phone on silent mode for amit's meeting
+silent	talker	okay can you just switch phone to silent mode before class
+silent	talker	so um make my phone silent for this zoom meeting
+silent	talker	actually can you just put it on silent during the team meeting at 11
+silent	talker	um okay silence my phone for class now
+silent	talker	so actually put my phone on silent mode for lecture today
+silent	talker	can you just put phone in silent mode because of standup at 10
+silent	talker	okay um put my phone on silent for the presentation at 4
+vibrate	talker	um can you just put my phone on vibrate only
+vibrate	talker	okay so switch my phone to vibrate only please
+vibrate	talker	actually can you set this phone on vibrate only now
+vibrate	talker	i need my phone on vibrate only for the next 2 hours
+vibrate	talker	um please put the phone on vibrate only because i am in class
+vibrate	talker	can you just make it vibrate only for the meeting at 3 pm
+vibrate	talker	okay actually set my phone to vibrate only while i am at work
+vibrate	talker	so put this phone on vibrate only and not silent
+vibrate	talker	um can you turn my phone to vibrate only right now
+vibrate	talker	please switch the phone to vibrate only for the flight at 6 30
+vibrate	talker	actually can you just put my mobile on vibrate only
+vibrate	talker	okay so make my phone vibrate only for dinner at 8
+dnd_on	talker	um can you just turn on do not disturb so nobody bothers me right now
+dnd_on	talker	okay so actually please enable do not disturb mode so nothing bothers me
+dnd_on	talker	um can you just switch on do not disturb i really need nothing to bother me
+dnd_on	talker	okay so turn on do not disturb for now because i don't want any interruptions
+dnd_on	talker	actually um please activate do not disturb so no one can disturb me
+dnd_on	talker	can you just turn do not disturb on now so nothing bothers me while i rest
+dnd_on	talker	okay so actually turn on do not disturb mode so i can have some peace
+dnd_on	talker	um please put do not disturb on so nobody disturbs me
+dnd_on	talker	can you just turn on do not disturb and keep everything silent
+dnd_on	talker	okay so actually enable do not disturb so nothing bothers me until i say
+dnd_on	talker	um can you just switch do not disturb on so no calls or messages bother me
+dnd_on	talker	actually okay turn on do not disturb mode right now so nothing can bother me
+dnd_on	talker	can you just enable do not disturb so i won't be bothered
+dnd_on	talker	um okay so please turn on do not disturb so nothing bothers me anymore
+ring	talker	okay can you just take my phone off silent so it rings normally again
+ring	talker	um actually my phone is on silent can you make it ring normally
+ring	talker	so can you turn off silent mode so the phone rings normal again
+ring	talker	actually please take the phone off silent so calls ring normally
+ring	talker	okay turn off silent mode so it rings like usual
+ring	talker	um can you just unsilence the phone so it rings normally
+ring	talker	actually i need the phone off silent so it rings normally now
+ring	talker	okay so take it off silent mode and let it ring normally
+ring	talker	um please switch off silent mode so my phone rings normally
+ring	talker	can you take the phone off silent so it rings normal again
+ring	talker	okay actually turn silent mode off so calls ring normally
+ring	talker	um so make the phone ring normally by turning off silent
+ring	talker	actually can you take phone off silent mode so it rings normally
+ring	talker	okay just turn off silent so the phone rings normal again
+dnd_off	talker	okay can you just turn off do not disturb
+dnd_off	talker	um i want to turn off do not disturb now
+dnd_off	talker	so actually turn off do not disturb please
+dnd_off	talker	hey can you turn off do not disturb
+dnd_off	talker	please turn off do not disturb for me
+dnd_off	talker	i need to turn off do not disturb
+dnd_off	talker	turn off do not disturb okay
+dnd_off	talker	actually can you turn off do not disturb
+dnd_off	talker	um please turn off do not disturb now
+dnd_off	talker	so turn off do not disturb
+dnd_off	talker	can you just turn off do not disturb
+dnd_off	talker	okay turn off do not disturb please
+dnd_off	talker	i want do not disturb turned off
+dnd_off	talker	turn off do not disturb now please
+switch_off	talker	um can you just turn off wifi please
+switch_off	talker	actually turn off bluetooth for me
+switch_off	talker	okay so turn off mobile data now
+switch_off	talker	can you turn off the hotspot now
+switch_off	talker	please turn off airplane mode
+switch_off	talker	um turn off location services
+switch_off	talker	actually can you turn off battery saver
+switch_off	talker	so turn off dark mode for me
+switch_off	talker	okay turn off auto rotate
+switch_off	talker	can you just turn off nfc
+switch_off	talker	um turn off night light
+switch_off	talker	please turn off wifi now
+switch_off	talker	actually turn off bluetooth please
+switch_off	talker	so turn off mobile data for me
+settings	talker	um can you just open the wifi settings for me
+settings	talker	okay so please open battery settings
+settings	talker	actually i need to open display settings now
+settings	talker	can you open the sound settings page
+settings	talker	um so open storage settings please
+settings	talker	okay just open location settings
+settings	talker	actually can you open bluetooth settings
+settings	talker	so um open app settings page
+settings	talker	can you just open developer options settings
+settings	talker	okay please open date and time settings
+settings	talker	um actually open mobile data settings
+settings	talker	can you open security settings for the phone
+settings	talker	so just open accounts settings
+settings	talker	okay um open accessibility settings
+switch_on	talker	so actually can you just turn on the wifi for me
+switch_on	talker	um okay turn on bluetooth please
+switch_on	talker	actually i need to turn on mobile data now
+switch_on	talker	can you just turn on hotspot for my laptop
+switch_on	talker	okay so turn on airplane mode when i board at 6 pm
+switch_on	talker	um actually turn on location so maps can find me
+switch_on	talker	can you just turn on battery saver my phone is low
+switch_on	talker	so turn on dark mode i am reading at night
+switch_on	talker	actually can you turn on auto rotate for this video
+switch_on	talker	um okay turn on nfc to pay at the shop
+switch_on	talker	turn on night light please my eyes hurt
+switch_on	talker	okay so turn on wifi for the meeting in delhi
+switch_on	talker	actually can you turn on bluetooth to connect headphones
+switch_on	talker	so um turn on mobile data because wifi is bad
+media_play	talker	can you just play the music
+media_play	talker	actually play that video again
+media_play	talker	so just resume the song
+media_play	talker	okay can you play something now
+media_play	talker	um just start the music again
+media_play	talker	actually can you continue the video
+media_play	talker	so okay play it from where it stopped
+media_play	talker	just resume playing that song
+media_play	talker	can you just play whatever is paused
+media_play	talker	um okay start the music back up
+media_play	talker	actually go ahead and play the video
+media_play	talker	so can you just continue the song
+media_play	talker	okay play that track again from pause
+media_play	talker	um just resume the music now
+media_pause	talker	um can you just pause whatever is playing right now
+media_pause	talker	okay so pause the song that is playing right now
+media_pause	talker	actually pause the video for a bit
+media_pause	talker	um pause the music please
+media_pause	talker	can you just pause it for a second
+media_pause	talker	so pause the song or video playing now
+media_pause	talker	okay pause whatever video is playing
+media_pause	talker	um actually pause the song for now
+media_pause	talker	can you just pause the playing video
+media_pause	talker	pause the current song for a sec
+media_pause	talker	okay so just pause the video
+media_pause	talker	um pause the audio that is playing
+media_pause	talker	actually can you just pause whatever song is on
+media_pause	talker	so pause the video playing right now
+next	talker	um can you just skip to the next song
+next	talker	okay so can you skip to the next video on youtube
+next	talker	actually skip to the next episode on netflix please
+next	talker	so um can you just move to the next reel on instagram
+next	talker	can you just skip to the next song on spotify
+next	talker	okay actually skip ahead to the next episode
+next	talker	um so can you skip to the next video
+next	talker	can you just go to the next reel please
+next	talker	okay so skip to the next song now
+next	talker	actually can you just skip to the next episode
+next	talker	um can you skip to the next video at 9 pm
+next	talker	so can you just skip to the next reel right now
+next	talker	okay actually skip to the next song for me
+next	talker	um so can you just move to the next episode please
+rewind	talker	um can you just go back 10 seconds in this video
+rewind	talker	okay so actually rewind 30 seconds in the song
+rewind	talker	so can you jump back a minute in the spotify song
+rewind	talker	actually go back 15 seconds in the youtube video
+rewind	talker	um rewind this video by 20 seconds
+rewind	talker	okay can you just go back 2 minutes in the movie
+rewind	talker	so actually jump back 45 seconds in the podcast
+rewind	talker	um can you go back 1 minute in the song
+rewind	talker	okay so rewind the video 5 seconds
+rewind	talker	actually can you just jump back 2 minutes in this clip
+rewind	talker	um go back 12 seconds in the netflix show
+rewind	talker	okay so can you rewind 1 minute in the music
+rewind	talker	so actually go back 30 seconds in the video
+rewind	talker	um can you just jump back 10 seconds in the song
+forward	talker	um can you just skip ahead like thirty seconds on this video
+forward	talker	okay so jump forward two minutes on the song please actually
+forward	talker	actually i want to go forward to 3 45 in the video
+forward	talker	can you jump to 5 minutes ahead in this youtube song
+forward	talker	um skip to the part at 1 30 in the video
+forward	talker	so go forward twenty seconds on spotify please
+forward	talker	actually can you just move ahead to minute seven in the song
+forward	talker	ok skip ahead about forty seconds on this video
+forward	talker	can you jump forward to 2 15 on the movie
+forward	talker	um go forward fifteen minutes please on this song
+forward	talker	actually skip to 4 minutes 30 in the youtube video
+forward	talker	ok move ahead to the 10 minute mark on this song
+forward	talker	can you just jump forward one minute in the video
+forward	talker	so skip ahead to 8 20 in the song
+previous	talker	um okay can you just go back to the previous episode of my podcast
+previous	talker	actually so go back to the song i was listening to before
+previous	talker	okay can you go back to the video before this one on youtube
+previous	talker	um so please go back to the track before this on spotify
+previous	talker	actually can you just go back to the episode before
+previous	talker	okay so go back to the previous video in my queue
+previous	talker	um can you go back to the song before this
+previous	talker	actually okay go back to the episode i was watching before
+previous	talker	so can you just go back to the previous track
+previous	talker	um okay go back to the video before this one
+previous	talker	actually can you go back to the song before on gaana
+previous	talker	okay so go back to the previous
+song	talker	um can you just tell me what song is playing right now
+song	talker	okay so can you just find out which song is playing on my phone
+song	talker	actually i want to know which song is playing in the living room
+song	talker	hey can you check what song is playing from spotify at 7 pm
+song	talker	um so can you just identify the song playing in the car
+song	talker	okay can you tell me which track is playing right now please
+song	talker	actually can you just find out what song is playing in the background
+song	talker	so can you just let me know which song is playing on youtube
+song	talker	um can you just check which song is playing in the bedroom
+song	talker	okay so can you just tell me what song is playing outside
+song	talker	actually can you find out which song is playing on gaana at 9 am
+song	talker	um can you just identify the song playing in the kitchen
+song	talker	so can you just tell me what track is playing on jio saavn
+song	talker	okay can you just check which song is playing in my car at 6 pm
+timer_stop	talker	um okay can you just stop the timer that is running right now
+timer_stop	talker	actually so can you cancel my 5 minute tea timer
+timer_stop	talker	hey can you stop the dal tadka timer that is still going
+timer_stop	talker	um so actually cancel the 1 minute reminder timer
+timer_stop	talker	okay can you just turn off the running timer for 7 minutes
+timer_stop	talker	actually um stop the pasta timer i set for 10 minutes
+timer_stop	talker	so can you cancel the alarm timer thing that is running
+timer_stop	talker	um okay actually just stop the 15 minute dal cooking timer
+timer_stop	talker	can you just cancel the timer for the cricket break
+timer_stop	talker	okay so stop the running timer for my 5 minute tea
+timer_stop	talker	actually um can you cancel the timer named morning walk
+timer_stop	talker	so okay just stop the 7 minute oil bath timer
+timer_stop	talker	um can you just cancel the 1 hour timer that is running
+timer_stop	talker	actually okay stop the tomato soup timer for 12 minutes
+timer	talker	um can you just set a countdown timer for 5 minutes for my chai
+timer	talker	okay so start a timer for 10 minutes so i can water the plants
+timer	talker	actually set a 15 minute countdown for the pressure cooker whistle
+timer	talker	can you start a timer for 20 minutes for my workout
+timer	talker	um okay set a 30 second timer while i hold the plank
+timer	talker	so start a countdown for 45 minutes for the oven to preheat
+timer	talker	actually can you just set a timer for 2 minutes for the noodles to soak
+timer	talker	okay start a 1 hour countdown for my online class
+timer	talker	um set a timer for 3 minutes for the milk to boil
+timer	talker	can you just start a 12 minute countdown for the dal to cook
+timer	talker	so set a timer for 8 minutes for steaming the momos
+timer	talker	actually start a 25 minute countdown while i do meditation
+timer	talker	um okay set a timer for 6 minutes for the omelette to set
+timer	talker	can you just start a 50 second countdown for brushing my teeth
+stopwatch	talker	um can you start the stopwatch now
+stopwatch	talker	okay so stop the stopwatch please
+stopwatch	talker	actually can you just reset the stopwatch
+stopwatch	talker	can you just start the stopwatch for me
+stopwatch	talker	um please stop the stopwatch now
+stopwatch	talker	okay start stopwatch
+stopwatch	talker	so can you stop stopwatch please
+stopwatch	talker	actually reset stopwatch to zero
+stopwatch	talker	um can you just reset stopwatch
+stopwatch	talker	okay stop stopwatch now
+stopwatch	talker	so start stopwatch please
+stopwatch	talker	actually can you just stop stopwatch
+stopwatch	talker	um reset stopwatch now
+stopwatch	talker	okay can you start stopwatch please
+alarm	talker	um can you just set an alarm for 6 30 am tomorrow
+alarm	talker	okay so wake me up at 7 am please
+alarm	talker	actually i need an alarm at 5 45 am on monday
+alarm	talker	so can you wake me up at 8 tomorrow morning
+alarm	talker	um please set an alarm for 9 15 tonight
+alarm	talker	okay i want to be woken up at 6 am daily
+alarm	talker	actually set an alarm for 7 30 pm
+alarm	talker	so wake me at 5 am for the flight
+alarm	talker	um can you just wake me up at 4 30 am
+alarm	talker	okay set my alarm for 10 pm
+alarm	talker	actually can you wake me up at 6 15 tomorrow
+alarm	talker	so set an alarm for 8 30 am on sunday
+alarm	talker	um wake me up at 5 20 am please
+alarm	talker	okay actually set an alarm for 7 am
+timer_left	talker	um okay can you just tell me how much time is left on the timer
+timer_left	talker	so actually how much time is left on my timer now
+timer_left	talker	hey um how much time do i have left on the timer
+timer_left	talker	okay so can you check how much time is left on the timer
+timer_left	talker	um just wondering how much time is left on the timer
+timer_left	talker	actually tell me how much time is left on that timer
+timer_left	talker	can you just say how much time is left on the timer please
+timer_left	talker	so how much time is remaining on the timer um
+timer_left	talker	okay um just tell me how much time is still left on the timer
+timer_left	talker	um actually i need to know how much time is left on the timer
+timer_left	talker	can you just check how much time is left on the timer for me
+timer_left	talker	so um how much time is left on that cooking timer
+timer_left	talker	okay actually how much time is still left on the timer
+timer_left	talker	um can you just tell me time remaining on the timer
+snooze	talker	um okay so can you just snooze this alarm for 10 more minutes
+snooze	talker	actually just snooze the ringing alarm for 5 more minutes
+snooze	talker	um can you snooze that alarm for 15 more minutes
+snooze	talker	okay so snooze this ringing alarm for 20 more minutes
+snooze	talker	um actually can you just snooze it for 7 more minutes
+snooze	talker	so just snooze the alarm that is ringing for 10 more minutes
+snooze	talker	um okay snooze that alarm for 30 more minutes
+snooze	talker	actually can you just snooze this ringing alarm for 8 more minutes
+snooze	talker	okay so just snooze the alarm for 12 more minutes
+snooze	talker	um snooze that ringing alarm for 5 more minutes please
+snooze	talker	actually so can you just snooze this alarm for 6 more minutes
+snooze	talker	um okay actually snooze the ringing alarm for 14 more minutes
+snooze	talker	so can you just snooze that alarm for 9 more minutes
+snooze	talker	um okay just snooze this ringing alarm for 11 more minutes
+alarm_show	talker	um can you just tell me what time my alarm is set for tomorrow
+alarm_show	talker	okay so what alarms do i have set right now
+alarm_show	talker	actually can you check if i have any alarms set for the morning
+alarm_show	talker	so um when is my next alarm going off
+alarm_show	talker	can you just show me all the alarms i have set
+alarm_show	talker	um what time is the alarm set for 5 30 am tomorrow
+alarm_show	talker	okay so tell me when my next alarm is
+alarm_show	talker	actually i want to see all my set alarms
+alarm_show	talker	um can you check my alarms please
+alarm_show	talker	so what is the next alarm i have set
+alarm_show	talker	actually um can you just tell me which alarms are on
+alarm_show	talker	okay so when does the next alarm ring
+alarm_show	talker	um can you list out all my alarms that are set
+alarm_show	talker	so actually when is my alarm set for monday 6 am
+remind	talker	okay can you just remind me at 3 pm to call mom
+remind	talker	um so remind me in 20 minutes to take out the dosa
+remind	talker	actually can you set a reminder for 6 30 tomorrow to wake up for work
+remind	talker	hey wait remind me after ten minutes to check the pressure cooker
+remind	talker	so um remind me at 8 am on saturday to go to the tiffin center
+remind	talker	can you just remind me in 2 hours to call the electrician
+remind	talker	okay set a reminder for 5 pm today to buy milk from the store
+remind	talker	um actually remind me at 7 15 evening to pick up ravi from station
+remind	talker	so remind me after fifteen minutes to turn off the gas
+remind	talker	can you just remind me tomorrow at 9 am to pay the rent
+remind	talker	okay um remind me in 1 hour to drink water
+remind	talker	actually can you remind me at 10 pm to charge the phone
+remind	talker	so remind me in 30 minutes to eat my medicine
+remind	talker	um okay set a reminder for 11 45 am to leave for the office
+event	talker	okay can you just put a meeting with priya in my calendar at 4pm tomorrow
+event	talker	um actually add a birthday for my dad on 18th november to the calendar
+event	talker	so can you schedule an appointment with dr mehta for next monday at 930am
+event	talker	actually put a lunch meeting with rahul at 1pm on friday in my calendar
+event	talker	um okay add my anniversary to the calendar on 25th march at 7pm
+event	talker	can you just put a dentist appointment on tuesday at 11am in my calendar
+event	talker	so actually schedule a team meeting for 10am on 3rd june in the calendar
+event	talker	um add a birthday party for amit at 6pm on saturday to my calendar
+event	talker	okay can you put an appointment with the bank on wednesday at 230pm
+event	talker	actually so schedule a call with sana at 5pm tomorrow in my calendar
+event	talker	um can you just add a meeting with finance team on 28th april at 3pm
+event	talker	okay actually put a birthday dinner for mom on 9th july at 8pm in calendar
+event	talker	so add an appointment with eye doctor on monday at 1030am to calendar
+event	talker	um actually can you put a meeting with my manager at 11am on friday
+agenda	talker	um okay can you just tell me whats on my calendar tomorrow
+agenda	talker	so actually what do i have in my calendar this friday
+agenda	talker	can you just check my calendar for next monday
+agenda	talker	um tell me what is scheduled on my calendar today
+agenda	talker	okay so what are my plans in the calendar for october 12
+agenda	talker	actually can you just read out my calendar for this weekend
+agenda	talker	um what do i have on my calendar next week
+agenda	talker	can you just see whats on my calendar for 25 december
+agenda	talker	so actually whats happening in my calendar on monday
+agenda	talker	um okay tell me my calendar for 1 january
+agenda	talker	can you just check what i have in my calendar on saturday
+agenda	talker	actually what is in my calendar for tomorrow morning
+agenda	talker	um so whats on my calendar for this thursday
+agenda	talker	okay can you just list my calendar events for 15 august
+alarm_off	talker	um can you just cancel my 7 am alarm please
+alarm_off	talker	okay so delete the alarm i set for 6 30 pm
+alarm_off	talker	actually turn off the alarm going off right now
+alarm_off	talker	um please cancel the alarm for 5 am tomorrow
+alarm_off	talker	can you just delete all alarms set for weekdays
+alarm_off	talker	okay actually turn off the alarm labeled morning
+alarm_off	talker	um i want to cancel the 8 15 alarm
+alarm_off	talker	so delete my bedtime alarm please
+alarm_off	talker	actually can you just turn off the alarm ringing
+alarm_off	talker	okay um cancel the alarm for office wakeup
+alarm_off	talker	so delete the alarm i made last night
+alarm_off	talker	um just turn off all alarms before 7 am
+alarm_off	talker	okay cancel the alarm called gym
+alarm_off	talker	actually please delete the 9 30 pm alarm
+call	talker	okay um can you just call rohit on whatsapp voice
+call	talker	so actually video call ananya on google meet
+call	talker	um can you call dad on phone please
+call	talker	actually can you just make a video call to vijay uncle
+call	talker	okay so call meera on whatsapp video
+call	talker	um i want to call arjun by voice on phone
+call	talker	can you just call nisha on video now
+call	talker	so actually call amma on whatsapp please
+call	talker	um can you make a voice call to suresh
+call	talker	okay actually video call kiran on teams
+call	talker	can you just call papa on phone voice
+call	talker	um so call divya on whatsapp video call
+call	talker	actually can you call rahul on google duo video
+call	talker	okay um make a voice call to brother on phone
+answer	talker	okay can you just answer this incoming call right now
+answer	talker	um actually please pick up the call that is coming in now
+answer	talker	so um can you just take this call right now
+answer	talker	okay actually answer the phone it's ringing now
+answer	talker	um so please pick up the incoming call right now
+answer	talker	actually can you just take that call coming in now
+answer	talker	okay um answer the call coming in right now
+answer	talker	so actually pick up the phone right now it's ringing
+answer	talker	um can you just answer this call that is coming in now
+answer	talker	okay so actually take the incoming call right now
+answer	talker	um actually please answer the phone call coming now
+answer	talker	okay can you just pick up right now the call is coming in
+answer	talker	so um actually take this incoming phone call now
+answer	talker	um okay can you just answer the ringing call right now
+hangup	talker	um can you just reject this incoming call now
+hangup	talker	okay so actually end the call with ravi
+hangup	talker	can you just hang up on this call
+hangup	talker	actually um reject the incoming call from amit
+hangup	talker	so okay end the current call now
+hangup	talker	um just decline this call coming in
+hangup	talker	can you just terminate the call please
+hangup	talker	okay actually reject it now
+hangup	talker	so um hang up the phone call
+hangup	talker	actually can you just end call
+hangup	talker	um okay reject incoming call from sunita
+hangup	talker	so can you just disconnect this call
+hangup	talker	actually um please end the call now
+hangup	talker	okay so just reject this incoming call
+message	talker	um can you just send a message to mom saying i reached home safely
+message	talker	okay so actually send a whatsapp message to the family group saying dinner is at 8
+message	talker	can you just send a text to priya with the words i got the tickets for friday
+message	talker	so please send a message to rahul saying bring the umbrella it might rain
+message	talker	actually send a telegram message to office group saying meeting moved to 10 am
+message	talker	um i want to send a message to amit saying okay i will be there in 20 minutes
+message	talker	okay can you just send a whatsapp to the college group saying exam postponed to next week
+message	talker	so send a message to dad with these words the car is parked near gate 3
+message	talker	actually can you just send a text to sneha saying happy birthday
+message	talker	um okay send a message to the neighbors group saying no water supply tomorrow morning
+message	talker	can you just send a message to ramesh saying i cannot attend the class today
+message	talker	so actually send a message to the cousins group saying see you at the wedding
+message	talker	okay send a message to anita saying please call me when you are free
+message	talker	um can you just send a telegram to the project team saying update the sheet by 5 pm
+inbox	talker	okay can you just show me all my new messages
+inbox	talker	um actually read my notifications from whatsapp
+inbox	talker	so can you tell me what new messages i have from rahul
+inbox	talker	hey please just read out all my new notifications
+inbox	talker	actually i want to see my new messages from mom
+inbox	talker	um okay play my new notifications from instagram
+inbox	talker	can you just tell me any new messages from the office group
+inbox	talker	so read out all my new messages please
+inbox	talker	okay show me notifications from paytm only
+inbox	talker	um actually what new messages do i have from sara
+inbox	talker	can you just read all my new notifications now
+inbox	talker	so tell me my new messages from dad
+inbox	talker	okay actually show me any new notifications from gmail
+inbox	talker	um can you read out new messages from amit
+mail	talker	um can you just send an email to anita sharma saying i am running late by 30 minutes
+mail	talker	okay so write an email to ravi
+reply	talker	ok so can you just reply to the message that just came saying i'm on my way
+reply	talker	um actually reply to that whatsapp message with running late by 15 minutes
+reply	talker	can you just reply to the last message saying call me after 8 pm
+reply	talker	ok reply to this message with tell mom i'll be home at 9
+reply	talker	so reply to the message that just arrived saying yes send 500 rupees
+reply	talker	um can you reply to the newest message with no problem i'll do it
+reply	talker	actually reply to that message that just came saying i'm outside gate 3
+reply	talker	ok so can you just reply to this chat saying please wait 10 minutes
+reply	talker	can you reply to the message with i'm stuck in traffic near mg road
+reply	talker	um reply to the last message saying sure i'll join at 7 30
+reply	talker	so actually reply to that text with thanks a lot for the help
+reply	talker	ok can you just reply to the message that just came in saying dinner at
+inbox_clear	talker	okay so can you just clear away all notifications
+inbox_clear	talker	um actually i want all notifications gone now
+inbox_clear	talker	so just wipe all my notifications please
+inbox_clear	talker	can you clear away every notification right now
+inbox_clear	talker	um okay clear away all notifications from my phone
+inbox_clear	talker	actually just get rid of all notifications
+inbox_clear	talker	so please clear away all the notifications
+inbox_clear	talker	um can you just remove all notifications
+inbox_clear	talker	okay actually clear all notifications now
+inbox_clear	talker	so just clear away all notifications for me
+inbox_clear	talker	um okay please wipe all notifications
+inbox_clear	talker	can you just clear away all the notifications
+inbox_clear	talker	actually remove all notifications now
+inbox_clear	talker	um so clear away all notifications please
+missed	talker	um can you check if i missed any calls
+missed	talker	okay so who called me just now at 4 30 pm
+missed	talker	actually someone tried calling me earlier can you just show missed calls
+missed	talker	um did anyone call me after 6 pm
+missed	talker	okay tell me who all called me today
+missed	talker	so um did i miss any calls from priya
+missed	talker	actually who called while i was busy can you just check
+missed	talker	um show me recent call logs
+missed	talker	okay so did my phone ring just now
+missed	talker	can you just tell me if rahul called me
+missed	talker	um who tried to reach me between 9 and 10
+missed	talker	actually did i get a missed call from 9876543210
+missed	talker	okay so check missed calls app
+missed	talker	um who called me at 8 15 am
+route	talker	um can you just take me to the new market in kolkata
+route	talker	okay so i need directions to indira nagar metro station
+route	talker	actually can you navigate me to my office in bangalore
+route	talker	um i want to go to charminar in hyderabad can you show directions
+route	talker	so how do i get to the airport terminal two
+route	talker	actually take me to sarojini nagar market delhi
+route	talker	um can you just give me directions to my friend's place in pune
+route	talker	okay so navigate me to the nearest petrol pump on mg road
+route	talker	actually i need to reach office before 9 30 can you route me
+route	talker	um show me the way to t nagar in chennai
+route	talker	so can you just take me to the railway station
+route	talker	actually i want directions to the hospital near my home
+route	talker	um okay navigate me to that new restaurant in bandra
+route	talker	so how to reach cyber city gurgaon from here
+code	talker	um can you just copy the otp from the message that just came in
+code	talker	okay so copy the one time password from the new text message
+code	talker	actually can you just copy the otp that just arrived on my phone
+code	talker	um okay so copy the one time password from the latest message
+code	talker	can you just copy the otp i just received in the sms
+code	talker	so actually copy the one time password from the message that came now
+code	talker	um can you just copy the otp from the message that just popped up
+code	talker	okay actually can you copy the one time password from the recent message
+code	talker	so can you just copy the otp that arrived 1 minute ago
+code	talker	um okay actually copy the one time password from the new message
+code	talker	can you just copy the otp from the text i just got
+code	talker	so um can you copy the one time password from the latest sms
+code	talker	actually can you just copy the otp from the message that just came
+code	talker	okay so can you copy the one time password from the text just now
+near	talker	um can you just find some restaurants near me
+near	talker	okay show me petrol pumps nearby
+near	talker	actually i need a hospital around here
+near	talker	so where is the nearest atm
+near	talker	can you just look for places to eat near me
+near	talker	um i am looking for a petrol pump nearby maybe
+near	talker	okay so find a hospital close to me
+near	talker	actually can you show atms around here
+near	talker	so i need restaurants in this area
+near	talker	um find me a nearby petrol pump please
+near	talker	okay so where can i get food near here
+near	talker	actually i need an atm nearby right now
+near	talker	can you just show hospitals near my location
+near	talker	so find places like restaurants or petrol pumps nearby
+where	talker	um can you just tell me where i am right now
+where	talker	okay so where am i at this moment
+where	talker	actually i need to know where i am right now
+where	talker	so like where am i right now please
+where	talker	um where exactly am i right now
+where	talker	can you just check where i am right now
+where	talker	okay um tell me where i am right now
+where	talker	so where am i located right now
+where	talker	actually can you tell me my location right now
+where	talker	um i wanna know where i am right now
+where	talker	okay so where am i at right now
+where	talker	can you just say where i am right now
+where	talker	um what is my current location right now
+where	talker	okay actually where am i right now
+weather	talker	um can you just tell me if it's going to rain in mumbai today
+weather	talker	okay so what's the temperature like in delhi right now
+weather	talker	actually i want to know if it will rain in pune tomorrow afternoon
+weather	talker	can you just check the weather in bangalore for 5 pm
+weather	talker	um so is it cold in shimla at the moment
+weather	talker	okay actually tell me the temperature in chennai on 12 december
+weather	talker	can you just say if it's going to rain here later
+weather	talker	um what's the weather like in goa on 25 december
+weather	talker	so is it going to be hot in hyderabad by 3 pm
+weather	talker	actually can you just check if it's raining in kolkata now
+weather	talker	okay so what's the temperature in ahmedabad this evening
+weather	talker	um can you just tell me if it will rain in jaipur on 14 july
+weather	talker	so is the weather nice in pondicherry right now
+weather	talker	actually what's the rain forecast for lucknow tomorrow morning
+open	talker	um can you just open whatsapp
+open	talker	okay so actually open youtube
+open	talker	can you just open google maps for me
+open	talker	um actually open spotify now
+open	talker	so can you open instagram
+open	talker	okay open amazon
+open	talker	um can you just open netflix for me
+open	talker	actually open paytm
+open	talker	so open myntra
+open	talker	okay can you just open uber
+open	talker	um open zomato
+open	talker	so actually open swiggy
+open	talker	can you just open chrome
+open	talker	okay um open camera
+close	talker	okay can you just close this app for me right now
+close	talker	um i want you to close the app that is open right now
+close	talker	actually so can you close this current app now
+close	talker	so yeah close the open app right now please
+close	talker	um okay close the app im using right now
+close	talker	can you just close this app that is on screen now
+close	talker	okay so just close the current app now
+close	talker	actually um close whatever app is open right now
+close	talker	so can you close the app thats open right now
+close	talker	okay um just close this app now
+close	talker	can you just close the open app right now please
+close	talker	um okay so close the app im in right now
+close	talker	actually can you close this current app now
+close	talker	so um close the app thats open right now
+close_all	talker	um okay so can you just close all apps that are running in the background
+close_all	talker	actually can you please close all background apps right now
+close_all	talker	okay so um just close every app running in the background
+close_all	talker	can you just shut down all the apps in the background please
+close_all	talker	um actually please close all the background apps for me
+close_all	talker	okay so can you close all apps running in background now
+close_all	talker	so um just close all background running apps
+close_all	talker	actually can you just close every app in the background
+close_all	talker	um okay please close all apps that run in background
+close_all	talker	can you just close all the apps running in the background please
+close_all	talker	so actually can you close all apps in the background
+close_all	talker	um okay so just close all apps running behind
+close_all	talker	actually please close all the apps running in background now
+close_all	talker	okay can you just close every background app on my phone
+install	talker	um okay can you just install whatsapp from play store
+install	talker	so actually i want to download swiggy from google play store now
+install	talker	can you just install zomato from the play store for me
+install	talker	um so actually can you install phonepe from play store please
+install	talker	okay can you just download groww from google play store
+install	talker	actually um i need to install makemytrip from play store
+install	talker	so can you just install ola from the play store right now
+install	talker	um okay please install rapido from google play store
+install	talker	actually can you just download spotify from play store for me
+install	talker	so um can you install myntra from the play store now
+install	talker	okay actually can you just get paytm from google play store
+install	talker	um can you install flipkart from play store please
+install	talker	so actually can you just download netflix from google play store
+install	talker	okay um can you install google pay from play store now
+uninstall	talker	um can you just uninstall instagram from my phone
+uninstall	talker	okay so please remove paytm app
+uninstall	talker	actually i want to delete swiggy from my device
+uninstall	talker	so um uninstall the flipkart shopping app
+uninstall	talker	can you remove the zomato app for me please
+uninstall	talker	um actually delete makemytrip from this phone
+uninstall	talker	okay so remove the hotstar app
+uninstall	talker	please uninstall olx from my phone
+uninstall	talker	so can you just delete phonepe app
+uninstall	talker	um okay remove the dream11 app
+uninstall	talker	actually uninstall the sharechat app from my mobile
+uninstall	talker	can you delete the kuvera app
+uninstall	talker	so please remove the cred app
+uninstall	talker	um actually uninstall spotify from my phone
+home	talker	okay um can you just take me to the home screen now
+home	talker	so actually please go to the phone home screen
+home	talker	um can you just show me the home screen
+home	talker	okay so now take me back to home screen
+home	talker	actually can you just open the home screen
+home	talker	um i want to go to home screen please
+home	talker	so just bring up the home screen for me
+home	talker	okay actually can you switch to home screen
+home	talker	um can you please go home on this phone
+home	talker	so just take me home screen now
+home	talker	actually um go to the home screen please
+home	talker	okay can you just exit to home screen
+home	talker	um so please return to the home screen
+home	talker	actually can you just get back to home screen
+update_apps	talker	um can you just update all the apps on my phone
+update_apps	talker	okay so update the apps on my android now
+update_apps	talker	actually please update instagram and youtube apps at 9 pm
+update_apps	talker	um yeah update every app on this phone today
+update_apps	talker	so can you just update the play store apps please
+update_apps	talker	okay update all mobile apps on my phone now
+update_apps	talker	actually um update whatsapp and chrome apps for me
+update_apps	talker	can you just update the installed apps right now
+update_apps	talker	okay so please update phone apps in mumbai
+update_apps	talker	um yeah update all apps on my device at 7 am
+update_apps	talker	actually can you update the apps on this phone
+update_apps	talker	okay just update every app installed here
+update_apps	talker	so um update my phone apps please now
+update_apps	talker	actually yeah update all apps on the android phone
+back	talker	okay can you just go back to the screen i was on before
+back	talker	um actually go to the previous screen please
+back	talker	so take me back 1 screen
+back	talker	wait i need to go back to the earlier screen
+back	talker	can you just return to the screen before this one
+back	talker	hmm go back to the last screen i saw
+back	talker	actually bring me back to previous page
+back	talker	okay please go back to screen before
+back	talker	so i want to go back 1 screen now
+back	talker	um take me to the screen before this
+back	talker	can you just go 1 screen back
+back	talker	okay go back to the page i just left
+back	talker	actually i need previous screen now
+back	talker	so just go back to screen before
+recents	talker	can you just show my recent apps
+recents	talker	um okay show recently used apps
+recents	talker	so actually show me recently used apps now
+recents	talker	okay can you just show recent apps list
+recents	talker	um show recently used applications please
+recents	talker	can you just open recent apps
+recents	talker	so show me the recently used apps
+recents	talker	actually show recently used apps
+recents	talker	um okay show recent apps
+recents	talker	can you just show my last used apps
+recents	talker	okay so show recent applications
+recents	talker	actually can you just show recently used apps
+recents	talker	um show recent apps please
+recents	talker	so can you just show recently used apps
+lock	talker	um okay can you just lock the phone now
+lock	talker	so actually please switch off the screen for me
+lock	talker	can you just lock my screen now
+lock	talker	actually um turn off the display
+lock	talker	okay just switch off the phone screen
+lock	talker	so can you lock the screen please
+lock	talker	um actually can you just turn the screen off
+lock	talker	okay so please lock my phone
+lock	talker	can you just switch off the display now
+lock	talker	um okay lock the screen for me
+lock	talker	so actually turn off my phone screen
+lock	talker	actually can you lock the phone please
+lock	talker	okay um switch off the screen now
+lock	talker	can you just lock the display
+shade	talker	um can you just pull down the notification panel for me
+shade	talker	okay so i need the notification shade pulled down now
+shade	talker	actually please swipe down from the top so i can see notifications
+shade	talker	hey could you just open the notification panel
+shade	talker	so um drop down the notifications bar please
+shade	talker	can you pull the notification panel down for a second
+shade	talker	um i want the top notification drawer opened now
+shade	talker	okay just show me notifications by pulling it down
+shade	talker	actually can you swipe down to show notifications
+shade	talker	so pull down the notification area now
+shade	talker	um hey open notification drawer from top
+shade	talker	could you just bring down notifications panel
+shade	talker	i need notifications so pull down the panel
+shade	talker	okay um can you open the top notification shade now
+quick	talker	um can you just open the quick settings panel
+quick	talker	okay so open quick settings now
+quick	talker	actually i want you to open the quick settings panel
+quick	talker	can you open quick settings for me
+quick	talker	just bring up the quick settings panel
+quick	talker	hey can you show me quick settings
+quick	talker	so open the quick settings screen please
+quick	talker	actually open quick settings right now
+quick	talker	could you open the quick settings panel
+quick	talker	let me see the quick settings
+quick	talker	can you just pull down quick settings
+quick	talker	open quick settings panel for me
+quick	talker	i need the quick settings opened
+quick	talker	okay open quick settings
+power	talker	um can you just switch off this phone now
+power	talker	okay so actually restart my phone please
+power	talker	so um please turn off the phone at 9
+power	talker	actually can you just reboot this mobile right now
+power	talker	okay so switch off phone before 10
+power	talker	um restart it after call with ravi
+power	talker	can you just turn off the device now
+power	talker	actually please restart this android phone
+power	talker	so um switch off this phone at 5 30
+power	talker	okay can you just reboot phone for me
+power	talker	um actually turn off my phone now
+power	talker	so restart this device after lunch
+power	talker	can you just switch it off now please
+power	talker	okay so actually reboot the phone at 8
+last_app	talker	okay can you just switch back to the app i was using before this one
+last_app	talker	um actually take me back to the previous app
+last_app	talker	so open the last app i was in
+last_app	talker	can you just go back to the app before this one
+last_app	talker	okay go back to the earlier app i had open
+last_app	talker	um yeah switch me back to whatever i was using earlier
+last_app	talker	actually please take me to the previous application
+last_app	talker	okay just go to the app i was on before
+last_app	talker	um can you switch back to the last one
+last_app	talker	so could you reopen the previous app
+last_app	talker	okay take me back to the app before this
+last_app	talker	um actually just go back to the last app i used
+last_app	talker	can you just switch to the one before this
+last_app	talker	okay um switch back to my previous app
+screenshot	talker	um can you just take a screenshot of this screen
+screenshot	talker	so actually screenshot what's on my screen right now
+screenshot	talker	okay can you capture the screen for me please
+screenshot	talker	actually i need a screenshot of this page now
+screenshot	talker	um just screenshot everything on the display
+screenshot	talker	so can you just grab a screenshot of this
+screenshot	talker	okay take a screenshot of what i'm looking at
+screenshot	talker	actually could you screenshot the current screen
+screenshot	talker	um please take a screenshot of my screen now
+screenshot	talker	so actually can you just capture this screen
+screenshot	talker	okay screenshot what's on the screen for me
+screenshot	talker	um can you take a screenshot of the home screen
+screenshot	talker	actually just screenshot the screen right now
+screenshot	talker	so um can you please take a screenshot of this
+wide	talker	um okay so can you just make the video full screen
+wide	talker	actually make this youtube video full screen
+wide	talker	can you just make the movie full screen please
+wide	talker	so make the video full screen right now
+wide	talker	um i want you to make the video full screen
+wide	talker	can you make the whatsapp video full screen for me
+wide	talker	okay actually make this video full screen now
+wide	talker	um so please make the video full screen
+wide	talker	make the video full screen for me please
+wide	talker	can you just make the instagram reel full screen
+wide	talker	actually make that video full screen
+wide	talker	um okay make the video full screen now please
+wide	talker	so can you make the video full screen on this phone
+wide	talker	just make the video full screen please
+narrow	talker	can you just leave full screen now
+narrow	talker	ok so please leave full screen
+narrow	talker	um actually can you leave full screen
+narrow	talker	leave full screen please
+narrow	talker	could you leave full screen now
+narrow	talker	so can you leave full screen for me
+narrow	talker	actually just leave full screen
+narrow	talker	um please leave full screen
+narrow	talker	can you leave full screen please
+narrow	talker	ok leave full screen now
+narrow	talker	so leave full screen please
+narrow	talker	um can you just leave full screen
+narrow	talker	actually please leave full screen now
+narrow	talker	can you leave full screen please thanks
+zoom	talker	um can you just zoom in on this photo a bit
+zoom	talker	okay so actually zoom out on the screen please
+zoom	talker	can you zoom in on the map a little
+zoom	talker	um zoom out of this webpage
+zoom	talker	actually can you zoom in on the text
+zoom	talker	so zoom out on the photo gallery please
+zoom	talker	um can you just zoom in on the screen now
+zoom	talker	okay zoom out of the image please
+zoom	talker	actually can you zoom in on the pdf document
+zoom	talker	um so zoom out on the whatsapp image
+zoom	talker	can you just zoom in on the browser page
+zoom	talker	okay actually zoom out on the screen a bit
+zoom	talker	um zoom in on the youtube video
+zoom	talker	so can you zoom out of the document please
+split	talker	okay can you just open youtube and chrome in split screen
+split	talker	um can you show maps and spotify side by side
+split	talker	actually i want whatsapp and camera together in split view
+split	talker	so can you put instagram and gmail on split screen now
+split	talker	can you just run calculator and notes at the same time on one screen
+split	talker	um okay can you split the screen between browser and music player
+split	talker	actually can you display youtube and maps together in two halves
+split	talker	so can you open chrome and photos in split screen at 5 pm
+split	talker	okay can you just use whatsapp and youtube together in split mode
+split	talker	um can you show calendar and email side by side on the phone
+split	talker	actually can you put camera and gallery in split screen now
+split	talker	so can you run maps and spotify at the same time in split view
+split	talker	okay can you just open two apps in split screen chrome and youtube
+split	talker	um can you split screen between instagram and whatsapp please
+tap	talker	um could you just tap the submit button at the bottom
+tap	talker	okay so press the menu icon on the top left
+tap	talker	actually click the continue button
+tap	talker	can you just tap the first option from the top
+tap	talker	so press the red button in the middle
+tap	talker	um actually click the settings gear icon
+tap	talker	okay just tap the button at the bottom right
+tap	talker	can you press the yes button
+tap	talker	so actually tap the item named payments
+tap	talker	um click the back arrow at top
+tap	talker	okay press the download button
+tap	talker	actually can you just tap the share icon
+tap	talker	so tap the button on the bottom left
+tap	talker	um please press the confirm button at center
+scroll	talker	okay so can you just scroll down the instagram feed slowly at 9 pm
+scroll	talker	um actually scroll up to the top of the page now
+scroll	talker	okay can you scroll to the end of this article faster
+scroll	talker	so keep scrolling down on and on please
+scroll	talker	actually scroll up slowly for me
+scroll	talker	okay just scroll down faster now
+scroll	talker	um can you scroll to the top of the whatsapp chat slowly
+scroll	talker	okay so scroll down a bit and keep going on and on
+scroll	talker	um actually scroll up faster in the chrome page
+scroll	talker	okay just scroll to the end now slowly
+scroll	talker	so can you scroll down a little faster after 5 minutes
+scroll	talker	um actually keep scrolling up on and on
+scroll	talker	okay just scroll to the top faster please
+scroll	talker	so can you scroll down slowly through the youtube feed now
+type	talker	okay so can you just type hello world into the text box
+type	talker	um actually type this is a test in the box
+type	talker	so please type good morning everyone in the text field
+type	talker	can you just type my address is 12 mg road bangalore into the message box
+type	talker	alright so type meeting at 3 pm tomorrow in the search box
+type	talker	um just type the otp is 4829 into the input box
+type	talker	okay can you type happy birthday rohit into the text box
+type	talker	so actually type i will be there in 10 minutes into the box
+type	talker	um please type order id 998877 in the text field on screen
+type	talker	alright so type need help with my recharge in the chat box
+type	talker	can you just type my name is priya sharma into the text box
+type	talker	okay so type call me at 9876543210 in the box
+type	talker	um actually type leaving now see you soon in the message field
+type	talker	alright just type delivery address change needed in the text box
+inside	talker	um can you just like this post
+inside	talker	okay so please follow this account
+inside	talker	actually subscribe to this channel
+inside	talker	can you just comment great video on this post
+inside	talker	um save this post for later
+inside	talker	okay open the comments section
+inside	talker	so go to this profile now
+inside	talker	actually skip this ad
+inside	talker	um turn on subtitles for this video
+inside	talker	can you just save the post please
+inside	talker	okay so follow them back
+inside	talker	actually like this reel
+inside	talker	um subscribe to this creator
+inside	talker	can you just open comments here
+draw	talker	okay um can you just draw a picture of a mountain lake from nothing
+draw	talker	so actually can you generate a picture of a temple at sunrise from scratch
+draw	talker	um can you just make a picture of a futuristic city from nothing
+draw	talker	actually can you draw an image of a cute puppy from zero
+draw	talker	okay so can you just create a picture of a car on a road from nothing
+draw	talker	um actually can you draw a scene of elephants by a river from scratch
+draw	talker	can you just make an image of a spaceship near mars from nothing
+draw	talker	okay um can you generate a picture of a garden with flowers from zero
+draw	talker	so can you just draw a picture of a train at night from nothing
+draw	talker	actually um can you create an image of a woman reading a book from scratch
+draw	talker	okay can you just make a picture of a beach at sunset from nothing
+draw	talker	um so can you draw a picture of a snowy village from zero
+draw	talker	actually can you just generate an image of a cat wearing a hat from nothing
+draw	talker	okay um can you create a picture of a king in a palace from scratch
+game	talker	okay can you just play a game of chess with me
+game	talker	um actually i need you to suggest the best move in this chess game
+game	talker	so can you play a quick chess match with me at 8 pm
+game	talker	actually can you just make the best chess move for me
+game	talker	um okay can you suggest the best next move in my chess game
+game	talker	can you play chess against me for a few minutes now
+game	talker	so actually can you just help me find the best move in chess
+game	talker	okay um can you play a chess game for me on this phone
+game	talker	actually can you just tell me the best chess move here
+game	talker	um can you play chess with me and suggest best moves
+game	talker	okay so can you actually play a game of chess for me
+game	talker	can you just suggest the best move in my chess game please
+game	talker	um actually can you play chess for me right now
+game	talker	okay can you just play a chess game and suggest best moves
+screen_ask	talker	um can you just explain what is on my screen right now
+screen_ask	talker	okay so what does this page actually mean
+screen_ask	talker	actually tell me what is on this screen right now
+screen_ask	talker	can you just summarise whatever is showing here
+screen_ask	talker	um so please translate what is on my screen right now
+screen_ask	talker	okay actually explain this current screen to me
+screen_ask	talker	so what does all this text on screen mean
+screen_ask	talker	um can you just tell me what am i looking at right now
+screen_ask	talker	okay so summarise this page for me
+screen_ask	talker	actually what is on my screen right now
+screen_ask	talker	can you just translate what is showing here
+screen_ask	talker	um so explain this to me in simple words
+screen_ask	talker	okay what does this current screen actually mean
+screen_ask	talker	actually can you just summarise what is displayed here
+notes	talker	um can you just show my notes again
+notes	talker	okay so can you just reopen my grocery list again
+notes	talker	actually can you show me my notes again
+notes	talker	um okay can you just pull up my list again
+notes	talker	so can you show my shopping list again please
+notes	talker	actually um can you just display my notes again
+notes	talker	okay can you just bring back my list again
+notes	talker	um so can you show the notes i made yesterday again
+notes	talker	can you just show my to do list again actually
+notes	talker	okay um can you reopen my notes again
+notes	talker	so actually can you just show my list again
+notes	talker	um can you just bring up my notes again
+notes	talker	okay so can you show my notes from yesterday again
+notes	talker	actually can you just pull up my list one more time
+forget	talker	okay so delete my grocery note about milk
+forget	talker	um can you just remove eggs from my shopping list
+forget	talker	actually delete the note titled rent reminder
+forget	talker	so take off tomatoes from the market list
+forget	talker	can you just delete that note i made about pickup
+forget	talker	um okay remove bread from my grocery list
+forget	talker	actually delete the note on ramesh expenses
+forget	talker	so remove toothpaste from the shopping list
+forget	talker	okay just delete my note about evening plan
+forget	talker	um can you remove idly batter from the list
+forget	talker	actually take batteries off the market list
+forget	talker	so delete the note called birthday gift ideas
+forget	talker	okay remove atta from monthly groceries
+forget	talker	um just delete that reminder note please
+translate	talker	um can you just translate hello into hindi
+translate	talker	okay so how do you say good morning in tamil
+translate	talker	actually tell me what thank you is in french
+translate	talker	can you just translate my name rohit into english
+translate	talker	um okay how is water pronounced in spanish
+translate	talker	so tell me please how to say i love you in bengali
+translate	talker	actually can you just translate these words into marathi
+translate	talker	um okay what is bank account called in hindi
+translate	talker	so how do i say where is the railway station in gujarati
+translate	talker	actually translate please good night into punjabi
+translate	talker	um can you just tell me how to pronounce namaste in english
+translate	talker	okay so translate the word friend into kannada
+translate	talker	actually how do you say happy birthday in telugu
+translate	talker	um okay can you just translate yes and no into malayalam
+note	talker	um can you just add milk to my shopping list
+note	talker	okay so write down a note that i have to call priya at 5 pm
+note	talker	actually add onions tomatoes and green chillies to the grocery list
+note	talker	can you just note down that my wifi password is home123
+note	talker	um please add 2 kg apples to the shopping list
+note	talker	okay so make a note to pay the electricity bill by 10th
+note	talker	actually add toothpaste and shampoo to the list
+note	talker	can you just write down that ajay owes me 500 rupees
+note	talker	um okay add curd and butter to the shopping list
+note	talker	so note down that the tailor said pick up on monday 6 pm
+note	talker	actually add rice and dal to the grocery list in google keep
+note	talker	can you just write a note about the meeting with ramesh at 3 pm
+note	talker	um okay add 1 dozen eggs to my shopping list
+note	talker	so please note down that i parked near gate 2
+sum	talker	um okay so can you just convert 50 dollars to rupees
+sum	talker	actually what is 18 percent of 4500
+sum	talker	so calculate 1200 divided by 6 plus 40
+sum	talker	um can you just tell me how many kilograms in 15 pounds
+sum	talker	okay so convert 750 grams to ounces
+sum	talker	actually what is 25 percent off 2999
+sum	talker	so how much is 100 dollars in rupees
+sum	talker	um can you just work out 45 times 8 minus 12
+sum	talker	okay actually convert 5 feet 8 inches to centimeters
+sum	talker	so what is 30 percent of 1500
+sum	talker	um can you just calculate 500000 at 9 percent for 5 years
+sum	talker	okay so how many rupees is 20 euros
+sum	talker	actually can you just compute 80 divided by 4
+sum	talker	um okay so convert 2 liters to milliliters
+status	talker	um okay so can you just check how much battery is left on this phone
+status	talker	actually tell me how much storage space this phone has left
+status	talker	so um what network am i connected to right now on this phone
+status	talker	can you just tell me which phone model this is
+status	talker	um what software version is running on my phone
+status	talker	okay so actually can you check the battery percentage and storage remaining
+status	talker	um hey so which network provider is this phone using
+status	talker	can you just tell me the model name and software version
+status	talker	actually what is the available storage on this device
+status	talker	um so can you check battery level and network signal
+status	talker	okay tell me the phone model and current software version
+status	talker	um actually how much free storage does this phone have
+status	talker	so can you just show me battery percentage and network status
+status	talker	can you tell me software version and storage left
+clock	talker	um can you just tell me what time it is right now
+clock	talker	okay so what's the date today
+clock	talker	actually can you check the time in dubai right now
+clock	talker	um how many days are left until diwali
+clock	talker	so tell me the date in london please
+clock	talker	okay um what day is it today
+clock	talker	actually how many days until 15 august
+clock	talker	um can you just say the time in bangalore
+clock	talker	so how many days are left until my birthday on 20 march
+clock	talker	okay what's the current date and time
+clock	talker	um actually tell me how many days until christmas
+clock	talker	so can you just check the date in new york
+clock	talker	okay how many days left until 1 january
+clock	talker	um what time is it in chennai right now
+know	talker	um who is virat kohli's wife
+know	talker	okay so what does parsimonious mean
+know	talker	actually can you just tell me today's top news in delhi
+know	talker	um what time does the chennai express leave from mumbai
+know	talker	can you just tell me how to make masala dosa at home
+know	talker	okay so who won the t20 world cup last year
+know	talker	actually what is the capital of australia
+know	talker	um tell me the meaning of the word serendipity
+know	talker	can you just explain how to renew my passport online
+know	talker	okay so what happened in the budget today
+know	talker	um who is the prime minister of the uk
+know	talker	actually how do i check my aadhaar update status
+know	talker	can you just tell me the score of the ipl match yesterday
+know	talker	okay so where is the nearest vaccination centre in bangalore
+chat	talker	um hello how are you doing today actually
+chat	talker	okay thanks so much for your help
+chat	talker	can you just tell me who made you
+chat	talker	so hey maybe tell me a joke please
+chat	talker	actually good morning how is everything going
+chat	talker	um can you say who built you
+chat	talker	okay thanks again that was helpful
+chat	talker	so how are you feeling today
+chat	talker	hey could you tell me a joke
+chat	talker	um hi there maybe who created you
+chat	talker	actually thank you for everything so far
+chat	talker	okay so can you make me laugh with a joke
+chat	talker	hi there how have you been today
+chat	talker	um thanks a lot for helping out
+write	talker	can you just write me a leave letter for two days because i am not feeling well
+write	talker	um okay actually can you draft a birthday wish for my mom turning fifty
+write	talker	so can you make this text better like improve my message to my boss
+write	talker	actually can you write a caption for my sunset photo from goa
+write	talker	um can you write an essay on climate change for school
+write	talker	okay so can you turn this into a longer version i need it for my report
+write	talker	can you just rewrite my text to sound more professional for an email
+write	talker	um actually can you draft a leave application for tomorrow because of a doctor appointment at 10 30
+write	talker	so can you write a longer birthday wish for my friend ravi who is turning thirty
+write	talker	okay can you write a caption for my daughter first school photo
+write	talker	um can you make a better version of this paragraph i wrote about my trip
+write	talker	actually can you write an essay on mahatma gandhi for my class assignment
+write	talker	can you just write a leave letter saying i need three days off for a family function
+write	talker	so can you improve this short text into a longer message for my aunt
+find	talker	um can you just search for paneer butter masala recipe on the web
+find	talker	okay so search youtube for lofi beats
+find	talker	actually can you search for nearby atms in google maps
+find	talker	so search amazon for bluetooth earbuds under 2000
+find	talker	um search in whatsapp for rahul messages
+find	talker	can you just search spotify for arijit singh songs
+find	talker	okay search google for best street food in delhi
+find	talker	actually search instagram for hyderabad biryani reels
+find	talker	so can you search flipkart for redmi note 14 price
+find	talker	um search chrome for cricket scores today
+find	talker	okay so search in swiggy for pizza near me
+find	talker	actually search zomato for dosa in bangalore
+find	talker	can you just search youtube for hindi movie trailers 2025
+find	talker	um okay search google for weather in mumbai tomorrow
+get	talker	um can you just order a large margherita pizza from dominos for dinner
+get	talker	okay so i need groceries delivered can you buy milk bread rice and eggs from bigbasket
+get	talker	actually book me an uber to the airport right now
+get	talker	um so can you buy two movie tickets for the 7 pm show at pvr
+get	talker	can you just order a new bluetooth speaker from amazon
+get	talker	book a hotel in jaipur for 2 nights this weekend
+get	talker	um i want food ordered please get me butter chicken and naan from zomato
+get	talker	okay actually buy some groceries i need onions tomatoes and potatoes from blinkit
+get	talker	so book a cab to my office for 9 am tomorrow
+get	talker	um can you just get me tickets for the concert at 8 pm on saturday
+get	talker	actually buy a laptop stand from flipkart for me
+get	talker	book me a hotel room in mumbai near marine drive for 3 nights
+get	talker	okay so order biryani for 4 people from swiggy
+get	talker	um can you just buy a pair of running shoes size 9 from myntra
+undo	talker	um can you just undo what you just did please
+undo	talker	okay so actually can you undo that last thing you did
+undo	talker	so can you just take that back now
+undo	talker	actually um please undo the last action you performed
+undo	talker	can you just reverse what you did just now
+undo	talker	um okay so can you undo that please
+undo	talker	actually can you revert the previous action
+undo	talker	so um can you just undo what just happened
+undo	talker	okay can you take back that last command
+undo	talker	um actually please undo that thing you did
+undo	talker	can you just roll back the last thing
+undo	talker	so can you undo that last bit you did
+undo	talker	actually um can you undo what you just did on my phone
+undo	talker	okay so can you just undo that previous thing
+again	talker	um can you just do that last thing once more
+again	talker	okay so do that again please
+again	talker	actually can you repeat what you just did
+again	talker	can you just do it again
+again	talker	so can you do that one more time
+again	talker	um please do that last thing again
+again	talker	okay can you just repeat that
+again	talker	actually do it again for me
+again	talker	can you do the same thing once more
+again	talker	so um can you just do that again
+again	talker	please do that last thing one more time
+again	talker	can you just repeat the last action
+again	talker	okay so do it again please
+again	talker	actually can you do that 1 more time
+play	talker	um can you just play the song dil deewana from that movie
+play	talker	okay so i want to listen to arijit singh songs right now
+play	talker	actually can you play that new telugu movie on youtube
+play	talker	can you just play the latest episode of mirzapur on amazon prime
+play	talker	um play cocomelon channel for my kid
+play	talker	so yeah play some chill lofi beats while i cook
+play	talker	actually play the video of that recipe for paneer butter masala
+play	talker	okay just play this week's episode of kaun banega crorepati
+play	talker	can you play some old kishore kumar hits
+play	talker	um can you just play the trailer of that new hindi movie
+play	talker	so play ar rahman songs from the nineties
+play	talker	actually play that cricket highlights video from yesterday
+play	talker	okay play a workout playlist for twenty minutes
+play	talker	can you just play the sony sab channel live
+help	talker	um okay so what exactly can you do for me
+help	talker	actually can you just tell me what all you can help with
+help	talker	so hmm what kinds of things can you do on this phone
+help	talker	okay um what can you do like what are your capabilities
+help	talker	can you just tell me what you're able to do
+help	talker	um so basically what all can you do for me
+help	talker	hmm okay tell me what things you can actually do
+help	talker	so can you just explain what your features are
+help	talker	um okay what kind of help can you give me
+help	talker	actually what all tasks can you handle for me
+help	talker	so um what can you do around here
+help	talker	okay can you just list out what you're able to do
+help	talker	hmm so what exactly are your capabilities
+help	talker	um actually what can you help me with on this device
+sleep	talker	um okay can you just stop listening for now
+sleep	talker	actually please stop listening for now
+sleep	talker	so hey can you stop listening for a bit
+sleep	talker	um just pause listening for now
+sleep	talker	okay please stop listening right now
+sleep	talker	actually can you stop listening for now thanks
+sleep	talker	so um stop listening for now please
+sleep	talker	can you just stop listening for now please
+sleep	talker	um okay stop listening for now
+sleep	talker	actually just stop listening for now
+sleep	talker	so can you stop listening for the moment
+sleep	talker	um please stop listening for now
+sleep	talker	okay so stop listening for now
+sleep	talker	actually um can you please stop listening for now
+stop	talker	okay actually can you just stop whatever you are doing right now
+stop	talker	um so please cancel that and stop right now
+stop	talker	can you just stop that job for me right now
+stop	talker	actually um stop doing that immediately okay
+stop	talker	okay so cancel whatever you are working on right now
+stop	talker	um actually can you just cancel that right now
+stop	talker	okay stop that and cancel it right now
+stop	talker	so actually um please stop what you are doing now
+stop	talker	can you just cancel the current job right now
+stop	talker	um okay actually stop it right now
+stop	talker	okay can you just stop that right now
+stop	talker	actually so cancel that now please
+stop	talker	um stop doing this job right now
+stop	talker	okay actually can you just cancel this right now
+pause	talker	um actually can you just hold on a second with that
+pause	talker	okay so pause this for a moment please
+pause	talker	can you just wait a bit with what you are doing
+pause	talker	so hold off for a moment while i think
+pause	talker	um wait right here for a sec
+pause	talker	actually just pause that task for now
+pause	talker	can you hold on for a moment before continuing
+pause	talker	okay wait a minute with that booking
+pause	talker	so just give me a moment to check this
+pause	talker	um pause what you are doing for a bit
+pause	talker	can you just hold off for now
+pause	talker	actually wait a moment before you finish
+pause	talker	okay so stop for a moment and wait
+pause	talker	um can you hold up for just a second with that
+resume	talker	ok so can you just continue with what you were doing earlier
+resume	talker	um actually please resume the earlier task for me
+resume	talker	so okay go on with the previous job please
+resume	talker	can you just keep doing what you were doing before
+resume	talker	um okay just continue the work you started
+resume	talker	actually so pick up where you left off
+resume	talker	okay can you just go on with it
+resume	talker	um so resume that task from before
+resume	talker	actually can you just continue with the job
+resume	talker	ok so keep going with the previous one
+resume	talker	um okay so just carry on with what you were doing
+resume	talker	actually can you just proceed with the earlier task
+resume	talker	so um please continue the previous job
+resume	talker	ok actually go on with what you were doing
+pay	talker	okay so can you just send five hundred rupees to rahul on phonepe
+pay	talker	um actually i need to recharge my airtel number with two hundred and ninety nine plan
+pay	talker	so please pay my electricity bill using bhim okay
+pay	talker	can you just transfer one thousand to mom on gpay
+pay	talker	actually i want to send money to priya for dinner
+pay	talker	okay pay my jio recharge one forty nine
+pay	talker	um so bill payment for water bill please
+pay	talker	can you just send three hundred to ankit upi
+pay	talker	actually pay electricity bill for two thousand
+pay	talker	okay recharge my prepaid mobile with one ninety nine
+pay	talker	so transfer five hundred to vikram
+pay	talker	um i want to pay my airtel postpaid bill
+pay	talker	can you just send money to sister for groceries
+pay	talker	actually recharge my vodafone number with three ninety nine plan
+login	talker	okay so can you just log me into my google account
+login	talker	um please fill in my password for amazon
+login	talker	actually enter my pin for paytm
+login	talker	so sign me into my flipkart account now
+login	talker	okay can you just type the password for instagram
+login	talker	um fill in the pin for my phone lock
+login	talker	actually log in to my bank account with my id
+login	talker	so please enter the password for my email
+login	talker	okay um can you just sign me in to spotify
+login	talker	actually fill the pin for google pay
+login	talker	um okay log into my youtube account please
+login	talker	can you just enter my account password here
+login	talker	so fill in the pin to unlock the screen
+login	talker	actually sign me into my microsoft account
+rule	talker	um can you just set my phone to automatically turn on silent mode every day at 10 pm
+rule	talker	okay so i want my phone to send a good morning message to mom at 8 every morning by itself
+rule	talker	actually can you make it so whenever i reach the office wifi my phone opens slack automatically
+rule	talker	so whenever my battery goes below 20 percent just have the phone switch to battery saver on its own
+rule	talker	um i need my phone to turn on do not disturb every night at 11 30 without me doing anything
+rule	talker	okay can you just schedule my phone to open youtube every day at 9 15 am by itself
+rule	talker	actually whenever i plug in the charger please make the phone turn up the brightness automatically
+rule	talker	so can my phone automatically text my brother at 6 pm every day saying i am coming home
+rule	talker	um make it so whenever i leave home the phone turns off wifi on its own
+rule	talker	okay so just have my phone mute calls every day during 2 pm to 4 pm automatically
+rule	talker	actually can you set my phone to take a backup at 3 am every night by itself
+rule	talker	so whenever bluetooth connects to my car stereo make the phone open spotify automatically
+rule	talker	um can you schedule the phone to send me a reminder every day at 7 30 am by itself
+rule	talker	okay actually whenever i get a call from unknown number just make the phone reject it automatically
+selfie	talker	okay can you just take a selfie of me now please
+selfie	talker	um so actually take a selfie of me using the front camera
+selfie	talker	can you just take a selfie of me right here
+selfie	talker	okay um take a selfie of me please
+selfie	talker	so can you take a selfie of me
+selfie	talker	actually um can you just take a selfie of me
+selfie	talker	okay take a selfie of me now
+selfie	talker	um so take a selfie of me
+selfie	talker	can you just take a selfie of me please
+selfie	talker	okay actually take a selfie of me
+selfie	talker	so um can you take a selfie of me
+selfie	talker	can you just take a selfie of me right here please
+selfie	talker	okay um so take a selfie of me
+selfie	talker	actually can you just take a selfie of me now
+video	talker	okay can you just record a video with the camera please
+video	talker	um so i want to record a video with the camera now
+video	talker	actually can you record a video using the camera for 10 seconds
+video	talker	hey just make a video with the camera
+video	talker	can you record a video with the camera at 5 pm
+video	talker	um please record a video on the camera for me
+video	talker	so can you just start recording a video with the camera
+video	talker	actually i want to record a video with the camera at the park
+video	talker	okay record a video with the camera and save it
+video	talker	can you just take a video with the camera now
+video	talker	um so record a quick video with the camera for 15 seconds
+video	talker	actually just record a video with the camera at home
+video	talker	can you record a video with the camera before 9 am
+video	talker	um okay please record a video with the camera for me now
+photo	talker	okay can you just take a photo with the back camera of this menu
+photo	talker	um actually i want you to snap a picture using the back camera of this document
+photo	talker	so can you take a back camera photo of this receipt for me
+photo	talker	actually please capture a photo with the back camera of this id card
+photo	talker	okay so take a quick photo with the back camera of this medicine bottle
+photo	talker	um can you just use the back camera to click a photo of this landmark
+photo	talker	so actually i need a picture taken with the back camera of this visiting card
+photo	talker	okay take a photo of this address sign with the back camera
+photo	talker	um actually could you snap one with the back camera of this notice board
+photo	talker	so can you just capture this with the back camera as a photo
+photo	talker	okay actually please take a back camera shot of this bill amount 450 rupees
+photo	talker	um can you take a photo on the back camera of this street sign
+photo	talker	so actually use the back camera to take a photo of this certificate
+photo	talker	okay can you just take a back camera picture of this package label
+edit	talker	okay so the photo i just took can you just add a sticker or some text and crop it and make it brighter
+edit	talker	um actually that picture i just clicked open it and add a filter crop it and make it a bit brighter
+edit	talker	can you just edit the selfie i took just now add a fun sticker text a filter crop it and brighten it please
+edit	talker	so i just took a photo of ravi in bangalore and i want to add text filter crop and make it brighter
+edit	talker	um the photo just taken can you add a sticker or caption filter crop and boost brightness
+edit	talker	okay actually just taken picture of my mom please add a sticker text filter crop make brighter
+edit	talker	so this pic i clicked 2 minutes ago add sticker text filter crop brightness
+edit	talker	can you just take this photo i just snapped and add a sticker or text a filter crop it make brighter
+edit	talker	um okay the photo just taken add sticker text filter crop brighten
+edit	talker	actually the image just captured add a cute sticker or some text apply filter crop and make brighter
+edit	talker	so yeah photo i just took of lunch at 1 pm add sticker text filter crop brighter
+edit	talker	can you just edit recent photo add sticker text filter crop make it brighter
+edit	talker	um this photo just now from camera add sticker or text filter crop make brighter
+edit	talker	okay so the just taken photo needs sticker text filter crop and brighten
+post	talker	um can you post my kerala trip photo on instagram with caption best food ever
+post	talker	actually post a quick text on linkedin saying just got promoted to senior engineer
+post	talker	okay so put up that selfie from mumbai on instagram please
+post	talker	can you just share my resume update on linkedin with words feeling grateful for new role
+post	talker	um post a photo of my new bike on instagram maybe
+post	talker	so can you publish some words on linkedin about attending the delhi workshop yesterday
+post	talker	actually can you post my daughter's birthday photo on instagram caption happy 5th birthday
+post	talker	um put up a text update on linkedin saying open to work in product management
+post	talker	okay post this sunset picture from pondicherry on instagram
+post	talker	can you just post a few words on linkedin about my trip to bangalore
+post	talker	um actually share my lunch photo on instagram with caption yummy chaat
+post	talker	so post a professional update on linkedin with words thanks to my team for the launch
+post	talker	can you just upload my office group photo on instagram maybe
+post	talker	um post on linkedin some words about the webinar i hosted today at 4pm
+keep	talker	okay um can you just save this photo to the gallery only and please don't post it anywhere
+keep	talker	so actually i just want this picture saved in my gallery not posted on anything
+keep	talker	um don't post it just save the photo to my gallery
+keep	talker	can you just keep this pic in the gallery only and not post it
+keep	talker	okay save only this photo to the gallery and no posting please
+keep	talker	actually i want this photo just saved to gallery without posting it
+keep	talker	um okay just save the photo in gallery and don't upload it
+keep	talker	so can you just save this image to gallery only no posting
+keep	talker	okay just store this photo in the gallery don't post it
+keep	talker	actually please only save this photo in gallery and not share it
+keep	talker	um can you just save this pic to gallery only and avoid posting
+keep	talker	okay so just save the photo to gallery and don't put it online
+keep	talker	actually just save this photo to my gallery no post
+keep	talker	um okay only save this photo to gallery don't share it
+give	talker	um can you send this photo on screen to anita on whatsapp
+give	talker	okay so just send the screenshot to vikram over bluetooth
+give	talker	actually can you just share what's on my screen with neha
+give	talker	so send the thing on screen to arjun please
+give	talker	um can you just forward this image to my sister on instagram
+give	talker	okay just send the screenshot to dad on sms
+give	talker	actually send this screen grab to priya via email
+give	talker	can you just send what is on display to ramesh
+give	talker	um okay send this photo to deepa on signal
+give	talker	so actually just share the screen with mom
+give	talker	can you just send the screenshot to vikas on truecaller
+give	talker	um send this to anil on messenger now
+give	talker	okay can you just forward the on screen photo to geeta
+give	talker	actually just send this screen thing to kavita on whatsapp
+torch_off	mixed	turn off the torch
+torch_off	mixed	flashlight off please
+torch_off	mixed	torch band kar do
+torch_off	mixed	turn this flashlight off now
+torch_off	mixed	please switch off phone torch
+torch_off	mixed	hey turn off the torch right now
+torch_off	mixed	bas torch off kar de
+torch_off	mixed	flashlight ko off kar
+torch_off	mixed	turn off this torch already
+torch_off	mixed	the light on my phone is too bright please kill it
+torch_off	mixed	my torch is on turn it off
+torch_off	mixed	battery bachana hai torch off kar de
+torch_off	mixed	i just used the torch in the dark parking lot and now it is still on so switch it off
+torch_off	mixed	yaar torch chala raha tha ab battery drain ho raha hai off kar de
+torch_off	mixed	nenu chaliche dim light aa torch turn off chesey
+none	talker	um can you just pass me the salt please actually on the table
+none	talker	okay so tell mom i'll be there in 5 minutes
+none	talker	hey can you switch off the fan um it's too cold
+none	talker	actually can you bring my charger from the room
+none	talker	so please tell dad the food is ready now
+none	talker	um can you just lock the door before leaving okay
+none	talker	can you hand me the keys actually i need to go
+none	talker	hey could you pass the water bottle um thanks
+none	talker	okay tell my brother i'll call back in 10 minutes
+none	talker	um actually can you turn down the tv it's loud
+none	talker	so can you just close the window please it's raining
+none	talker	hey can you move your bike a bit um thanks
+none	talker	actually tell grandma dinner is at 8 pm
+none	talker	um can you just hold this for a second okay
+mute	mixed	mute the music completely
+mute	mixed	make this video totally silent now
+mute	mixed	turn the song volume down to zero
+mute	mixed	can you shut off sound on youtube video
+mute	mixed	please make the music completely quiet
+mute	mixed	i want no audio from the movie at all
+mute	mixed	kill the sound on this netflix show now
+mute	mixed	set music volume to zero on spotify
+mute	mixed	gaana ka sound band karo completely
+mute	mixed	video ka audio bilkul band karo bhai
+mute	mixed	music ka volume zero kar do abhi
+mute	mixed	is video ka sound hata do pura
+mute	mixed	gaane ka volume mute kar do please
+mute	mixed	ee video sound antha mute cheyyi ippudu
+open	mixed	open whatsapp
+open	mixed	can you please open instagram for me
+open	mixed	jaldi spotify open kar
+open	mixed	open google maps now
+open	mixed	maps ko khol de please
+open	mixed	i need to check my bank app right now open it
+open	mixed	youtube open kar do
+open	mixed	hey i was thinking can you open paytm for me please
+open	mixed	open swiggy fast
+open	mixed	netflix khol de bhai
+open	mixed	i want to look at something on instagram please open it
+open	mixed	zomato open kar
+open	mixed	youtube open cheyyi
+open	mixed	bhagwan kare you open amazon for me
+forward	mixed	skip ahead 30 seconds please
+forward	mixed	please fast forward to 2 minutes in this song
+forward	mixed	jump straight to 1 hour 15 minutes
+forward	mixed	i missed that bit so move it forward 10 seconds
+forward	mixed	skip the intro and go to 1 minute 30
+forward	mixed	advance by 45 seconds we are behind
+forward	mixed	forward a bit to the chorus near 2 minutes
+forward	mixed	aage badha de 20 second
+forward	mixed	thoda aage karo 1 minute please
+forward	mixed	is video ko 45 seconds aage le ja
+forward	mixed	song aage badha do 2 minutes tak
+forward	mixed	aage jump kar 1
+quick	mixed	open quick settings
+quick	mixed	please open the quick settings panel
+quick	mixed	can you show quick settings
+quick	mixed	i need the quick settings open right now
+quick	mixed	hey pull up quick settings
+quick	mixed	quick settings khol do
+quick	mixed	quick settings panel kholo
+quick	mixed	settings ka quick panel open karo
+quick	mixed	jaldi quick settings dikhao
+quick	mixed	upar wale quick settings open kardo
+quick	mixed	quick settings panel open chey
+quick	mixed	i was just trying to fix wifi and need open quick settings please
+quick	mixed	open quick settings now
+quick	mixed	could you open quick settings panel for me
+screen_ask	mixed	what is on the screen right now
+screen_ask	mixed	explain this screen to me
+screen_ask	mixed	summarise what i am looking at
+screen_ask	mixed	translate the text on this page into hindi
+screen_ask	mixed	what does this mean
+screen_ask	mixed	can you please explain what is on my screen
+screen_ask	mixed	hey i do not understand this page at all please summarise it for me
+screen_ask	mixed	tell me quickly what this screen says
+screen_ask	mixed	i am confused by this app page can you explain it
+screen_ask	mixed	what is shown on this page translate it to english
+screen_ask	mixed	ye screen par kya dikh raha hai batao
+screen_ask	mixed	is page ka short summary do
+screen_ask	mixed	screen pe jo text hai uska matlab kya hai
+screen_ask	mixed	ee screen lo emi undi cheppandi
+draw	mixed	draw me a picture of a mountain sunrise from nothing
+draw	mixed	could you please create an image of a temple at dawn from scratch
+draw	mixed	i want you to generate a picture of a cat wearing sunglasses out of nothing
+draw	mixed	quickly draw a random village scene from scratch i need it now
+draw	mixed	can you imagine and draw a dragon breathing fire from empty canvas
+draw	mixed	make me a picture from nothing of a street food stall in delhi
+draw	mixed	just draw something nice out of thin air
+draw	mixed	please sketch a lotus pond from nothing for my school project
+draw	mixed	bina kisi reference ke ek picture banao sunset ka
+draw	mixed	kuch bhi nahi se ek image draw kar do please
+draw	mixed	imagine karke ek photo generate karo of a flying car
+draw	mixed	bas khali canvas pe ek picture bana de monsoon ka
+draw	mixed	thoda creative ho jao aur nothing se ek sunset draw kar do
+draw	mixed	nothing nunchi oka chitram vesey picture draw chey
+notes	mixed	show my notes again
+notes	mixed	open my grocery list please
+notes	mixed	can you pull up the notes i wrote yesterday
+notes	mixed	i need to see that shopping list again urgently
+notes	mixed	just show me the list from this morning
+notes	mixed	notes kholo phir se
+notes	mixed	meri notes dobara dikhao
+notes	mixed	list wapas open karo
+notes	mixed	shopping list phir se batao
+notes	mixed	mera notes list check karo
+notes	mixed	naa notes maralaa chupinchu
+notes	mixed	bring back my todo list from 7 am
+notes	mixed	i want to look at my notes one more time
+notes	mixed	display the list i made at home yesterday at 9 pm
+clock	mixed	what time is it
+clock	mixed	tell me today's date
+clock	mixed	what time is it in mumbai right now
+clock	mixed	how many days until 15 august
+clock	mixed	can you please tell me the date and time
+clock	mixed	hey how many days are left until my birthday on 12 november
+clock	mixed	i need the current time in dubai please
+clock	mixed	date please
+clock	mixed	abhi kya time hai
+clock	mixed	new york ka time batao
+clock	mixed	dec tak kitne din bache
+clock	mixed	hyderabad lo time entha
+clock	mixed	just tell me the date already
+clock	mixed	i was wondering if you could tell me what day and date it is today and also maybe the time in london because my call is at 9 pm
+status	mixed	battery kitna percent bacha hai
+status	mixed	yaar since 9 am se phone slow lag raha hai maybe storage full ho gaya hai batao kitna space free hai abhi
+status	mixed	network kyun nahi aa raha jaldi bolo signal strength kya hai
+status	mixed	excuse me could you tell me which phone model this is
+status	mixed	is android update ke baad version kya show ho raha hai
+status	mixed	hey my phone draining fast since 3 pm show battery percentage and health
+status	mixed	mujhe apne phone ka internal storage usage dekha do please
+status	mixed	what is my device model number right now
+status	mixed	software version aur security patch level kya hai tell quick
+status	mixed	network type 5g ya 4g par hai abhi check karo
+status	mixed	since i bought this from reliance store in pune tell me phone software version
+status	mixed	bro storage full hone wala hai kitna gb bache hain
+status	mixed	can you quickly read out battery and network status before my 7 pm meeting
+status	mixed	naa phone battery entha percent undi cheppu
+chat	mixed	hello how are you doing today
+chat	mixed	hey give me something funny right now
+chat	mixed	who made you tell me honestly
+chat	mixed	thanks for all your help today
+chat	mixed	are you doing okay right now
+chat	mixed	could you share who created you
+chat	mixed	i could really use a laugh right now
+chat	mixed	tell me a joke please no delays
+chat	mixed	hello bhai kaise ho
+chat	mixed	ek joke sunao na jaldi
+chat	mixed	tumhe kisne banaya batao
+chat	mixed	shukriya yaar bahut acha
+chat	mixed	aaj kya haal hai sab theek
+chat	mixed	ela unnaru joke cheppu
+sleep	mixed	stop listening for now
+sleep	mixed	please stop listening for now
+sleep	mixed	stop listening for a while
+sleep	mixed	can you stop listening for now
+sleep	mixed	hey just stop listening now
+sleep	mixed	abhi sunna band kar
+sleep	mixed	thoda time ke liye sunna band kar do
+sleep	mixed	please ab sunna band kar
+sleep	mixed	bas abhi mat sun
+sleep	mixed	sunna band kar abhi
+sleep	mixed	ippudu vinadam aapu
+sleep	mixed	i need you to stop listening for now because my roommate just walked in
+sleep	mixed	just stop listening already
+sleep	mixed	can you pause taking in what i say for now
+sum	mixed	what is 18 percent of 2400
+sum	mixed	actually can you figure out this bill i need 45 percent of 1850 plus 20 percent tax
+sum	mixed	please convert 2500 rupees to dollars
+sum	mixed	just calculate 12 times 37 divided by 5
+sum	mixed	how much would 30 percent discount on 999 be
+sum	mixed	ka percent 2400 kya hoga
+sum	mixed	bhai 45 percent of 1850 plus 20 percent tax calculate kar de
+sum	mixed	please 2500 rupaye dollar me convert karo
+sum	mixed	jaldi 12 multiply 37 divide by 5
+sum	mixed	ka 30 percent discount kitna hoga
+sum	mixed	rupayalu dollars loki convert chey
+sum	mixed	i'm trying to split a dinner bill can you work out 15 percent tip on 4200 and then divide by 4
+sum	mixed	convert 5 km to miles
+sum	mixed	what will 12000 inr be in euros
