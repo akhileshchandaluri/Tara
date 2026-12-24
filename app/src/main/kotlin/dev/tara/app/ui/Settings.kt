@@ -48,8 +48,8 @@ private val Need.look: Pair<Glyph, Domain>
         Need.PLACE -> Glyph.PIN to Domain.PLACES; Need.ONLINE -> Glyph.CLOUD to Domain.PLACES; Need.MODEL -> Glyph.HELP to Domain.ANSWERS; Need.STAY -> Glyph.SUN to Domain.TIME; Need.CAMERA -> Glyph.CAMERA to Domain.PLACES; Need.PHOTOS -> Glyph.BRUSH to Domain.PLACES
     }
 
-/** What someone can talk to her in. The first one is what she starts with, the others are here in the settings. */
-internal val TONGUES = listOf("en-IN" to "English (India)", "hi-IN" to "हिन्दी", "te-IN" to "తెలుగు", "ta-IN" to "தமிழ்", "kn-IN" to "ಕನ್ನಡ", "ml-IN" to "മലയാളം", "mr-IN" to "मराठी", "bn-IN" to "বাংলা", "gu-IN" to "ગુજરાતી", "en-US" to "English, US", "en-GB" to "English, UK", "es-ES" to "Español", "fr-FR" to "Français", "de-DE" to "Deutsch")
+/** The English someone speaks. She only offers English, the first one is what she starts with. */
+internal val TONGUES = listOf("en-IN" to "English (India)", "en-US" to "English, US", "en-GB" to "English, UK")
 
 /** One of a few choices on a line, the chosen one in ink. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -121,9 +121,8 @@ fun Settings(connect: () -> Unit, ledger: () -> Unit, about: () -> Unit, foot: @
         }
         item(key = "voice") {
             Column(Modifier.lane().padding(top = 26.dp)) {
-                Head("Language you speak")
-                Choice(TONGUES, prefs.language) { v -> set { it.copy(language = v) } }
-                if (!prefs.language.startsWith("en") && prefs.language != "hi-IN") Words("In this language ${prefs.link?.provider ?: "FreeAI"} works out what you mean, so it needs the internet.", Modifier.padding(top = 8.dp), Type.small, p.soft)
+                Head("The English you speak")
+                Choice(TONGUES, prefs.tongue) { v -> set { it.copy(language = v) } }
             }
         }
         item(key = "look") {
