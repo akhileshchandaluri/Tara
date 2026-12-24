@@ -138,6 +138,9 @@ internal object Rules {
             "send {who:who} (a|an) (message|text|sms|msg) [@that] {x:text}", "{who:who} ko (message|msg|sms) [bhejo|bhej|karo|kar] [ki|:] {x:text}", "{who:who} ko (bolo|bol|batao|bata|likho|kaho|bol do) [ki] {x:text}") {
             it.person(Act.Message(it.text("who"), it.words("x")), it.text("who")!!)
         }
+        // Telugu puts "to" at the end of the name, "nannaku", and says "that" after the words: "vastunna ani".
+        on(83, "{who:who} [ki|ku] (message|msg|sms) (pettu|pettandi|cheyyi|cheyi|chey|pampu|pampinchu|pampandi) {x:text}", "{who:who} [ki|ku] (cheppu|cheppandi) {x:text}") { it.telugu(Channel.SMS) }
+        on(85, "{who:who} [ki|ku] whatsapp [lo] [message|msg] (pettu|pettandi|cheyyi|cheyi|chey|pampu|pampinchu|pampandi) {x:text}") { it.telugu(Channel.WHATSAPP) }
         on(84, "(whatsapp) {who:who} [@that] {x:text}", "send [a|an] whatsapp [message|msg|text] to {who:who} [@that] {x:text}", "{who:who} ko whatsapp [message|msg] [bhejo|bhej|karo|kar] [ki|:] {x:text}",
             "(text|message|msg|tell) {who:who} on whatsapp [@that] {x:text}", "(text|message|msg|tell) {who:who} [@that] {x:text} (on|via|through) whatsapp", "send {who:who} (a|an) whatsapp [message|msg] [@that] {x:text}",
             "(open whatsapp and|on whatsapp) (text|message|tell) {who:who} [@that] {x:text}") {
@@ -267,6 +270,13 @@ internal object Rules {
     }
 
     private val LINES get() = listOf(Choice("On my way", "I'm on my way"), Choice("Call you later", "I'll call you later"), Choice("Running late", "Running a little late"))
+
+    /** A message asked for in Telugu. Everything has to fit, because those little words are English names and words as well. */
+    private fun Caught.telugu(via: Channel): Out? {
+        val said = words("x")!!.replace(Regex("(?i)\\s+ani$"), "").trim().ifEmpty { return null }; val whole = text("who")!!
+        val bare = whole.replace(Regex("(?i)(?<=\\p{L}{2})\\s?(?:ku|ki)$"), ""); val who = if (known(whole)) whole else if (known(bare)) bare else whole
+        return Do(listOf(Act.Message(who, said, via)), if (known(who)) 40 else if (said != words("x")!!.trim()) 20 else -60)
+    }
 
     private fun Caught.sent(via: Channel): Out? {
         val x = text("x")!!
@@ -432,6 +442,10 @@ internal object Rules {
         on(77, "(scroll|scroll down|scroll up) to [the] {l:text}") { act(Act.Seek(it.text("l")!!)) }
         on(88, "(show|display|put|give me|turn on|show me) [the|me] [tap|touch|button|screen] numbers [on|on the|on my] [screen|everything|buttons]", "number (everything|the buttons|the screen|this screen)", "numbers on") { act(Act.Numbers()) }
         on(88, "(hide|remove|clear|turn off|take away) [the] [tap|screen] numbers", "numbers off") { act(Act.Numbers(Switch.OFF)) }
+        on(96, "(pick up|answer|accept|receive|attend|take|lift) [the|this|that|my] [phone] (call|phone)", "(call|phone) (uthao|utha lo|receive karo|pick karo|lift cheyyi)") { key(Key.ANSWER) }
+        on(96, "(end|cut|reject|decline|hang up|hang up on|disconnect) [the|this|that|my] [phone] (call|phone)", "hang up [now|please]", "(call|phone) (kaat do|kaato|cut karo|band karo|cut cheyyi)") { key(Key.HANGUP) }
+        on(92, "[show|open|see|check] [me] [my|the] (recent calls|call history|call log|missed calls|last calls)") { act(Act.Settings(Page.CALLS)) }
+        on(92, "update [all] [my|the] (apps|applications)") { act(Act.Settings(Page.APP_UPDATES)) }
         on(88, "(hide|close|dismiss|lower|put away|remove) [the|this|my] keyboard", "keyboard (hide|band|hatao|away|down)") { key(Key.KEYBOARD) }
         on(88, "[go|take me|switch] back to (where i was|what i was doing|the last app|my last app|the previous app|the other app)", "[go to|switch to|open] [the|my] (last|previous) app", "switch back", "pichhla app [kholo]") { key(Key.LAST_APP) }
         on(88, "[show|open|see|go to] [me] [my|the] (all apps|app drawer|apps list|all my apps|app list)") { key(Key.ALL_APPS) }
