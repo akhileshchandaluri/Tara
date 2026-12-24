@@ -1,0 +1,166 @@
+# Written by another model that was only told the wish, and never seen while this one was taught. One in nine of them.
+TORCH_ON | actually i cannot see anything in the kitchen can you switch on the torch
+TORCH_ON | can you just switch on the flashlight because i cannot find the door
+TORCH_OFF | um please switch off the torch
+BRIGHTER | okay so the screen is too dark and i can barely see it can you make it brighter
+BRIGHTER | i can hardly see the screen so can you turn up the brightness
+DIMMER | um okay the screen light is too much for my eyes reduce brightness
+BRIGHT_SET | um can you just set the screen brightness to 50 percent
+BRIGHT_SET | can you just adjust screen brightness to 20 percent
+VOLUME_SET | i want the volume at exactly 70 percent
+VOLUME_SET | can you set the volume to 15 percent now
+QUIETER | so can you lower the volume its really loud
+MUTE | can you just turn off the audio from this instagram reel completely
+MUTE | so turn off the audio of this instagram video completely
+LOUDER | um actually the sound is too low can you make it louder
+UNMUTE | can you unmute the youtube video playing right now
+UNMUTE | um can you just turn the video sound back on
+SILENT | actually so put phone on silent mode for amit's meeting
+VIBRATE | okay so switch my phone to vibrate only please
+VIBRATE | actually can you just put my mobile on vibrate only
+DND_ON | um please put do not disturb on so nobody disturbs me
+RING | so can you turn off silent mode so the phone rings normal again
+RING | um so make the phone ring normally by turning off silent
+DND_OFF | turn off do not disturb okay
+SWITCH_OFF | actually turn off bluetooth for me
+SWITCH_OFF | um turn off night light
+SETTINGS | okay just open location settings
+SWITCH_ON | so actually can you just turn on the wifi for me
+SWITCH_ON | um okay turn on nfc to pay at the shop
+MEDIA_PLAY | um just start the music again
+MEDIA_PLAY | um just resume the music now
+MEDIA_PAUSE | can you just pause the playing video
+NEXT | so um can you just move to the next reel on instagram
+NEXT | okay actually skip to the next song for me
+REWIND | um can you go back 1 minute in the song
+FORWARD | actually i want to go forward to 3 45 in the video
+FORWARD | ok move ahead to the 10 minute mark on this song
+PREVIOUS | um can you go back to the song before this
+SONG | hey can you check what song is playing from spotify at 7 pm
+SONG | so can you just tell me what track is playing on jio saavn
+TIMER_STOP | um okay actually just stop the 15 minute dal cooking timer
+TIMER | actually set a 15 minute countdown for the pressure cooker whistle
+TIMER | actually start a 25 minute countdown while i do meditation
+STOPWATCH | so can you stop stopwatch please
+ALARM | okay so wake me up at 7 am please
+ALARM | actually can you wake me up at 6 15 tomorrow
+TIMER_LEFT | actually tell me how much time is left on that timer
+SNOOZE | um okay so can you just snooze this alarm for 10 more minutes
+SNOOZE | um snooze that ringing alarm for 5 more minutes please
+ALARM_SHOW | can you just show me all the alarms i have set
+ALARM_SHOW | so actually when is my alarm set for monday 6 am
+REMIND | so remind me after fifteen minutes to turn off the gas
+EVENT | actually put a lunch meeting with rahul at 1pm on friday in my calendar
+EVENT | so add an appointment with eye doctor on monday at 1030am to calendar
+AGENDA | can you just see whats on my calendar for 25 december
+ALARM_OFF | actually turn off the alarm going off right now
+ALARM_OFF | um just turn off all alarms before 7 am
+CALL | can you just call nisha on video now
+ANSWER | um actually please pick up the call that is coming in now
+ANSWER | um actually please answer the phone call coming now
+HANGUP | um just decline this call coming in
+MESSAGE | um can you just send a message to mom saying i reached home safely
+MESSAGE | um okay send a message to the neighbors group saying no water supply tomorrow morning
+INBOX | actually i want to see my new messages from mom
+INBOX | um can you read out new messages from amit
+REPLY | actually reply to that message that just came saying i'm outside gate 3
+INBOX_CLEAR | can you clear away every notification right now
+INBOX_CLEAR | actually remove all notifications now
+MISSED | um show me recent call logs
+ROUTE | actually can you navigate me to my office in bangalore
+ROUTE | actually i want directions to the hospital near my home
+CODE | um can you just copy the otp from the message that just popped up
+NEAR | okay show me petrol pumps nearby
+NEAR | okay so where can i get food near here
+WHERE | can you just check where i am right now
+WEATHER | um can you just tell me if it's going to rain in mumbai today
+WEATHER | actually can you just check if it's raining in kolkata now
+OPEN | so can you open instagram
+OPEN | okay um open camera
+CLOSE | so can you close the app thats open right now
+CLOSE_ALL | can you just shut down all the apps in the background please
+CLOSE_ALL | actually please close all the apps running in background now
+INSTALL | um okay please install rapido from google play store
+UNINSTALL | actually i want to delete swiggy from my device
+UNINSTALL | can you delete the kuvera app
+HOME | so just bring up the home screen for me
+UPDATE_APPS | okay so update the apps on my android now
+UPDATE_APPS | actually can you update the apps on this phone
+BACK | hmm go back to the last screen i saw
+RECENTS | can you just show my recent apps
+RECENTS | can you just show my last used apps
+LOCK | okay just switch off the phone screen
+LOCK | can you just lock the display
+SHADE | actually can you swipe down to show notifications
+QUICK | can you open quick settings for me
+QUICK | i need the quick settings opened
+POWER | actually please restart this android phone
+LAST_APP | so open the last app i was in
+LAST_APP | um actually just go back to the last app i used
+SCREENSHOT | okay take a screenshot of what i'm looking at
+WIDE | actually make this youtube video full screen
+WIDE | actually make that video full screen
+NARROW | so can you leave full screen for me
+ZOOM | um can you just zoom in on this photo a bit
+ZOOM | um so zoom out on the whatsapp image
+SPLIT | can you just run calculator and notes at the same time on one screen
+SPLIT | um can you split screen between instagram and whatsapp please
+TAP | so actually tap the item named payments
+SCROLL | so keep scrolling down on and on please
+SCROLL | okay just scroll to the top faster please
+TYPE | so actually type i will be there in 10 minutes into the box
+INSIDE | actually subscribe to this channel
+INSIDE | actually like this reel
+DRAW | can you just make an image of a spaceship near mars from nothing
+GAME | um actually i need you to suggest the best move in this chess game
+GAME | okay so can you actually play a game of chess for me
+SCREEN_ASK | okay actually explain this current screen to me
+NOTES | um can you just show my notes again
+NOTES | okay um can you reopen my notes again
+FORGET | can you just delete that note i made about pickup
+FORGET | um just delete that reminder note please
+TRANSLATE | so how do i say where is the railway station in gujarati
+NOTE | can you just note down that my wifi password is home123
+NOTE | um okay add 1 dozen eggs to my shopping list
+SUM | um can you just work out 45 times 8 minus 12
+STATUS | so um what network am i connected to right now on this phone
+STATUS | um actually how much free storage does this phone have
+CLOCK | actually how many days until 15 august
+KNOW | okay so what does parsimonious mean
+KNOW | um who is the prime minister of the uk
+CHAT | um can you say who built you
+WRITE | can you just write me a leave letter for two days because i am not feeling well
+WRITE | okay can you write a caption for my daughter first school photo
+FIND | um search in whatsapp for rahul messages
+FIND | um okay search google for weather in mumbai tomorrow
+GET | so book a cab to my office for 9 am tomorrow
+UNDO | actually um please undo the last action you performed
+UNDO | actually um can you undo what you just did on my phone
+AGAIN | actually do it again for me
+PLAY | actually can you play that new telugu movie on youtube
+PLAY | actually play that cricket highlights video from yesterday
+HELP | hmm okay tell me what things you can actually do
+SLEEP | actually please stop listening for now
+SLEEP | so can you stop listening for the moment
+STOP | um actually can you just cancel that right now
+PAUSE | um actually can you just hold on a second with that
+PAUSE | um pause what you are doing for a bit
+RESUME | um okay just continue the work you started
+RESUME | ok actually go on with what you were doing
+PAY | actually pay electricity bill for two thousand
+LOGIN | so sign me into my flipkart account now
+LOGIN | so fill in the pin to unlock the screen
+RULE | so can my phone automatically text my brother at 6 pm every day saying i am coming home
+SELFIE | can you just take a selfie of me right here
+SELFIE | can you just take a selfie of me right here please
+VIDEO | so can you just start recording a video with the camera
+PHOTO | um actually i want you to snap a picture using the back camera of this document
+PHOTO | okay actually please take a back camera shot of this bill amount 450 rupees
+EDIT | okay actually just taken picture of my mom please add a sticker text filter crop make brighter
+POST | um can you post my kerala trip photo on instagram with caption best food ever
+POST | can you just post a few words on linkedin about my trip to bangalore
+KEEP | okay save only this photo to the gallery and no posting please
+KEEP | um okay only save this photo to gallery don't share it
+GIVE | um okay send this photo to deepa on signal
+NONE | actually can you bring my charger from the room
+NONE | actually tell grandma dinner is at 8 pm
