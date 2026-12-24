@@ -171,7 +171,7 @@ data class Prefs(
     val drags: Set<String> = emptySet(),
     val language: String = "en-IN",
     val online: Boolean = false,
-    /** Looks for a new version of herself once a day. */
+    /** Looks for a new version of herself when she is opened, and about once a day. */
     val fresh: Boolean = true,
     val link: Link? = null,
     /** Parts of the phone the person has said FreeAI may be shown when they ask about them. */
