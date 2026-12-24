@@ -19,7 +19,7 @@ body:
     attributes:
       label: Phone, Android and Tara version
       description: Tara's version is at the top of her About page.
-      placeholder: Galaxy S22+, Android 16, Tara 1.2.0
+      placeholder: Galaxy S22+, Android 16, Tara 0.9.0
     validations:
       required: true
   - type: input
