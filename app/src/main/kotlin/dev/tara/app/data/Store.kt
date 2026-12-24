@@ -93,6 +93,8 @@ class Store(private val context: Context) {
     /** What FreeAI taught Tara. */
     val lessons = Shelf(File(dir, "lessons.json"), ListSerializer(Lesson.serializer()), emptyList()) { it.takeLast(120) }
 
+    /** What she got wrong before she got used to her owner's voice, and what was meant. */
+    val heard = Shelf(File(dir, "heard.json"), ListSerializer(dev.tara.engine.Slip.serializer()), emptyList()) { it.sortedBy { s -> s.at }.takeLast(200) }
     /** What words led to in which app, so the same words need no thinking the next time. Never leaves the phone. */
     val reflexes = Shelf(File(dir, "reflexes.json"), ListSerializer(dev.tara.engine.Reflex.serializer()), emptyList()) { it.takeLast(400) }
     /** What her owner answered when she had to ask something in an app. */

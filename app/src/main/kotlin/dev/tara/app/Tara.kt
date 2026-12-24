@@ -80,7 +80,7 @@ object Tara {
         errands = Errands(a, apps, phone); sentry = Sentry(a, store)
         talk = Talk(a, store, vault)
         runner = Runner(a, scope, store, phone, errands, people, clock, web, post, talk)
-        album = dev.tara.app.phone.Album(a); ear = Ear(a, store); ears = dev.tara.app.phone.Ears(a, store, scope)
+        album = dev.tara.app.phone.Album(a); ears = dev.tara.app.phone.Ears(a, store, scope); ear = Ear(ears)
         dev.tara.app.phone.Turns(scope, runner).start()
         thinking = MutableStateFlow(Mind(Lexicon.of(apps.list.value, people.list.value, store.routines.value.routines), store))
         Say.indian = errands.region in setOf("IN", "PK", "BD", "NP", "LK")
@@ -160,7 +160,7 @@ object Tara {
      * Understands a request on the phone: from the rules she knows, from the model that lives in the app, or from what FreeAI
      * taught her before. Without [deep] only the rules are asked, which is quick enough for every key that is pressed.
      */
-    fun read(text: String, deep: Boolean = true): Reading = plainly(text, deep).let { if (deep) shown(text, it) else it }
+    fun read(text: String, deep: Boolean = true): Reading = plainly(if (runner.live.value?.busy == true) text else dev.tara.engine.Here.idle(text), deep).let { if (deep) shown(text, it) else it }
 
     /** "What are people saying" means the comments under the video that is open, and only without one the messages that came in. */
     private fun shown(text: String, r: Reading): Reading {

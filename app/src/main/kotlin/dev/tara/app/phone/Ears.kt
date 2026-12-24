@@ -21,27 +21,35 @@ import dev.tara.app.Tara
 import dev.tara.app.data.By
 import dev.tara.app.data.Store
 import dev.tara.engine.Bands
+import dev.tara.engine.Guess
 import dev.tara.engine.Hush
+import dev.tara.engine.Likely
 import dev.tara.engine.Names
 import dev.tara.engine.OwnSound
 import dev.tara.engine.Overheard
+import dev.tara.engine.Slip
+import dev.tara.engine.Slips
 import dev.tara.engine.SpeechGate
+import dev.tara.engine.Turn
 import dev.tara.engine.dictated
 import dev.tara.engine.freeText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.util.concurrent.Executors
 
 /**
  * Tara's ears while she is awake. The microphone stays open until someone pauses her, but sound only becomes words while
- * someone is talking, and on the phone wherever it can. One sentence is one short session, fed from Tara's own recording,
- * so nothing is lost between two sentences and the phone never beeps.
+ * someone is talking, and only on the phone. She has an ear of her own, see [Inner], that works the same everywhere. Where
+ * Android can understand speech on the phone as well, it listens along, and the two help each other out.
  */
 class Ears(private val context: Context, private val store: Store, private val scope: CoroutineScope) {
     enum class State { OFF, /** Open, and nobody is talking. */ QUIET, HEARING, /** The sentence is over and becoming words. */ SETTLING }
@@ -63,7 +71,7 @@ class Ears(private val context: Context, private val store: Store, private val s
     @Volatile private var open = false
     /** A recording to hear instead of the microphone, for tests. */
     @Volatile var tape: ShortArray? = null
-    private var line: Line? = null
+    @Volatile private var line: Line? = null
     /** How far the sentence rose above what is playing, for the log. */
     @Volatile private var peak = 0.0
     private val queue = ArrayDeque<Line>()
@@ -73,33 +81,89 @@ class Ears(private val context: Context, private val store: Store, private val s
 
     val allowed get() = context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
     private val near get() = Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
-    val able get() = near || SpeechRecognizer.isRecognitionAvailable(context)
+    private val able0 get() = near || SpeechRecognizer.isRecognitionAvailable(context)
+    val able get() = inner != null || !tried && Inner.fits || near || SpeechRecognizer.isRecognitionAvailable(context)
     /** True when sound becomes words on this phone, without anyone's servers. */
-    val local get() = near && !far
+    val local get() = inner != null || !tried && Inner.fits || near && !far
     /** Newer Androids understand a recording. On older ones the recogniser has to hold the microphone itself. */
-    private var fed = Build.VERSION.SDK_INT >= 33
-    /** Set once the language turned out to be missing on the phone, so the ordinary recogniser is used. */
+    private val fed = Build.VERSION.SDK_INT >= 33
+    /** Set once the language turned out to be missing on the phone. */
     private var far = false
+    /** Whether Android's recogniser listens along. What is said never goes to a server when her own ear can hear it. */
+    private val along get() = fed && (near && !far || inner == null)
+
+    // ---- Her own ear ----
+
+    @Volatile private var inner: Inner? = null
+    private var tried = false
+    /** The one thread the speech model works on. */
+    private val crew = Executors.newSingleThreadExecutor { r -> Thread({ android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY); r.run() }, "tara-inner") }.asCoroutineDispatcher()
+    private suspend fun inward() {
+        if (tried) return; tried = true
+        // It takes some 200 MB while she is awake. A phone with little memory listens with Android's recogniser alone, if it has one.
+        val m = android.app.ActivityManager.MemoryInfo().also { context.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(it) }
+        if (m.totalMem < 2_600_000_000 && able0) { Log.i("Tara", "Too little memory for her own ear"); return }
+        val i = withContext(crew) { Inner.open(context) }
+        // On a very slow phone she would answer long after the last word.
+        if (i != null && i.cost > 1300 && near) { Log.i("Tara", "Her own ear is too slow here"); withContext(crew) { i.close() }; return }
+        inner = i
+    }
+
+    private var known: Pair<Any, Likely>? = null
+    /** What is likely to be said right now: first of all what stands on the screen, then her owner's apps and people. */
+    private fun names(): Likely {
+        val m = Tara.mind.value
+        val base = known?.takeIf { it.first === m }?.second ?: Likely(dev.tara.engine.Places.known.associateWith { .35f } + Tara.apps.list.value.associate { it.label to .7f } + Tara.people.list.value.flatMap { p -> listOf(p.name to .7f, p.name.substringBefore(' ') to .65f) }.toMap() + store.heard.value.associate { it.meant to .9f }).also { known = m to it }
+        return base + shown().associateWith { 1f }
+    }
+
+    // ---- Opening and closing ----
 
     fun open(): Boolean {
         if (open) return true
         wrong.value = null
         if (!allowed) { wrong.value = "Tara needs the microphone to hear you."; return false }
         if (!able) { wrong.value = "This phone has no speech recognition. Install Speech Services by Google."; return false }
-        open = true; mode.value = State.QUIET
-        if (fed) thread = Thread(::listen, "tara-ears").also { it.priority = Thread.MAX_PRIORITY; it.start() } else loop()
+        open = true; show(State.QUIET); resting?.cancel()
+        if (fed) { pack(); begin() }
+        scope.launch { inward(); if (open && thread == null && simple == null) { if (inner != null || fed) begin() else loop() } }
         return true
     }
+    private fun begin() { thread = Thread(::listen, "tara-ears").also { it.priority = Thread.MAX_PRIORITY; it.start() } }
 
+    private var resting: Job? = null
     fun close() {
-        open = false; thread = null; simple?.cancel(); simple = null
-        queue.forEach { it.drop() }; queue.clear(); line?.drop(); line = null
+        open = false; thread = null; simple?.cancel(); simple = null; guest = false; once = null; asking.value = false
+        queue.toList().forEach { it.drop() }; queue.clear(); line?.drop(); line = null; stub = null
         mic?.let { it.cancel(); it.destroy() }; mic = null
         mode.value = State.OFF; said.value = ""; loud.value = 0f
+        // Paused for longer, she gives the memory back.
+        resting?.cancel(); resting = scope.launch { delay(60_000); if (!open) { val i = inner; inner = null; tried = false; withContext(crew) { i?.close() } } }
     }
+    private fun show(s: State) { if (!guest) mode.value = s; now = s }
+    private var now = State.OFF
 
     /** She has just said or asked something. For a few seconds a reply needs no name. */
     fun attend(ms: Long = 30_000) { attentive = SystemClock.elapsedRealtime() + ms }
+
+    // ---- One sentence for the page in front ----
+
+    private class Once(val heard: (String, Boolean) -> Unit, val failed: (String) -> Unit)
+    private var once: Once? = null
+    /** She was asleep, and is only awake for this one sentence. */
+    private var guest = false
+    private val asking = MutableStateFlow(false)
+    /** Somebody has pressed the microphone in the app and is expected to speak. */
+    val asked: StateFlow<Boolean> get() = asking
+    fun once(heard: (String, Boolean) -> Unit, failed: (String) -> Unit) {
+        guest = !open || guest; once = null; if (!open() ) { val w = wrong.value; guest = false; failed(w ?: "Tara can't hear on this phone."); return }
+        val o = Once(heard, failed); once = o; asking.value = true
+        scope.launch { delay(9000); if (once === o && line == null && queue.isEmpty()) { failed("Tara didn't hear anything."); forget() } }
+    }
+    /** The person says that this was all. */
+    fun done() { if (once == null) return; val l = line; if (l == null) forget() else cut = true }
+    @Volatile private var cut = false
+    fun forget() { once = null; asking.value = false; if (guest) close() }
 
     /** While someone is on the phone nothing is heard. */
     private val deaf get() = audio.mode == AudioManager.MODE_IN_CALL || audio.mode == AudioManager.MODE_IN_COMMUNICATION
@@ -124,15 +188,16 @@ class Ears(private val context: Context, private val store: Store, private val s
 
     // ---- The microphone ----
 
+    @Volatile private var gated: SpeechGate? = null
     @SuppressLint("MissingPermission")
     private fun listen() {
-        val gate = SpeechGate(); val f = ShortArray(gate.frame)
+        val gate = SpeechGate().also { gated = it }; val f = ShortArray(gate.frame); val mine = Thread.currentThread()
         var rec: AudioRecord? = null; var fails = 0; var at = 0; var tick = 0; var off = 0
         val strips = Bands(RATE, 512); val last = DoubleArray(512)
         // A sentence that is cut off here has to be let go, or it would keep the recogniser busy and nothing after it would be heard.
-        fun forget() { line?.let { it.drop(); line = null; mode.value = State.QUIET; scope.launch { said.value = ""; next() } }; gate.reset(); loud.value = 0f }
+        fun forget() { line?.let { it.drop(); line = null; scope.launch { show(State.QUIET); said.value = ""; next() } }; gate.reset(); loud.value = 0f }
         try {
-            while (open) {
+            while (open && (thread === mine || thread == null)) {
                 if (tape == null && ++tick % 12 == 0) {
                     if (film.aloud()) { off = 0; if (!film.on && film.open()) { own.again(); hush.reset(); forget(); Log.i("Tara", "Something is playing on the speaker") } } else if (film.on && ++off >= 6) { film.close(); forget(); soften(false); Log.i("Tara", "It is quiet again") }
                 }
@@ -162,10 +227,10 @@ class Ears(private val context: Context, private val store: Store, private val s
                 stirred[step++ % stirred.size] = own.rise > 5
                 val h = gate.hear(f, if (clean) own.rise else null); loud.value = gate.level; if (!clean && line != null) peak = maxOf(peak, own.rise); if (clean && line != null) { peak = maxOf(peak, own.rise); if (peak > 5) soften(true) } else if (softened && line == null) soften(false)
                 when (h) {
-                    SpeechGate.Heard.STARTS -> { peak = 0.0; val l = Line(film.on && own.blind && still()); line = l; l.write(gate.before); mode.value = State.HEARING; scope.launch { said.value = ""; queue += l; next() } }
-                    SpeechGate.Heard.GOES_ON -> line?.write(f)
-                    SpeechGate.Heard.PAUSES -> line?.let { l -> l.write(f); scope.launch { l.pause() } }
-                    SpeechGate.Heard.ENDS -> { val l = line; line = null; l?.write(f); l?.end(); mode.value = State.SETTLING; scope.launch { l?.over() } }
+                    SpeechGate.Heard.STARTS -> { peak = 0.0; cut = false; val l = Line(film.on && own.blind && still()); line = l; l.write(gate.before, true); scope.launch { show(State.HEARING); if (!guest) said.value = ""; queue += l; next() } }
+                    SpeechGate.Heard.GOES_ON -> line?.let { l -> l.write(f, gate.silence == 0); if (cut) { cut = false; line = null; gate.reset(); l.end(); scope.launch { l.over() } } else if (l.due()) scope.launch { l.look() } }
+                    SpeechGate.Heard.PAUSES -> line?.let { l -> l.write(f, false); scope.launch { l.pause() } }
+                    SpeechGate.Heard.ENDS -> { val l = line; line = null; l?.write(f, false); l?.end(); scope.launch { show(State.SETTLING); l?.over() } }
                     SpeechGate.Heard.QUIET -> Unit
                 }
             }
@@ -180,46 +245,59 @@ class Ears(private val context: Context, private val store: Store, private val s
         val h = Hands.live ?: return emptyList(); val s = h.gaze.now.value?.takeIf { !h.home(it.app) && it.offLimits() == null } ?: return emptyList()
         return s.nodes.asSequence().filter { s.visible(it) && !it.password && !it.editable }.map { Names.short(s.name(it), 38) }.filter { n -> n.length in 3..38 && n.count(Char::isLetter) >= 2 }.distinct().take(90).toList()
     }
-    private fun intent() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, store.prefs.value.tongue)
+    /** The English that Android's recogniser has on this phone. Without the right one, another English still hears better than none. */
+    @Volatile private var tongue: String? = null
+    private fun intent() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, tongue ?: store.prefs.value.tongue)
         .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true).putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true).putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5).also { i ->
             // The names of her owner's apps and people are hard to guess from sound alone.
             if (Build.VERSION.SDK_INT >= 33) i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, ArrayList((listOf("Tara", "scroll down", "scroll up", "go back", "close the app") + shown().take(70) + Tara.apps.list.value.take(60).map { it.label } + Tara.people.list.value.sortedByDescending { it.starred }.take(50).map { it.name }).distinct()))
         }
 
-    /** One sentence. Its sound waits in a pipe until the recogniser is free, so talking quickly loses nothing. */
-    private inner class Line(/** The speaker was silent and so was the room, so this can only be someone who is there. */ private val alone: Boolean = false) {
-        private val pipe = ParcelFileDescriptor.createPipe()
-        private val sound = Channel<ByteArray>(Channel.UNLIMITED)
-        private var heard = ""; private var since = 0L
-        /** What has been acted on already, before the last word on it was in. */
-        private var used: String? = null
-        private var dead = false; private var final = false
-        val began = SystemClock.elapsedRealtime(); private var stopped = 0L
+    private var packed = 0L
+    /** Asks Android for the pack of her owner's English, if the phone doesn't have it yet, and takes another one until it is there. */
+    private fun pack() {
+        if (Build.VERSION.SDK_INT < 33 || !near || SystemClock.elapsedRealtime() - packed < 6 * 3600_000 && packed > 0) return; packed = SystemClock.elapsedRealtime()
+        val want = store.prefs.value.tongue; val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE, want); val r = runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }.getOrNull() ?: return
+        runCatching {
+            r.checkRecognitionSupport(i, context.mainExecutor, object : android.speech.RecognitionSupportCallback {
+                override fun onSupportResult(s: android.speech.RecognitionSupport) {
+                    val here = s.installedOnDeviceLanguages.map { it.replace('_', '-') }; tongue = if (here.any { it.equals(want, true) }) null else here.firstOrNull { it.startsWith("en", true) }
+                    Log.i("Tara", "Android can hear $here on this phone, she would like $want")
+                    if (here.none { it.equals(want, true) } && s.supportedOnDeviceLanguages.any { it.replace('_', '-').equals(want, true) }) runCatching { r.triggerModelDownload(i) }
+                    r.destroy()
+                }
+                override fun onError(e: Int) { r.destroy() }
+            })
+        }.onFailure { r.destroy() }
+    }
 
+    /**
+     * One go of Android's recogniser, fed from her recording. It stops by itself after a longer breath, whoever may still be
+     * talking, and then the next one takes over from there.
+     */
+    private inner class Go(before: List<ShortArray>, private val news: (List<String>, Boolean) -> Unit) {
+        private val pipe = ParcelFileDescriptor.createPipe(); private val sound = Channel<ByteArray>(Channel.UNLIMITED); private var over = false; private var some = ""
         init {
-            scope.launch(Dispatchers.IO) {
-                val out = ParcelFileDescriptor.AutoCloseOutputStream(pipe[1])
-                try { for (b in sound) out.write(b) } catch (_: IOException) { } finally { runCatching { out.close() } }
-            }
+            scope.launch(Dispatchers.IO) { val out = ParcelFileDescriptor.AutoCloseOutputStream(pipe[1]); try { for (b in sound) out.write(b) } catch (_: IOException) { } finally { runCatching { out.close() } } }
+            before.forEach(::write)
         }
-
         fun write(s: ShortArray) { val b = ByteArray(s.size * 2); for (i in s.indices) { b[i * 2] = s[i].toByte(); b[i * 2 + 1] = (s[i].toInt() shr 8).toByte() }; sound.trySend(b) }
-        fun end() { stopped = SystemClock.elapsedRealtime(); sound.close() }
-        fun drop() { dead = true; sound.close(); runCatching { pipe[0].close() } }
-        val gone get() = dead || final
+        fun end() { sound.close() }
+        fun drop() { if (over) return; over = true; sound.close(); runCatching { pipe[0].close() }; runCatching { mic?.cancel() } }
+        private fun done(l: List<String>) { if (over) return; over = true; sound.close(); runCatching { pipe[0].close() }; news(l, true) }
 
         fun start() {
             val r = recogniser()
             r.setRecognitionListener(object : RecognitionListener {
-                private fun best(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }
-                override fun onPartialResults(b: Bundle?) { if (dead) return; best(b)?.let { if (it != heard) { heard = it; since = SystemClock.elapsedRealtime(); Tara.muse(it); if (clean || !noisy) { said.value = it; if (used == null && !store.prefs.value.byName) Tara.runner.eager(it) } } } }
-                override fun onResults(b: Bundle?) { if (!final) finish(b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.map { it.trim() }?.filter { it.isNotEmpty() }?.takeIf { it.isNotEmpty() }?.let { l -> Overheard.best(l, Tara.mind.value.reader, Tara.runner.lastAct(), shown()).also { if (it != l[0]) Log.i("Tara", "Heard “${l[0]}”, but “$it” makes sense") } } ?: heard) }
+                private fun all(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+                override fun onPartialResults(b: Bundle?) { if (over) return; all(b).firstOrNull()?.let { if (it != some) { some = it; news(listOf(it), false) } } }
+                override fun onResults(b: Bundle?) { done(all(b).ifEmpty { listOf(some).filter { it.isNotEmpty() } }) }
                 override fun onError(code: Int) {
-                    if (final) return
-                    Log.i("Tara", "The recogniser stopped with ${code}, had “$heard”")
-                    if (!far && code in setOf(12, 13, 14)) { far = true; r.destroy(); mic = null; wrong.value = "Speech in this language isn't on the phone yet, so Android's own service is used."; finish(heard); return }
-                    if (code == SpeechRecognizer.ERROR_RECOGNIZER_BUSY || code == SpeechRecognizer.ERROR_CLIENT || code == 11) { r.destroy(); mic = null }
-                    finish(heard)
+                    if (over) return
+                    if (code != SpeechRecognizer.ERROR_NO_MATCH && code != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) Log.i("Tara", "The recogniser stopped with $code, had “$some”")
+                    if (!far && code in setOf(12, 13, 14)) { far = true; r.destroy(); mic = null; if (inner == null) wrong.value = "Speech in this language isn't on the phone yet, so Android's own service is used." }
+                    else if (code == SpeechRecognizer.ERROR_RECOGNIZER_BUSY || code == SpeechRecognizer.ERROR_CLIENT || code == 11) { r.destroy(); mic = null }
+                    done(listOf(some).filter { it.isNotEmpty() })
                 }
                 override fun onReadyForSpeech(p: Bundle?) {}
                 override fun onRmsChanged(db: Float) {}
@@ -230,49 +308,161 @@ class Ears(private val context: Context, private val store: Store, private val s
             })
             val i = intent()
             if (Build.VERSION.SDK_INT >= 33) i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe[0]).putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1).putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT).putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, RATE)
-            runCatching { r.startListening(i) }.onFailure { finish("") }
+            runCatching { r.startListening(i) }.onFailure { done(emptyList()) }
+        }
+    }
+
+    /** The beginning of a sentence that was cut off by a long breath, and when that was. */
+    private var stub: Pair<String, Long>? = null
+
+    /** One sentence, from the first sound to what becomes of it. */
+    private inner class Line(/** The speaker was silent and so was the room, so this can only be someone who is there. */ private val alone: Boolean = false) {
+        private val own: Inner.Line? = inner?.let { it.Line(::names) }
+        private var heard = ""; private var since = 0L
+        /** What has been acted on already, before the last word on it was in. */
+        private var used: String? = null
+        @Volatile private var dead = false; private var final = false
+        val began = SystemClock.elapsedRealtime(); private var stopped = 0L
+        val gone get() = dead || final
+
+        // What the microphone has given so far, in samples, and up to where somebody was talking.
+        @Volatile private var length = 0; @Volatile private var voice = 0; @Volatile private var asked = 0
+        private val lately = ArrayDeque<ShortArray>()
+        fun write(s: ShortArray, talking: Boolean) {
+            length += s.size; if (talking) voice = length
+            val c = s.copyOf(); own?.add(c)
+            synchronized(lately) { go?.write(c); lately += c; while (lately.size > (if (go == null) 1600 else 22)) lately.removeFirst() }
+        }
+        /** While someone is talking she listens to it again and again, as often as the phone can without getting warm. */
+        fun due(): Boolean { val i = inner ?: return false; if (own == null || i.cost > 340 || voice - asked < maxOf(5600, (i.cost * 48).toInt())) return false; asked = length; return true }
+        fun end() { stopped = SystemClock.elapsedRealtime(); ended = true; synchronized(lately) { go?.end() } }
+        fun drop() { dead = true; scope.launch { synchronized(lately) { go?.drop(); go = null }; queue.remove(this@Line) }; own?.let { o -> scope.launch(crew) { o.close() } } }
+        @Volatile private var ended = false
+
+        // ---- Android's recogniser ----
+
+        @Volatile private var go: Go? = null; private var theirs = emptyList<String>(); private var before = ""; private var quiet = !along
+        var started = false
+        fun start() { started = true; if (along) again() }
+        private fun again() { val g = synchronized(lately) { Go(lately.toList(), ::news).also { go = it; while (lately.size > 22) lately.removeFirst(); if (ended) it.end() } }; g.start() }
+        private fun news(l: List<String>, last: Boolean) {
+            if (gone) return
+            theirs = if (before.isEmpty()) l else l.ifEmpty { listOf("") }.map { "$before $it".trim() }
+            if (!last) { if (guesses.isEmpty()) theirs.firstOrNull()?.let(::part); return }
+            synchronized(lately) { go = null }
+            // It has stopped at a breath, but the sentence goes on.
+            if (!ended && !quiet) { before = theirs.firstOrNull().orEmpty(); if (fed && !far) { again(); return } }
+            quiet = true; if (ended) settle()
+        }
+
+        // ---- Her own ear ----
+
+        private var guesses = emptyList<Guess>(); private var busy = false; private var more = false; private var seen = 0; private var paused = false
+        fun look() {
+            val o = own ?: return; if (gone) return; if (busy) { more = true; return }
+            busy = true; val upto = length
+            scope.launch {
+                val last = Tara.runner.lastAct(); val at = SystemClock.elapsedRealtime()
+                val (g, t) = withContext(crew) { if (dead) emptyList<Guess>() to "" else runCatching { o.look().let { g -> g to Overheard.best(g, Tara.mind.value.reader, last, shown()) } }.onFailure { Log.w("Tara", "Her own ear stumbled: $it") }.getOrDefault(emptyList<Guess>() to "") }
+                busy = false; if (gone) return@launch
+                seen = upto; guesses = g; took = SystemClock.elapsedRealtime() - at; if (t.isNotBlank()) part(t)
+                if (more) { more = false; look() } else if (ended) settle() else if (paused) breath()
+            }
+        }
+        private var took = 0L
+
+        /** What is understood so far, from whichever ear. */
+        private fun part(t: String) {
+            if (t == heard) return; heard = t; since = SystemClock.elapsedRealtime(); Tara.muse(t)
+            once?.let { it.heard(t, false) } ?: run { if (clean || !noisy) { said.value = t; if (used == null && !store.prefs.value.byName) Tara.runner.eager(t) } }
+            // How long she waits after the last word depends on what was said.
+            scope.launch { val e = withContext(Dispatchers.Default) { Turn.end(t, Tara.read(t, deep = false)) }; if (line === this@Line && heard == t) gated?.patience = e.wait }
         }
 
         /** A breath. If what was said is already a complete, certain request, there is nothing to wait for. */
-        fun pause() {
-            if (gone || used != null || heard.isEmpty() || SystemClock.elapsedRealtime() - since <= 180) return
-            early(false); if (used != null || mode.value == State.OFF) return
+        fun pause() { if (gone) return; paused = true; if (own != null) look() else if (SystemClock.elapsedRealtime() - since > 180) breath() }
+        private fun breath() {
+            paused = false; if (gone || used != null || heard.isEmpty() || once != null || length - voice < RATE / 6) return
+            early(false); if (used != null || !open) return
             val l = Tara.runner.live.value; if (l?.check != null || l?.pick != null || l?.asks != null || l?.gap != null && !l.busy) return
             when (val f = Overheard.judge(heard, Tara.mind.value.reader, Tara.runner.lastAct(), scene())) { is Overheard.For.Her -> if (f.text.isNotBlank()) Tara.runner.ahead(f.text, false); is Overheard.For.Perhaps -> Tara.runner.ahead(f.text, true); else -> {} }
         }
-        /** The sentence is over, but the recogniser may still polish it. Whatever is clear starts now. */
+
+        /** The sentence is over, and nothing more will come. */
         fun over() {
             if (gone) return
-            if (used == null && heard.isNotEmpty()) early(true)
-            scope.launch { delay(3200); if (!final && !dead) { Log.i("Tara", "The recogniser never finished, so “$heard” counts"); mic?.destroy(); mic = null; finish(heard) } }
+            // Nothing but silence came since she listened last, so she knows it already.
+            if (own != null) { if (!busy && seen >= voice + RATE / 8) settle() else look() } else { if (used == null && heard.isNotEmpty() && once == null) early(true); if (quiet) settle() }
+            scope.launch { delay(if (own != null) 6000 else 3200); if (!gone) { Log.i("Tara", "It never became words, so “$heard” counts"); mic?.destroy(); mic = null; finish(heard) } }
         }
+
+        private var asking = false
+        /** Decides what was said. Where her own ear isn't sure, Android's gets a moment to say what it heard. */
+        private fun settle() {
+            if (gone || asking || busy) return
+            if (own == null) { finish(if (theirs.isEmpty()) heard else Overheard.best(theirs, Tara.mind.value.reader, Tara.runner.lastAct(), shown())); return }
+            asking = true
+            scope.launch {
+                val last = Tara.runner.lastAct(); val r = Tara.mind.value.reader
+                if (!quiet && !withContext(Dispatchers.Default) { plain(guesses) }) { val by = SystemClock.elapsedRealtime() + 700; while (!quiet && !gone && SystemClock.elapsedRealtime() < by) delay(20) }
+                if (gone) return@launch
+                val g = guesses; val x = theirs.filter { it.isNotBlank() }.take(3)
+                val t = withContext(crew) {
+                    val new = x.filter { a -> g.none { Names.plain(it.text) == Names.plain(a) } }
+                    val all = if (new.isEmpty() || dead) g else (g + runCatching { own.check(new) }.getOrDefault(emptyList())).sortedByDescending { it.score }
+                    Overheard.best(all, r, last, shown(), x)
+                }
+                if (!gone) { if (x.isNotEmpty() && Names.plain(x[0]) != Names.plain(t)) Log.i("Tara", "Android heard “${x[0]}”, she heard “${g.firstOrNull()?.text}”, so it is “$t”"); finish(t) }
+            }
+        }
+        /** One reading is clearly ahead, and it is something a phone can do. */
+        private fun plain(g: List<Guess>): Boolean = g.isNotEmpty() && (g.size == 1 || g[0].score - g[1].score > 1.2f) && Tara.read(g[0].text, deep = false).let { it.known && it.sure && it.gap == null }
 
         private fun early(whole: Boolean) {
             val t = Tara.read(heard)
             // Numbers and messages change with every further word, so those wait for the end.
             // So does anything with words of its own: "can you search" is only the beginning of what is to be searched for.
             Hands.live?.rehearse = null
-            if (t.local && t.gap == null && (whole || t.sure && heard.none(Char::isDigit)) && t.acts.none { it.dictated || it.freeText != null }) if (take(heard, clear = alone && peak > 9)) used = heard
+            if (t.local && t.gap == null && !Turn.open(heard) && (whole || t.sure && heard.none(Char::isDigit)) && t.acts.none { it.dictated || it.freeText != null } && (whole || Turn.closed(t.acts))) if (take(heard, clear = alone && peak > 9)) used = heard
         }
 
         private fun finish(text: String) {
-            final = true; runCatching { pipe[0].close() }
+            if (final) return
+            final = true; synchronized(lately) { go?.drop(); go = null }; own?.let { o -> scope.launch(crew) { o.close() } }
             if (!dead) {
                 val ms = if (stopped > 0) SystemClock.elapsedRealtime() - stopped else 0
-                if (text.isNotBlank()) Log.i("Tara", "Heard “$text”, $ms ms after the last word" + (if (film.on) ", %.0f dB above what is playing".format(peak) else "") + if (used != null) ", already acted on" else "")
-                if (text.isNotBlank() && (used == null || Names.plain(used!!) != Names.plain(text))) { Hands.live?.rehearse = null; take(text, clear = alone && peak > 9) }
+                if (text.isNotBlank()) Log.i("Tara", "Heard “$text”, $ms ms after the sentence" + (if (own != null) ", listening took $took ms" else "") + (if (film.on) ", %.0f dB above what is playing".format(peak) else "") + if (used != null) ", already acted on “$used”" else "")
+                val o = once
+                if (o != null) { once = null; asking_(); if (text.isNotBlank()) o.heard(text, true) else o.failed("Tara didn't catch that. Try again a little closer."); if (guest) close() }
+                else if (text.isNotBlank()) act(text)
             }
-            queue.remove(this); if (mode.value == State.SETTLING) mode.value = State.QUIET
-            scope.launch { delay(900); if (mode.value == State.QUIET) said.value = "" }
+            queue.remove(this); if (now == State.SETTLING) show(State.QUIET)
+            scope.launch { delay(900); if (now == State.QUIET && stub == null) said.value = "" }
             next()
         }
-        var started = false
+
+        private fun act(text: String) {
+            val done = used; Hands.live?.rehearse = null
+            if (done != null) { Overheard.more(done, text, Tara.mind.value.reader)?.let { take(it, clear = alone && peak > 9) }; return }
+            val s = stub; stub = null; val t = Slips.mend(s?.takeIf { SystemClock.elapsedRealtime() - it.second < 7000 }?.let { Turn.joined(it.first, text) }?.also { Log.i("Tara", "Together with what came before: “$it”") } ?: text, store.heard.value)
+            // "Send a message to" and then nothing. She keeps it for a few seconds, because the rest is most likely on its way.
+            val l = Tara.runner.live.value
+            // "In Hyderabad", a moment after "what's the weather".
+            prior?.takeIf { SystemClock.elapsedRealtime() - it.second < 6000 + stopped - began && l?.asks == null && l?.check == null && l?.pick == null }?.let { Turn.goesOn(it.first, t, Tara.mind.value.reader) }?.let { Log.i("Tara", "That goes on: “$it”"); take(it, clear = alone && peak > 9); return }
+            if (Turn.open(t) && t.contains(' ') && l?.asks == null && l?.check == null && l?.pick == null) {
+                val x = t to SystemClock.elapsedRealtime(); stub = x; said.value = "$t …"
+                scope.launch { delay(4500); while (stub === x && line != null) delay(200); if (stub === x) { stub = null; said.value = ""; if (open) take(t, clear = alone && peak > 9) } }
+            } else take(t, clear = alone && peak > 9)
+        }
     }
+    private fun asking_() { asking.value = false }
 
     /** Starts on the next sentence. One that has been open for longer than anyone talks is given up. */
     private fun next() {
-        queue.firstOrNull()?.takeIf { it.started && !it.gone && SystemClock.elapsedRealtime() - it.began > 32_000 }?.let { Log.i("Tara", "A sentence got stuck and was let go"); it.drop(); mic?.destroy(); mic = null; queue.remove(it) }
-        val l = queue.firstOrNull() ?: return; if (l.gone) { queue.removeFirst(); next(); return }; if (!l.started) { l.started = true; l.start() } }
+        queue.firstOrNull()?.takeIf { it.started && !it.gone && SystemClock.elapsedRealtime() - it.began > 34_000 }?.let { Log.i("Tara", "A sentence got stuck and was let go"); it.drop(); mic?.destroy(); mic = null; queue.remove(it) }
+        while (queue.firstOrNull()?.gone == true) queue.removeFirst()
+        queue.firstOrNull()?.takeIf { !it.started }?.start()
+    }
 
     /** Older phones: the recogniser listens by itself, and starts again as soon as it stops. */
     private fun loop() {
@@ -284,18 +474,18 @@ class Ears(private val context: Context, private val store: Store, private val s
                 val r = recogniser()
                 r.setRecognitionListener(object : RecognitionListener {
                     private fun best(b: Bundle?) = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }
-                    override fun onBeginningOfSpeech() { mode.value = State.HEARING }
+                    override fun onBeginningOfSpeech() { show(State.HEARING) }
                     override fun onRmsChanged(db: Float) { loud.value = ((db + 2) / 12).coerceIn(0f, 1f) }
                     override fun onPartialResults(b: Bundle?) { best(b)?.let { last = it; said.value = it } }
                     override fun onResults(b: Bundle?) { end.complete(best(b) ?: last) }
                     override fun onError(code: Int) { if (code in setOf(12, 13, 14)) { far = true; r.destroy(); mic = null } else if (code == SpeechRecognizer.ERROR_RECOGNIZER_BUSY || code == 11) { r.destroy(); mic = null }; end.complete(last) }
                     override fun onReadyForSpeech(p: Bundle?) {}
                     override fun onBufferReceived(b: ByteArray?) {}
-                    override fun onEndOfSpeech() { mode.value = State.SETTLING }
+                    override fun onEndOfSpeech() { show(State.SETTLING) }
                     override fun onEvent(t: Int, b: Bundle?) {}
                 })
                 runCatching { r.startListening(intent()) }.onFailure { end.complete("") }
-                val t = end.await(); mode.value = State.QUIET; loud.value = 0f; said.value = ""
+                val t = end.await(); show(State.QUIET); loud.value = 0f; said.value = ""
                 if (t.isNotBlank()) take(t) else delay(120)
             }
         }
@@ -303,16 +493,34 @@ class Ears(private val context: Context, private val store: Store, private val s
 
     // ---- What to do with it ----
 
+    /** What was heard last and when, and whether nothing came of it. */
+    private var prior: Pair<String, Long>? = null; private var missed = false
+    private fun learn(s: Slip?) {
+        if (s == null || s.heard.isBlank() || s.meant.isBlank()) return
+        store.heard.change { l -> val o = l.firstOrNull { Names.plain(it.heard) == Names.plain(s.heard) && Names.plain(it.meant) == Names.plain(s.meant) }; l.filter { it !== o && !(Names.plain(it.heard) == Names.plain(s.meant)) } + Slip(s.heard, s.meant, (o?.times ?: 0) + 1, System.currentTimeMillis()) }
+        known = null; Log.i("Tara", "Learned that “${s.heard}” means “${s.meant}”")
+    }
+
     /** What is going on around the words. */
     private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } }) } == true, talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, others = text.isNotEmpty() && Tara.elsewhere(text), clean = clean || clear)
 
     /** Decides who the words were for and passes them on. Returns whether they were used. */
-    fun take(text: String, /** It is known that nothing but these words was heard. */ clear: Boolean = false): Boolean {
+    fun take(said: String, /** It is known that nothing but these words was heard. */ clear: Boolean = false): Boolean {
+        val text = Turn.loose(said)
         // Paused means paused, also for words that were already on their way.
-        if (mode.value == State.OFF) return false
+        if (!open) return false
         val run = Tara.runner; val l = run.live.value
+        // "No, I said Bhavana." Then that is what she does, and next time she knows. It is more than a "no" to what she has just asked.
+        val before = prior?.takeIf { SystemClock.elapsedRealtime() - it.second < 90_000 }?.first
+        if (before != null && l?.asks == null) Slips.told(text, before, Tara.mind.value.weave.parts(before).flatMap { c -> c.slots.values })?.let { meant ->
+            Log.i("Tara", "Heard “$before”, but “$meant” was meant"); learn(Slips.between(before, meant)); prior = meant to SystemClock.elapsedRealtime(); this.said.value = meant; attend()
+            if (l?.check != null || l?.pick != null) run.stop(); run.run(Tara.read(meant), By.VOICE); return true
+        }
         // An answer to something she asked comes before everything else.
         if (run.answered(text)) return true
+        // The same thing said again, because the first time went wrong.
+        if (before != null && l?.busy != true && (missed || l?.last?.status.let { it == dev.tara.app.data.Status.FAILED || it == dev.tara.app.data.Status.STOPPED || it == dev.tara.app.data.Status.UNDONE })) Slips.between(before, text)?.let { if (Tara.read(text, deep = false).let { r -> r.known && r.gap == null }) learn(it) }
+        prior = text to SystemClock.elapsedRealtime(); missed = false
         if (l?.asks != null) { if (Names.plain(text) in setOf("stop", "cancel", "never mind")) run.stop() else if (Overheard.instead(text, l.asks, Tara.mind.value.reader)) { run.stop(); run.run(Tara.read(text), By.VOICE) } else run.say(text); return true }
         val gap = l?.gap?.takeIf { !l.busy }
         // "The first one", or one of the answers that stand there.
@@ -327,7 +535,7 @@ class Ears(private val context: Context, private val store: Store, private val s
                 true
             }
             is Overheard.For.Perhaps -> { if (store.prefs.value.link == null) false else { run.run(Tara.read(f.text), By.VOICE, faint = true); true } }
-            Overheard.For.Others -> { Log.i("Tara", "Not for her${if (at.noisy) ", something is playing" else ""}: “${text.take(40)}”"); false }
+            Overheard.For.Others -> { missed = true; Log.i("Tara", "Not for her${if (at.noisy) ", something is playing" else ""}: “${text.take(40)}”"); false }
         }
     }
 
