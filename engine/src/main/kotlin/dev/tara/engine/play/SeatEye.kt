@@ -55,14 +55,15 @@ object SeatEye {
         val depth = if (says("back", "last row", "rear", "far", "peeche", "top row")) .06f else if (says("front", "close to the screen", "first row", "near the screen", "aage")) .94f else if (says("middle", "center", "centre", "beech", "mid")) .5f else .38f
         val side = if (says("left", "baaye")) .12f else if (says("right", "daaye")) .88f else if (says("corner", "aisle", "side", "end", "kone")) -1f else .5f
         val ty = top + (bottom - top) * (if (screenBelow) depth else 1 - depth)
-        val best = all.groupBy { it.row }.values.flatMap { r ->
-            val row = r.sortedBy { it.x }
-            row.windowed(n).filter { g -> g.all { it.free } && g.zipWithNext().all { (a, b) -> b.x - a.x < a.size * 1.9 } }
-        }.minByOrNull { g ->
+        fun runs(k: Int) = all.groupBy { it.row }.values.flatMap { r -> r.sortedBy { it.x }.windowed(k).filter { g -> g.all { it.free } && g.zipWithNext().all { (a, b) -> b.x - a.x < a.size * 1.9 } } }
+        fun far(g: List<Seat>): Float {
             val x = g.sumOf { it.x } / g.size.toFloat(); val y = g[0].y
-            val dx = if (side < 0) min(abs(x - left), abs(right - x)) else abs(x - (left + (right - left) * side)); dx * dx * 1.2f + (y - ty) * (y - ty) * 1.6f
+            val dx = if (side < 0) min(abs(x - left), abs(right - x)) else abs(x - (left + (right - left) * side)); return dx * dx * 1.2f + (y - ty) * (y - ty) * 1.6f
         }
-        return best.orEmpty()
+        runs(n).minByOrNull(::far)?.let { return it }; if (n < 3) return emptyList()
+        // No row has that many in one piece: two groups, beside each other or one right behind the other.
+        val half = (n + 1) / 2; val a = runs(half).sortedBy(::far).take(90); val b = runs(n - half).sortedBy(::far).take(140); val size = all[0].size
+        return a.flatMap { x -> b.filter { y -> abs(x[0].row - y[0].row) <= 1 && x.none { it in y } }.map { x + it } }.minByOrNull { g -> val wide = g.maxOf { it.x } - g.minOf { it.x }; far(g) + (wide * wide + (g.maxOf { it.y } - g.minOf { it.y }).let { it * it } + size * size) * .8f }.orEmpty()
     }
 
     private fun vivid(c: Int): Int { val r = (c shr 16) and 255; val g = (c shr 8) and 255; val b = c and 255; return max(r, max(g, b)) - min(r, min(g, b)) }
