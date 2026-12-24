@@ -1,4 +1,7 @@
+import java.net.URI
+import java.security.MessageDigest
 import java.util.Properties
+import javax.inject.Inject
 
 plugins {
     alias(libs.plugins.android)
@@ -56,12 +59,47 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
-    packaging { resources.excludes += setOf("META-INF/*.kotlin_module", "META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "kotlin/**") }
+    // Her ear is read straight from the APK, so it isn't packed. The code that runs it is.
+    androidResources { noCompress += "onnx" }
+    packaging { jniLibs { useLegacyPackaging = true; excludes += "**/x86/*" }; resources.excludes += setOf("META-INF/*.kotlin_module", "META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "kotlin/**") }
     lint { abortOnError = true; checkReleaseBuilds = false }
+}
+
+/**
+ * The speech model: 70 MB, so it is fetched once and not kept in the repository. It is the English community model of
+ * Kroko ASR by Banafo (CC BY-SA 4.0), packed by the sherpa-onnx project. tools/ear says how its small parts were made.
+ */
+abstract class FetchEar @Inject constructor(private val files: ArchiveOperations, private val disk: FileSystemOperations) : DefaultTask() {
+    @get:Input abstract val from: Property<String>
+    @get:Input abstract val sha: Property<String>
+    @get:Internal abstract val kept: RegularFileProperty
+    @get:OutputDirectory abstract val into: DirectoryProperty
+    private fun sum(f: File) = MessageDigest.getInstance("SHA-256").let { d -> f.inputStream().use { s -> val b = ByteArray(1 shl 16); while (true) { val n = s.read(b); if (n < 0) break; d.update(b, 0, n) } }; d.digest().joinToString("") { "%02x".format(it) } }
+    @TaskAction fun fetch() {
+        val pack = kept.get().asFile
+        if (!pack.exists() || sum(pack) != sha.get()) { pack.parentFile.mkdirs(); logger.lifecycle("Fetching her ear, 57 MB, once"); URI(from.get()).toURL().openStream().use { s -> pack.outputStream().use(s::copyTo) } }
+        check(sum(pack) == sha.get()) { "The speech model is not the one that was tested." }
+        disk.sync { from(files.tarTree(files.bzip2(pack))) { include("*/encoder.onnx"); eachFile { path = "ear.onnx" }; includeEmptyDirs = false }; into(this@FetchEar.into) }
+    }
+}
+val fetchEar = tasks.register<FetchEar>("fetchEar") {
+    from = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06.tar.bz2"
+    sha = "c8676e5ff9ac2a85296e53ee0fd4d5fb1db6770e7a7647166eeafe349ade6834"
+    kept = File(gradle.gradleUserHomeDir, "tara/ear-kroko-2025-08-06.tar.bz2")
+    into = layout.buildDirectory.dir("ear")
+}
+androidComponents {
+    onVariants { v ->
+        v.sources.assets?.addGeneratedSourceDirectory(fetchEar, FetchEar::into)
+        // Phones with a 32-bit system can install her, but her ear would be too slow there, so they listen with Android's own.
+        v.packaging.jniLibs.excludes.add("**/armeabi-v7a/libonnxruntime.so")
+        if (v.buildType == "release") v.packaging.jniLibs.excludes.add("**/x86_64/libonnxruntime.so")
+    }
 }
 
 dependencies {
     implementation(project(":engine"))
+    implementation(libs.onnx)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
