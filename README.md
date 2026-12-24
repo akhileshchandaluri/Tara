@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img alt="Download the newest release" src="https://img.shields.io/github/v/release/akhileshchandaluri/Tara?label=Download&color=E07A10&style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/akhileshchandaluri/Tara/releases"><img alt="Downloads so far" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fakhileshchandaluri%2FTara%2Fnumbers%2Fdownloads.json&style=for-the-badge"></a>
   <a href="LICENSE"><img alt="Apache License 2.0" src="https://img.shields.io/badge/Licence-Apache_2.0-0A7A42?style=for-the-badge"></a>
   <img alt="Android 9 and newer" src="https://img.shields.io/badge/Android-9_and_newer-2F43C6?style=for-the-badge">
   <a href="https://github.com/akhileshchandaluri/Tara/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/akhileshchandaluri/Tara/build.yml?branch=main&label=Build&style=for-the-badge&color=00697F"></a>
@@ -156,7 +157,7 @@ What makes this work in other apps, too:
 
 ## Your data, and FreeAI
 
-**Tara takes nothing from you.** There is no server, no account, no advert and no tracking. Whoever makes her never sees what you say or do. The one thing that reaches them is what you write on the Feedback page and send yourself. [Everything in detail](PRIVACY.md)
+**Tara takes nothing from you.** There is no server, no account, no advert and no tracking. Whoever makes her never sees what you say or do, only what you write on the Feedback page and send yourself. [Everything in detail](PRIVACY.md)
 
 > [!IMPORTANT]
 > **FreeAI isn't part of Tara.** It's a separate, free service that gives out keys, and Tara has nothing to do with it. FreeAI passes what you ask on to free AI providers, and **they may use it to train their models**. Tara takes out codes, card numbers, phone numbers and email addresses first, but keep real secrets out of what you ask. Read [FreeAI's privacy page](https://www.freeai.com/privacy) before you connect it.
