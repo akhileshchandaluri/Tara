@@ -62,14 +62,15 @@ data class Moment(
     KEYBOARD("Keyboard settings"), DATA("Data usage"), HOTSPOT("Hotspot settings"), NFC("NFC settings"),
     VPN("VPN settings"), WALLPAPER("Wallpaper"), ACCOUNTS("Accounts"), PRINT("Printing"), CAST("Cast"),
     DEFAULT_APPS("Default apps"), AIRPLANE("Airplane mode settings"), BATTERY_SAVER("Battery saver settings"),
-    DO_NOT_DISTURB("Do Not Disturb settings"), UPDATE("System update")
+    DO_NOT_DISTURB("Do Not Disturb settings"), UPDATE("System update"),
+    CALLS("Recent calls"), APP_UPDATES("App updates")
 }
 
 @Serializable enum class Key(val label: String) {
     HOME("Home screen"), BACK("Go back"), RECENTS("Recent apps"), NOTIFICATIONS("Notifications"),
     QUICK_SETTINGS("Quick Settings"), POWER("Power menu"), LOCK("Lock the phone"), SCREENSHOT("Take a screenshot"),
     SPLIT("Split screen"), LAST_APP("The app before"), KEYBOARD("Hide the keyboard"), ALL_APPS("All apps"),
-    WIDE("Full screen"), NARROW("Leave full screen"), CLEAR("Close all apps")
+    WIDE("Full screen"), NARROW("Leave full screen"), CLEAR("Close all apps"), ANSWER("Answer the call"), HANGUP("End the call")
 }
 
 @Serializable enum class Fact {
@@ -160,7 +161,7 @@ sealed interface Act {
 
     // pictures
     /** Takes a picture herself and keeps it at hand for what comes next. */
-    @Serializable @SerialName("snap") data class Snap(val self: Boolean = false) : Act
+    @Serializable @SerialName("snap") data class Snap(val self: Boolean = false, /** Seconds to get ready, if somebody asked for them. */ val after: Int? = null) : Act { override fun toString() = if (after == null) "Snap(self=$self)" else "Snap(self=$self, after=$after)" }
     /** Takes up a picture that is there already. */
     @Serializable @SerialName("fetch") data class Fetch(val from: Taken = Taken.LAST) : Act
     /** Changes the picture at hand, in the words it was asked for. */
@@ -285,6 +286,8 @@ val Act.needsScreen: Boolean
 
 /** Placeholder a routine fills in when it runs. */
 const val ITEM = "{item}"
+/** Stands for where the phone is. It becomes a link to the map when the message is written. */
+const val WHERE_I_AM = "{here}"
 
 /** Puts [item] into the text of an act. The kind of act can never change, whatever the text says. */
 fun Act.fill(item: String): Act {
