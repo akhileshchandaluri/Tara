@@ -45,6 +45,7 @@ import dev.tara.engine.Guard
 import dev.tara.engine.InboxOp
 import dev.tara.engine.Key
 import dev.tara.engine.Names
+import dev.tara.engine.Overheard
 import dev.tara.engine.Radio
 import dev.tara.engine.Reading
 import dev.tara.engine.Routine
@@ -139,9 +140,11 @@ class Runner(
 
     /** [faint] marks words that were only overheard. If they turn out not to be for her, nothing is shown. */
     fun run(said: Reading, by: By = By.YOU, faint: Boolean = false) {
+        if (by == By.YOU && !bare && answered(said.text)) return
         // "Send it" and "tell her I'm late" need no name while a conversation is open. Which one it is shows on the screen.
         val r = if (!faint && (Here.sends(said.text) || Here.toChat(said.text) != null || Here.toPhrase(said.text) || Here.wipes(said.text)) && front() != null) Reading(said.text, listOf(Act.Ask(said.text))) else said
-        val self = (r.acts.singleOrNull() as? Act.Self)?.op
+        // "Continue" with no music about is for the job that was left unfinished, and not a wish for a song.
+        val self = (r.acts.singleOrNull() as? Act.Self)?.op ?: SelfOp.GO_ON.takeIf { (r.acts.singleOrNull() as? Act.Media)?.op == dev.tara.engine.MediaOp.PLAY && ONWARD.matches(Names.plain(r.text)) && !Tara.phone.sounding && unfinished() }
         prior = lastWords; lastWords = dev.tara.engine.Reflex.key(r.text)
         recent?.let { (x, at) -> if (SystemClock.elapsedRealtime() - at < 9000 && (self == SelfOp.UNDO || WRONG.containsMatchIn(Names.plain(r.text)))) store.unreflect(x); recent = null }
         val l = state.value; val plain = Names.plain(r.text)
@@ -158,7 +161,7 @@ class Runner(
             // For something small on the screen, new words are simply the next request.
             val one = r.acts.singleOrNull()
             val more = (one is Act.Ask || one is Act.Tap || one is Act.Seek || one is Act.Job || one is Act.Search && !Regex("\\b(?:on|in) (?:google|youtube|the web|chrome)\\b").containsMatchIn(plain)) && Here.adds(l.text, r.text)
-            if (self == null && (r.gap == null || more) && !bare && (one is Act.Ask && (!l.here || CORRECTS.containsMatchIn(plain)) || more)) { android.util.Log.i("Tara", "Goes to the work at hand: ${r.text}"); synchronized(notes) { notes += r.text }; goOn(); saying("“${r.text.take(60)}”"); return }
+            if (self == null && (r.gap == null || more) && !bare && (one is Act.Ask && (!l.here || CORRECTS.containsMatchIn(plain)) || more)) { android.util.Log.i("Tara", "Goes to the work at hand: ${r.text}"); synchronized(notes) { notes += r.text }; if (l.pick != null) say(NEWS); goOn(); saying("“${r.text.take(60)}”"); return }
         }
         else if (l?.busy == true && l.seems == null && self == null && Here.adds(l.text, r.text) && r.acts.singleOrNull().let { it is Act.Ask || it is Act.Tap || it is Act.Seek || it is Act.Job }) { synchronized(notes) { notes += r.text }; saying("“${r.text.take(60)}”"); return }
         // She is still at something. What can go alongside does, and the rest comes right after, unless it is meant to take its place.
@@ -174,7 +177,7 @@ class Runner(
             SelfOp.GO_ON -> {
                 if (unpark()) return
                 val last = store.diary.value.lastOrNull { it.acts.any { a -> a is Act.Job || a is Act.Game || a is Act.Ask } }?.takeIf { System.currentTimeMillis() - it.at < 60 * 60_000 }
-                if (last != null) begin(last.text, last.acts, by) else state.value = Live(now(), r.text, r.acts, by, outcomes = listOf(r.acts[0].no("There's nothing to go on with.")), busy = false)
+                if (last != null) { last.acts.firstNotNullOfOrNull { (it as? Act.Job)?.goal ?: (it as? Act.Ask)?.text }?.let(agent.worker::again); begin(last.text, last.acts, by) } else state.value = Live(now(), r.text, r.acts, by, outcomes = listOf(r.acts[0].no("There's nothing to go on with.")), busy = false)
                 return
             }
             // With nothing of hers to stop, "stop" is for the music or the video.
@@ -198,6 +201,9 @@ class Runner(
         if (r.acts.isEmpty()) return
         begin(r.text, r.acts, by, known = r.learned, faint = faint)
     }
+
+    /** The last thing she was at in an app, a moment ago, has come to no end. */
+    private fun unfinished(): Boolean = parked.isNotEmpty() || store.diary.value.lastOrNull { it.acts.any { a -> a is Act.Job || a is Act.Ask } }?.let { e -> now() - (e.at + e.ms) < 20 * 60_000 && e.outcomes.lastOrNull()?.status.let { it != Status.DONE && it != Status.SENT } } == true
 
     // ---- Changing, putting aside, going on ----
 
@@ -286,7 +292,7 @@ class Runner(
     private suspend fun snap(a: Act.Snap): Outcome {
         if (!dev.tara.app.PickActivity.allow(at(), android.Manifest.permission.CAMERA)) return a.needs(Need.CAMERA, "She takes the picture herself, and it stays on this phone until you say where it goes")
         saying(if (a.self) "Smile" else "Hold it steady")
-        val s = dev.tara.app.SnapActivity.take(at(), a.self) ?: return Outcome(a, Status.STOPPED, "No picture taken", "The camera was closed")
+        val s = dev.tara.app.SnapActivity.take(at(), a.self, a.after) ?: return Outcome(a, Status.STOPPED, "No picture taken", "The camera was closed")
         saying("Developing it")
         // A new picture keeps what was done to the one before it in the same job.
         val p = Tara.album.take(s.jpeg, s.turn, s.faces) ?: return a.no("The picture didn’t come out. Try again.")
@@ -369,7 +375,16 @@ class Runner(
         job = scope.launch { work(l.id, start) }
     }
 
+    /** Comes instead of a choice when the person says something new about the job. */
+    object NEWS
     fun say(yes: Any?) { answer?.complete(yes) }
+    /** Whether the words, spoken or typed, answer what she is waiting for: a yes or a no, or one of the things to choose from. */
+    fun answered(text: String): Boolean {
+        val l = state.value ?: return false
+        if (l.check != null) Overheard.yes(text)?.let { say(it); return true }
+        if (l.pick != null) { Overheard.choice(text, l.pick.options.map { it.title + " " + it.sub.orEmpty() })?.let { say(it); return true }; if (Overheard.yes(text) == false) { stop(); return true } }
+        return false
+    }
     fun dismiss() { later.clear(); halt(); state.value = null }
 
     private fun halt() {
@@ -824,7 +839,7 @@ class Runner(
         val said = a.who ?: return errands.message(a, null, null)
         // Someone who has Asha's conversation open and says "tell Asha…" means that conversation.
         val spoken = state.value?.voice == true
-        val text = a.text?.let { if (spoken) Say.neat(it) else it }
+        val text = a.text?.let { t -> if (t == dev.tara.engine.WHERE_I_AM) { saying("Finding out where you are"); if (!dev.tara.app.PickActivity.allow(at(), android.Manifest.permission.ACCESS_FINE_LOCATION)) return a.needs(Need.PLACE, "So she can send where you are"); "I’m here: " + (web.spot() ?: return a.no("The phone doesn’t know where it is right now. Is location switched on?")) } else if (spoken) Say.neat(t) else t }
         if (text != null && a.via == Channel.SMS && !unattended() && !(Door.showing.value && Door.activity is dev.tara.app.MainActivity))
             agent.worker.chat(said)?.let { c -> return if (!store.prefs.value.sendAsk || confirm(Check(a, "Send this to ${c.name}?", "“$text”", "Send it"))) agent.worker.send(a, c, text) else stopped(a) }
         val w = who(a, said); if (w is Outcome) return w
@@ -1077,6 +1092,7 @@ class Runner(
     private fun now() = System.currentTimeMillis()
 
     companion object {
+        private val ONWARD = Regex("^(?:(?:ok|okay|now|please|and|just|tara) )*(?:continue|go on|carry on|resume|proceed|keep going|go ahead|aage karo|aage badho|continue karo|continue cheyyi)(?: (?:it|now|please|then|from there|with it))*$")
         const val UNDO = "undo"
         private val WRONG = Regex("^(?:no|nah|nope|not|wrong|undo|i said|i meant|that s not|thats not|nahi|nahin|galat)\\b")
         private val CORRECTS = Regex("^(?:no|nah|nope|not|wrong|i mean|i meant|actually|instead|the other|nahi|nahin|arre nahi|also|and|with|but|use|the|it is|its)\\b")
