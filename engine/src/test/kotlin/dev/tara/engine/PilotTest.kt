@@ -62,8 +62,12 @@ class PilotTest {
     }
 
     @Test fun whatIsntPlainIsLeftToSomebodyWhoThinks() {
-        val p = pilot("book 2 tickets for dune at amb 5 pm"); p.taps(home); p.came(true); p.taps(film); p.came(true); assertNull("there is no show at five", p.taps(times))
-        val q = pilot("book 2 tickets for dune at asian 2 pm"); q.taps(home); q.came(true); q.taps(film); q.came(true); assertEquals("find asian", q.taps(times)); q.came(false); assertNull("it isn't there", q.taps(times))
+        val p = pilot("book 2 tickets for dune at amb 5 pm"); p.taps(home); p.came(true); p.taps(film); p.came(true)
+        // There is no show at five. She doesn't guess, and asks which of the three it is to be.
+        val five = p.next(times)!!.wish as Wish.Choose; assertTrue(five.ask, "No 5:00 pm show at AMB" in five.ask); assertEquals(listOf("11:15 AM", "02:00 PM", "09:30 PM"), five.of.map { it.second })
+        val q = pilot("book 2 tickets for dune at asian 2 pm"); q.taps(home); q.came(true); q.taps(film); q.came(true); assertEquals("find asian", q.taps(times)); q.came(false)
+        val other = q.next(times)!!.wish as Wish.Choose; assertTrue(other.ask, "Asian isn’t here" in other.ask)
+        val none = pilot("book 2 tickets for dune at amb"); none.taps(home); none.came(true); none.taps(film); none.came(true); assertTrue("no time was named", "Which show" in (none.next(times)!!.wish as Wish.Choose).ask)
         assertNull("which of the two?", pilot("book 2 tickets for dune").taps(page("item|Dune: Part Two|40,400,520,900", "item|Dune: Part Three|560,400,1040,900")))
         assertTrue(!pilot("book the cheapest ticket for dune").able); assertTrue(!pilot("like the first post").able)
     }
@@ -97,4 +101,28 @@ class PilotTest {
         val q = pilot("order a paneer roll", "Swiggy"); assertEquals("Search", q.taps(page("button|~Search|900,60,1040,160", "item|Offers for you|40,400,1040,700", app = "in.food")))
     }
     @Test fun aSliderForHowMany() { val p = pilot("book 3 tickets for dune"); p.taps(home); p.came(true); val s = page("text|Dune: Part Three|40,80,900,160", "slider|=2|40,1300,1040,1400", "button|Select Seats|40,2200,1040,2330"); assertEquals("slide 3", p.taps(s)); p.came(true); assertEquals("Select Seats", p.taps(s)) }
+
+    /** What is said in the middle of a booking changes it, and nothing of what was said before is forgotten. */
+    @Test fun aChangeKeepsTheRest() {
+        val now = java.time.LocalDateTime.of(2026, 12, 24, 10, 0); val first = Wants.of("book two tickets for dune at amb for the 2 pm show", "Show Time", now)
+        fun then(said: String) = Wants.change(said, "Show Time", now, first)
+        val three = then("book three tickets instead")!!
+        assertEquals("dune", three.thing); assertEquals(3, three.count); assertEquals(first.time, three.time); assertEquals(first.place, three.place)
+        assertEquals(4, then("actually make it four tickets")!!.count); assertEquals("dune", then("no, four tickets")!!.thing)
+        val later = then("make it the 7 pm show")!!
+        assertEquals("dune", later.thing); assertEquals(java.time.LocalTime.of(19, 0), later.time); assertEquals(2, later.count)
+        assertTrue("a change alone is enough to go on with", Pilot("make it the 7 pm show", "Show Time", now, later).able)
+        // Another film, with the same cinema, time and number.
+        val other = then("actually make it interstellar")!!; assertEquals("interstellar", other.thing); assertEquals(2, other.count); assertEquals(first.place, other.place); assertEquals(first.time, other.time)
+        for (s in listOf("book one ticket for interstellar", "what's the weather", "like this post", "go back", "book the cheapest one instead")) assertNull(s, then(s))
+        for (s in listOf("the 9 30 show", "9:30 instead", "make it the 930 show", "actually the 9 30 pm show")) assertTrue(s, then(s)!!.time.let { it == java.time.LocalTime.of(9, 30) || it == java.time.LocalTime.of(21, 30) })
+        // The hall is set to two, and three are wanted: that number comes first.
+        val hall = page("button|2 Tickets|40,60,1000,160", *(1..14).map { "button|~Row F, Seat $it, Price 300|${40 + it * 60},400,${95 + it * 60},455" }.toTypedArray())
+        val went = Pilot("book two tickets for dune at amb for the 2 pm show", "Show Time", now); went.taps(home); went.came(true); went.taps(film); went.came(true); went.taps(times); went.came(true)
+        val ask = page("text|AMB Cinemas: Kompally, 02:00 PM|40,60,900,120", "text|How many seats?|40,200,900,260", *(1..10).map { "button${if (it == 3) "*" else ""}|$it|${it * 90},300,${it * 90 + 70},370" }.toTypedArray(), "button|Select Seats|40,2200,1040,2330")
+        assertEquals("the film was settled long ago", "Select Seats", Pilot("", "Show Time", now, three, went).taps(ask))
+        assertEquals("2 Tickets", Pilot("", "Show Time", now, three).taps(hall)); assertEquals("seats 2", Pilot("", "Show Time", now, first).taps(hall))
+        // Half past nine, without saying which: there is only one in the evening.
+        val p = Pilot("", "Show Time", now, then("the 9 30 show")); p.taps(home); p.came(true); p.taps(film); p.came(true); assertEquals("09:30 PM", p.taps(times))
+    }
 }
