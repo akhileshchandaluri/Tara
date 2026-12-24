@@ -9,6 +9,7 @@ Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she h
 - Keeps her place. An app that's open stays on its page when she starts a job there, instead of beginning again from its first screen, and scrolling up at the top of a page no longer makes it reload
 - Changes a booking while she's at it or afterwards: “make it four tickets”, “the 9:30 show instead”, “actually make it Interstellar”. Everything you didn't mention stays as it was
 - Books a film from start to seat without FreeAI. When there's no such show, or you didn't say which, she asks and shows the times, and you can answer by voice
+- Does a whole shopping list by herself: “order two paneer rolls and one cold coffee” puts each into the basket as often as you said and stops before paying
 - Finds seats for a group when no row has enough side by side: two and two, right behind each other
 - “Continue” goes on with the job that was left unfinished
 - Small things inside apps now work without FreeAI
