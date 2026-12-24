@@ -2,12 +2,20 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
-## Next
+## 0.9.0 (24 December 2026)
+
+This version is newer than 1.3.0. The numbers start below one now, see above.
 
 - Understands far more by herself, in any wording: 109 different wishes instead of 19, in English and Hinglish and a good deal of Telugu. “It's too dark in here” is the torch, and “put the phone on silent for the meeting till 4” ends at four
 - Finds the right button in an app by what it means, on the phone itself: “what are people saying” opens the comments. Only when she isn't sure does she ask FreeAI, so most steps no longer wait for it
 - Keeps her place. An app that's open stays on its page when she starts a job there, instead of beginning again from its first screen, and scrolling up at the top of a page no longer makes it reload
 - Changes a booking while she's at it or afterwards: “make it four tickets”, “the 9:30 show instead”, “actually make it Interstellar”. Everything you didn't mention stays as it was
+- Goes on with a booking you began before only if film, cinema and day fit, looks at every format and at shows further to the side, and never picks seats in another cinema
+- Books a cab up to choosing the car: “book an Uber to MG Road metro station”. The destination goes into the right box
+- Finds her way from “play chess for me” to the first move by herself, also on Chess.com in the browser
+- Touches web pages like a finger does, because some buttons there answer to nothing else
+- Finds the video in the new YouTube again, so “full screen” works
+- Understands small things in Kannada and Tamil: “torch on maadu”, “volume kammi pannu”
 - Books a film from start to seat without FreeAI. When there's no such show, or you didn't say which, she asks and shows the times, and you can answer by voice
 - Does a whole shopping list by herself: “order two paneer rolls and one cold coffee” puts each into the basket as often as you said and stops before paying
 - Finds seats for a group when no row has enough side by side: two and two, right behind each other
