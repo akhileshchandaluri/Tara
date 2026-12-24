@@ -81,6 +81,7 @@ object Overheard {
         /** Everything on the screen has a number on it, waiting to be said. */ val numbers: Boolean = false,
         /** Something is playing, but its sound was taken out before it became words. What is left was said in the room. */ val clean: Boolean = false,
         /** The words name something that is on the screen right now. */ val about: Boolean = false,
+        /** The model in the app is certain that this was said to somebody in the room. */ val others: Boolean = false,
     )
 
     // Speech recognisers hear an uncommon name in many ways.
@@ -131,6 +132,7 @@ object Overheard {
         if (at.strict) return For.Others
         // The model in the app is sure of it: this is a job for a phone, or about the one she is at.
         if (at.meant) return For.Her(text, false)
+        if (at.others && !at.about) return For.Others
         val r = reader.read(text, last)
         // "Word", "phone" and "open" are the names of apps, too, but nobody means those by saying one common word.
         val bare = r.acts.singleOrNull() is Act.Open && plain in PLAINLY
@@ -228,12 +230,27 @@ object Overheard {
 
     private val PLACES = listOf(listOf("first", "one", "1", "pehla", "pehli", "ek", "1st"), listOf("second", "two", "2", "dusra", "dusri", "do", "2nd"), listOf("third", "three", "3", "teesra", "teesri", "teen", "3rd"), listOf("fourth", "four", "4", "chautha", "char", "4th"), listOf("fifth", "five", "5", "panch", "5th"), listOf("sixth", "six", "6"), listOf("seventh", "seven", "7"), listOf("eighth", "eight", "8"))
 
-    /** Which of [options] was meant: by its place, "the second one", or by its words. */
+    private val HOUR = Regex("\\b(\\d{1,2})(?:[ :.](\\d{2}))?(?: ?([ap]) ?m)?\\b"); private val HALF = Regex("\\bhalf past (\\d{1,2})\\b")
+    /** "The 9 30 one", "at 2" and "the evening show", when there are times to choose from. */
+    private fun hour(raw: String, options: List<String>): Int? {
+        val times = options.map { Wants.clock(it.trim()) ?: return null }; val said = HALF.replace(Names.plain(raw), "$1 30")
+        if (Regex("\\b(?:late|latest|later)\\b").containsMatchIn(said)) return times.indices.maxByOrNull { times[it] }
+        if (Regex("\\b(?:early|earlier|earliest)\\b").containsMatchIn(said)) return times.indices.minByOrNull { times[it] }
+        said.split(' ').firstNotNullOfOrNull { Wants.PARTS[it] }?.let { p -> return times.indices.filter { times[it] in p }.singleOrNull() }
+        val m = HOUR.find(said) ?: return null; val h = m.groupValues[1].toInt(); val min = m.groupValues[2].toIntOrNull(); val half = m.groupValues[3]; if (h > 23) return null
+        val same = times.indices.filter { val t = times[it]; (if (h > 12) t.hour == h else t.hour % 12 == h % 12) && (half.isEmpty() || (t.hour >= 12) == (half == "p")) }
+        return same.filter { times[it].minute == (min ?: 0) }.ifEmpty { if (min == null) same else emptyList() }.singleOrNull()
+    }
+
+    /** Which of [options] was meant: by its place, "the second one", by its words, or by its time. */
     fun choice(raw: String, options: List<String>): Int? {
+        hour(raw, options)?.let { return it }
         val said = Names.plain(raw); val w = said.split(' ').filter { it !in setOf("the", "one", "option", "number", "please", "wala", "wali", "a") }
         if (said.split(' ').any { it == "last" }) return options.lastIndex
         val place = PLACES.indexOfFirst { p -> w.any { it in p } || said in p }
         if (place in options.indices && w.size <= 2) return place
+        // Half past nine in the morning is not almost half past nine at night.
+        if (said.any(Char::isDigit) && options.all { Wants.clock(it.trim()) != null }) return null
         return Names.rank(raw, options.indices.toList(), .6) { options[it] }.let { r -> if (r.isEmpty()) null else if (r.size > 1 && r[0].score - r[1].score < .05) null else r[0].item }
     }
 }
