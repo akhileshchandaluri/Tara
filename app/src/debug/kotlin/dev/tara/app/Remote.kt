@@ -40,6 +40,9 @@ class Remote : BroadcastReceiver() {
         val r = Tara.runner; Watch.start()
         fun out(s: String) = s.chunked(3500).forEach { Log.i("Remote", it) }
         i.getStringExtra("say")?.let { s -> val x = Tara.read(s); out("say: $s -> ${x.acts.joinToString("; ")} ${x.gap?.ask.orEmpty()}"); r.run(x, if (i.getBooleanExtra("voice", false)) By.VOICE else By.YOU) }
+        // What the model on the phone would press for these words, without pressing it.
+        i.getStringExtra("finger")?.let { w -> Hands.live?.let { h -> h.fresh(); h.see0() }?.let { s -> val t = System.nanoTime(); val p = dev.tara.engine.Finger.own?.pick(w, s); out("finger: $w -> ${p?.let { "${if (it.there) "" else "via "}“${it.label.take(60)}” ${(it.sure * 100).toInt()}%" } ?: "nothing"} in ${(System.nanoTime() - t) / 1_000_000} ms") } }
+        i.getStringExtra("sense")?.let { w -> val m = Tara.mind.value; val t = System.nanoTime(); val p = m.weave.parts(w); val ms = (System.nanoTime() - t) / 100_000 / 10.0; out("sense: $w -> ${p.joinToString(" | ")} in $ms ms; does ${Tara.read(w).let { "${it.acts} ${it.gap?.ask.orEmpty()}" }}") }
         i.getStringExtra("tell")?.let { r.say(it) }
         i.getStringExtra("yes")?.let { r.say(it == "true") }
         i.getStringExtra("pick")?.let { r.say(it.toInt()) }
@@ -74,6 +77,8 @@ class Remote : BroadcastReceiver() {
                     for (i in 0 until x.childCount) go(x.getChild(i), d + 1) }
                 Hands.live?.let { h -> h.fresh(); h.windows.forEach { w -> b.append("WINDOW ${w.type} ${w.root?.packageName}\n"); if (w.root?.packageName != c.packageName) go(w.root, 1) } }; out("tree $n nodes\n$b") }
             "micro" -> micro(c)
+            // The page as the model sees it, one thing in each line, to try requests on it later.
+            "things" -> Hands.live?.let { h -> h.fresh(); h.see0() }?.let { s -> out("things ${s.app}\n" + dev.tara.engine.Finger.seen(s).joinToString("\n") { (n, l) -> listOf(n.role.name.lowercase(), "%.3f".format(java.util.Locale.ROOT, n.box.x.toFloat() / s.width), "%.3f".format(java.util.Locale.ROOT, n.box.y.toFloat() / s.height), if (n.clickable || n.editable) 1 else 0, if (n.checked) 1 else 0, if (n.selected) 1 else 0, l.replace('\n', ' ').take(120)).joinToString("\t") }) }
             "stop" -> r.stop(); "undo" -> r.undo(); "on" -> r.goOn(); "wake" -> Tara.wake(true); "sleep" -> Tara.wake(false)
             "hello" -> Tara.store.prefs.change { it.copy(met = false) }; "met" -> Tara.store.prefs.change { it.copy(met = true) }
             // Shows the widget the way a home screen would, on top of whatever is open.
