@@ -197,6 +197,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val more = on?.wants?.let { dev.tara.engine.Wants.change(goal, name, java.time.LocalDateTime.now(), it) }
         val far = dev.tara.engine.Here.errand(goal) || more != null
         if (there == null && !eyes && !runner.bare && j.pilot == null && far) j.pilot = dev.tara.engine.Pilot(goal, name, java.time.LocalDateTime.now(), more, on?.pilot?.takeIf { more != null }).takeIf { it.able }?.also { Log.i("Tara", "What is wanted: ${it.wants}") }
+        if (far && j.pilot == null) Log.i("Tara", "Needs somebody who thinks: $mean")
         j.wants = j.pilot?.wants ?: j.wants ?: more ?: on?.wants?.takeIf { mean.thing == null } ?: mean.takeIf { far && it.thing != null }
         // Another film than the one that is open: that begins at the front door again, with the same cinema and the same number of seats.
         if (more != null && more.thing != on!!.wants!!.thing && goes != null) h.see()?.takeIf { !about(it.scene, more.thing!!) }?.let { afresh(h, j, goes, more.thing!!) }
