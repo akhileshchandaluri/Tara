@@ -364,7 +364,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         val star = remember { StarState() }
         val l = live?.takeIf { it.id != told && !it.faint }
         val hearing = (ears == Ears.State.HEARING || ears == Ears.State.SETTLING) && heard.isNotBlank()
-        val waits = l != null && (l.check != null || l.pick != null || l.asks != null)
+        val waits = l != null && (l.check != null || l.pick != null || l.asks != null || l.gap != null && !l.busy)
         val talking = teaching || hearing || note != null || l != null && (l.busy || waits || l.outcomes.isNotEmpty())
         star.mood = when { teaching || ears == Ears.State.HEARING -> Mood.LISTENING; l == null -> Mood.IDLE; waits || l.held != null -> Mood.ASKING; l.busy -> Mood.WORKING; l.last?.status == Status.FAILED -> Mood.SORRY; l.last?.status == Status.NEEDS -> Mood.ASKING; else -> Mood.HAPPY }
         star.gaze = Offset(if (prefs.left) .7f else -.7f, .1f)
@@ -459,6 +459,15 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
                 l.asks != null -> Column(Modifier.padding(18.dp)) {
                     Words(l.asks, style = Type.line); Words(if (Tara.ears.state.value != Ears.State.OFF) "Just say it, or type it." else "Type the answer, or hold her to talk.", Modifier.padding(top = 4.dp), Type.small)
                     Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) { Press("Type it", glyph = Glyph.KEYBOARD, tone = Tone.MAIN) { h.startActivity(Intent(h, AskActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }; Press("Stop") { run.stop() } }
+                }
+                // One thing is still missing: who, when, or which of two. A tap or a word is enough.
+                l.gap != null && !l.busy -> Column(Modifier.padding(start = 18.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) { Words(l.gap.ask, Modifier.weight(1f).padding(top = 8.dp), Type.line, lines = 3); Round(Glyph.CLOSE, "Close", icon = 16.dp, act = { run.dismiss(); close() }) }
+                    if (Tara.ears.state.value != Ears.State.OFF) Words(if (l.gap.choices.isEmpty()) "Just say it, or type it." else "Say it or tap it.", Modifier.padding(top = 2.dp), Type.small)
+                    FlowRow(Modifier.padding(top = 12.dp, end = 10.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+                        if (l.gap.choices.isEmpty()) Press("Type it", glyph = Glyph.KEYBOARD, tone = Tone.MAIN) { h.startActivity(Intent(h, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) }
+                        l.gap.choices.take(5).forEach { c -> Press(c.label) { val said = l.gap.with(c.say); scope.launch { val r = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Tara.read(said) }; run.run(r) } } }
+                    }
                 }
                 l.held != null -> Column(Modifier.padding(18.dp)) {
                     Words(if (l.held.length < 24) l.held else "Your turn", style = Type.line); Words(if (l.held.length < 24) "Tara waits. Go on when you’re ready." else l.held, Modifier.padding(top = 4.dp))
