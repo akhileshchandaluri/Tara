@@ -55,7 +55,7 @@ abstract class Front : ComponentActivity() {
         Door.arrived(this)
         Tara.people.refresh()
         Hands.live?.buddy?.refresh()
-        Tara.phone.tick(); Tara.hear(); Tara.fresh(); dev.tara.app.phone.Widget.refresh(this)
+        Tara.phone.tick(); Tara.hear(); Tara.fresh(dev.tara.app.phone.Updater.SOON); dev.tara.app.phone.Widget.refresh(this)
         // Coming back from Android's settings with the switch now on: carry on without being asked again.
         Tara.runner.live.value?.takeIf { !it.busy }?.need?.let { if (it != Need.MODEL && it != Need.POST && Allow.has(this, it)) Tara.runner.resume() }
     }
