@@ -16,8 +16,8 @@ android {
         applicationId = "dev.tara.pocket"
         minSdk = 28
         targetSdk = 35
-        versionCode = 13
-        versionName = "1.3.0"
+        versionCode = 14
+        versionName = "0.9.0"
         // Where Tara looks for new versions of herself. A fork puts its own repository here.
         buildConfigField("String", "REPO", "\"akhileshchandaluri/Tara\"")
     }
