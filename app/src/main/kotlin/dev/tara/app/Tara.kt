@@ -120,7 +120,7 @@ object Tara {
     fun hear() { if (store.prefs.value.awake && ears.state.value == dev.tara.app.phone.Ears.State.OFF && ears.open()) dev.tara.app.phone.Awake.start(app) }
 
     /** Now and then: is there a newer Tara, and does a letter still wait? */
-    fun fresh() { scope.launch { updater.look(dev.tara.app.phone.Updater.HALF_DAY); letters.post() } }
+    fun fresh(every: Long = dev.tara.app.phone.Updater.HALF_DAY) { scope.launch { updater.look(every); letters.post() } }
 
     /** Known only to her own shortcuts and notifications, so no other app can start something with them. */
     fun pass(): String = store.prefs.value.pass.ifEmpty { java.util.UUID.randomUUID().toString().also { p -> store.prefs.change { it.copy(pass = p) } } }
