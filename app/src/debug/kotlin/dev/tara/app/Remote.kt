@@ -51,7 +51,7 @@ class Remote : BroadcastReceiver() {
         // The same words without any sound, as if the recogniser had just finished.
         i.getStringExtra("heard")?.let { Hands.live?.rehearse = names; out("heard: $it -> ${Tara.ears.take(it, clear = true)}") }
         // A sentence as it grows, word by word, the way the recogniser hands it over while someone speaks.
-        i.getStringExtra("grows")?.let { s -> Hands.live?.rehearse = names; val w = s.split(' '); Thread { for (n in 2..w.size) { val part = w.take(n).joinToString(" "); android.os.Handler(android.os.Looper.getMainLooper()).post { r.eager(part) }; Thread.sleep(330) }; Thread.sleep(300); android.os.Handler(android.os.Looper.getMainLooper()).post { out("heard: $s -> ${Tara.ears.take(s, clear = true)}") } }.start() }
+        i.getStringExtra("grows")?.let { s -> Hands.live?.rehearse = names; val w = s.split(' '); Thread { for (n in 2..w.size) { val part = w.take(n).joinToString(" "); android.os.Handler(android.os.Looper.getMainLooper()).post { r.eager(part) }; Thread.sleep(330) }; Thread.sleep(300); android.os.Handler(android.os.Looper.getMainLooper()).post { if (Tara.ears.state.value == dev.tara.app.phone.Ears.State.OFF) { out("heard: $s"); if (!r.answered(s)) r.run(Tara.read(s), By.VOICE) } else out("heard: $s -> ${Tara.ears.take(s, clear = true)}") } }.start() }
         // Takes the news about new versions from another address, such as this computer.
         i.getStringExtra("news")?.let { Tara.updater.test = it; Tara.scope.launch { out("news: answered ${Tara.updater.look()}, newer ${Tara.updater.newer()?.name}") } }
         i.getStringExtra("sky")?.let { dev.tara.app.ui.skyHour = it.toFloatOrNull() }
