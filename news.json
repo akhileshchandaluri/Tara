@@ -1,13 +1,14 @@
 {
-  "code": 15,
-  "name": "0.9.1",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.9.1/Tara-0.9.1.apk",
+  "code": 16,
+  "name": "0.9.2",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.9.2/Tara-0.9.2.apk",
   "size": 31912928,
-  "sha256": "2e2043647225f132c477c9f35fb22b0552fa1a13c1fb182f0fd195547be584fa",
+  "sha256": "142129d117f764f795740a535208d9da6a83c0946c78b22734ea86740eeec670",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "“Open Maps now” is done at once, whatever she's at and whatever waits in the queue. “Go on” takes up what she left"
+    "A picture or drawing always leaves room for its title, on every phone",
+    "The settings offer English only: India, US or UK"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
