@@ -201,11 +201,12 @@ object Say {
         is Act.Scroll -> Phrase(when (a.way) { Way.UP -> "Scroll up"; Way.DOWN -> "Scroll down"; Way.LEFT -> "Go left"; Way.RIGHT -> "Go right"; Way.TOP -> "Go to the top"; Way.BOTTOM -> "Go to the bottom" })
         is Act.Zoom -> Phrase(if (a.into) "Zoom in" else "Zoom out")
         Act.ReadScreen -> Phrase("Read this screen")
+        Act.Letters -> Phrase("Copy the words", "Out of the picture that is open")
         is Act.Drag -> Phrase("Drag ${a.from}", "Onto ${a.to}")
         is Act.Seek -> Phrase("Scroll to ${a.label}")
         is Act.Point -> Phrase("Show me ${a.label}", a.app?.let { "In $it" })
         is Act.Numbers -> Phrase(if (a.to == Switch.OFF) "Hide the numbers" else "Number everything", if (a.to == Switch.OFF) null else "Then say “tap 7”")
-        is Act.Job -> Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
+        is Act.Job -> if (a.show) Phrase("Show you how to ${a.goal.replaceFirstChar(Char::lowercaseChar)}", "She points, you press") else Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
         is Act.Game -> if (a.hint) Phrase("Find the best move", "You make it yourself") else Phrase("Play ${a.name ?: "this game"}", "Tap her to stop")
         is Act.Draw -> Phrase("Draw ${a.what}", if (a.here) "On this canvas" else null)
         is Act.Snap -> Phrase(if (a.self) "Take a selfie" else "Take a photo", a.after?.let { "In ${span(it.toLong())}" })
@@ -320,11 +321,12 @@ object Say {
         is Act.Zoom -> if (a.into) "zoom in" else "zoom out"
         is Act.Scroll -> when (a.way) { Way.TOP -> "scroll to the top"; Way.BOTTOM -> "scroll to the bottom"; else -> "scroll ${a.way.name.lowercase()}" }
         Act.ReadScreen -> "read this screen"
+        Act.Letters -> "copy the text from this picture"
         is Act.Drag -> "drag ${a.from} to ${a.to}"
         is Act.Seek -> "scroll until ${a.label}"
         is Act.Point -> if (a.app != null) "where is ${a.label} in ${a.app}" else "point to ${a.label}"
         is Act.Numbers -> if (a.to == Switch.OFF) "hide the numbers" else "show numbers"
-        is Act.Job -> if (a.app != null) "in ${a.app}, ${a.goal}" else "on this screen, ${a.goal}"
+        is Act.Job -> if (a.show) "show me how to ${a.goal}" else if (a.app != null) "in ${a.app}, ${a.goal}" else "on this screen, ${a.goal}"
         is Act.Game -> if (a.hint) "what is the best move" else "play ${a.name ?: "this game"}"
         is Act.Draw -> "draw ${a.what}" + if (a.here) " on this canvas" else ""
         is Act.Snap -> (if (a.self) "take a selfie" else "take a photo") + (a.after?.let { " in ${span(it.toLong())}" } ?: "")

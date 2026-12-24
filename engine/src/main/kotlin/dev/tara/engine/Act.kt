@@ -180,6 +180,8 @@ sealed interface Act {
     /** Two fingers, apart to come closer and together to step back. [much] works as in [Scroll]. */
     @Serializable @SerialName("zoom") data class Zoom(val into: Boolean, val much: Int = 1) : Act
     @Serializable @SerialName("read") data object ReadScreen : Act
+    /** Takes the words out of a picture that is open, a photo of a page or a poster, and copies them. */
+    @Serializable @SerialName("letters") data object Letters : Act
     /** Reads the screen aloud. */
     @Serializable @SerialName("drag") data class Drag(val from: String, val to: String) : Act
     /** Scrolls until something comes into view. */
@@ -192,7 +194,7 @@ sealed interface Act {
      * Anything that takes looking at an app and working in it, one look at a time. Without [app] it is about the app in
      * front. [or] is what the phone can do by itself when no model is connected.
      */
-    @Serializable @SerialName("job") data class Job(val goal: String, val app: String? = null, val id: String? = null, val or: Act? = null) : Act
+    @Serializable @SerialName("job") data class Job(val goal: String, val app: String? = null, val id: String? = null, val or: Act? = null, /** She only points at what comes next, and the person presses it. */ val show: Boolean = false) : Act { override fun toString() = "Job(goal=$goal, app=$app, id=$id, or=$or${if (show) ", show=true" else ""})" }
     /** Plays the game on the screen until it is over, or only shows the best move when [hint]. */
     @Serializable @SerialName("game") data class Game(val name: String? = null, val id: String? = null, val hint: Boolean = false, /** One move only, in the words it was asked for. */ val move: String? = null) : Act { override fun toString() = "Game(name=$name, id=$id, hint=$hint" + (if (move == null) ")" else ", move=$move)") }
     /** Draws a picture line by line: on Tara's own page, or with a finger on the canvas that is open when [here]. */
@@ -257,7 +259,7 @@ val Act.domain: Domain
         is Act.Call, is Act.Message, is Act.Mail, is Act.Inbox, is Act.Reply, is Act.Draft, is Act.Compose, Act.CopyCode, is Act.Share, is Act.Post, is Act.Give -> Domain.PEOPLE
         is Act.Directions, is Act.Place, is Act.Weather -> Domain.PLACES
         is Act.Open, is Act.AppInfo, is Act.Uninstall, is Act.Search, is Act.Link, is Act.Settings, is Act.Toggle,
-        is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
+        is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, Act.Letters, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
         is Act.Numbers, is Act.Job, is Act.Game, is Act.Watch, is Act.Run, is Act.Teach -> Domain.APPS
         is Act.Draw, is Act.Snap, is Act.Fetch, is Act.Edit, Act.Keep -> Domain.PLACES
         is Act.Automate -> acts.firstOrNull()?.domain ?: Domain.TIME
@@ -280,7 +282,7 @@ val Act.care: Care
 
 /** Acts that touch the current app, so they need it in front rather than Tara. */
 val Act.needsScreen: Boolean
-    get() = this is Act.Tap || this is Act.Type || this is Act.Scroll || this is Act.Zoom || this is Act.ReadScreen || this is Act.Touch ||
+    get() = this is Act.Tap || this is Act.Type || this is Act.Scroll || this is Act.Zoom || this is Act.ReadScreen || this is Act.Letters || this is Act.Touch ||
         this is Act.Press || this is Act.Rewrite || (this is Act.Ask && about == About.SCREEN) || this is Act.Drag || this is Act.Seek || this is Act.Point || this is Act.Numbers ||
         this is Act.Job || this is Act.Game || this is Act.Watch || (this is Act.Draw && here)
 

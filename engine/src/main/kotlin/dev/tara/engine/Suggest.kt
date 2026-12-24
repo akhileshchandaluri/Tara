@@ -135,7 +135,7 @@ sealed interface Habit {
 object Habits {
     private fun plain(a: Act) = !a.hasGap() && a.care != Care.ASK && when (a) {
         is Act.Self, is Act.Ask, is Act.Rewrite, is Act.Draft, is Act.Answer, is Act.Convert, is Act.Tell, is Act.Chance, is Act.Automate, is Act.Teach, is Act.Notes, is Act.Copy, is Act.Tap, is Act.Type,
-        is Act.Scroll, is Act.Zoom, is Act.Touch, is Act.Press, is Act.Reply, is Act.Remind, is Act.Event, is Act.Later, is Act.Alarms, is Act.TimerControl, is Act.Translate, is Act.ReadScreen -> false
+        is Act.Scroll, is Act.Zoom, Act.Letters, is Act.Touch, is Act.Press, is Act.Reply, is Act.Remind, is Act.Event, is Act.Later, is Act.Alarms, is Act.TimerControl, is Act.Translate, is Act.ReadScreen -> false
         else -> true
     }
 

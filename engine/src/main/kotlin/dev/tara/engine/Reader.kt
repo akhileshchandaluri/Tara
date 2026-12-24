@@ -39,6 +39,17 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
     /** The app a sentence is about, known before it is over. */
     fun early(said: String): AppName? = Early.app(said, lexicon.apps)
 
+    /** [asked] says that it was only a question. Those are for her to show when they are about this phone, and for her to answer otherwise. */
+    private fun guide(what: String, asked: Boolean): Reading? {
+        val goal = what.trim().trimEnd('?', '.', '!').replace(Regex("(?i)\\s*\\b(?:step by step|please|tara|on (?:my|this) (?:phone|mobile)|in (?:my|this) phone)$"), ""); if (goal.length < 4) return null
+        val r = settle(goal, null); val app = Early.mentioned(goal, lexicon.apps)
+        val set = r.acts.isNotEmpty() && r.acts.all { it is Act.Toggle || it is Act.Settings || it is Act.Brightness || it is Act.ScreenTimeout || it is Act.Quiet || it is Act.Ringer } || SETTING.containsMatchIn(Names.plain(goal))
+        // "Show me how to tie a tie" is no matter of a phone.
+        if (app == null && !set && (asked || !PHONE.containsMatchIn(Names.plain(goal)))) return null
+        val at = app ?: if (set) lexicon.apps.firstOrNull { it.id == "com.android.settings" } else null
+        return Reading(goal, listOf(Act.Job(goal.replaceFirstChar(Char::uppercaseChar), at?.label, at?.id, show = true)))
+    }
+
     internal class Heard(val acts: List<Act>, val gap: Gap?, val score: Int, val sure: Boolean = true)
 
     fun read(raw: String, last: Act? = null): Reading {
@@ -50,6 +61,8 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         // "Like this song" is a wish, and not the question which song this is.
         if (LIKES.matches(Names.plain(text))) return Reading(text, listOf(Act.Job(text, null, null)))
         val plain = Names.plain(text)
+        // "Show me how to turn on dark mode": she points at what comes next, and the person presses it.
+        (HOWTO.find(text) ?: STEPS.find(text))?.let { m -> guide(m.groupValues[1], Regex("(?i)^\\W*(?:\\w+ ){0,3}?how\\b").containsMatchIn(text) && !Regex("(?i)\\b(?:show|teach|guide|walk|learn)\\b").containsMatchIn(text)) }?.let { return it.copy(text = text) }
         // "Tell me the price of gold" is for her to answer. Nobody called "Price" is to be told anything.
         val mine = TELLS.containsMatchIn(plain)
         val r = settle(text, last)
@@ -500,6 +513,10 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         private val UNDOES = Regex("\\b(?:reminders?|alarms?|timers?|notes?)\\b.*\\b(?:cancel|delete|remove|hatao|clear|off|show|list)\\b")
         private val FINDS = Regex("^(?:(?:please|can you|could you|let me|just|now|ok|okay) )*(?:find|search|look for|get|see) (?:it|that|this|them|him|her|one)(?: (?:for me|please|now))*$")
         private val LIKES = Regex("^(?:(?:please|can you|could you|now|ok|okay) )*(?:like|love|heart|dislike) (?:this|that|the|it)(?: (?:song|track|video|reel|post|photo|picture|short|one|tweet|please|now|too|also))*$")
+        private val HOWTO = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|just)[\\s,]+)*(?:show me (?:how (?:to|i can|i could|do i|you)|the way to)|teach me (?:how )?to|guide me (?:through (?:how to )?|to |how to |on how to )|walk me through (?:how to )?|help me learn (?:how )?to|i want to learn (?:how )?to|how (?:do|can|could|should|would) (?:i|we|you) |how to |tell me how to )(.+)$")
+        private val STEPS = Regex("(?i)^(?:(?:please|can you|could you|help me|hey|tara)[\\s,]+)*(.+?) step by step[.!?]?$")
+        private val SETTING = Regex("\\b(?:wi ?fi|bluetooth|hotspot|ring ?tone|wallpaper|brightness|dark (?:mode|theme)|light (?:mode|theme)|font|(?:text|letters?|screen|display|writing) (?:size|bigger|larger|smaller)|screen (?:lock|timeout|time out|saver)|finger ?print|face unlock|battery saver|power saving|notification sounds?|system language|phone language|storage|airplane mode|flight mode|mobile data|data usage|sim card|auto ?rotat\\w+|do not disturb|dnd|nfc|vpn|(?:software|system|phone) update|default (?:app|browser)|always on display|lock ?screen|home ?screen|app permissions?|permissions)\\b")
+        private val PHONE = Regex("\\b(?:phone|mobile|apps?|contacts?|number|calls?|messages?|chats?|groups?|status|story|reels?|posts?|profile|accounts?|photos?|pictures?|videos?|gallery|albums?|files?|pdf|downloads?|screenshots?|alarms?|reminders?|e?mails?|attachment|block|mute|unmute|archive|backup|install|uninstall|update|share|scan|qr|widgets?|icons?|folders?|settings?|button|tab|menu|cart|order|tickets?|ride|cab)\\b")
         private val ASIDE = Regex("""(?i)[\s,;.]+(and\s+|please\s+|just\s+)?(look\s+it\s+up|check(\s+it)?|find\s+out|have\s+a\s+look)(\s+for\s+me)?(\s+in\s+(the\s+|my\s+)?settings(\s+app)?)?[.!?\s]*$""")
         private val TELL = setOf("tell me", "let me know", "notify me", "alert me", "ping me", "inform me", "warn me", "say so", "send me a notification", "beep")
         /** Verbs for things people do inside apps. */

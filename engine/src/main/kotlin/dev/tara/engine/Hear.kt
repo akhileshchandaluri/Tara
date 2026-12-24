@@ -136,8 +136,10 @@ object Overheard {
         if (at.strict) return For.Others
         // The model in the app is sure of it: this is a job for a phone, or about the one she is at.
         if (at.meant) return For.Her(text, false)
-        if (at.others && !at.about) return For.Others
         val r = reader.read(text, last)
+        // "Show me how to turn on dark mode" is no talk between people, and nobody in a film says it either.
+        if ((r.acts.singleOrNull() as? Act.Job)?.show == true) return For.Her(text, false)
+        if (at.others && !at.about) return For.Others
         // "Word", "phone" and "open" are the names of apps, too, but nobody means those by saying one common word.
         val bare = r.acts.singleOrNull() is Act.Open && plain in PLAINLY
         val sure = !bare && r.known && r.sure && r.gap == null && r.acts.none { it is Act.Open && it.id == null || it is Act.Type || it is Act.Tap && it.label.length < 2 }
