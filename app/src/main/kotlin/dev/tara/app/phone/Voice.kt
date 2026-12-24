@@ -59,7 +59,7 @@ class Ear(private val context: Context, private val store: Store) {
             override fun onEndOfSpeech() { loud.value = 0f }
             override fun onEvent(t: Int, b: Bundle?) {}
         })
-        val lang = store.prefs.value.language
+        val lang = store.prefs.value.tongue
         r.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true).putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true).putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1))
         listening.value = true

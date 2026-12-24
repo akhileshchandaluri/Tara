@@ -180,7 +180,7 @@ class Ears(private val context: Context, private val store: Store, private val s
         val h = Hands.live ?: return emptyList(); val s = h.gaze.now.value?.takeIf { !h.home(it.app) && it.offLimits() == null } ?: return emptyList()
         return s.nodes.asSequence().filter { s.visible(it) && !it.password && !it.editable }.map { Names.short(s.name(it), 38) }.filter { n -> n.length in 3..38 && n.count(Char::isLetter) >= 2 }.distinct().take(90).toList()
     }
-    private fun intent() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, store.prefs.value.language)
+    private fun intent() = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, store.prefs.value.tongue)
         .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true).putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true).putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5).also { i ->
             // The names of her owner's apps and people are hard to guess from sound alone.
             if (Build.VERSION.SDK_INT >= 33) i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, ArrayList((listOf("Tara", "scroll down", "scroll up", "go back", "close the app") + shown().take(70) + Tara.apps.list.value.take(60).map { it.label } + Tara.people.list.value.sortedByDescending { it.starred }.take(50).map { it.name }).distinct()))
