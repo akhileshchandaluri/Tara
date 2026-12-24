@@ -183,7 +183,7 @@ class SnapActivity : ComponentActivity() {
     @androidx.compose.runtime.Composable
     private fun View() {
         val left = remember { Animatable(1f) }; val star = remember { StarState() }; star.mood = if (flash) Mood.HAPPY else Mood.WORKING; val white = remember { Animatable(0f) }
-        val beat = if (self) 1500 else 2300
+        val beat = delay ?: if (self) 1500 else 2300; val counts = delay != null
         // Opened ahead of time, it waits until it is certain that a picture is wanted.
         LaunchedEffect(wanted) { if (!wanted) { kotlinx.coroutines.delay(9000); if (!wanted) finish() } }
         LaunchedEffect(ready, held, wanted) { if (ready && !held && wanted) { left.animateTo(0f, tween((beat * left.value).toInt().coerceAtLeast(120), easing = androidx.compose.animation.core.LinearEasing)); var n = 0; while (!calm && n++ < 12) kotlinx.coroutines.delay(60); shoot() } }
@@ -206,7 +206,7 @@ class SnapActivity : ComponentActivity() {
                         Star(star, 58.dp)
                     }
                     Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
-                        Words(trouble ?: if (held) "Take your time" else if (self) "Smile" else "Hold it steady", style = Type.line, color = Color.White)
+                        Words(trouble ?: if (held) "Take your time" else if (counts && left.value > .02f) "${kotlin.math.ceil(left.value * beat / 1000).toInt()}" else if (self) "Smile" else "Hold it steady", style = Type.line, color = Color.White)
                         Words(if (trouble != null) "Close this and try again." else if (held) "Say “now” or tap the star." else "Say “wait” for more time.", Modifier.padding(top = 2.dp), Type.small, Color(0xFFB9C2D6))
                     }
                     Round(Glyph.CLOSE, "Close the camera", ink = Color.White) { end(null); finish() }
@@ -218,7 +218,7 @@ class SnapActivity : ComponentActivity() {
     companion object {
         private const val SELF = "self"
         private var live: SnapActivity? = null; private var waiting: CompletableDeferred<Shot?>? = null; private var asked = 0L; private var last = 0
-        private var held by mutableStateOf(false); private var wanted by mutableStateOf(false)
+        private var held by mutableStateOf(false); private var wanted by mutableStateOf(false); /** How long somebody wants to get ready, in milliseconds. */ private var delay by mutableStateOf<Int?>(null)
         /** Whether the camera is open right now. Then "wait" and "now" are about it. */
         val open get() = live != null
         fun steady() { held = true }
@@ -232,7 +232,8 @@ class SnapActivity : ComponentActivity() {
         fun leave() { if (!wanted && waiting == null) stop() }
 
         /** Opens the camera, takes one picture and closes it again. Null when it was closed before that. */
-        suspend fun take(c: Context, self: Boolean): Shot? {
+        suspend fun take(c: Context, self: Boolean, after: Int? = null): Shot? {
+            delay = after?.times(1000)
             val d = CompletableDeferred<Shot?>(); waiting?.complete(null); waiting = d; val there = live?.takeIf { !it.isFinishing && !it.shot && it.self == self }
             wanted = true; if (there != null) Log.i("Tara", "The camera was open already, for ${SystemClock.elapsedRealtime() - asked} ms") else { live?.let { l -> l.runOnUiThread { l.finish() }; live = null }; show(c, self) }
             return try { d.await()?.let { Shot(it.jpeg, last, it.faces) } } finally { if (waiting === d) waiting = null }
