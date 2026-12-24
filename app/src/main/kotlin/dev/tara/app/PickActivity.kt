@@ -15,17 +15,19 @@ class PickActivity : ComponentActivity() {
     private val pick = picked; private val ask = allowed
     private val picker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> pick?.complete(u); done() }
     private val question = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> ask?.complete(ok); done() }
+    /** Android wants the exact place and the rough one asked for together. Either of them will do. */
+    private val questions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r -> ask?.complete(r.values.any { it }); done() }
     private fun done() { finish(); @Suppress("DEPRECATION") overridePendingTransition(0, 0) }
 
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved); top = this; dev.tara.app.phone.Hands.live?.buddy?.shy(true); if (saved != null) return
         val p = intent.getStringExtra(ASK)
-        if (p != null) question.launch(p) else picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        if (p == EXACT) questions.launch(arrayOf(EXACT, android.Manifest.permission.ACCESS_COARSE_LOCATION)) else if (p != null) question.launch(p) else picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     override fun onDestroy() { super.onDestroy(); if (top === this) top = null; if (isFinishing) { if (intent.hasExtra(ASK)) ask?.complete(false) else pick?.complete(null) } }
 
     companion object {
-        private const val ASK = "ask"
+        private const val ASK = "ask"; private const val EXACT = android.Manifest.permission.ACCESS_FINE_LOCATION
         /** While this is so, something of Android's lies on top, and nothing of Tara may cover it. */
         val open get() = top != null
         @Volatile private var top: PickActivity? = null

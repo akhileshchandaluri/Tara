@@ -165,7 +165,7 @@ open class AskActivity : Front() {
                 }
                 Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 12.dp)) {
                     // "18% of 2,450" needs no model. The phone works it out as it is selected.
-                    val sum = remember(q) { q.text.takeIf { it.length < 140 }?.let { t -> Tara.read(t).acts.singleOrNull() as? Act.Answer } }
+                    val sum = remember(q) { q.text.takeIf { it.length < 140 }?.let { t -> Tara.read(t, deep = false).acts.singleOrNull() as? Act.Answer } }
                     if (sum != null && !answered) { Words(sum.value, style = Type.tell); sum.detail?.let { Words(it, style = Type.small) }; Press("Copy", Modifier.padding(top = 10.dp), Glyph.COPY) { Tara.phone.copy(sum.value); finish() } }
                     if (said != null) Words(said!!, style = Type.tell)
                     note?.let { Words(it, Modifier.padding(top = 12.dp), Type.strong) }
