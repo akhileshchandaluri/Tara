@@ -31,6 +31,8 @@ sealed interface Wish {
     data object Read : Wish
     /** A question about what the picture on the screen shows, for someone who can see it. */
     data class Ponder(val question: String) : Wish
+    /** Several things could be meant, and only the person knows which: each with its item, its words and what stands above it. */
+    data class Choose(val ask: String, val of: List<Triple<Int, String, String?>>) : Wish
     /** Seats on a map that is only a picture. */
     data class Seats(val n: Int, val where: String) : Wish
     /** A picture of the screen, when words don't say enough. */
