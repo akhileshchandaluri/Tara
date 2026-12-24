@@ -89,13 +89,16 @@ class Errands(private val context: Context, private val apps: Apps, private val 
 
     suspend fun settings(a: Act.Settings): Outcome {
         val app = Uri.fromParts("package", context.packageName, null)
+        // Two pages that belong to an app and not to the settings.
+        if (a.page == Page.CALLS) return a.go(Intent(Intent.ACTION_VIEW).setType(android.provider.CallLog.Calls.CONTENT_TYPE), "Phone", "Recent calls", "Opened", none = "There's no phone app here.")
+        if (a.page == Page.APP_UPDATES) return a.go(Intent("com.google.android.finsky.VIEW_MY_DOWNLOADS").setPackage("com.android.vending"), "Play Store", "App updates", "Tap “Update all” there", none = "There's no Play Store on this phone.")
         val s = when (a.page) {
             Page.MAIN -> Settings.ACTION_SETTINGS; Page.INTERNET -> Settings.ACTION_WIRELESS_SETTINGS; Page.WIFI -> Settings.ACTION_WIFI_SETTINGS; Page.BLUETOOTH -> Settings.ACTION_BLUETOOTH_SETTINGS; Page.DISPLAY -> Settings.ACTION_DISPLAY_SETTINGS
             Page.SOUND -> Settings.ACTION_SOUND_SETTINGS; Page.BATTERY -> Intent.ACTION_POWER_USAGE_SUMMARY; Page.STORAGE -> Settings.ACTION_INTERNAL_STORAGE_SETTINGS; Page.APPS -> Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS; Page.LOCATION -> Settings.ACTION_LOCATION_SOURCE_SETTINGS
             Page.SECURITY -> Settings.ACTION_SECURITY_SETTINGS; Page.PRIVACY -> Settings.ACTION_PRIVACY_SETTINGS; Page.ACCESSIBILITY -> Settings.ACTION_ACCESSIBILITY_SETTINGS; Page.LANGUAGE -> Settings.ACTION_LOCALE_SETTINGS; Page.DATE -> Settings.ACTION_DATE_SETTINGS
             Page.ABOUT -> Settings.ACTION_DEVICE_INFO_SETTINGS; Page.DEVELOPER -> Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS; Page.NOTIFICATIONS -> "android.settings.NOTIFICATION_SETTINGS"; Page.KEYBOARD -> Settings.ACTION_INPUT_METHOD_SETTINGS; Page.DATA -> Settings.ACTION_DATA_USAGE_SETTINGS
             Page.HOTSPOT -> "android.settings.TETHER_SETTINGS"; Page.NFC -> Settings.ACTION_NFC_SETTINGS; Page.VPN -> Settings.ACTION_VPN_SETTINGS; Page.WALLPAPER -> Intent.ACTION_SET_WALLPAPER; Page.ACCOUNTS -> Settings.ACTION_SYNC_SETTINGS; Page.PRINT -> Settings.ACTION_PRINT_SETTINGS
-            Page.CAST -> Settings.ACTION_CAST_SETTINGS; Page.DEFAULT_APPS -> Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS; Page.AIRPLANE -> Settings.ACTION_AIRPLANE_MODE_SETTINGS; Page.BATTERY_SAVER -> Settings.ACTION_BATTERY_SAVER_SETTINGS; Page.DO_NOT_DISTURB -> "android.settings.ZEN_MODE_SETTINGS"; Page.UPDATE -> "android.settings.SYSTEM_UPDATE_SETTINGS"
+            Page.CAST -> Settings.ACTION_CAST_SETTINGS; Page.DEFAULT_APPS -> Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS; Page.AIRPLANE -> Settings.ACTION_AIRPLANE_MODE_SETTINGS; Page.BATTERY_SAVER -> Settings.ACTION_BATTERY_SAVER_SETTINGS; Page.DO_NOT_DISTURB -> "android.settings.ZEN_MODE_SETTINGS"; Page.UPDATE -> "android.settings.SYSTEM_UPDATE_SETTINGS"; Page.CALLS, Page.APP_UPDATES -> Settings.ACTION_SETTINGS
         }
         val i = Intent(s).takeIf { works(it) }
         return if (i != null) a.go(i, a.page.label, a.page.label, "Opened", proven = true) else a.go(Intent(Settings.ACTION_SETTINGS, null), "Settings", "Settings", "This phone keeps ${a.page.label.lowercase()} somewhere else")
