@@ -153,7 +153,11 @@ class Runner(
         // The camera is open: "wait" and "now" are about that.
         if (dev.tara.app.SnapActivity.open && l?.busy == true) { if (plain in PAUSES || plain == "slow down") { dev.tara.app.SnapActivity.steady(); return }; if (plain in SHOOTS) { dev.tara.app.SnapActivity.now(); return } }
         if (!faint && !bare && self != SelfOp.SLEEP && self != SelfOp.WAKE && (by == By.VOICE || by == By.YOU) && turned(r, by, l, self)) return
-        if (l?.busy == true && handsOn && (l.seems == null || CORRECTS.containsMatchIn(plain))) {
+        // "Do it now": what is waiting is dropped, and what she is at is put aside, so that "go on" still finds it.
+        val now1 = r.acts.singleOrNull(); val once = l?.busy == true && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU) && Here.atOnce(r.text) &&
+            !(now1 is Act.Ask || now1 is Act.Tap || now1 is Act.Seek || now1 is Act.Job && (now1.id == null || now1.id == (l.acts.lastOrNull { it is Act.Job } as? Act.Job)?.id))
+        if (once) { android.util.Log.i("Tara", "At once: ${r.text}, and ${later.size} more are dropped"); later.clear(); park(false) }
+        else if (l?.busy == true && handsOn && (l.seems == null || CORRECTS.containsMatchIn(plain))) {
             // While she works in an app, these few words are about that and not about music.
             if (plain in PAUSES) { hold("Paused"); return }
             if (l.held != null && (self == SelfOp.GO_ON || plain in GOES_ON)) { goOn(); return }
@@ -165,7 +169,7 @@ class Runner(
         }
         else if (l?.busy == true && l.seems == null && self == null && Here.adds(l.text, r.text) && r.acts.singleOrNull().let { it is Act.Ask || it is Act.Tap || it is Act.Seek || it is Act.Job }) { synchronized(notes) { notes += r.text }; saying("“${r.text.take(60)}”"); return }
         // She is still at something. What can go alongside does, and the rest comes right after, unless it is meant to take its place.
-        if (l?.busy == true && l.seems == null && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU)) when (Here.turn(l.text, l.acts, r)) {
+        if (!once && l?.busy == true && l.seems == null && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU)) when (Here.turn(l.text, l.acts, r)) {
             Here.When.BESIDE -> { beside(r, by); return }
             Here.When.AFTER -> { android.util.Log.i("Tara", "Comes after this: ${r.text}"); val x = Here.later(r.text); later += (if (x == r.text) r else Tara.read(x)) to by; phone.tick(); state.update { it?.copy(next = later.map { n -> n.first.text }) }; return }
             Here.When.NOW -> later.clear()
