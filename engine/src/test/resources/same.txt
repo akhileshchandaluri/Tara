@@ -1,80 +1,81 @@
-actually change the caption to feeling blessed	CHANGE 1-7 0.979
-put todays date in the corner	EDIT 0-6 0.981
-also add a coke	CHANGE 0-4 0.987
-i want a selfie with a crown on my head posted on twitter	SELFIE 0-4 0.982 ; EDIT 4-10 0.786 ; POST 10-13 0.968
-shoot a picture of the whiteboard	PHOTO 0-6 0.991
-take a selfie of mine and post it on linkdin	SELFIE 0-5 0.986 ; POST 6-10 0.978
-smile time take my picture	SELFIE 0-5 0.980
-hold on a second	PAUSE 0-4 0.983
-leave this for now and play some music	PAUSE 0-4 0.987 ; PLAY 5-8 0.924
-can you make it a bit brighter	EDIT 2-7 0.980
-just keep the photo dont post it	KEEP 0-1 0.917 ; KEEP 1-7 0.950
-pause that and tell me the time	PAUSE 0-3 0.955 ; ASK 3-7 0.888
-naa photo teesi whatsapp status lo pettu	SELFIE 0-3 0.824 ; POST 3-7 0.977
-play some arijit singh on spotify	PLAY 0-6 0.990
-say hello from hyderabad in the caption	CHANGE 0-7 0.988
-use the back camera instead	CHANGE 0-5 0.983
-warmer colours please	EDIT 0-3 0.960
-get two tickets for dune at amb tomorrow evening on bookmyshow	GET 0-11 0.984
-give the photo a white border	EDIT 0-6 0.973
-remind me to drink water at five	DO 0-7 0.994
-youtube pe ipl highlights chala do	PLAY 0-6 0.974
-stop and open spotify	PAUSE 0-1 0.962 ; OPEN 2-4 0.891
-pause and order me a coffee from zomato	PAUSE 0-1 0.967 ; GET 2-8 0.984
-bring up my gallery	OPEN 0-4 0.978
-photo pe ek dil bana do	EDIT 0-6 0.948
-ruko ek minute	PAUSE 0-3 0.973
-tweet that the match was amazing	POST 0-6 0.983
-dont do that	STOP 0-3 0.822
-message mom on whatsapp that i reached safely	GIVE 0-8 0.983
-what are you doing right now	ASK 0-4 0.873
-snap whatever is in front of me and whatsapp it to rahul	PHOTO 0-7 0.951 ; GIVE 8-12 0.969
-i dont like the hat take it off	EDIT 0-8 0.941
-send it to him	GIVE 0-4 0.951
-blur everything behind me	EDIT 0-4 0.966
-photo le ke bhai ko telegram pe bhej	SELFIE 0-3 0.491 ; GIVE 3-8 0.978
-add my name at the bottom	EDIT 0-6 0.983
-book me a cab to the airport	GET 0-7 0.896
-add some drawing to the picture	EDIT 0-6 0.981
-how old is virat kohli	ASK 0-5 0.722
-stop posting that and send it to rahul instead	PAUSE 0-3 0.954 ; GIVE 4-9 0.522
-send the picture to ananya with the message miss you	GIVE 0-10 0.975
-never mind stop	STOP 0-3 0.543
-can we have some flowers in my hair	EDIT 0-8 0.892
-scroll down a little	DO 0-4 0.988
-upload this to my facebook	POST 0-5 0.982
-what does this mean	ASK 0-4 0.990
-capture this and mail it to my professor	PHOTO 0-2 0.910 ; GIVE 3-8 0.982
-put a status on whatsapp saying busy till five	POST 0-9 0.969
-phir se shuru karo	RESUME 0-4 0.989
-play the next song	DO 0-4 0.985
-once you have clicked my photo put it on linkedin with excited to start my new job	SELFIE 0-6 0.984 ; POST 6-17 0.975
-open youtube	OPEN 0-2 0.919
-look up the weather in goa	FIND 0-6 0.841
-mute this	DO 0-2 0.965
-who won the match yesterday	ASK 0-5 0.987
-forget it	STOP 0-2 0.985
-is there a direct train from bangalore to chennai tomorrow	DO 0-10 0.593
-turn on the torch	DO 0-4 0.993
-need groceries milk eggs and bread from blinkit	GET 0-8 0.891
-tell rahul i will be ten minutes late	GIVE 0-8 0.952
-no not linkedin put it on instagram	CHANGE 0-3 0.757 ; POST 3-7 0.884
-photo of this page please	PHOTO 0-5 0.980
-take a pic of this bill and send it to dad	PHOTO 0-6 0.954 ; GIVE 7-11 0.983
-record a short clip and send it to the family group	VIDEO 0-4 0.993 ; GIVE 5-11 0.978
-get the last photo i took and put it up on instagram	FETCH 0-6 0.983 ; POST 7-12 0.980
-make the crown bigger	EDIT 0-4 0.888
-open instagram then go to reels and like the first one	OPEN 0-2 0.964 ; DO 3-6 0.961 ; DO 7-11 0.995
-camera kholo selfie lo aur snapchat pe bhejo ravi ko	FETCH 0-4 0.351 ; GIVE 5-10 0.957
-fire up insta	OPEN 0-3 0.976
-where is my order	ASK 0-4 0.958
-pick a photo from my gallery and send it to vikram	FETCH 0-6 0.977 ; GIVE 7-11 0.976
-did rahul reply	ASK 0-3 0.709
-click a selfie with my friends put party hats on everyone and send it to neha	SELFIE 0-6 0.942 ; EDIT 6-11 0.927 ; GIVE 12-16 0.978
-ek selfie le aur linkedin pe post kar de	SELFIE 0-3 0.979 ; POST 4-9 0.982
-close all the apps	DO 0-4 0.996
-share it with everyone on linkedin and say proud moment	POST 0-10 0.965
-chashma laga do mere ko	PLAY 0-3 0.385 ; DO 3-5 0.672
-do it on the other account	CHANGE 0-6 0.995
-go back to what you were doing	RESUME 0-7 0.995
-take a photo of my lunch add the text yummy on it and post it to my story	PHOTO 0-6 0.968 ; EDIT 6-12 0.965 ; POST 13-18 0.974
+take a selfie of mine and post it on linkdin	SELFIE 0-5 0.965 ; POST 6-10 0.952
+take a selfie and post it on linkedin	SELFIE 0-3 0.963 ; POST 4-8 0.949
+snap whatever is in front of me and whatsapp it to rahul	PHOTO 0-7 0.906 ; GIVE 8-12 0.960
+share my latest screenshot with priya on telegram	GIVE 0-8 0.964
+take a selfie then make it black and white then post it on x saying monday mood	SELFIE 0-3 0.964 ; EDIT 4-9 0.961 ; POST 10-17 0.948
+meri ek achi si photo lo aur insta pe daalo	SELFIE 0-6 0.963 ; POST 7-10 0.962
+draw some hearts around my face	EDIT 0-6 0.953
+remove the hat and give me sunglasses instead	EDIT 0-3 0.980 ; EDIT 4-8 0.981
+crop it to a square and make it vintage	EDIT 0-5 0.977 ; EDIT 6-9 0.974
+use the back camera instead	CHANGE 0-5 0.975
+in telugu not hindi	CHANGE 0-4 0.983
+ruko ek minute	PAUSE 0-3 0.972
+okay continue	RESUME 0-2 0.959
+go back to what you were doing	RESUME 0-7 0.959
+rehne do	STOP 0-2 0.899
+just keep the photo dont post it	KEEP 0-7 0.981
+bring up my gallery	OPEN 0-4 0.976
+put on some lofi	PLAY 0-4 0.986
+swiggy se do masala dosa mangwa do	GET 0-7 0.962
+find running shoes on amazon under two thousand	FIND 0-8 0.638
+how old is virat kohli	KNOW 0-5 0.983
+tell rahul i will be ten minutes late	MESSAGE 0-8 0.958
+like this reel and follow him	INSIDE 0-3 0.994 ; INSIDE 4-6 0.992
+set an alarm for six in the morning	ALARM 0-8 0.978
+record a short clip and send it to the family group	VIDEO 0-4 0.984 ; GIVE 5-11 0.944
+one selfie please	SELFIE 0-3 0.960
+shoot a picture of the whiteboard	PHOTO 0-6 0.945
+pick a photo from my gallery and send it to vikram	FETCH 0-6 0.961 ; GIVE 7-11 0.951
+tweet that the match was amazing	POST 0-6 0.965
+share it with everyone on linkedin and say proud moment	POST 0-10 0.967
+add my name at the bottom	EDIT 0-6 0.967
+undo the last drawing	EDIT 0-4 0.902
+give the photo a white border	EDIT 0-6 0.971
+rotate it once	EDIT 0-3 0.826
+paint a rainbow above us	EDIT 0-5 0.944
+stop posting that and send it to rahul instead	PAUSE 0-3 0.963 ; GIVE 4-9 0.443
+before that check my messages	PAUSE 0-2 0.969 ; INBOX 2-5 0.990
+that is enough	STOP 0-3 0.920
+what are you doing right now	CHAT 0-6 0.803
+also add a coke	CHANGE 0-4 0.978
+no the second one	CHANGE 0-4 0.959
+do it on the other account	CHANGE 0-6 0.953
+selfie lekar uspe good night likh ke story laga do	SELFIE 0-2 0.976 ; EDIT 2-7 0.587 ; POST 7-10 0.959
+take a snap of this sunset brighten it up a bit and share on instagram with caption golden hour	PHOTO 0-6 0.964 ; EDIT 6-11 0.958 ; POST 12-19 0.955
+volume thoda kam karo	QUIETER 0-4 0.980
+show me cat videos	FIND 0-4 0.635
+need groceries milk eggs and bread from blinkit	GET 0-8 0.937
+is there a direct train from bangalore to chennai tomorrow	ROUTE 0-10 0.454
+note down the wifi password is on the fridge	NOTE 0-9 0.919
+stop the music and take a selfie	SELFIE 0-7 0.040
+once you have clicked my photo put it on linkedin with excited to start my new job	SELFIE 0-6 0.967 ; POST 6-17 0.954
+turn on the torch	TORCH_ON 0-4 0.978
+tumhe pata hai	NONE 0-3 0.451
+night light on kar do	SWITCH_ON 0-5 0.985
+could you stop the timer please	TIMER_STOP 2-6 0.992
+could you snooze ringing alarm for 10 minutes	SNOOZE 2-8 0.889
+i want to reject the unknown number ringing now	HANGUP 0-9 0.856
+where can i find food petrol or atm near here	NEAR 0-6 0.980 ; NEAR 7-10 0.984
+phone ke sab apps update kar do	UPDATE_APPS 0-7 0.971
+ek screenshot le is screen ka	SCREENSHOT 0-6 0.954
+just press the second option from the left	TAP 1-8 0.985
+kuch batao stock market ke baare mein	KNOW 0-7 0.981
+ippudu cheyaku cancel chey	STOP 0-4 0.969
+could you please pay my jio recharge of 199 for 9876543210	PAY 3-11 0.899
+can you just turn off the torch please	TORCH_OFF 2-8 0.977
+actually can you mute the music from this movie scene completely	MUTE 3-11 0.784
+um can you just turn off wifi please	SWITCH_OFF 3-8 0.963
+um can you just jump back 10 seconds in the song	REWIND 4-11 0.990
+um okay can you just tell me how much time is left on the timer	TIMER_LEFT 5-15 0.976
+actually please delete the 9 30 pm alarm	ALARM_OFF 2-8 0.982
+actually remove all notifications now	INBOX_CLEAR 1-4 0.954
+so actually open swiggy	OPEN 2-4 0.936
+can you just go 1 screen back	BACK 3-7 0.867
+so actually can you just capture this screen	SCREENSHOT 4-8 0.990
+um please type order id 998877 in the text field on screen	TYPE 2-12 0.597
+um okay what is bank account called in hindi	TRANSLATE 2-9 0.727
+can you just rewrite my text to sound more professional for an email	WRITE 3-13 0.931
+actually can you stop listening for now thanks	SLEEP 1-7 0.996
+so can you take a selfie of me	SELFIE 1-3 0.960 ; SELFIE 3-8 0.961
+turn this flashlight off now	TORCH_OFF 0-5 0.991
+quickly draw a random village scene from scratch i need it now	DRAW 1-8 0.986
