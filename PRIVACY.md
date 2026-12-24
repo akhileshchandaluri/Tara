@@ -6,7 +6,7 @@
 
 What was on the screen (for 15 minutes, in memory only), what you asked, routines, notes, reminders, answers you gave and shortcuts she learned. **Settings › Erase everything** deletes all of it. No sound is recorded.
 
-Tara understands most of what you say with a small model inside the app. That needs no internet, and nothing you say goes into it or is learned from.
+Tara understands most of what you say, and finds most buttons on the screen, with two small models inside the app. They need no internet, and nothing you say or see goes into them or is learned from.
 
 **Pictures** she takes for you are in your gallery, and the last few also in her own folder, so she can go on with them. A picture leaves your phone only when you ask for it to be posted or sent, after you've seen it and said yes, and then only to the app you named. FreeAI never gets one.
 
@@ -21,6 +21,7 @@ The app writes each of these down under **Settings › What left this phone**, e
 | FreeAI | You connected it, and Tara can't do something alone | Your words, and the text on the screen if the job needs it. Codes, card numbers, phone numbers and email addresses are taken out first |
 | Android's speech service | You talk, and your phone can't turn speech into words by itself | The sound of that sentence. Most newer phones do this without the internet |
 | The app you name | You ask her to post or send a picture, and say yes | That picture and the words that go with it |
+| The person you name | You ask her to send where you are, and say yes | A link to that place on the map. Android asks you for the exact location only then |
 | Google Lens | You ask what a picture shows and allowed it | That picture |
 | Open-Meteo, Frankfurter | You ask for weather or exchange rates and switched lookups on | A place name or your area to about 10 km, or two currencies |
 | GitHub | When you open Tara, at most every ten minutes, and about once a day otherwise, unless you switch it off. And when you update | Nothing about you. Like every website, GitHub sees your internet address |
