@@ -36,7 +36,7 @@ val Act.motif: Motif get() = when (this) {
     is Act.Toggle -> Motif.SWITCH
     is Act.Game -> Motif.BOARD
     is Act.Draw, is Act.Snap, is Act.Fetch, is Act.Edit, is Act.Post, is Act.Give, Act.Keep -> Motif.INK
-    is Act.Watch, is Act.Point, Act.ReadScreen, is Act.Numbers -> Motif.LOOK
+    is Act.Watch, is Act.Point, Act.ReadScreen, Act.Letters, is Act.Numbers -> Motif.LOOK
     is Act.Weather -> Motif.SKYLINE
     is Act.Tell -> if (fact == dev.tara.engine.Fact.BATTERY) Motif.CELL else if (fact == dev.tara.engine.Fact.TIME || fact == dev.tara.engine.Fact.DATE || fact == dev.tara.engine.Fact.NEXT_ALARM) Motif.DIAL else if (fact == dev.tara.engine.Fact.VOLUME || fact == dev.tara.engine.Fact.NOW_PLAYING) Motif.WAVES else Motif.CHART
     is Act.Briefly -> act.motif

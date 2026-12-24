@@ -101,7 +101,7 @@ val Act.glyph: Glyph
         is Act.Type -> Glyph.KEYBOARD
         is Act.Scroll -> Glyph.SCROLL
         is Act.Zoom -> Glyph.SEARCH
-        Act.ReadScreen -> Glyph.EYE
+        Act.ReadScreen, Act.Letters -> Glyph.EYE
         is Act.Uninstall -> Glyph.TRASH
         is Act.Note -> if (list == null) Glyph.NOTE else Glyph.LIST
         is Act.Notes -> if (list == null) Glyph.NOTE else Glyph.LIST
