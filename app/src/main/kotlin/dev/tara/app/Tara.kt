@@ -164,11 +164,14 @@ object Tara {
 
     /** "What are people saying" means the comments under the video that is open, and only without one the messages that came in. */
     private fun shown(text: String, r: Reading): Reading {
-        if ((r.acts.singleOrNull() as? dev.tara.engine.Act.Inbox)?.op != dev.tara.engine.InboxOp.READ || TOLD.containsMatchIn(text) || runner.bare) return r
+        val say = SAYING.containsMatchIn(text); if (!say && (r.acts.singleOrNull() as? dev.tara.engine.Act.Inbox)?.op != dev.tara.engine.InboxOp.READ || TOLD.containsMatchIn(text) || runner.bare) return r
         val f = runner.front() ?: return r; val s = dev.tara.app.phone.Hands.live?.gaze?.now?.value?.takeIf { it.app == f.id } ?: return r
-        val p = runCatching { dev.tara.engine.Finger.own?.pick(text, s) }.getOrNull() ?: return r
-        return if (p.there && p.sure > .8f) Reading(text, listOf(dev.tara.engine.Act.Job(text, f.label, f.id))) else r
+        val p = runCatching { dev.tara.engine.Finger.own?.pick(text, s) }.getOrNull()
+        // Over a video or a post it stays about that, even when the comments are further down. Nobody's messages open because of it.
+        return if (say || p != null && p.there && p.sure > .8f || s.player != null || s.clips || s.nodes.any { s.visible(it) && COMMENTS.containsMatchIn(s.name(it)) }) Reading(text, listOf(dev.tara.engine.Act.Job("open the comments", f.label, f.id))) else r
     }
+    private val SAYING = Regex("(?i)\\bwhat (?:are|r|do|did|does) (?:the |all )?(?:people|others|everyone|everybody|they|viewers|users|fans)\\b.{0,16}\\b(?:say|saying|think|thinking|comment|commenting|writing|wrote)\\b|\\b(?:show|open|read|see) (?:me )?(?:the |all )?comments\\b")
+    private val COMMENTS = Regex("(?i)\\bcomments?\\b")
     private val TOLD = Regex("(?i)\\b(?:messages?|msgs?|texts?|notifications?|whatsapp|inbox|e?mails?|unread|chats?|missed)\\b")
 
     private fun plainly(text: String, deep: Boolean): Reading {
