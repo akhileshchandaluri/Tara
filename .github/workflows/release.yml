@@ -1,7 +1,7 @@
 name: Release
 
 # ./release.ps1 builds and signs the APK on the maker's own computer, because the key never leaves it. It puts the
-# result on the branch "downloads" and then pushes a tag. This turns both into a release.
+# result on the branch "downloads", pushes a tag and removes the branch afterwards. This turns both into a release.
 on:
   push:
     tags: ['v*']
