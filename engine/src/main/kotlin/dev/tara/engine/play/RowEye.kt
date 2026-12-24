@@ -19,9 +19,21 @@ object RowEye {
         // The two digits of "10" stand close together, two numbers never do.
         val near = maxOf(4, (r - l) / 60); val runs = ArrayList<IntArray>()
         for (i in ink.indices) if (ink[i]) { val last = runs.lastOrNull(); if (last != null && i - last[1] <= near) last[1] = i else runs += intArrayOf(i, i) }
-        val all = runs.map { l + (it[0] + it[1]) / 2 }
-        if (all.size !in 3..15) return emptyList()
-        val gaps = all.zipWithNext { a, c -> c - a }; val mid = gaps.sorted()[gaps.size / 2]
-        return if (gaps.all { it * 4 in mid * 3..mid * 5 } && runs.all { it[1] - it[0] < mid * 9 / 8 }) all else emptyList()
+        if (runs.size !in 3..22) return emptyList()
+        val mid = runs.map { (it[0] + it[1]) / 2f }; val wide = r - l
+        // The numbers stand evenly. The rhythm that most of them follow is the right one, even if something lies over a few of
+        // them, Tara's own star for example, or if one was only half drawn yet.
+        var step = 0f; var from = 0f; var most = 0f; var hits = 0
+        for (i in mid.indices) for (j in i + 1 until mid.size) for (k in 1..3) {
+            val s = (mid[j] - mid[i]) / k; if (s < wide / 16f) continue
+            val on = mid.indices.filter { runs[it][1] - runs[it][0] < s * 9 / 8 }.mapNotNull { x -> val q = (mid[x] - mid[i]) / s; val n = Math.round(q); if (kotlin.math.abs(q - n) < .15f) n to mid[x] else null }.distinctBy { it.first }
+            val lost = (on.maxOf { it.first } - on.minOf { it.first } + 1) - on.size; val score = on.size - lost * .7f + s / wide * .2f
+            if (score > most) { most = score; hits = on.size; step = s; from = mid[i]; if (on.size > 2) { val a = on.minBy { it.first }; val b = on.maxBy { it.first }; if (b.first > a.first) { step = (b.second - a.second) / (b.first - a.first); from = a.second } } }
+        }
+        if (hits < 3 || hits * 10 < runs.count { it[1] - it[0] < step * 9 / 8 } * 6) return emptyList()
+        // The row goes on to both ends of the slider, whether or not the last ones could be seen.
+        while (from - step >= step * .25f) from -= step
+        val out = ArrayList<Int>(); var x = from; while (x <= wide - step * .25f || out.isEmpty()) { out += l + Math.round(x); x += step }
+        return if (out.size in 3..15 && hits * 2 >= out.size) out else emptyList()
     }
 }
