@@ -207,7 +207,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         if (there == null && !eyes && !runner.bare && !far && old == null) Tara.mind.value.weave.parts(goal).let { p -> if (p.size in 2..6 && p.all { it.sure > .6f && it.kind !in THINKS }) j.parts += p.map { it.words } }
         // "Like this post" has the word for an errand in it, and is still only one button.
         val inside = there == null && goal.split(' ').size <= 14 && Tara.mind.value.weave.parts(goal).singleOrNull()?.let { it.sure > .8f && it.kind in ONE } == true
-        var before = 0; var stuck = 0; var odd = 0; var turn = 0; var again = 0; var moved = false
+        var before = 0; var stuck = 0; var odd = 0; var turn = 0; var again = 0; var moved = false; var waited: Any? = null
         runner.handsOn = true
         while (turn++ < (if (small) minOf(turns, 14) else turns)) {
             runner.breathe()
@@ -257,6 +257,11 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 if (n is Next.Over) return n.reply
                 stuck = 0; before = 0; if (turn > 0 && again++ < 40) turn--
                 continue
+            }
+            // Somebody else's answer takes seconds, and a page that is only just filling up looks different a moment later. So she looks twice before she asks.
+            if (j.pilot != null && there == null && j.hint == null && j.page == null && !j.picture && !runner.noted && s.print() != waited) {
+                waited = s.print(); val end = SystemClock.elapsedRealtime() + 1300; var new = false; while (!new && SystemClock.elapsedRealtime() < end) { delay(170); h.fresh(); new = h.see()?.scene?.let { it.print() != waited } == true }
+                if (new) { if (turn > 0 && again++ < 40) turn--; continue }
             }
             // What is asked for in one breath: she knows what such things are called, and what leads to them, without asking anyone.
             if (there == null && !eyes && !runner.bare && (!far || inside) && !j.lost && j.parts.isEmpty() && j.hint == null && j.page == null && !j.picture && !runner.noted) when (val n = hand(h, j, l, goal, faint && turn == 1)) { null -> Unit; is Next.Over -> return n.reply; else -> { before = 0; if (turn > 0 && again++ < 40) turn--; continue } }
@@ -736,7 +741,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
     }
 
     /** Chooses seats on a map whose seats have words. The hall may be wider than the screen, so it is moved until all of it was seen. Says why when it isn't what was wanted. */
-    private suspend fun places(h: Hands, n: Int, where: String): Pair<List<dev.tara.engine.play.Place>, String> {
+    private suspend fun places(h: Hands, n: Int, where: String, second: Boolean = false): Pair<List<dev.tara.engine.play.Place>, String> {
         val list = dev.tara.engine.play.SeatList; val start = SystemClock.elapsedRealtime()
         fun now() = h.fresh().let { h.look()?.scene?.let(list::read).orEmpty() }
         val first = now().ifEmpty { return emptyList<dev.tara.engine.play.Place>() to "The seat map went away." }; var all = first; var cur = first
@@ -763,8 +768,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         }
         val chosen = all.filter { it.key in mine }.sortedWith(compareBy({ it.box.top }, { it.box.left }))
         Log.i("Tara", "Wanted ${got.joinToString(" ") { it.name }}, chosen are ${chosen.joinToString(" ") { it.name }}")
-        // A hall that never says what is chosen has to be believed.
-        if (chosen.isEmpty()) return got to ""
+        // Nothing was taken: right after another show was chosen, the hall may not have been ready for a touch. Once more, and then a hall that never says what is chosen has to be believed.
+        if (chosen.isEmpty()) { if (second) return got to ""; h.settle(500, 1500); Log.i("Tara", "No seat was taken, so she tries once more"); return places(h, n, where, true) }
         return chosen to if (chosen.size == n) "" else if (chosen.size > n) "The app is set to more tickets than wanted, so it chose ${chosen.size} seats. Change the number of tickets first." else "Only ${chosen.size} of $n seats could be chosen: ${chosen.joinToString(", ") { it.name }}."
     }
 
