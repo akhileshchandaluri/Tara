@@ -23,7 +23,7 @@ The app writes each of these down under **Settings › What left this phone**, e
 | The app you name | You ask her to post or send a picture, and say yes | That picture and the words that go with it |
 | Google Lens | You ask what a picture shows and allowed it | That picture |
 | Open-Meteo, Frankfurter | You ask for weather or exchange rates and switched lookups on | A place name or your area to about 10 km, or two currencies |
-| GitHub | Once a day, unless you switch it off, and when you update | Nothing about you. Like every website, GitHub sees your internet address |
+| GitHub | When you open Tara, at most every ten minutes, and about once a day otherwise, unless you switch it off. And when you update | Nothing about you. Like every website, GitHub sees your internet address |
 | The feedback form | You tap **Send** | Your words, your contact if you typed one, and the phone model if you left that on |
 
 ## FreeAI isn't part of Tara
