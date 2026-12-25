@@ -9,6 +9,8 @@ import org.junit.Test
 /** All of these were made up for this test, in the way such messages are usually written. */
 class BaitTest {
     private val tricks = listOf(
+        "Your KYC has expired and your account will be blocked today. Update it now at http://kyc-update.example/in to keep using it.",
+        "Your debit card is suspended due to incomplete KYC, verify at https://card-verify.in/kyc",
         "Dear customer your SBI account will be blocked today. Update your PAN card immediately http://sbi-kyc-update.xyz/login",
         "Dear Consumer, your electricity power will be disconnected tonight at 9.30 pm because your previous month bill was not updated. Please immediately contact our electricity officer 98765 01234",
         "India Post: your parcel could not be delivered due to incomplete address. Update within 24 hours: https://indiapost-track.top/in",
@@ -33,6 +35,11 @@ class BaitTest {
         "You are selected as the winner of Amazon lucky customer reward. Claim here: http://amazon-gift.win/x7"
     )
     private val fine = listOf(
+        "Your KYC is due and your account may be restricted after 31 March. Update it at your branch or on https://www.hdfcbank.com/kyc",
+        "Your Netflix account is on hold because the last payment failed. Update your card at netflix.com/billing",
+        "Your FASTag will be blocked if the KYC is not complete. Do it on https://fastag.ihmcl.nic.in",
+        "The hostel gym account will be closed on Sunday for cleaning, see you on Monday",
+        "Your Google Account will be deleted after two years without use. More on https://support.google.com/accounts",
         "482913 is the OTP for your transaction of Rs 1,240.00 at AMAZON on your HDFC Bank card. Do not share this OTP with anyone. Bank never calls for OTP.",
         "Rs 540.00 debited from A/c XX1234 on 25-12-26 to VPA udupi@upi. Not you? Call 18002586161. -Axis Bank",
         "Your order is out for delivery. Share OTP 4417 with the delivery partner to receive your package.",
@@ -66,7 +73,7 @@ class BaitTest {
     )
     @Test fun catchesTricks() { val missed = tricks.filter { Bait.look(it) == null }; assertTrue("missed ${missed.size}:\n" + missed.joinToString("\n"), missed.size <= 1) }
     @Test fun leavesHonestMessagesAlone() { val wrong = fine.filter { Bait.look(it) != null }; assertEquals("alarmed for nothing:\n" + wrong.joinToString("\n") { it + " -> " + Bait.look(it)!!.why }, 0, wrong.size) }
-    @Test fun saysWhy() { val v = Bait.look(tricks[0])!!; assertTrue(v.why.toString(), v.why.any { "blocked" in it } && v.why.any { "link" in it }); assertNotNull(Bait.look(tricks[6])!!.advice.takeIf { "never to receive" in it }) }
+    @Test fun saysWhy() { val v = Bait.look(tricks[0])!!; assertTrue(v.why.toString(), v.why.any { "blocked" in it } && v.why.any { "link" in it }); assertNotNull(Bait.look(tricks.first { "scan this QR code" in it })!!.advice.takeIf { "never to receive" in it }) }
     @Test fun knowsTheQuestion() {
         for (s in listOf("is this a scam", "Is this message real?", "is this link safe", "can I trust this message", "is it legit or not", "check if this is a scam", "is this real or fake", "does this look like a scam")) assertTrue(s, Bait.asked(s))
         for (s in listOf("is it raining", "open the real estate app", "turn on safe mode", "is this song good", "play fake love", "check the weather")) assertTrue(s, !Bait.asked(s))
