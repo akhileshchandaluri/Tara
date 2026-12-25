@@ -3,6 +3,7 @@ package dev.tara.engine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -45,6 +46,12 @@ class AtlasTest {
     }
 
     /** While she only looks around, she touches nothing that does something. */
+    @Test fun readsASmallMenu() {
+        fun rows(left: Int, right: Int, vararg t: String) = Scene("app", t.flatMapIndexed { i, x -> listOf(Node(i * 2, -1, Role.OTHER, "", box = Box(left, 200 + i * 130, right, 330 + i * 130), clickable = true), Node(i * 2 + 1, i * 2, Role.TEXT, x, box = Box(left + 40, 230 + i * 130, right - 40, 300 + i * 130))) })
+        val menu = rows(575, 1050, "Screen saver", "Settings", "Privacy policy", "Send feedback", "Help"); assertTrue(menu.menu); assertEquals(listOf("screen saver", "settings", "privacy policy", "send feedback", "help"), Atlas.things(menu).map { it.stem })
+        // A list as wide as the page shows what is there today.
+        val chats = rows(0, 1080, "Amma", "Rahul", "Cricket on Sunday", "Neha", "Work"); assertFalse(chats.menu); assertTrue(Atlas.things(chats).isEmpty())
+    }
     @Test fun looksWithoutTouching() {
         for (x in listOf("open", "force stop", "uninstall", "archive", "log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
         for (x in listOf("your orders", "account settings", "categories", "help centre")) assertTrue(x, Atlas.harmless(Door(x, role = Role.BUTTON)))
