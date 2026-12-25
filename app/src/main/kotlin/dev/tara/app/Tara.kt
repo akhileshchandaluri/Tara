@@ -136,7 +136,7 @@ object Tara {
 
     /** Back to the first day. */
     fun erase() {
-        runner.dismiss(); vault.put(null)
+        runner.dismiss(); vault.put(null); papers.drop()
         store.erase(); clock.schedule(); sentry.attach(); runner.agent.forget()
     }
 
