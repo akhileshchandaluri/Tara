@@ -173,6 +173,17 @@ object Leaflet {
         if (!(named.containsMatchIn(p) && does.containsMatchIn(p) || reads.containsMatchIn(p))) return null
         // "Remind me to pay the electricity bill tomorrow" knows its day already and needs no paper.
         if (Regex("^(?:(?:please|can you|could you|hey|tara) )*remind me (?:to|about|on|tomorrow|at)\\b").containsMatchIn(p) && !Regex("\\bbefore (?:its|the|it s|it is)\\b|\\bthis\\b").containsMatchIn(p)) return null
+        return wish(p, now)
+    }
+
+    private val points = Regex("\\b(?:this|these|it|its|them|all|each|everything|that|those|every one)\\b"); private val own = Regex("\\b(?:at|by|around) (?:\\d|noon|midnight)|\\b(?:tomorrow|tonight|today|in \\w+ (?:minutes?|mins?|hours?|days?)|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|next (?:week|month))\\b(?! ?s\\b)")
+    /** What is wanted of the paper that has just been read: "remind me two days before", "add all of these to my calendar". With a day of its own it is an ordinary reminder. */
+    fun after(text: String, now: LocalDateTime): Ask? {
+        val p = Names.plain(text); if (p.split(' ').size > 18 || !does.containsMatchIn(p) || !Regex("\\b(?:remind\\w*|alarms?|calendar|save|note|wake me)\\b").containsMatchIn(p)) return null
+        val lead = before.containsMatchIn(p); return if ((lead || points.containsMatchIn(p) || Regex("^(?:set|put|add) (?:the |an? )?(?:alarms?|reminders?)$").matches(p)) && (lead || !own.containsMatchIn(p))) wish(p, now) else null
+    }
+
+    private fun wish(p: String, now: LocalDateTime): Ask {
         val lead = before.find(p)?.let { m -> val n = counts[m.groupValues[1]] ?: m.groupValues[1].toDoubleOrNull() ?: 1.0; (n * when { m.groupValues[2].startsWith("m") -> 1.0; m.groupValues[2].startsWith("h") -> 60.0; m.groupValues[2].startsWith("d") -> 1440.0; else -> 10080.0 }).toLong() }
         val only = if (Regex("\\btomorrow(?: s)?\\b").containsMatchIn(p)) now.toLocalDate().plusDays(1) else if (Regex("\\btoday(?: s)?\\b").containsMatchIn(p)) now.toLocalDate() else null
         return Ask(Regex("\\balarms?\\b|\\bwake me\\b").containsMatchIn(p), "calendar" in p || "save the date" in p, Regex("\\bremind").containsMatchIn(p), lead, only)

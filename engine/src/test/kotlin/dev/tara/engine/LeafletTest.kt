@@ -87,6 +87,8 @@ class LeafletTest {
     }
     @Test fun knowsWhenAPaperIsMeant() {
         for (s in listOf("read this electricity bill and remind me two days before its due date", "when is this bill due", "add these exam dates to my calendar", "set alarms for my exam timetable", "scan this invitation", "read my downloaded pdf timetable and set alarms accordingly", "remind me before this bill is due", "put this invitation in my calendar")) assertNotNull(s, Leaflet.asked(s, now))
+        for (s in listOf("remind me to pay this two days before", "remind me two days before", "add all of these to my calendar", "set alarms for them", "put it in my calendar", "set alarms", "remind me a day before each")) assertTrue(s, Leaflet.after(s, now) != null)
+        for (s in listOf("remind me to call mom tomorrow at 9", "remind me to pay this tomorrow at 9", "open my calendar", "set an alarm for 7", "remind me in ten minutes", "turn on the torch", "what is this")) assertNull(s, Leaflet.after(s, now))
         for (s in listOf("pay my electricity bill", "remind me to pay the electricity bill tomorrow at 9", "open my calendar", "what's on my calendar", "set an alarm for 7", "read this chat", "download the pdf", "remind me about the exam on monday", "read my notifications")) assertNull(s, Leaflet.asked(s, now))
         assertEquals(2880L, ask("read this bill and remind me two days before its due date").lead); assertEquals(30L, ask("set alarms for these exams 30 minutes before").lead); assertEquals(LocalDate.of(2026, 12, 26), ask("read tomorrow's exam timetable in my downloaded pdf and set alarms").only)
     }
