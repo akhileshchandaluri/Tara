@@ -2,6 +2,18 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.3 (25 December 2026)
+
+- Much faster inside apps. She presses a button the moment it exists and no longer waits for the page to stand still. On our test phone the same booking took 19 seconds before and 7 now
+- Knows whole apps and not only the page in front. She draws a map of the buttons while she works. Say “get to know Settings”, and she walks through it by herself, without touching anything that does something
+- “Compare headphones on Amazon and Flipkart”: she searches all of them right behind each other, so they load at the same time, and puts the prices side by side
+- Believes the screen and not the words. “Done” only counts when the switch is on, and a price only when it stood there
+- Works out what you said while she still waits for you to go on, so she begins earlier
+- “Learn how I check my attendance”: show her once, and she does it the next time
+- “Open battery usage in Settings” goes to that page
+- A wish for another app while she asks you something puts the first job aside. “Go on” brings it back
+- Settings can switch off Android's sliding animations, for her and for every app
+
 ## 0.10.2 (25 December 2026)
 
 - If you come from 0.9: she has an ear of her own now, made for the way English and names sound in India. A minute of practice in Settings helps her get used to your voice
