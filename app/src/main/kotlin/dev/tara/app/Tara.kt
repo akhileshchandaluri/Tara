@@ -178,6 +178,8 @@ object Tara {
     private val TOLD = Regex("(?i)\\b(?:messages?|msgs?|texts?|notifications?|whatsapp|inbox|e?mails?|unread|chats?|missed)\\b")
 
     private fun plainly(text: String, deep: Boolean): Reading {
+        // "No, I meant …": what its owner says it means wins over whatever she would make of it.
+        store.lesson(text)?.takeIf { it.mine }?.let { return Reading(text, it.acts, learned = true) }
         val r = mind.value.reader.read(text, runner.lastAct()).let { r -> if (store.prefs.value.link != null || r.acts.none { (it as? dev.tara.engine.Act.Ask)?.or != null }) r else r.copy(acts = r.acts.map { a -> (a as? dev.tara.engine.Act.Ask)?.or ?: a }) }
         // "If it rains … otherwise …" is one thing, however many parts it has.
         if (r.firm || r.acts.singleOrNull().let { a -> a is dev.tara.engine.Act.Either || a is dev.tara.engine.Act.Automate && a.acts.any { it is dev.tara.engine.Act.Either } }) return r
