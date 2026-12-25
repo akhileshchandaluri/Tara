@@ -25,6 +25,7 @@ class Charter(private val context: Context, private val store: Store) {
     fun saw(s: Scene) {
         val before = was; val p = press; was = s; press = null
         if (!store.prefs.value.maps || Tara.runner.live.value?.busy == true || Tara.runner.agent.secret.value || s.offLimits() != null) { was = null; return }
+        if (words.size > 14 && !words.containsKey(s.app)) words.clear()
         val own = words.getOrPut(s.app) { written(s.app) }
         // Some apps keep their words where nobody can look them up. Those she only gets to know by working in them.
         if (own.size < 60) return
