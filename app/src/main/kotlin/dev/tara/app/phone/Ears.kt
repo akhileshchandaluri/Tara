@@ -228,7 +228,7 @@ class Ears(private val context: Context, private val store: Store, private val s
                 val h = gate.hear(f, if (clean) own.rise else null); loud.value = gate.level; if (!clean && line != null) peak = maxOf(peak, own.rise); if (clean && line != null) { peak = maxOf(peak, own.rise); if (peak > 5) soften(true) } else if (softened && line == null) soften(false)
                 when (h) {
                     SpeechGate.Heard.STARTS -> { peak = 0.0; cut = false; val l = Line(film.on && own.blind && still()); line = l; l.write(gate.before, true); scope.launch { show(State.HEARING); if (!guest) said.value = ""; queue += l; next() } }
-                    SpeechGate.Heard.GOES_ON -> line?.let { l -> l.write(f, gate.silence == 0); if (cut) { cut = false; line = null; gate.reset(); l.end(); scope.launch { l.over() } } else if (l.due()) scope.launch { l.look() } }
+                    SpeechGate.Heard.GOES_ON -> line?.let { l -> l.write(f, gate.silence == 0); if (cut) { cut = false; line = null; gate.reset(); l.end(); scope.launch { l.over() } } else if (l.due() || l.stops(gate.silence)) scope.launch { l.look() } }
                     SpeechGate.Heard.PAUSES -> line?.let { l -> l.write(f, false); scope.launch { l.pause() } }
                     SpeechGate.Heard.ENDS -> { val l = line; line = null; l?.write(f, false); l?.end(); scope.launch { show(State.SETTLING); l?.over() } }
                     SpeechGate.Heard.QUIET -> Unit
@@ -344,6 +344,9 @@ class Ears(private val context: Context, private val store: Store, private val s
         }
         /** While someone is talking she listens to it again and again, as often as the phone can without getting warm. */
         fun due(): Boolean { val i = inner ?: return false; if (own == null || i.cost > 340 || voice - asked < maxOf(5600, (i.cost * 48).toInt())) return false; asked = length; return true }
+        private var rests = 0
+        /** The voice has just stopped. Whether that was the last word shows in a moment, and until then she can work out what it was. */
+        fun stops(silence: Int): Boolean { if (own == null || silence == 0) return false; if (rests == voice || length - voice < RATE / 18) return false; rests = voice; return true }
         fun end() { stopped = SystemClock.elapsedRealtime(); ended = true; synchronized(lately) { go?.end() } }
         fun drop() { dead = true; scope.launch { synchronized(lately) { go?.drop(); go = null }; queue.remove(this@Line) }; own?.let { o -> scope.launch(crew) { o.close() } } }
         @Volatile private var ended = false
@@ -368,10 +371,12 @@ class Ears(private val context: Context, private val store: Store, private val s
 
         // ---- Her own ear ----
 
-        private var guesses = emptyList<Guess>(); private var busy = false; private var more = false; private var seen = 0; private var paused = false
+        private var guesses = emptyList<Guess>(); private var busy = false; private var more = false; private var seen = 0; private var paused = false; private var covers = 0
+        /** What she is just working out has the last word in it already, so there is no need to listen to it once more. */
+        private val soon: Boolean get() = busy && covers >= voice + RATE / 24
         fun look() {
             val o = own ?: return; if (gone) return; if (busy) { more = true; return }
-            busy = true; val upto = length
+            busy = true; val upto = length; covers = upto
             scope.launch {
                 val last = Tara.runner.lastAct(); val at = SystemClock.elapsedRealtime()
                 val (g, t) = withContext(crew) { if (dead) emptyList<Guess>() to "" else runCatching { o.look().let { g -> g to Overheard.best(g, Tara.mind.value.reader, last, shown()) } }.onFailure { Log.w("Tara", "Her own ear stumbled: $it") }.getOrDefault(emptyList<Guess>() to "") }
@@ -391,7 +396,7 @@ class Ears(private val context: Context, private val store: Store, private val s
         }
 
         /** A breath. If what was said is already a complete, certain request, there is nothing to wait for. */
-        fun pause() { if (gone) return; paused = true; if (own != null) look() else if (SystemClock.elapsedRealtime() - since > 180) breath() }
+        fun pause() { if (gone) return; paused = true; if (own != null) { if (!busy && seen >= voice + RATE / 24) breath() else if (!soon) look() } else if (SystemClock.elapsedRealtime() - since > 180) breath() }
         private fun breath() {
             paused = false; if (gone || used != null || heard.isEmpty() || once != null || length - voice < RATE / 6) return
             early(false); if (used != null || !open) return
@@ -403,7 +408,7 @@ class Ears(private val context: Context, private val store: Store, private val s
         fun over() {
             if (gone) return
             // Nothing but silence came since she listened last, so she knows it already.
-            if (own != null) { if (!busy && seen >= voice + RATE / 8) settle() else look() } else { if (used == null && heard.isNotEmpty() && once == null) early(true); if (quiet) settle() }
+            if (own != null) { if (!busy && seen >= voice + RATE / 24) settle() else if (!soon) look() } else { if (used == null && heard.isNotEmpty() && once == null) early(true); if (quiet) settle() }
             scope.launch { delay(if (own != null) 6000 else 3200); if (!gone) { Log.i("Tara", "It never became words, so “$heard” counts"); mic?.destroy(); mic = null; finish(heard) } }
         }
 
@@ -514,7 +519,7 @@ class Ears(private val context: Context, private val store: Store, private val s
     }
 
     /** What is going on around the words. */
-    private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } }) } == true, talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, others = text.isNotEmpty() && Tara.elsewhere(text), clean = clean || clear)
+    private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } } + Tara.store.map(s.app).rooms.flatMap { r -> r.doors.map { it.stem } }.distinct()) } == true, talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, others = text.isNotEmpty() && Tara.elsewhere(text), clean = clean || clear)
 
     /** Decides who the words were for and passes them on. Returns whether they were used. */
     fun take(said: String, /** It is known that nothing but these words was heard. */ clear: Boolean = false): Boolean {
