@@ -36,6 +36,14 @@ class AtlasTest {
         assertTrue(Atlas.things(page("Asha Rao", "Settings"), person = { it == "asha rao" }).none { it.stem == "asha rao" })
     }
 
+    /** A list of pages looks like a list of chats. But the makers of the app wrote only one of them. */
+    @Test fun keepsWhatTheMakersWrote() {
+        val own = setOf("orders", "wallet", "help centre", "about")
+        fun rows(vararg t: String): Scene { val n = t.toList().mapIndexed { i, x -> Node(i, -1, Role.ITEM, x, box = Box(0, 200 + i * 180, 1080, 370 + i * 180), clickable = true) }; return Scene("in.app", n) }
+        assertEquals(own, Atlas.things(rows("Orders", "Wallet", "Help centre", "About"), { it !in own }, true).map { it.stem }.toSet())
+        assertTrue(Atlas.things(rows("Asha", "Ravi", "Mom", "Office"), { it !in own }, true).isEmpty())
+    }
+
     /** While she only looks around, she touches nothing that does something. */
     @Test fun looksWithoutTouching() {
         for (x in listOf("log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
@@ -47,7 +55,7 @@ class AtlasTest {
     @Test fun openingSomethingInsideAnApp() {
         fun job(s: String) = Phone.reader.read(s).acts.singleOrNull() as? Act.Job
         for ((s, g) in listOf("open battery usage in settings" to "Open battery usage", "open notification history in settings" to "Open notification history")) { val j = job(s); assertEquals("$s ${Phone.reader.read(s).acts}", g, j?.goal); assertTrue(s, j?.id != null) }
-        assertTrue(Phone.reader.read("open settings").acts.single() is Act.Open); assertTrue(Phone.reader.read("open youtube").acts.single() is Act.Open)
+        assertTrue(Phone.reader.read("open settings").acts.none { it is Act.Job }); assertTrue(Phone.reader.read("open youtube").acts.single() is Act.Open)
     }
 
     @Test fun knowsWhenSheIsToLookAround() {

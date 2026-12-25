@@ -27,9 +27,9 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
     fun where(s: Scene): Room? { if (s.app != app) return null; val m = marks(s); if (m.size < 2) return null; return rooms.map { it to alike(it.marks, m) }.filter { it.second >= .62f }.maxByOrNull { it.second }?.first }
 
     /** Puts the page [s] on the map, or brings it up to date. Returns the map and the page on it. */
-    fun meet(s: Scene, now: Long, person: (String) -> Boolean = { false }): Pair<Atlas, Room>? {
+    fun meet(s: Scene, now: Long, person: (String) -> Boolean = { false }, /** [person] knows every word that the app itself has, so rows of a list can be told from what is in them today. */ proven: Boolean = false): Pair<Atlas, Room>? {
         if (s.app != app || s.offLimits() != null || s.nodes.any { it.painted }) return null
-        val m = marks(s); if (m.size < 2) return null; val new = things(s, person); val old = where(s)
+        val m = marks(s); if (m.size < 2) return null; val new = things(s, person, proven); val old = where(s)
         val room = if (old == null) Room((rooms.maxOfOrNull { it.n } ?: -1) + 1, m, new, now, s.front) else {
             val had = old.doors.associateBy { it.stem to it.id }
             // What has been seen before keeps what is known about it. What isn't there now may only be further down the page.
@@ -39,12 +39,12 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
     }
 
     /** [n] was pressed on [before], and [after] is what came of it. */
-    fun walk(before: Scene, n: Node, after: Scene, now: Long, person: (String) -> Boolean = { false }): Atlas {
-        val (one, from) = meet(before, now, person) ?: return this; if (after.app != app) return one
-        val (two, to) = one.meet(after, now, person) ?: return one; val stem = stem(before.name(n)); if (stem.isEmpty() || person(stem)) return two
+    fun walk(before: Scene, n: Node, after: Scene, now: Long, person: (String) -> Boolean = { false }, proven: Boolean = false): Atlas {
+        val (one, from) = meet(before, now, person, proven) ?: return this; if (after.app != app) return one
+        val (two, to) = one.meet(after, now, person, proven) ?: return one; val stem = stem(before.name(n)); if (stem.isEmpty() || person(stem)) return two
         if (from.n == to.n) return two
         fun went(d: Door) = if (d.to == to.n || d.to < 0) d.copy(to = to.n, went = d.went + 1) else if (d.lost >= d.went) d.copy(to = to.n, went = 1, lost = 0) else d.copy(lost = d.lost + 1)
-        return two.copy(rooms = two.rooms.map { r -> if (r.n != from.n) r else if (r.doors.any { it.stem == stem }) r.copy(doors = r.doors.map { if (it.stem == stem) went(it) else it }) else if (content(before, n)) r else r.copy(doors = (listOf(Door(stem, n.id, n.role, to.n, 1)) + r.doors).take(MANY)) })
+        return two.copy(rooms = two.rooms.map { r -> if (r.n != from.n) r else if (r.doors.any { it.stem == stem }) r.copy(doors = r.doors.map { if (it.stem == stem) went(it) else it }) else if (!proven && content(before, n)) r else r.copy(doors = (listOf(Door(stem, n.id, n.role, to.n, 1)) + r.doors).take(MANY)) })
     }
 
     /** That button didn't lead where the map says. */
@@ -75,6 +75,9 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
         val here = where(s); val front = rooms.firstOrNull { it.front }; val seen = here?.doors.orEmpty().map { it.stem }.toSet() + things(s).map { it.stem }
         val all = rooms.filter { it.n != here?.n }.flatMap { r -> r.doors.map { r to it } }.filter { (_, d) -> d.stem !in seen }.distinctBy { (_, d) -> d.stem }; if (all.isEmpty()) return null
         var best: Triple<Room, Door, Float>? = null
+        // Exactly these words stand on one of them. There is nothing to think about.
+        val exact = all.filter { (_, d) -> Here.word(goal, d.stem) >= 1f && d.stem.split(' ').size <= 5 }.minByOrNull { (_, d) -> d.stem.length }?.takeIf { (_, d) -> Here.word(d.stem, goal) >= 1f }
+        if (exact != null) best = Triple(exact.first, exact.second, .97f) else
         for (part in all.chunked(LOOK)) {
             val page = Scene(app, part.mapIndexed { i, (_, d) -> Node(i, -1, d.role, d.stem.replaceFirstChar(Char::uppercaseChar), box = Box(40, 40 + i * 2000 / part.size, 1040, 60 + (i + 1) * 2000 / part.size), clickable = true) })
             val p = finger.pick(goal, page)?.takeIf { it.there } ?: continue; val (r, d) = part[p.node.at]
@@ -117,11 +120,11 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
             return s.nodes.count { s.visible(it) && it.clickable && it.at != n.at && it.role == n.role && kotlin.math.abs(it.box.height - n.box.height) < 6 && it.box.width == n.box.width } >= 2 }
 
         /** What on [s] belongs to the app and not to today, and isn't the name of somebody. */
-        fun things(s: Scene, person: (String) -> Boolean = { false }): List<Door> {
+        fun things(s: Scene, person: (String) -> Boolean = { false }, proven: Boolean = false): List<Door> {
             val taken = HashSet<Int>(); val out = ArrayList<Door>()
             for (n in s.nodes) {
                 if (!s.visible(n) || n.password || n.editable) continue; val t = s.touchable(n); if (!t.enabled || !t.clickable || !taken.add(t.at)) continue
-                val label = s.name(t).ifBlank { s.name(n) }; if (label.isBlank() || Scene.advert(label) || content(s, t)) continue
+                val label = s.name(t).ifBlank { s.name(n) }; if (label.isBlank() || Scene.advert(label) || !proven && content(s, t)) continue
                 val stem = stem(label.replace('\n', ',')); if (stem.isEmpty() || person(stem)) continue; out += Door(stem, t.id, t.role)
             }
             // The same name several times is a button of a list, such as "Add" beside every dish.
