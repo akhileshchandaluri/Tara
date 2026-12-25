@@ -27,10 +27,10 @@ sealed interface Whether {
     companion object {
         private val rain = Regex("^(?:it|there)(?: (?:s|is|will|going|gonna|might|may|be|to|a chance of|chance of))* (?:rain|rains|raining|rainy)(?: (?:today|tonight|now|outside|later))?$|^(?:rain|rains|raining)(?: today)?$")
         private val dry = Regex("^it(?: (?:s|is|will|isn t|won t|doesn t|not|going|to|be))* (?:not|isn t|won t|doesn t)(?: \\w+)? (?:rain|raining|rainy)(?: today| tonight)?$|^(?:it|the weather)(?: (?:s|is|stays|will|be))* (?:dry|sunny)(?: today| outside)?$"); private val heat = Regex("^it(?: (?:s|is|gets|will|be))* (?:(hotter|warmer|above|over|more) (?:than )?|(colder|cooler|below|under|less) (?:than )?)(\\d{1,2})(?: degrees?)?(?: today| outside)?$")
-        private val net = Regex("^(?:i am|i m|im|the phone is|we are|my phone is)(?: (not))? (?:on|connected to) (?:the |my )?(wi ?fi|mobile data|data)$"); private val power = Regex("^(?:the phone is|my phone is|it is|it s|its|i am)(?: (not))? (?:charging|plugged in|on charge)$"); private val ears = Regex("^(?:my |the )?(?:headphones?|earphones?|earbuds) (?:are|is)(?: (not))? (?:connected|plugged in|in|on)$")
+        private val net = Regex("^(?:i am|i m|im|the phone is|we are|my phone is)(?: (not))? (?:on|connected to) (?:the |my )?(wi ?fi|mobile data|data)$"); private val power = Regex("^(?:the phone is|my phone is|it is|it s|its|i am|i m|im)(?: (not))? (?:charging|plugged in|on charge)$"); private val ears = Regex("^(?:my |the )?(?:headphones?|earphones?|earbuds) (?:are|is)(?: (not))? (?:connected|plugged in|in|on)$")
         private val time = Regex("^it (?:s|is)(?: already)? (after|past|later than|before|earlier than) (.+)$"); private val day = Regex("^(?:it|today)(?: (?:s|is))? (?:a |an |the )?(.+)$")
 
-        private val tomorrow = Regex("^tomorrow | tomorrow$")
+        private val isnt = Regex("\\b(is|are|am)n t\\b"); private val tomorrow = Regex("^tomorrow | tomorrow$")
 
         /** What [t] says about the moment, or null when it is no such thing. */
         internal fun read(t: List<Token>, now: java.time.LocalDateTime): Whether? {
@@ -39,8 +39,9 @@ sealed interface Whether {
             val q = p.replace(tomorrow, "").trim(); val off = if (q != p) 1 else 0
             if (dry.matches(q)) return Rain(false, off); if (rain.matches(q)) return Rain(day = off)
             heat.find(q)?.let { return Heat(it.groupValues[3].toInt(), it.groupValues[1].isNotEmpty(), off) }
-            net.find(p)?.let { val on = it.groupValues[1].isEmpty(); return Wifi(if ("data" in it.groupValues[2]) !on else on) }
-            power.find(p)?.let { return Charging(it.groupValues[1].isEmpty()) }; ears.find(p)?.let { return Headphones(it.groupValues[1].isEmpty()) }
+            val n = p.replace(isnt) { "${it.groupValues[1]} not" }
+            net.find(n)?.let { val on = it.groupValues[1].isEmpty(); return Wifi(if ("data" in it.groupValues[2]) !on else on) }
+            power.find(n)?.let { return Charging(it.groupValues[1].isEmpty()) }; ears.find(n)?.let { return Headphones(it.groupValues[1].isEmpty()) }
             time.find(p)?.let { m -> val k = w.indexOfFirst { it.low in setOf("after", "past", "than", "before") }; if (k >= 0) Times.clock(w, k + 1)?.takeIf { it.end == w.size }?.let { c -> return Clock(Times.settle(c.value, now.withHour(0).withMinute(0), null, Purpose.DO).let { x -> "%02d:%02d".format(x.hour, x.minute) }, m.groupValues[1] in setOf("after", "past", "later than")) } }
             day.find(p)?.let { m -> when (val d = m.groupValues[1]) { "weekday", "working day", "work day" -> return Days(setOf(1, 2, 3, 4, 5)); "weekend", "holiday" -> return Days(setOf(6, 7)); else -> { val n = d.split(" or ", " and ").map { x -> listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday").indexOf(x) + 1 }; if (n.isNotEmpty() && n.none { it == 0 }) return Days(n.toSet()) } } }
             return null
