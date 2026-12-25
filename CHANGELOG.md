@@ -2,6 +2,13 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.2 (25 December 2026)
+
+- If you come from 0.9: she has an ear of her own now, made for the way English and names sound in India. A minute of practice in Settings helps her get used to your voice
+- Ask “how do I block a number” or “show me how to add a contact”, and she knows which app that's in. She puts a ring around the next button, you press, until it's done
+- In lessons she points at the three dots when the way leads through them, and says so when you're in the right place already
+- She knows the names of more settings pages, on more kinds of phones
+
 ## 0.10.1 (25 December 2026)
 
 - If you come from 0.9: she has an ear of her own now, made for the way English and names sound in India. A minute of practice in Settings helps her get used to your voice
