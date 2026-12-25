@@ -128,7 +128,7 @@ data class Task(
 @Serializable data class Clocks(val timers: List<Countdown> = emptyList(), val watch: Watch = Watch(), val tasks: List<Task> = emptyList(), /** Wall clock minus uptime, to notice when someone changes the time. */ val skew: Long = 0)
 
 /** A request FreeAI worked out once. From then on the phone does it alone, just as [acts] say. */
-@Serializable data class Lesson(val text: String, val acts: List<Act>, val at: Long, val runs: Int = 0) {
+@Serializable data class Lesson(val text: String, val acts: List<Act>, val at: Long, val runs: Int = 0, /** Its owner said that this is what it means. */ val mine: Boolean = false) {
     /** Done by working inside an app, step by step. */
     val inside get() = acts.any { it is Act.Touch }
 }
