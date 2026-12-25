@@ -235,7 +235,7 @@ class Hands : AccessibilityService() {
     private suspend fun glance() = withContext(Dispatchers.Default) { look()?.let { wear(it) } }
 
     val glasses = Glasses(this)
-    private class Read(val app: String, val at: Long, val lines: List<dev.tara.engine.Painted>)
+    private class Read(val app: String, val at: Long, val lines: List<dev.tara.engine.Painted>, /** What the picture looked like. */ val look: Int)
     private var read: Read? = null
     /**
      * Some apps keep their page to themselves, and games never say a word. Then she reads the picture of the screen, on the
@@ -243,10 +243,14 @@ class Hands : AccessibilityService() {
      */
     suspend fun wear(l: Look, anew: Boolean = true): Look {
         val s = l.scene; if (!s.blank || home(s.app) || s.app == packageName || locked || !eyes.able || !glasses.able || s.offLimits() != null) return l
-        val t = SystemClock.uptimeMillis(); read?.takeIf { it.app == s.app && changed <= it.at && t - it.at < (if (anew) 900 else 20_000) }?.let { return l.with(it.lines) }
+        // In a game every moment counts, and there is nothing to read on a board.
+        if (Tara.runner.live.value?.let { it.busy && it.acts.any { a -> a is Act.Game } } == true) return l
+        val t = SystemClock.uptimeMillis(); read?.takeIf { it.app == s.app && changed <= it.at && t - it.at < (if (anew) 260 else 20_000) }?.let { return l.with(it.lines) }
         if (!anew) return l
-        val lines = eyes.photo()?.let { glasses.read(it) } ?: return l
-        read = Read(s.app, SystemClock.uptimeMillis(), lines)
+        // Such a page never says that it has changed, so every time a new picture tells. It is only read again if it looks different.
+        val p = eyes.photo() ?: return l; val look = p.pixels(6).at.contentHashCode()
+        val lines = read?.takeIf { it.app == s.app && it.look == look }?.lines ?: glasses.read(p)
+        read = Read(s.app, SystemClock.uptimeMillis(), lines, look)
         // What the picture says can be private as well.
         return l.with(lines).takeIf { it.scene.offLimits() == null } ?: l
     }
