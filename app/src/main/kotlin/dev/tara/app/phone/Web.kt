@@ -95,12 +95,12 @@ class Web(private val context: Context, private val store: Store) {
         }.getOrElse { a.no("The forecast came back in a shape Tara didn't expect.") }
     }
 
-    /** Today's highest temperature and the chance of rain in percent, for a routine that depends on them. Null when nobody can tell. */
-    suspend fun outlook(): Pair<Int, Int>? {
+    /** The highest temperature and the chance of rain in percent, today or [day] days from now, for a routine that depends on them. Null when nobody can tell. */
+    suspend fun outlook(day: Int = 0): Pair<Int, Int>? {
         if (!store.prefs.value.online) return null
         val spot = (if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PERMISSION_GRANTED) here()?.let { "${(it.latitude * 10).roundToInt() / 10.0},${(it.longitude * 10).roundToInt() / 10.0}" } else null)?.also { x -> if (store.prefs.value.area != x) store.prefs.change { it.copy(area = x) } } ?: store.prefs.value.area ?: return null
-        val f = get("https://api.open-meteo.com/v1/forecast?latitude=${spot.substringBefore(',')}&longitude=${spot.substringAfter(',')}&daily=temperature_2m_max,precipitation_probability_max&timezone=auto&forecast_days=1", "Weather", "Your rough area, for a routine") ?: return null
-        return runCatching { val d = f["daily"]!!.jsonObject; val n = { k: String -> d[k]!!.jsonArray[0].jsonPrimitive.double.roundToInt() }; n("temperature_2m_max") to n("precipitation_probability_max") }.getOrNull()
+        val f = get("https://api.open-meteo.com/v1/forecast?latitude=${spot.substringBefore(',')}&longitude=${spot.substringAfter(',')}&daily=temperature_2m_max,precipitation_probability_max&timezone=auto&forecast_days=${day + 1}", "Weather", "Your rough area, for a routine") ?: return null
+        return runCatching { val d = f["daily"]!!.jsonObject; val n = { k: String -> d[k]!!.jsonArray[day].jsonPrimitive.double.roundToInt() }; n("temperature_2m_max") to n("precipitation_probability_max") }.getOrNull()
     }
 
     /** Where the phone is, as a link to the map that anyone can open. Null when it can't tell. */
