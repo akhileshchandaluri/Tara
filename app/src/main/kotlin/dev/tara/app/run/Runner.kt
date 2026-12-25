@@ -713,6 +713,7 @@ class Runner(
         is Act.Remind -> clock.later(a.text, a.at, ring = a.ring).let { t -> a.done(a.text, (if (a.ring) "Rings " else "Reminder ") + Say.moment(a.at, LocalDateTime.now()), Undo.DropTask(t.id)).let { if (post.allowed) it else it.copy(small = it.small + ". Allow notifications to see it.", need = Need.POST) } }
         is Act.Event -> errands.event(a)
         is Act.Leaflet -> leaflet(a)
+        is Act.Shots -> Tara.shots.find(a, ::saying)
         is Act.Agenda -> errands.agenda(a)
 
         is Act.Call -> call(a)

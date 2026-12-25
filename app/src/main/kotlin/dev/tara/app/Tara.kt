@@ -56,6 +56,7 @@ object Tara {
     lateinit var phone: Phone private set
     lateinit var apps: Apps private set
     lateinit var people: People private set
+    lateinit var shots: dev.tara.app.phone.Shots private set
     lateinit var papers: dev.tara.app.phone.Papers private set
     lateinit var charter: dev.tara.app.phone.Charter private set
     lateinit var clock: Clockwork private set
@@ -78,7 +79,7 @@ object Tara {
         val t = SystemClock.elapsedRealtime()
         app = a
         store = Store(a); vault = Vault(a); post = Post(a); phone = Phone(a)
-        charter = dev.tara.app.phone.Charter(a, store); papers = dev.tara.app.phone.Papers(a); apps = Apps(a, scope); people = People(a, scope); clock = Clockwork(a, store, post); web = Web(a, store)
+        charter = dev.tara.app.phone.Charter(a, store); papers = dev.tara.app.phone.Papers(a); shots = dev.tara.app.phone.Shots(a, store); apps = Apps(a, scope); people = People(a, scope); clock = Clockwork(a, store, post); web = Web(a, store)
         errands = Errands(a, apps, phone); sentry = Sentry(a, store)
         talk = Talk(a, store, vault)
         runner = Runner(a, scope, store, phone, errands, people, clock, web, post, talk)

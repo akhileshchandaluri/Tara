@@ -250,7 +250,7 @@ class Updater(private val context: Context, private val store: Store, private va
 /** The daily look for a new version. */
 class Daily : JobService() {
     private var job: Job? = null
-    override fun onStartJob(p: JobParameters): Boolean { job = Tara.scope.launch { Tara.updater.look(Updater.HALF_DAY); Tara.letters.post(); jobFinished(p, false) }; return true }
+    override fun onStartJob(p: JobParameters): Boolean { job = Tara.scope.launch { Tara.updater.look(Updater.HALF_DAY); Tara.letters.post(); if (Tara.store.shots.value.isNotEmpty() && Tara.shots.allowed) { val end = android.os.SystemClock.elapsedRealtime() + 150_000; runCatching { Tara.shots.learn { _, _ -> android.os.SystemClock.elapsedRealtime() > end } } }; jobFinished(p, false) }; return true }
     override fun onStopJob(p: JobParameters): Boolean { job?.cancel(); return true }
 }
 
