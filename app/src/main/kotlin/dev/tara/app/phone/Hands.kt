@@ -896,7 +896,7 @@ class Hands : AccessibilityService() {
     /** Puts old words back, but only if nobody has changed the box since. */
     suspend fun unwrite(u: dev.tara.app.data.Undo.Text): Boolean { val p = pad() ?: return false; return p.app == u.app && p.text.trim() == u.now.trim() && write(Act.Type(u.was), p, u.was).status == Status.DONE }
 
-    suspend fun see(): Look? { val k = kept; if (k != null && near.get() > 0 && changed < k.second && SystemClock.uptimeMillis() - k.second < 260) return k.first; return glance() }
+    suspend fun see(): Look? { val k = kept; if (k != null && near.get() > 0 && changed < k.second && SystemClock.uptimeMillis() - k.second < 260 && front() == k.first.scene.app) return k.first; return glance() }
 
     private suspend fun read(a: Act): Outcome {
         val l = patient() ?: return a.no("There's nothing on screen to read.")
