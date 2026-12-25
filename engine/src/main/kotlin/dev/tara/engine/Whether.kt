@@ -44,6 +44,9 @@ sealed interface Whether {
         /** What starts a routine can also be asked about. */
         fun of(t: Trigger): Whether? = when (t) { is Trigger.Battery -> Battery(t.percent, t.below); is Trigger.Charging -> Charging(t.plugged); is Trigger.Headphones -> Headphones(t.connected); is Trigger.Wifi -> Wifi(t.connected); else -> null }
 
+        /** What is so when [w] isn't. */
+        fun not(w: Whether): Whether = when (w) { is Battery -> w.copy(below = !w.below); is Charging -> w.copy(on = !w.on); is Wifi -> w.copy(on = !w.on); is Headphones -> w.copy(on = !w.on); is Clock -> w.copy(after = !w.after); is Days -> Days((1..7).toSet() - w.days); is Rain -> w.copy(on = !w.on); is Heat -> w.copy(above = !w.above) }
+
         fun say(w: Whether): String = when (w) {
             is Battery -> "the battery is ${if (w.below) "below" else "above"} ${w.percent}%"; is Charging -> if (w.on) "the phone is charging" else "the phone isn’t charging"; is Wifi -> if (w.on) "there is Wi-Fi" else "there is no Wi-Fi"
             is Headphones -> if (w.on) "headphones are connected" else "no headphones are connected"; is Clock -> "it’s ${if (w.after) "after" else "before"} ${Say.time(LocalTime.parse(w.time))}"; is Days -> "it’s ${if (w.days == setOf(1, 2, 3, 4, 5)) "a weekday" else if (w.days == setOf(6, 7)) "the weekend" else w.days.sorted().joinToString(" or ") { java.time.DayOfWeek.of(it).name.lowercase().replaceFirstChar(Char::uppercase) }}"
