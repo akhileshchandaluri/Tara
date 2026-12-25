@@ -103,7 +103,7 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
     fun tried(room: Int, stem: String) = copy(rooms = rooms.map { r -> if (r.n != room) r else r.copy(doors = r.doors.map { if (it.stem == stem && it.to < 0) it.copy(lost = 1) else it }) })
 
     companion object {
-        const val PAGES = 60; private const val MANY = 44; private const val LOOK = 56
+        const val PAGES = 40; private const val MANY = 36; private const val LOOK = 56
         private val MENU = Regex("\\b(?:menu|more|account|profile|settings|you|me|options|orders|home|library|help|category|categories|all)\\b")
         /** Whatever does something the moment it is touched stays untouched while she only looks around. */
         private val DOES = Regex("^open$|\\b(?:archive|unarchive|hide|unhide|pin|unpin|move|copy|paste|go live|write|compose|ask|get the|open app|watch|listen|chat with|contact us|vote|bid|log ?(?:out|in)|sign ?(?:out|in|up)|register|delete|remove|clear|reset|erase|call|dial|video call|record|camera|scan|mic|microphone|voice|share|invite|refer|post|publish|upload|send|reply|comment|buy|pay|payment|wallet|recharge|donate|order now|place order|" +
