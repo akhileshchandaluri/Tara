@@ -74,7 +74,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **Old screenshots** | “show me the screenshot with the Wi-Fi password” |
 | **Routines** | “every morning, if it rains, remind me to take an umbrella”, “when I plug in my headphones, play music”. You can share them with friends |
 | **Your usual** | “my usual breakfast is masala dosa from Udupi Garden on Swiggy”, and then just “order my usual breakfast” |
-| **Tricks** | “is this message a scam”. She also warns you by herself when a new message looks like one |
+| **Tricks** | She warns you the moment you open a message that looks like one. Or ask: “is this message a scam” |
 | **What you show her** | “learn how I check my attendance”: do it once, and she does it the next time |
 | **Words in a picture** | “copy the text from this picture”, “what does this poster say” |
 | **Questions and writing** | “why is the sky blue”, “make this email friendlier”, “draft a reply” |
