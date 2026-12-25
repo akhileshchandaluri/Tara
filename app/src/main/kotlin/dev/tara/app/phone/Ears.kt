@@ -319,6 +319,8 @@ class Ears(private val context: Context, private val store: Store, private val s
         }
     }
 
+    /** What each ear made of the last sentence, for the practice page: hers first, then Android's. Only kept until the next one. */
+    @Volatile var made = ""; private set
     /** The beginning of a sentence that was cut off by a long breath, and when that was. */
     private var stub: Pair<String, Long>? = null
 
@@ -416,6 +418,7 @@ class Ears(private val context: Context, private val store: Store, private val s
                 if (!quiet && !withContext(Dispatchers.Default) { plain(guesses) }) { val by = SystemClock.elapsedRealtime() + 700; while (!quiet && !gone && SystemClock.elapsedRealtime() < by) delay(20) }
                 if (gone) return@launch
                 val g = guesses; val x = theirs.filter { it.isNotBlank() }.take(3)
+                made = g.take(3).joinToString(" / ") { it.text } + if (along) " | Android: " + x.joinToString(" / ").ifEmpty { "nothing" } else ""
                 val t = withContext(crew) {
                     val new = x.filter { a -> g.none { Names.plain(it.text) == Names.plain(a) } }
                     val all = if (new.isEmpty() || dead) g else (g + runCatching { own.check(new) }.getOrDefault(emptyList())).sortedByDescending { it.score }
