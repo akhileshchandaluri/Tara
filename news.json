@@ -1,16 +1,16 @@
 {
-  "code": 20,
-  "name": "0.10.3",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.3/Tara-0.10.3.apk",
-  "size": 113129152,
-  "sha256": "bf4a247c99c68804348db3348d7284af20a4300cf2bf1a54f4f932d007b1fdda",
+  "code": 21,
+  "name": "0.10.4",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.4/Tara-0.10.4.apk",
+  "size": 113131972,
+  "sha256": "9227903387230075c73ef664789c4338200d4dd914749dc4c797078a3c6afa82",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Twice as fast inside apps. She presses a button the moment it exists and no longer waits for the page to stand still. On our test phone the same booking took 12 seconds before and 6 now",
-    "Knows whole apps and not only the page in front. She draws a map of the buttons while you use an app, and only with words its makers wrote. Say “get to know Settings”, and she walks through it by herself, without touching anything that does something. You can switch the maps off",
-    "“Compare headphones on Amazon and Flipkart”: she searches all of them right behind each other, so they load at the same time, and puts the prices side by side. Tried in two pretend shops so far, so tell us how it goes in the real ones",
-    "Believes the screen and not the words. “Done” only counts when the switch is on, and a price only when it stood there"
+    "Twice as fast inside apps since 0.10.3, and she knows whole apps: say “get to know Settings”, then “open battery usage in Settings”",
+    "“Compare headphones on Amazon and Flipkart” puts the prices side by side, and “learn how I check my attendance” lets you show her something once",
+    "A switch that is slow to answer is no longer flipped back by a second press. “Turn on” counts as done when the switch is on, and she tells you if it was on already",
+    "“Turn off the animations” switches “Remove animations” on, as it should"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
