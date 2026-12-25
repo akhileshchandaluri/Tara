@@ -513,7 +513,11 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
                 }
                 o?.status == Status.NEEDS && o.need != null -> Column(Modifier.padding(18.dp)) {
                     Words(Allow.title(o.need), style = Type.line); o.small?.let { Words(it, Modifier.padding(top = 4.dp)) }
-                    Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) { Press("Open Tara", tone = Tone.MAIN) { h.startActivity(Intent(h, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }; Press("Not now", act = close) }
+                    Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) {
+                        // This one is only a yes, and nobody has to leave their app for it.
+                        if (o.need == dev.tara.app.data.Need.ONLINE) Press("Allow lookups", tone = Tone.MAIN) { run.lookUp() } else Press("Open Tara", tone = Tone.MAIN) { h.startActivity(Intent(h, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                        Press("Not now", act = close)
+                    }
                 }
                 o != null -> Column {
                 Row(Modifier.padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
