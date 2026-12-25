@@ -69,6 +69,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         var stray = false; var strays = 0
         /** In a lesson: what fitted best on this page so far, how far down that was, and whether the whole page has been looked at. */
         var best: Pair<String, Float>? = null; var depth = 0; var all = false
+        /** How often in a row she had to give a page more time. */
+        var hurried = 0
         /** How often she has waited for a page to stand still. Some never do. */
         var calm = 0
         /** What the person was shown, one after the other. */
@@ -164,6 +166,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
 
     suspend fun work(a: Act, goal: String, app: String?, id: String?, fresh: Shield, allow: suspend (About, String) -> Boolean, /** Always send a picture along. */ eyes: Boolean = false, turns: Int = TURNS, there: (suspend () -> Boolean)? = null): Reply {
         val h = h ?: return Reply.Ends(a.no("Tara has no screen access."))
+        return h.closely { work(h, a, goal, app, id, fresh, allow, eyes, turns, there) }
+    }
+
+    private suspend fun work(h: Hands, a: Act, goal: String, app: String?, id: String?, fresh: Shield, allow: suspend (About, String) -> Boolean, eyes: Boolean, turns: Int, there: (suspend () -> Boolean)?): Reply {
         val lead = ahead?.takeIf { there == null && it.goal == Names.plain(goal) && it.faint == (runner.live.value?.faint == true) && SystemClock.elapsedRealtime() - it.at < 5000 }; if (lead == null) ahead?.said?.cancel(); ahead = null
         val old = back?.takeIf { there == null && it.goal == goal }; back = null
         val shield = old?.shield ?: lead?.shield ?: fresh
@@ -197,7 +203,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // "book the seven o'clock show" in the middle of a booking means the one that is open, and nothing of it may be lost.
         if (old == null && thing == null && app != null && goes != null && there == null && dev.tara.engine.Here.errand(goal) && j.steps <= 1 && (!was || Names.plain(app) in Names.plain(goal))) {
             val want = dev.tara.engine.Wants.of(goal, app, java.time.LocalDateTime.now()).thing
-            val end = SystemClock.elapsedRealtime() + 2600; var l = h.see(); while (l != null && l.scene.app == goes && l.scene.nodes.size < 12 && SystemClock.elapsedRealtime() < end) { delay(150); h.fresh(); l = h.see() }
+            // As soon as it is there, or the page has stood still without it, she knows.
+            val end = SystemClock.elapsedRealtime() + 2600; var l = h.see(); while (l != null && l.scene.app == goes && (want == null || !about(l.scene, want)) && (l.scene.nodes.size < 6 || h.quiet < 360) && SystemClock.elapsedRealtime() < end) { delay(60); h.fresh(); l = h.see() }
             if (l != null && l.scene.app == goes && l.scene.nodes.size >= 6 && !l.scene.front && want != null && !about(l.scene, want)) afresh(h, j, goes, want)
         }
         Log.i("Tara", "The page is there after ${SystemClock.elapsedRealtime() - j.at} ms")
@@ -228,7 +235,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             val turnAt = SystemClock.elapsedRealtime()
             if (there?.invoke() == true) return j.ends(a.done("Ready", null))
             if (SystemClock.elapsedRealtime() - start > (if (small) 60_000 else MOST) * (if (eyes) 5 else 1)) return j.ends(a.no("That was taking too long, so Tara stopped after ${Say.count(j.steps.toLong(), "step")}."))
-            h.settle()
+            h.calm(44, 900)
             // Speed, captions and quality sit on the video itself and are hidden most of the time.
             if (already && j.steps == 0 && turn == 1 && dev.tara.engine.Here.dials(goal) && h.see()?.scene?.let { it.player != null && !it.dials } == true) h.dials()
             var l = h.see()
@@ -263,8 +270,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             if (moved) { moved = false; continue }
             // The film that was named, the time under the right cinema, "Continue": done at once, without asking anyone.
             val m = j.pilot?.takeIf { j.hint == null && j.page == null && !j.picture && !runner.noted }?.next(s)
+            // What was named is pressed at once. What merely leads on has to be the best thing on a page that has finished filling up.
+            if (m != null && !m.sure && h.quiet < CALM && j.hurried++ < 3) { j.pilot?.undo(); h.calm(CALM, 1100); if (turn > 0) turn--; continue }
             if (m != null) {
-                j.where = s.app
+                j.where = s.app; j.hurried = 0
                 val w = m.wish; Log.i("Tara", "By herself in $here, looked for ${SystemClock.elapsedRealtime() - turnAt} ms: ${m.why}, ${w.toString().take(80)}")
                 if (faint && turn == 1) runner.clear()
                 if (w is Wish.Done) return j.ends(a.done(w.text, "Checked after ${Say.count(j.steps.toLong(), "step")} in $here"))
@@ -437,7 +446,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             if (box == null) { if (j.waited++ < 6) { delay(150); h.fresh(); return Next.Again }; j.write = null; j.lost = true; return null }
             j.waited = 0; j.write = null; j.worked = false; val n = step(h, j, Wish.Type(box.at, words), l, null, false, emptyMap(), ""); if (n is Next.Over) return n
             if (!j.worked) { j.lost = true; return Next.Again }
-            h.settle(150, 1200); val now = h.see() ?: return Next.Again
+            h.calm(120, 1200); val now = h.see() ?: return Next.Again
             val send = now.scene.nodes.filter { now.scene.visible(it) && it.enabled && now.scene.touchable(it).clickable && Guard.isFinal(now.scene.name(it)) }.distinctBy { now.scene.touchable(it).at }.singleOrNull() ?: run { j.lost = true; return Next.Again }
             j.worked = false; val m = step(h, j, Wish.Tap(send.at, null), now, null, false, emptyMap(), ""); if (m is Next.Over) return m
             return Next.Over(j.ends(j.a.done(j.told.ifBlank { "Done" }, "In $here")))
@@ -497,9 +506,9 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             if (j.stray) { j.pressed0 -= key; j.byHand--; if (++j.strays > 3) return Next.Over(j.ends(j.a.no("You went another way. Ask again whenever you like."))); h.settle(200, 1800); return Next.Again }
         }
         // "Display" has dark mode in it, but it isn't dark until a switch was pressed.
-        if (!p.there || j.worked && dev.tara.engine.Here.flips(goal) && !dev.tara.engine.Here.switches(s, p.node) && j.byHand < 5) { if (!j.worked) j.lost = true; h.settle(150, 1800); return Next.Again }
+        if (!p.there || j.worked && dev.tara.engine.Here.flips(goal) && !dev.tara.engine.Here.switches(s, p.node) && j.byHand < 5) { if (!j.worked) j.lost = true; h.calm(130, 1800); return Next.Again }
         if (j.show) { if (j.worked && !dev.tara.engine.Here.switches(s, p.node) && j.trail.size < 7) { j.near = true; h.settle(200, 1800); return Next.Again }; return Next.Over(j.ends(j.a.done("That’s how it’s done", j.trail.joinToString(" › ")))) }
-        if (say != null) { j.write = say; h.settle(150, 1500); return Next.Again }
+        if (say != null) { j.write = say; h.calm(110, 1500); return Next.Again }
         if (!j.worked && p.node.role != dev.tara.engine.Role.SWITCH && !p.node.selected) {
             // A heart that only changes its colour says nothing about it. When it was certainly the right button, it has been pressed, and that is all anybody asked for.
             if (p.sure >= .93f && s.touchable(p.node).clickable) return Next.Over(j.ends(j.a.done(j.told.ifBlank { p.label.take(60) }, "In $here. Nothing else on the screen changed")))
@@ -988,7 +997,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val t = Act.Touch(SkillStep(Does.OPEN, hit.id, hit.label))
         // The way a tap on its icon does it: whatever was open in the app is still open afterwards.
         val up = h.bring(hit.id, hit.label)
-        Log.i("Tara", "${hit.label} is in front after ${SystemClock.elapsedRealtime() - j.at} ms"); if (up) h.settle(180, 3500); val o = if (up) t.done("Open ${hit.label}", null) else t.no("${hit.label} didn't open.")
+        Log.i("Tara", "${hit.label} is in front after ${SystemClock.elapsedRealtime() - j.at} ms"); if (up) h.calm(60, 2500); val o = if (up) t.done("Open ${hit.label}", null) else t.no("${hit.label} didn't open.")
         j.steps++; j.log += "opened ${hit.label}" + if (o.status == Status.DONE) "" else ": it didn't open"; runner.step("Opened ${hit.label}", o.status == Status.DONE)
         if (o.status == Status.DONE) { j.lesson += t; j.opened += hit.id }
         return o
@@ -1013,6 +1022,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         const val MOST = 8 * 60_000L
         /** Android's own questions about permissions and installing. A model never answers those. */
         private val DOTS = Regex("(?i)\\bmore options\\b|\\boverflow menu\\b")
+        /** So long a page has to stand still before she believes that nothing better is about to come. */
+        private const val CALM = 170L
         val FORBIDDEN = setOf("com.google.android.permissioncontroller", "com.android.permissioncontroller", "com.google.android.packageinstaller", "com.android.packageinstaller")
         /** The phone's own settings. Many of their switches, the ones that matter most, take no touch while anything lies over the page. */
         fun settings(app: String) = app == "com.android.settings" || app.startsWith("com.samsung.accessibility") || app.endsWith(".settings") || app == "com.miui.securitycenter" || app == "com.coloros.safecenter" || app == "com.oplus.safecenter" || app == "com.iqoo.secure"
