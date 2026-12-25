@@ -39,7 +39,7 @@ import dev.tara.engine.Domain
 @Composable
 fun AboutView(close: () -> Unit, fresh: () -> Unit, feedback: () -> Unit) {
     BackHandler { close() }
-    val p = LocalPaints.current; val c = LocalContext.current; val g = p.of(Domain.PEOPLE)
+    val p = LocalPaints.current; val c = LocalContext.current; val g = p.of(Domain.PEOPLE); dev.tara.app.Bars(p.dark); dev.tara.app.Feet(p.dark)
     val memory by Tara.store.fresh.flow.collectAsStateWithLifecycle()
     val newer = remember(memory.news) { Tara.updater.newer(memory) }
     val font = remember { runCatching { c.assets.open("OFL.txt").bufferedReader().readText() }.getOrDefault("") }
