@@ -377,7 +377,7 @@ fun Editor(r: Routine, close: () -> Unit) {
 @Composable
 fun HelpView(close: () -> Unit, pick: (String) -> Unit) {
     BackHandler { close() }
-    val p = LocalPaints.current
+    val p = LocalPaints.current; dev.tara.app.Bars(p.dark); dev.tara.app.Feet(p.dark)
     val rooms = remember {
         listOf(
             Triple(Domain.LIGHT, "Light", "Light"), Triple(Domain.SOUND, "Sound", "Sound"), Triple(Domain.TIME, "Time", "Time"), Triple(Domain.PEOPLE, "People", "People"),
