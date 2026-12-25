@@ -12,6 +12,7 @@ class WhetherTest {
         assertEquals(Whether.Wifi(true), (one("if I'm on wifi open YouTube else open Spotify") as Act.Either).whether); assertEquals(Whether.Clock("22:00"), (one("if it's after 10 pm set the brightness to 10 percent otherwise set it to 70 percent") as? Act.Either)?.whether)
         assertEquals(Whether.Days(setOf(1, 2, 3, 4, 5)), (one("if it's a weekday set an alarm for 7 am, otherwise set an alarm for 9 am") as Act.Either).whether)
     }
+    @Test fun saysWhatIsSoInstead() { assertEquals("the battery is above 30%", Whether.say(Whether.not(Whether.Battery(30)))); assertEquals("the phone isn’t charging", Whether.say(Whether.not(Whether.Charging()))); assertEquals("it’s before 10:00 pm", Whether.say(Whether.not(Whether.Clock("22:00")))); assertEquals("it’s the weekend", Whether.say(Whether.not(Whether.Days(setOf(1, 2, 3, 4, 5))))) }
     @Test fun worksInsideARoutine() {
         val a = one("every day at 7 am, if it is raining remind me to take an umbrella, otherwise remind me to go for a run") as Act.Automate; assertEquals("07:00", (a.trigger as Trigger.At).time); val e = a.acts.single() as Act.Either
         assertEquals(Whether.Rain(), e.whether); assertEquals("Take an umbrella", (e.then.single() as Act.Remind).text); assertEquals("Go for a run", (e.other.single() as Act.Remind).text)
