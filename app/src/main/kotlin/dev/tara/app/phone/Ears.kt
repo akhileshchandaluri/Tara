@@ -351,14 +351,16 @@ class Ears(private val context: Context, private val store: Store, private val s
         @Volatile private var go: Go? = null; private var theirs = emptyList<String>(); private var before = ""; private var quiet = !along
         var started = false
         fun start() { started = true; if (along) again() }
-        private fun again() { val g = synchronized(lately) { Go(lately.toList(), ::news).also { go = it; while (lately.size > 22) lately.removeFirst(); if (ended) it.end() } }; g.start() }
+        /** How often it was started for this sentence, and when. One that gives up at once isn't asked over and over. */
+        private var goes = 0; private var went = 0L
+        private fun again() { goes++; went = SystemClock.elapsedRealtime(); val g = synchronized(lately) { Go(lately.toList(), ::news).also { go = it; while (lately.size > 22) lately.removeFirst(); if (ended) it.end() } }; g.start() }
         private fun news(l: List<String>, last: Boolean) {
             if (gone) return
             theirs = if (before.isEmpty()) l else l.ifEmpty { listOf("") }.map { "$before $it".trim() }
             if (!last) { if (guesses.isEmpty()) theirs.firstOrNull()?.let(::part); return }
             synchronized(lately) { go = null }
             // It has stopped at a breath, but the sentence goes on.
-            if (!ended && !quiet) { before = theirs.firstOrNull().orEmpty(); if (fed && !far) { again(); return } }
+            if (!ended && !quiet) { before = theirs.firstOrNull().orEmpty(); if (fed && !far && goes < 7 && SystemClock.elapsedRealtime() - went > 900) { again(); return } }
             quiet = true; if (ended) settle()
         }
 
