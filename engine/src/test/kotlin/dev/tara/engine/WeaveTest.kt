@@ -24,6 +24,12 @@ class WeaveTest {
         }
     }
 
+    /** Things that are called like a switch and aren't one. A boarding pass once turned the network off. */
+    @Test fun flipsNoSwitchForAThing() {
+        for (s in listOf("show me my boarding pass screenshot", "show me my boarding pass", "find my flight ticket", "look for a wifi router", "show the wifi password photo", "what's my flight number", "find the location Ravi sent", "search for bluetooth headphones", "find a phone with a good battery")) assertTrue("$s: ${acts(s)}", acts(s).none { it is Act.Toggle })
+        assertTrue(acts("I'm boarding now").single() is Act.Toggle); assertTrue(acts("kill the wifi").single() is Act.Toggle)
+    }
+
     /** Sentences written before there was any text to train on. */
     @Test fun understandsWhatItNeverSaw() {
         val rows = lines("held.txt").map { l -> l.substringBefore(" => ") to l.substringAfter(" => ").split(" ; ").map { it.substringBefore(' ').uppercase() } }
