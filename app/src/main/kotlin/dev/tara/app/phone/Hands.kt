@@ -387,6 +387,9 @@ class Hands : AccessibilityService() {
         return if (moved) a.done("${if (hold) "Held" else "Tapped"} $short", Tara.apps.label(l.scene.app)) else Outcome(a, Status.SENT, "Tapped $short", "Nothing on the screen changed")
     }
 
+    /** Presses [n] only to see what is behind it, and doesn't wait long for something that isn't coming. */
+    suspend fun peek(l: Look, n: Node): Look? { val at = SystemClock.uptimeMillis(); if (!press(l, n, false)) return null; return brings(l.scene.print(), at, 700) }
+
     /** "The second video", when only one fits on the screen: a little further down and counting on, instead of giving up. */
     private suspend fun further(a: Act.Tap, l: Look): Outcome? {
         val (n, kind) = l.scene.counted(a.label) ?: return null
@@ -999,7 +1002,7 @@ class Hands : AccessibilityService() {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK); startActivity(i)
                 // A phone that is busy with something else can swallow the first try.
                 val up = comes(s.app, 6_000) || run { startActivity(i); comes(s.app, 8_000) }
-                settle(180, 3500)
+                calm(60, 2500)
                 (if (up) a.done("Open ${s.label}", null) else a.no("${s.label} didn't open.")) to null
             }
             Does.BACK -> { performGlobalAction(GLOBAL_ACTION_BACK); settle(); a.done("Go back", null) to null }
