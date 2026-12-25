@@ -14,7 +14,7 @@ Tara understands most of what you say, and finds most buttons on the screen, wit
 
 **Screenshots** she reads only once you've asked for one and allowed her to see your pictures. She keeps the words on them, so she finds the next one faster, and forgets them when the screenshot is gone. Pages of banks and card numbers are left out.
 
-**Tricks:** new messages are checked on the phone for the usual scams. Nothing of them is kept or sent anywhere. **Settings › Warn me about tricks** switches it off.
+**Tricks:** new messages, and the ones you open while she is awake, are checked on the phone for the usual scams. Nothing of them is kept or sent anywhere. **Settings › Warn me about tricks** switches it off.
 
 **A routine you share** goes only where you send it, as text. Before that she tells you when a name, a message or something else private is in it.
 
