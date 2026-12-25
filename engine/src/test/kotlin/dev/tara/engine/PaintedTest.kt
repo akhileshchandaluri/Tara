@@ -29,6 +29,15 @@ class PaintedTest {
         val full = Scene("a.b", List(14) { Node(it, if (it == 0) -1 else 0, if (it == 0) Role.OTHER else Role.TEXT, if (it == 0) "" else "Line number $it", box = if (it == 0) Box(0, 0, 1080, 2400) else Box(40, 100 * it, 900, 100 * it + 60)) }); assertFalse(full.blank)
     }
 
+    /** Reading a picture takes a second, so it is only done where Android has nothing to say. */
+    @Test fun readsPicturesOnlyWhereItHasTo() {
+        fun n(i: Int, r: Role, t: String, y: Int, x: Int = 60, able: Boolean = false) = Node(i, -1, r, t, box = Box(x, y, x + 240, y + 80), clickable = able)
+        // Four tabs at the bottom, and nothing about the page above them.
+        assertTrue(Scene("in.food", listOf("Home", "Food", "Dineout", "Account").mapIndexed { i, t -> n(i, Role.TAB, t, 2240, 20 + i * 260, true) }).blank)
+        // A small page is a page.
+        assertTrue(!Scene("in.show", listOf(n(0, Role.TEXT, "Dune: Part Three", 200), n(1, Role.TEXT, "English, 2h 46m", 320), n(2, Role.TEXT, "In cinemas", 900), n(3, Role.BUTTON, "Book tickets", 2100, able = true))).blank)
+    }
+
     @Test fun knowsWhichButtonBelongsToAName() {
         fun row(i: Int, name: String, price: String, y: Int) = listOf(Node(i, 0, Role.TEXT, name, box = Box(60, y, 420, y + 60)), Node(i + 1, 0, Role.TEXT, price, box = Box(60, y + 70, 160, y + 110)), Node(i + 2, 0, Role.BUTTON, "ADD", box = Box(820, y + 20, 1000, y + 110), clickable = true))
         val s = Scene("in.food", listOf(Node(0, -1, Role.OTHER, box = Box(0, 0, 1080, 2400))) + row(1, "Masala Dosa", "₹95", 400) + row(4, "Idli Vada", "₹70", 600) + row(7, "Filter Coffee", "₹40", 800) + Node(10, 0, Role.BUTTON, "View cart", box = Box(60, 2200, 1020, 2320), clickable = true))

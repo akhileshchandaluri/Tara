@@ -102,7 +102,9 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
         val said = nodes.count { !it.painted && visible(it) && it.text.ifBlank { it.hint }.count(Char::isLetter) >= 2 }
         // A button with a name is proof enough that Android knows this page, however little there is on it. Reading its picture as well would only take time.
         val able = nodes.any { !it.painted && visible(it) && it.enabled && (it.clickable || it.editable) && name(it).count(Char::isLetter) >= 2 }
-        player == null && said < 6 && (canvas != null || nodes.size < 12) && (!able || canvas != null && said < 3)
+        // Unless all that is named lies in a single strip: then it is only the bar of tabs, and what is above it keeps to itself.
+        val strips = nodes.filter { !it.painted && visible(it) && it.text.ifBlank { it.hint }.count(Char::isLetter) >= 2 }.map { it.box.y * 10 / height.coerceAtLeast(1) }.distinct().size
+        player == null && said < 6 && (canvas != null || nodes.size < 12) && (!able || strips <= 1 || canvas != null && said < 3)
     }
 
     /** The same page together with what could be read in its picture. */
