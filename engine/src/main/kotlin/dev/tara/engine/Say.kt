@@ -201,6 +201,7 @@ object Say {
         is Act.Scroll -> Phrase(when (a.way) { Way.UP -> "Scroll up"; Way.DOWN -> "Scroll down"; Way.LEFT -> "Go left"; Way.RIGHT -> "Go right"; Way.TOP -> "Go to the top"; Way.BOTTOM -> "Go to the bottom" })
         is Act.Zoom -> Phrase(if (a.into) "Zoom in" else "Zoom out")
         Act.ReadScreen -> Phrase("Read this screen")
+        Act.Trust -> Phrase("Check this message for tricks", "On the phone, and nowhere else")
         Act.Letters -> Phrase("Copy the words", "Out of the picture that is open")
         is Act.Shots -> Phrase("Look through your screenshots", "By what is written on them, and only on the phone")
         is Act.Leaflet -> Phrase("Read the paper", "On the phone, and nowhere else")
@@ -208,7 +209,7 @@ object Say {
         is Act.Seek -> Phrase("Scroll to ${a.label}")
         is Act.Point -> Phrase("Show me ${a.label}", a.app?.let { "In $it" })
         is Act.Numbers -> Phrase(if (a.to == Switch.OFF) "Hide the numbers" else "Number everything", if (a.to == Switch.OFF) null else "Then say “tap 7”")
-        is Act.Job -> if (a.back != null) Phrase("Back to ${a.back}", "Without starting again") else if (a.among.isNotEmpty()) Phrase("Compare ${a.goal}", "In ${Say.count(a.among.size.toLong(), "app")} at once") else if (a.roam) Phrase(a.goal, "She looks around and presses nothing that does something") else if (a.show) Phrase("Show you how to ${a.goal.replaceFirstChar(Char::lowercaseChar)}", "She points, you press") else Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
+        is Act.Job -> if (a.below != null) Phrase("Look what ${a.goal} costs", "And tell you at ${Leaflet.rupees(a.below)} or less") else if (a.back != null) Phrase("Back to ${a.back}", "Without starting again") else if (a.among.isNotEmpty()) Phrase("Compare ${a.goal}", "In ${Say.count(a.among.size.toLong(), "app")} at once") else if (a.roam) Phrase(a.goal, "She looks around and presses nothing that does something") else if (a.show) Phrase("Show you how to ${a.goal.replaceFirstChar(Char::lowercaseChar)}", "She points, you press") else Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
         is Act.Game -> if (a.hint) Phrase("Find the best move", "You make it yourself") else Phrase("Play ${a.name ?: "this game"}", "Tap her to stop")
         is Act.Draw -> Phrase("Draw ${a.what}", if (a.here) "On this canvas" else null)
         is Act.Snap -> Phrase(if (a.self) "Take a selfie" else "Take a photo", a.after?.let { "In ${span(it.toLong())}" })
@@ -240,6 +241,7 @@ object Say {
         is Act.Later -> Phrase(several(a.acts, now, name), up(moment(a.at, now)))
         is Act.Run -> Phrase(name(a.routine), if (a.item != null) "Routine with ${a.item}" else "Routine")
         is Act.Teach -> Phrase(a.name ?: "Teach Tara", "Show it once. Tara repeats it.")
+        is Act.Either -> Phrase(several(a.then, now, name).ifBlank { "Nothing" } + (if (a.other.isEmpty()) "" else ", or ${several(a.other, now, name).replaceFirstChar(Char::lowercaseChar)}"), "Depending on whether ${Whether.say(a.whether)}")
         is Act.Automate -> Phrase(several(a.acts, now, name), trigger(a.trigger))
         is Act.Self -> Phrase(when (a.op) { SelfOp.UNDO -> "Undo"; SelfOp.AGAIN -> "Do it again"; SelfOp.STOP -> "Stop"; SelfOp.HELP -> "What Tara can do"; SelfOp.SLEEP -> "Stop listening"; SelfOp.WAKE -> "Start listening"; SelfOp.GO_ON -> "Go on"; SelfOp.FRESH -> "Start a new conversation"; SelfOp.SECRET -> "Talk without keeping anything"; SelfOp.UPDATE -> "Look for a new version"; SelfOp.FEEDBACK -> "Send feedback" })
         is Act.Ask -> Phrase(a.text, a.about?.let { "About ${it.what}" })
@@ -323,6 +325,7 @@ object Say {
         is Act.Zoom -> if (a.into) "zoom in" else "zoom out"
         is Act.Scroll -> when (a.way) { Way.TOP -> "scroll to the top"; Way.BOTTOM -> "scroll to the bottom"; else -> "scroll ${a.way.name.lowercase()}" }
         Act.ReadScreen -> "read this screen"
+        Act.Trust -> "is this a scam"
         Act.Letters -> "copy the text from this picture"
         is Act.Leaflet -> a.ask
         is Act.Shots -> a.ask
@@ -358,6 +361,7 @@ object Say {
         is Act.Run -> "run ${a.routine}" + (a.item?.let { " $it" } ?: "")
         is Act.Teach -> "teach you to ${a.name.orEmpty()}"
         is Act.Automate -> a.text
+        is Act.Either -> "if ${Whether.say(a.whether).replace("’", "'")} ${a.then.joinToString(" and ") { line(it) }}" + if (a.other.isEmpty()) "" else " otherwise ${a.other.joinToString(" and ") { line(it) }}"
         is Act.Self -> when (a.op) { SelfOp.UNDO -> "undo"; SelfOp.AGAIN -> "again"; SelfOp.STOP -> "stop"; SelfOp.HELP -> "help"; SelfOp.SLEEP -> "stop listening"; SelfOp.WAKE -> "start listening"; SelfOp.GO_ON -> "go on"; SelfOp.FRESH -> "new conversation"; SelfOp.SECRET -> "private conversation"; SelfOp.UPDATE -> "update yourself"; SelfOp.FEEDBACK -> "send feedback about you" }
         is Act.Ask -> a.text
         is Act.Rewrite -> a.how

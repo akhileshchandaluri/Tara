@@ -30,7 +30,7 @@ internal class Deeds(private val lexicon: Lexicon, private val reader: Reader, p
         return if (kinds.isEmpty() || r.acts.all { a -> within(a).all { x -> kinds.any { it.isInstance(x) } } }) Deed(r.acts) else null
     }
     /** "Silent for an hour" is about the ringer, whatever is wrapped around it. */
-    private fun within(a: Act): List<Act> = when (a) { is Act.Briefly -> within(a.act); is Act.Later -> a.acts.flatMap(::within); is Act.Automate -> a.acts.flatMap(::within); else -> listOf(a) }
+    private fun within(a: Act): List<Act> = when (a) { is Act.Briefly -> within(a.act); is Act.Later -> a.acts.flatMap(::within); is Act.Automate -> a.acts.flatMap(::within); is Act.Either -> (a.then + a.other).flatMap(::within); else -> listOf(a) }
 
     /** [base] in words the rules know, with the time that was said. Doing it at once although a time was named would be wrong. */
     private fun timed(base: String, x: Clause, vararg kinds: Class<out Act>): Deed? {

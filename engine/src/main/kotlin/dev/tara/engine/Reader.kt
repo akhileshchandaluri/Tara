@@ -85,8 +85,11 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         roam(text)?.let { return it }
         Usually.told(text)?.let { (name, what) -> return Reading(text, listOf(Act.Learn("${name.replaceFirstChar(Char::uppercase)} is $what"))) }
         if (Shoebox.asked(text, clock()) != null) return Reading(text, listOf(Act.Shots(text)))
+        if (Bait.asked(text)) return Reading(text, listOf(Act.Trust))
         if (Leaflet.asked(text, clock()) != null) return Reading(text, listOf(Act.Leaflet(text)))
         if (OPENS.containsMatchIn(text)) within(text)?.let { r -> if (settle(text, last).acts.singleOrNull().let { it is Act.Open && it.id == null || it is Act.Ask }) return r }
+        // Once a day, at the first unlock, because a shop only shows its prices to somebody who opens it.
+        Stall.alert(text, lexicon.apps) { Here.site(it.id) in setOf(Site.AMAZON, Site.FLIPKART) }?.let { w -> return Reading(text, listOf(Act.Automate(Trigger.FirstUnlock, listOf(Act.Job(w.what, among = w.apps.mapNotNull { it.id }, below = w.below)), text))) }
         Stall.asked(text, lexicon.apps)?.let { (what, at) -> return Reading(text, listOf(Act.Job(what, among = at.mapNotNull { it.id }))) }
         // "Like this song" is a wish, and not the question which song this is.
         if (LIKES.matches(Names.plain(text))) return Reading(text, listOf(Act.Job(text, null, null)))
@@ -385,6 +388,18 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
             return Heard(listOf(Act.Automate(trigger, b, text)), null, 950)
         }
 
+        // "Every morning at 7, if it rains tell me to take an umbrella, otherwise remind me to go for a run"
+        val or = t.indices.drop(3).firstOrNull { i -> t[i].low in setOf("else", "otherwise") || t[i].low == "if" && t.getOrNull(i + 1)?.low == "not" }; val iff = t.indexOfFirst { it.low == "if" || it.low == "agar" }
+        if (or != null && iff in 0 until or - 2) {
+            val rest = t.drop(if (t[or].low == "if") or + 2 else or + 1); val head = t.subList(iff + 1, if (t[or - 1].low in setOf("or", ",", "and", ".", ";")) or - 1 else or)
+            if (rest.isNotEmpty()) for (end in 2 until head.size) {
+                val so = Whether.read(head.take(end), now) ?: cue(text, head.take(end), now)?.let(Whether::of) ?: continue; val part = head.drop(end).dropWhile { it.low in setOf(",", "then") }; val then = acts(part) ?: continue
+                val it = rest.indexOfFirst { x -> x.low == "it" }.takeIf { i -> i in 1..2 }; val thing = if (it == null) null else part.drop(1).takeWhile { x -> x.low !in setOf("to", "on", "off", "up", "down", "at", "in") }.takeIf { x -> x.isNotEmpty() && x.size < 5 }
+                val other = (if (thing != null) (rest.take(it!!) + thing + rest.drop(it + 1)).joinToString(" ") { x -> x.low }.let { s -> one(s, Words.split(s), now) }?.takeIf { x -> x.gap == null }?.acts else null) ?: acts(rest) ?: continue; val a = Act.Either(so, then, other); if (iff == 0) return Heard(listOf(a), null, 960)
+                val pre = t.subList(0, iff).dropLastWhile { it.low in setOf(",", "and") }; Times.moment(pre, 0, now)?.takeIf { it.end == pre.size && it.value.time != null }?.let { m -> return Heard(listOf(if (m.value.days.isNotEmpty()) Act.Automate(Trigger.At(m.value.time!!, m.value.days), listOf(a), text) else Act.Later(m.value, listOf(a))), null, 960) }
+                whenAt(pre, 0)?.let { w -> cue(text, pre.drop(w), now) }?.let { c -> return Heard(listOf(Act.Automate(c, listOf(a), text)), null, 960) }
+            }
+        }
         val lead = whenAt(t, 0)
         if (lead != null) {
             var best: Heard? = null

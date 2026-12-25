@@ -557,6 +557,7 @@ object Guard {
             is Act.Briefly -> surprising(a.act, said)
             is Act.Later -> a.acts.any { surprising(it, said) }
             is Act.Automate -> a.acts.any { surprising(it, said) }
+            is Act.Either -> (a.then + a.other).any { surprising(it, said) }
             else -> false
         }
     }

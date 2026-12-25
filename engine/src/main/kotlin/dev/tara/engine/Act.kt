@@ -180,6 +180,8 @@ sealed interface Act {
     /** Two fingers, apart to come closer and together to step back. [much] works as in [Scroll]. */
     @Serializable @SerialName("zoom") data class Zoom(val into: Boolean, val much: Int = 1) : Act
     @Serializable @SerialName("read") data object ReadScreen : Act
+    /** "Is this a scam?" */
+    @Serializable @SerialName("trust") data object Trust : Act
     /** Takes the words out of a picture that is open, a photo of a page or a poster, and copies them. */
     @Serializable @SerialName("letters") data object Letters : Act
     /** Finds a screenshot by what is written on it. */
@@ -198,7 +200,7 @@ sealed interface Act {
      * Anything that takes looking at an app and working in it, one look at a time. Without [app] it is about the app in
      * front. [or] is what the phone can do by itself when no model is connected.
      */
-    @Serializable @SerialName("job") data class Job(val goal: String, val app: String? = null, val id: String? = null, val or: Act? = null, /** She only points at what comes next, and the person presses it. */ val show: Boolean = false, /** She walks through the app by herself to get to know it, and presses nothing that does something. */ val roam: Boolean = false, /** The same thing is looked for in all of these apps, and what it costs is held side by side. */ val among: List<String> = emptyList(), /** Back to the step of the last job where this was chosen. */ val back: String? = null) : Act { override fun toString() = "Job(goal=$goal, app=$app, id=$id, or=$or${if (show) ", show=true" else ""}${if (roam) ", roam=true" else ""}${if (among.isNotEmpty()) ", among=$among" else ""}${if (back != null) ", back=$back" else ""})" }
+    @Serializable @SerialName("job") data class Job(val goal: String, val app: String? = null, val id: String? = null, val or: Act? = null, /** She only points at what comes next, and the person presses it. */ val show: Boolean = false, /** She walks through the app by herself to get to know it, and presses nothing that does something. */ val roam: Boolean = false, /** The same thing is looked for in all of these apps, and what it costs is held side by side. */ val among: List<String> = emptyList(), /** Back to the step of the last job where this was chosen. */ val back: String? = null, /** Only worth telling when it costs no more than this. */ val below: Double? = null) : Act { override fun toString() = "Job(goal=$goal, app=$app, id=$id, or=$or${if (show) ", show=true" else ""}${if (roam) ", roam=true" else ""}${if (among.isNotEmpty()) ", among=$among" else ""}${if (back != null) ", back=$back" else ""})" }
     /** Plays the game on the screen until it is over, or only shows the best move when [hint]. */
     @Serializable @SerialName("game") data class Game(val name: String? = null, val id: String? = null, val hint: Boolean = false, /** One move only, in the words it was asked for. */ val move: String? = null) : Act { override fun toString() = "Game(name=$name, id=$id, hint=$hint" + (if (move == null) ")" else ", move=$move)") }
     /** Draws a picture line by line: on Tara's own page, or with a finger on the canvas that is open when [here]. */
@@ -225,6 +227,8 @@ sealed interface Act {
     /** Does [act] now and puts things back afterwards. */
     @Serializable @SerialName("briefly") data class Briefly(val act: Act, val until: Moment) : Act
     /** Does [acts] once, later. */
+    /** Does [then] if it is so, and [other] if it isn't. */
+    @Serializable @SerialName("either") data class Either(val whether: Whether, val then: List<Act>, val other: List<Act> = emptyList()) : Act
     @Serializable @SerialName("later") data class Later(val at: Moment, val acts: List<Act>) : Act
     @Serializable @SerialName("run") data class Run(val routine: String, val item: String? = null) : Act
     @Serializable @SerialName("teach") data class Teach(val name: String? = null) : Act
@@ -263,10 +267,11 @@ val Act.domain: Domain
         is Act.Call, is Act.Message, is Act.Mail, is Act.Inbox, is Act.Reply, is Act.Draft, is Act.Compose, Act.CopyCode, is Act.Share, is Act.Post, is Act.Give -> Domain.PEOPLE
         is Act.Directions, is Act.Place, is Act.Weather -> Domain.PLACES
         is Act.Open, is Act.AppInfo, is Act.Uninstall, is Act.Search, is Act.Link, is Act.Settings, is Act.Toggle,
-        is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, Act.Letters, is Act.Leaflet, is Act.Shots, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
+        is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, Act.Trust, Act.Letters, is Act.Leaflet, is Act.Shots, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
         is Act.Numbers, is Act.Job, is Act.Game, is Act.Watch, is Act.Run, is Act.Teach -> Domain.APPS
         is Act.Draw, is Act.Snap, is Act.Fetch, is Act.Edit, Act.Keep -> Domain.PLACES
         is Act.Automate -> acts.firstOrNull()?.domain ?: Domain.TIME
+        is Act.Either -> then.firstOrNull()?.domain ?: Domain.TIME
         is Act.Later -> acts.firstOrNull()?.domain ?: Domain.TIME
         is Act.Briefly -> act.domain
         is Act.Note, is Act.Notes, is Act.Forget, is Act.Copy, is Act.Tell, is Act.Answer, is Act.Convert,
@@ -279,6 +284,7 @@ val Act.care: Care
         is Act.Forget -> if (text == null) Care.ASK else Care.FREE
         is Act.Inbox -> if (op == InboxOp.CLEAR) Care.ASK else Care.FREE
         is Act.Later -> if (acts.any { it.care == Care.ASK }) Care.ASK else Care.FREE
+        is Act.Either -> if ((then + other).any { it.care == Care.ASK }) Care.ASK else Care.FREE
         is Act.Message, is Act.Mail, is Act.Event, is Act.Share, is Act.Directions, is Act.Place, is Act.Search,
         is Act.Link, is Act.Translate, is Act.Play -> Care.HANDOFF
         else -> Care.FREE
@@ -327,6 +333,7 @@ fun Act.fill(item: String): Act {
         is Act.Give -> copy(who = who?.f(), words = words?.f())
         is Act.Compose -> copy(how = how.f())
         is Act.Later -> copy(acts = acts.map { it.fill(item) })
+        is Act.Either -> copy(then = then.map { it.fill(item) }, other = other.map { it.fill(item) })
         is Act.Briefly -> copy(act = act.fill(item))
         else -> this
     }
