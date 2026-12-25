@@ -50,12 +50,23 @@ object Stall {
     private val asks = Regex("\\b(?:compare|cheaper|cheapest|lowest price|best price|better price|less expensive|prices?|costs? less|which (?:one )?is (?:cheap\\w*|better))\\b")
     private val padding = "compare check find show tell me please can you could the a an price prices of for on in at from and or between which where who what is are has have it its cheaper cheapest cheap lowest best better less more expensive costs cost than one see get look up search with tara hey now both all apps app shops shop stores store online buy to do does sells selling i want should vs versus including delivery option then tell lowest also my".split(' ').toSet()
 
+    /** The words of [text] that [plain] was made of: "WH-1000XM5" and not "wh 1000 xm 5". */
+    private fun said(text: String, plain: String): String { val w = text.split(Regex("\\s+")).map { it.trim(',', '.', '?', '!', '"', '“', '”') }.filter { it.isNotEmpty() }; val want = plain.replace(" ", "")
+        for (i in w.indices) for (j in i until minOf(w.size, i + 10)) if (Names.plain(w.subList(i, j + 1).joinToString(" ")).replace(" ", "") == want) return w.subList(i, j + 1).joinToString(" "); return plain }
+    private val drops = Regex("^(?:(?:please|tara|hey|ok) )*(?:tell|notify|alert|inform|ping|let) me (?:know )?(?:when|if|once|as soon as) (?:the price of |the )?(.+?) (?:(?:is|are|gets?|goes?|drops?|falls?|comes?|costs?|sells?|becomes?)(?: down| available)? )+(?:to |for |at |is )?(?:below|under|less than|cheaper than|lower than|only)(?: rs| rupees| inr)? (\\d+)(?: rs| rupees| rupee| inr)?(?: (?:on|in|at|from) (.+))?$")
+    class Alert(val what: String, val below: Double, val apps: List<AppName>)
+    /** "Tell me when boat headphones cost less than 1000 on Amazon". Without the name of a shop it is every shop that is installed. */
+    fun alert(text: String, apps: List<AppName>, shop: (AppName) -> Boolean): Alert? {
+        val m = drops.find(Names.plain(text.replace(Regex("(?<=\\d),(?=\\d)"), "").replace("₹", " "))) ?: return null; val what = m.groupValues[1].split(' ').filter { it !in setOf("a", "an", "my", "some", "price", "of") }.joinToString(" "); if (what.isEmpty() || Regex("\\b(?:battery|volume|temperature|brightness|phone)\\b").containsMatchIn(what)) return null
+        val said = m.groupValues[3]; val at = (if (said.isEmpty()) apps.filter(shop) else apps.filter { a -> Names.plain(a.label).let { l -> l.length > 2 && Regex("\\b${Regex.escape(l)}\\b").containsMatchIn(said) } }).distinctBy { it.id }.take(3); return if (at.isEmpty()) null else Alert(said(text, what), m.groupValues[2].toDouble(), at)
+    }
+
     /** "Compare boat headphones on Amazon and Flipkart": the thing, and where to look. Null when it is about something else. */
     fun asked(text: String, apps: List<AppName>): Pair<String, List<AppName>>? {
         val p = Names.plain(text); if (!asks.containsMatchIn(p) || p.split(' ').size > 24) return null
         val at = apps.filter { a -> Names.plain(a.label).let { l -> l.length > 2 && Regex("\\b${Regex.escape(l)}\\b").containsMatchIn(p) } }.sortedBy { p.indexOf(Names.plain(it.label)) }.distinctBy { it.label }.take(4); if (at.size < 2) return null
         var rest = " $p "; for (a in at.sortedByDescending { it.label.length }) rest = rest.replace(" ${Names.plain(a.label)} ", " | ")
         val what = rest.replace("|", " ").split(' ').filter { it.isNotEmpty() && it !in padding }; if (what.isEmpty() || what.size > 9) return null
-        return what.joinToString(" ") to at
+        return said(text, what.joinToString(" ")) to at
     }
 }

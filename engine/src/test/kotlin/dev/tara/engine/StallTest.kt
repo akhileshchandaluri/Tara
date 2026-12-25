@@ -19,9 +19,14 @@ class StallTest {
         val s = Scene("in.food", listOf(Node(0, -1, Role.BUTTON, "Masala Dosa, ₹95, Udupi Garden", box = Box(40, 300, 1040, 460), clickable = true), Node(1, -1, Role.BUTTON, "Idli Vada, ₹70", box = Box(40, 500, 1040, 660), clickable = true)))
         assertEquals(95.0, Stall.best("masala dosa", Stall.read(s, "masala dosa"))!!.price, .1); assertNull(Stall.best("biryani", Stall.read(s, "biryani")))
     }
+    @Test fun watchesAPrice() {
+        fun x(s: String) = Stall.alert(s, apps) { it.id == "in.amazon" || it.id == "com.flipkart" }?.let { "${it.what} < ${it.below.toInt()} @ " + it.apps.joinToString("+") { a -> a.label } }
+        assertEquals("boat headphones < 1000 @ Amazon", x("tell me when boat headphones cost less than 1000 on Amazon")); assertEquals("Sony WH 1000XM5 < 20000 @ Amazon+Flipkart", x("notify me when the price of Sony WH 1000XM5 drops below ₹20,000"))
+        assertNull(x("tell me when the battery is below 20")); assertNull(x("tell me when Rahul messages")); assertNull(x("tell me when the download is done"))
+    }
     @Test fun understandsWhatIsCompared() {
         fun x(s: String) = Stall.asked(s, apps)?.let { (w, a) -> w + " @ " + a.joinToString("+") { it.label } }
-        assertEquals("boat headphones @ Amazon+Flipkart", x("Compare boat headphones on Amazon and Flipkart")); assertEquals("iphone 15 @ Flipkart+Amazon", x("where is the iPhone 15 cheaper, Flipkart or Amazon?"))
+        assertEquals("boat headphones @ Amazon+Flipkart", x("Compare boat headphones on Amazon and Flipkart")); assertEquals("iPhone 15 @ Flipkart+Amazon", x("where is the iPhone 15 cheaper, Flipkart or Amazon?"))
         assertEquals("running shoes @ Amazon+Flipkart", x("find the cheapest running shoes on amazon and flipkart")); assertNull(x("open amazon and flipkart")); assertNull(x("compare these two"))
     }
 }
