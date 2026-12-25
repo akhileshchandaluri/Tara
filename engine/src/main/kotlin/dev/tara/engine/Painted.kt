@@ -36,12 +36,14 @@ object Painting {
     }
 
     /** What stands in a line. For each of [moments] steps along it [y] says how likely each of [kinds] letters is, and the first of them is none at all. */
-    fun words(y: FloatArray, from: Int, moments: Int, kinds: Int, letters: List<String>): Pair<String, Float> {
+    fun words(y: FloatArray, from: Int, moments: Int, kinds: Int, letters: List<String>, /** Is told at which moment each letter was. */ at: MutableList<Int>? = null): Pair<String, Float> {
         val s = StringBuilder(); var was = 0; var sum = 0f; var n = 0
         for (m in 0 until moments) {
             val row = from + m * kinds; var top = 0; for (k in 1 until kinds) if (y[row + k] > y[row + top]) top = k
-            if (top != 0 && top != was) { s.append(letters.getOrElse(top - 1) { " " }); sum += y[row + top]; n++ }; was = top
+            if (top != 0 && top != was) { val l = letters.getOrElse(top - 1) { " " }; s.append(l); repeat(l.length) { at?.add(m) }; sum += y[row + top]; n++ }; was = top
         }
+        // What is cut off in front is no longer counted either.
+        val lead = s.length - s.trimStart().length; repeat(lead) { at?.removeAt(0) }
         return s.toString().trim() to if (n == 0) 0f else sum / n
     }
 }
