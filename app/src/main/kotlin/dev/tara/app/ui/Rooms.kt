@@ -132,6 +132,8 @@ fun Routines(edit: (Routine) -> Unit, go: () -> Unit, foot: @Composable (ink: Co
     val lessons by Tara.store.lessons.flow.collectAsStateWithLifecycle()
     var gone by remember { mutableStateOf<Lesson?>(null) }
     val dropped by Tara.runner.dropped.collectAsStateWithLifecycle()
+    val mind by Tara.mind.collectAsStateWithLifecycle()
+    val ready = remember(shelf, mind.lexicon.apps.size) { val have = shelf.routines.map { Names.plain(it.name) }.toSet(); dev.tara.engine.Samples.all.filter { Names.plain(it.name) !in have }.mapNotNull { dev.tara.engine.Samples.make(it, mind.reader) } }
     fun fresh() = edit(Routine("r" + System.currentTimeMillis().toString(36), "", emptyList(), made = System.currentTimeMillis()))
     Room("Routines", foot, tail = { Round(Glyph.PLUS, "New routine", back = p.star, ink = p.onStar, size = 56.dp, icon = 24.dp) { fresh() } }, note = { dropped?.let { r -> Gone("Deleted ${r.name}") { Tara.runner.unforget() } } ?: gone?.let { l -> Gone("Forgot “${l.text}”") { Tara.store.lessons.change { it + l }; gone = null } } }) {
         if (shelf.routines.isEmpty()) item {
@@ -140,7 +142,14 @@ fun Routines(edit: (Routine) -> Unit, go: () -> Unit, foot: @Composable (ink: Co
                 Press("Make one", Modifier.padding(top = 18.dp), Glyph.PLUS, Tone.MAIN) { fresh() }
             }
         }
+        // The quickest way to a routine: one sentence with what should happen, and when.
+        item(key = "say") { Oneliner { name, acts, cue -> edit(Routine("r" + System.currentTimeMillis().toString(36), name, acts, cue, made = System.currentTimeMillis())) } }
         items(shelf.routines, key = { it.id }) { r -> Band(r, { edit(r) }) { Tara.runner.begin(r.name, listOf(Act.Run(r.id))); go() } }
+        if (ready.isNotEmpty()) {
+            item(key = "ready") { Column(Modifier.lane().padding(top = 34.dp, bottom = 6.dp)) { Head("Ready to use"); Words("Take one, change what you like, and save it.", Modifier.padding(top = 2.dp), color = p.soft) } }
+            items(ready, key = { "s" + it.name }) { r -> Line(r.name, listOfNotNull(r.trigger?.let(Say::trigger), Say.several(r.acts, name = ::nameOf)).joinToString(": "), Modifier.lane(), lead = { Chit(r.acts.first().glyph, p.of(ground(r.acts)), false) },
+                act = { edit(r.copy(id = "r" + System.currentTimeMillis().toString(36), made = System.currentTimeMillis())) }) { Icon(Glyph.PLUS, color = p.soft, size = 20.dp) } }
+        }
         if (lessons.isNotEmpty()) {
             item { Column(Modifier.lane().padding(top = 34.dp, bottom = 6.dp)) { Head("Learned from ${Tara.talk.name}"); Words("Worked out once. Tara does these alone now, at once and offline.", Modifier.padding(top = 2.dp), color = p.soft) } }
             items(lessons.asReversed(), key = { "l" + it.text }) { l ->
@@ -149,6 +158,37 @@ fun Routines(edit: (Routine) -> Unit, go: () -> Unit, foot: @Composable (ink: Co
             }
         }
     }
+}
+
+/** "Every day at 10 pm turn on do not disturb": a whole routine from one line. What she made of it is shown before it is kept. */
+@Composable
+private fun Oneliner(make: (String, List<Act>, Trigger?) -> Unit) {
+    val p = LocalPaints.current; var line by remember { mutableStateOf("") }; var sorry by remember { mutableStateOf<String?>(null) }
+    fun go() {
+        if (line.isBlank()) return; val r = Tara.read(line); val a = r.acts.singleOrNull() as? Act.Automate; val later = r.acts.singleOrNull() as? Act.Later
+        when {
+            r.gap != null -> sorry = "${r.gap!!.ask} Put it in the same line."
+            a != null -> { make(Say.several(a.acts, name = ::nameOf).substringBefore(", ").take(28).trim(), a.acts, a.trigger); line = ""; sorry = null }
+            // "At 10 pm …" without a day is once. In a routine it means every day.
+            later != null && later.at.time != null -> { make(Say.several(later.acts, name = ::nameOf).substringBefore(", ").take(28).trim(), later.acts, Trigger.At(later.at.time!!, (1..7).toSet())); line = ""; sorry = null }
+            r.known && r.acts.none { it is Act.Run } -> { make("", r.acts, null); line = ""; sorry = null }
+            else -> sorry = "She doesn’t understand that yet. Try “every day at 10 pm turn on do not disturb”."
+        }
+    }
+    Column(Modifier.lane().padding(top = 14.dp, bottom = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) { Field(line, "Every day at 10 pm turn on dnd", Modifier.weight(1f), done = ::go, lines = 3) { line = it; sorry = null }; if (line.isNotBlank()) Round(Glyph.CHECK, "Make this routine", Modifier.padding(start = 8.dp), back = p.star, ink = p.onStar) { go() } }
+        Words(sorry ?: "One sentence is enough: when, and what she should do.", Modifier.padding(top = 8.dp, start = 4.dp), Type.small, if (sorry != null) p.ink else p.soft)
+    }
+}
+
+/** What a routine can't do without. The first thing that is missing, or null when it can run. */
+private fun missing(c: android.content.Context, acts: List<Act>, cue: Trigger?): Pair<dev.tara.app.data.Need, String>? {
+    val all = acts.flatMap { if (it is Act.Either) it.then + it.other else listOf(it) }; val need = ArrayList<Pair<dev.tara.app.data.Need, String>>(); val hands = dev.tara.app.data.Need.HANDS; val notices = dev.tara.app.data.Need.NOTICES
+    when (cue) { null, is Trigger.At -> Unit; is Trigger.Notified -> need += notices to "She has to see notifications to notice this."; is Trigger.AppOpened, is Trigger.Seen -> need += hands to "She has to see which app is open to notice this."
+        else -> if (!Allow.has(c, notices)) need += hands to "Android only lets her notice this while she has screen access." }
+    for (a in all) when (a) { is Act.Quiet -> need += dev.tara.app.data.Need.QUIET to "Android asks once whether she may switch Do Not Disturb."; is Act.Brightness, is Act.ScreenTimeout -> need += dev.tara.app.data.Need.SETTINGS to "Android asks once whether she may change the brightness."
+        is Act.Toggle, is Act.Job, is Act.Tap, is Act.Touch, is Act.Scroll -> need += hands to "She needs screen access for one of these steps."; is Act.Weather -> need += dev.tara.app.data.Need.ONLINE to "The forecast comes from the internet."; else -> Unit }
+    return need.firstOrNull { !Allow.has(c, it.first) }
 }
 
 @Composable
@@ -165,7 +205,7 @@ private fun Band(r: Routine, open: () -> Unit, play: () -> Unit) {
                         (listOfNotNull(whenever?.let { if (r.on) it else "$it, off for now" }, word).joinToString(". ")).takeIf { it.isNotEmpty() }?.let { Words(it, Modifier.padding(top = 3.dp), Type.small, lines = 2) }
                     }
                     Spacer(Modifier.width(14.dp))
-                    if (!r.takesItem) Round(Glyph.PLAY, "Run ${r.name}", back = g.solid, ink = g.on, size = 56.dp, icon = 24.dp) { play() }
+                    Round(Glyph.PLAY, "Run ${r.name}", back = g.solid, ink = g.on, size = 56.dp, icon = 24.dp) { play() }
                 }
                 Joined(r.acts, Modifier.padding(top = 12.dp))
             }
@@ -194,6 +234,8 @@ fun Joined(acts: List<Act>, modifier: Modifier = Modifier) {
 
 /** A step while it is being edited: the words, and what Tara makes of them. */
 private data class Draft(val key: Int, val act: Act)
+
+private val HERS = setOf("stop", "pause", "wait", "cancel", "yes", "no", "ok", "okay", "undo", "tara", "go on", "continue", "resume", "stop it", "stop that", "back", "help")
 
 /** Reads "every weekday at 7 am" or "when I plug in" on its own, by seeing what it would mean in front of a command. */
 fun trigger(text: String): Trigger? {
@@ -240,11 +282,17 @@ fun Editor(r: Routine, close: () -> Unit) {
         }
     }
     fun save() {
-        trouble = when { name.isBlank() -> "Give it a name you can say."; steps.isEmpty() -> "Add at least one step."
+        // What still stands in a box counts as well. Nobody should have to know that there is a button for it.
+        if (add.isNotBlank()) { val x = Tara.read(add); if (x.known && x.gap == null) { steps = steps + x.acts.map { Draft(count++, it) }; add = "" } else { addTyped(); return } }
+        if (cue == null && !whenText.isNullOrBlank()) { val t = trigger(whenText!!); if (t == null) { trouble = "Tara can’t tell when “${whenText!!.trim()}” is. Try “every weekday at 7 am” or “when I plug in”, or leave it empty."; return }; cue = t; on = true; whenText = null }
+        val acts = steps.map { it.act }
+        // A name is easily found in what it does.
+        if (name.isBlank() && acts.isNotEmpty()) name = Say.several(acts, name = ::nameOf).substringBefore(", ").take(28).trim()
+        trouble = when { steps.isEmpty() -> "Add at least one step: type what she should do, like “volume 20%”."; name.isBlank() -> "Give it a name you can say."
             Tara.store.routines.value.routines.any { it.id != r.id && Names.plain(it.name) == Names.plain(name) } -> "There’s already a routine called ${name.trim()}."
             cue != null && !Routine.safeAlone(acts) -> "Calls, replies and deletions always wait for your yes, so this can’t run by itself."
-            // "Check my attendance" could be a box to tick on some page. Whoever shows her what it means knows better than such a guess.
-            Tara.mind.value.reader.read(name).let { it.local && it.acts.none { a -> a is Act.Run || a is Act.Tap || a is Act.Seek || a is Act.Type || a is Act.Search || a is Act.Open && a.id == null } } -> "“${name.trim()}” already means something to Tara. Pick another name."
+            // What her owner calls something wins over everything else she could make of it. Only the words that stop her have to stay free.
+            Names.plain(name) in HERS -> "“${name.trim()}” is what you say to stop her or to answer her. Pick another name."
             else -> null }
         if (trouble != null) return
         val done = r.copy(name = name.trim(), acts = acts, trigger = cue, on = on, sample = sample.takeIf { acts.any { a -> Routine("", "", listOf(a)).takesItem } })
@@ -301,11 +349,15 @@ fun Editor(r: Routine, close: () -> Unit) {
             if (cue != null) {
                 Line(Say.trigger(cue!!), "Runs by itself, and tells you what it did", lead = { Chit(if (cue is Trigger.At) Glyph.ALARM else Glyph.BOLT, p.of(Domain.TIME), on) }) { Row(verticalAlignment = Alignment.CenterVertically) { Lever(on, "Runs by itself") { on = it }; Round(Glyph.CLOSE, "Only run it when I ask", icon = 18.dp) { cue = null; whenText = null } } }
             } else {
-                Words("Only when you ask, unless you say when.", color = p.soft); Gap(10.dp)
+                Words("Only when you ask. Or choose when it should start by itself:", color = p.soft); Gap(10.dp)
                 fun take() { val t = trigger(whenText.orEmpty()); if (t != null) { cue = t; on = true; trouble = null } else trouble = "Tara can’t tell when that is. Try “every weekday at 7 am” or “when I plug in”." }
                 Row(verticalAlignment = Alignment.CenterVertically) { Field(whenText.orEmpty(), "Every weekday at 7 am", Modifier.weight(1f), done = ::take) { whenText = it; trouble = null }; if (!whenText.isNullOrBlank()) Round(Glyph.CHECK, "Use this time", back = p.star, ink = p.onStar, size = 50.dp, modifier = Modifier.padding(start = 8.dp)) { take() } }
                 FlowRow(Modifier.padding(top = 12.dp), Arrangement.spacedBy(10.dp), Arrangement.spacedBy(10.dp)) { listOf("Every day at 10 pm", "When I plug in", "When I connect headphones", "When battery drops below 20%", "The first time I unlock each day").forEach { s -> if (trigger(s) != null) Press(s) { cue = trigger(s); on = true } } }
             }
+            // A routine that can't run would only be a disappointment tomorrow morning.
+            var asked by remember { mutableIntStateOf(0) }; androidx.lifecycle.compose.LifecycleResumeEffect(Unit) { asked++; onPauseOrDispose { } }
+            val lacks = remember(steps, cue, asked) { missing(context, acts, cue) }
+            lacks?.let { (n, why) -> Gap(22.dp); Line("One thing is missing", why, tail = { Press("Allow") { (context as? android.app.Activity)?.let { Allow.ask(it, n) } } }) }
             Gap(28.dp)
         }
         Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)), horizontalAlignment = Alignment.CenterHorizontally) {
