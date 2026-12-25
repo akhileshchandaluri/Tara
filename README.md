@@ -68,6 +68,9 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **Games** | “play this for me”, “what's the best move”, “solve this sudoku” |
 | **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done” |
 | **Show me how** | “show me how to make the text bigger”, “how do I block a number”. She points, you press |
+| **Whole apps** | “get to know Settings”: she walks through an app by herself and draws a map. Then “open battery usage in Settings” takes her straight there |
+| **Prices** | “compare headphones on Amazon and Flipkart”: all of them searched at once, side by side |
+| **What you show her** | “learn how I check my attendance”: do it once, and she does it the next time |
 | **Words in a picture** | “copy the text from this picture”, “what does this poster say” |
 | **Questions and writing** | “why is the sky blue”, “make this email friendlier”, “draft a reply” |
 | **Herself** | “undo that”, “what did you do”, “from now on use Blinkit for groceries”, “private chat” |
@@ -220,9 +223,11 @@ Measured on a Galaxy S22+ with Android 16 on 23 and 24 December 2026, in the rea
 | a night bus on redBus, up to choosing the bus | 54 s |
 | a whole game of chess against Chess.com's computer, won in 23 moves | 110 s |
 
+Since version 0.10.3 she presses a button the moment it exists and no longer waits for the page to stand still. These times are from before that. On a pretend phone the same cinema booking went from 18.9 to 6.9 seconds, and comparing a price in two pretend shops takes 3.6.
+
 Everything down to the chess game went without FreeAI, except the shirt and the bus, which were measured with an older version. When she does need FreeAI, one answer takes 2 to 7 seconds, and at busy hours up to 30. Listening costs about 1 percent of the battery an hour.
 
-**What isn't proven yet:** her new ear with many real voices. So far it's measured on a laptop with 359 recordings made by computer voices, and only some of them went through the app, on a pretend phone. There the words were ready within 0.2 seconds once a sentence was over. No version from 0.10 on has run on a real phone yet. On the pretend phone, reading hidden pages was tried with a pretend food app, and *“show me how”* in the settings, Chrome, Contacts, Phone and Clock. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
+**What isn't proven yet:** her new ear with many real voices. So far it's measured on a laptop with 359 recordings made by computer voices, and only some of them went through the app, on a pretend phone. There the words were ready within 0.2 seconds once a sentence was over. No version from 0.10 on has been tested on a real phone yet. On the pretend phone, reading hidden pages was tried with a pretend food app, *“show me how”* in the settings, Chrome, Contacts, Phone and Clock, her maps in the settings, and comparing prices only in two pretend shops, not in the real Amazon or Flipkart. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
 ## Build her yourself
 
