@@ -19,8 +19,8 @@ android {
         applicationId = "dev.tara.pocket"
         minSdk = 28
         targetSdk = 35
-        versionCode = 16
-        versionName = "0.9.2"
+        versionCode = 17
+        versionName = "0.10.0"
         // Where Tara looks for new versions of herself. A fork puts its own repository here.
         buildConfigField("String", "REPO", "\"akhileshchandaluri/Tara\"")
     }
@@ -61,7 +61,7 @@ android {
     buildFeatures { compose = true; buildConfig = true }
     // Her ear is read straight from the APK, so it isn't packed. The code that runs it is.
     androidResources { noCompress += "onnx" }
-    packaging { jniLibs { useLegacyPackaging = true; excludes += "**/x86/*" }; resources.excludes += setOf("META-INF/*.kotlin_module", "META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "kotlin/**") }
+    packaging { jniLibs { useLegacyPackaging = true }; resources.excludes += setOf("META-INF/*.kotlin_module", "META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "kotlin/**") }
     lint { abortOnError = true; checkReleaseBuilds = false }
 }
 
@@ -92,7 +92,7 @@ androidComponents {
     onVariants { v ->
         v.sources.assets?.addGeneratedSourceDirectory(fetchEar, FetchEar::into)
         // Phones with a 32-bit system can install her, but her ear would be too slow there, so they listen with Android's own.
-        v.packaging.jniLibs.excludes.add("**/armeabi-v7a/libonnxruntime.so")
+        v.packaging.jniLibs.excludes.addAll("**/armeabi-v7a/libonnxruntime.so", "**/x86/libonnxruntime.so")
         if (v.buildType == "release") v.packaging.jniLibs.excludes.add("**/x86_64/libonnxruntime.so")
     }
 }
