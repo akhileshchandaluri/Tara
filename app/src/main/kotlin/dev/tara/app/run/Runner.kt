@@ -397,6 +397,8 @@ class Runner(
 
     private fun routineOf(acts: List<Act>) = (acts.singleOrNull() as? Act.Run)?.let { name(it.routine) }
 
+    /** Yes to "Look this up online?", by finger or by voice. */
+    fun lookUp() { store.prefs.change { it.copy(online = true) }; resume() }
     /** Goes on from the step that needed permission, once it has been given. */
     fun resume() {
         val l = state.value ?: return
@@ -414,6 +416,7 @@ class Runner(
     fun answered(text: String): Boolean {
         val l = state.value ?: return false
         if (l.check != null) Overheard.yes(text)?.let { say(it); return true }
+        if (!l.busy && l.need == Need.ONLINE) when (Overheard.yes(text)) { true -> { lookUp(); return true }; false -> { dismiss(); return true }; null -> Unit }
         if (l.pick != null) { Overheard.choice(text, l.pick.options.map { it.title + " " + it.sub.orEmpty() })?.let { say(it); return true }; if (Overheard.yes(text) == false) { stop(); return true } }
         return false
     }
