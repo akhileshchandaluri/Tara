@@ -20,7 +20,7 @@ import dev.tara.app.phone.Notices
 /** Everything Android guards. For each one: what to call it, why Tara wants it, whether she has it, and how to give it. */
 object Allow {
     fun title(n: Need) = when (n) {
-        Need.SETTINGS -> "Let Tara change settings"; Need.QUIET -> "Let Tara manage Do Not Disturb"; Need.NOTICES -> "Let Tara see notifications"; Need.HANDS -> "Let Tara use the screen"; Need.CONTACTS -> "Let Tara look up names"
+        Need.SETTINGS -> "Let Tara change settings"; Need.QUIET -> "Let Tara manage Do Not Disturb"; Need.NOTICES -> "Let Tara see notifications"; Need.HANDS -> if (Hands.lost) "Android has cut Tara’s view off" else "Let Tara use the screen"; Need.CONTACTS -> "Let Tara look up names"
         Need.CALLS -> "Let Tara place calls"; Need.CALENDAR -> "Let Tara read your calendar"; Need.MIC -> "Let Tara hear you"; Need.POST -> "Let Tara notify you"; Need.ALARMS -> "Let Tara be on time"; Need.BLUETOOTH -> "Let Tara see Bluetooth"
         Need.PLACE -> "Let Tara know roughly where you are"; Need.ONLINE -> "Look this up online?"; Need.MODEL -> "This one needs FreeAI"; Need.CAMERA -> "Let Tara take the picture"; Need.PHOTOS -> "Let Tara find your photo"; Need.STAY -> "Let Tara stay awake"
     }
@@ -40,7 +40,7 @@ object Allow {
 
     /** The exact words to look for on the page Android opens, because that is where people get lost. */
     fun how(n: Need): String? = when (n) {
-        Need.HANDS -> "Choose Tara, then switch on Use Tara."
+        Need.HANDS -> if (Hands.lost) "Choose Tara, switch Use Tara off, and on again." else "Choose Tara, then switch on Use Tara."
         Need.NOTICES -> "Switch on Allow notification access."
         Need.QUIET -> "Find Tara and switch on Allow Do Not Disturb."
         Need.SETTINGS -> "Switch on Allow modifying system settings."
@@ -82,7 +82,7 @@ object Allow {
     }
 
     fun has(c: Context, n: Need): Boolean = when (n) {
-        Need.SETTINGS -> Settings.System.canWrite(c); Need.QUIET -> c.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted; Need.NOTICES -> Notices.allowed(c); Need.HANDS -> Hands.allowed(c)
+        Need.SETTINGS -> Settings.System.canWrite(c); Need.QUIET -> c.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted; Need.NOTICES -> Notices.allowed(c); Need.HANDS -> Hands.allowed(c) && !Hands.lost
         Need.POST -> Tara.post.allowed; Need.ALARMS -> Tara.clock.exact; Need.ONLINE -> Tara.store.prefs.value.online; Need.MODEL -> Tara.store.prefs.value.link != null; Need.BLUETOOTH -> true; Need.STAY -> c.getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(c.packageName)
         else -> runtime(n)?.let { c.checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED } ?: true
     }
