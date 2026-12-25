@@ -31,6 +31,7 @@ import dev.tara.engine.Scene
 import dev.tara.engine.Say
 import dev.tara.engine.Shield
 import dev.tara.engine.SkillStep
+import dev.tara.engine.Trail
 import dev.tara.engine.Wish
 import dev.tara.engine.care
 import dev.tara.engine.freeText
@@ -71,6 +72,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         var best: Pair<String, Float>? = null; var depth = 0; var all = false
         /** How often she has pressed the switch this is about. */
         var levers = 0
+        /** The pages of this job, one after the other. */
+        val path = ArrayList<Scene>()
+        /** When somebody last went back in it. */
+        var back = 0L
         /** Since when a page has only been loading. */
         var spins = 0L
         /** How often a "done" wasn't true. */
@@ -174,7 +179,29 @@ class Worker(private val runner: Runner, private val store: Store, private val t
 
     suspend fun work(a: Act, goal: String, app: String?, id: String?, fresh: Shield, allow: suspend (About, String) -> Boolean, /** Always send a picture along. */ eyes: Boolean = false, turns: Int = TURNS, there: (suspend () -> Boolean)? = null): Reply {
         val h = h ?: return Reply.Ends(a.no("Tara has no screen access."))
-        try { return h.closely { (a as? Act.Job)?.among?.takeIf { it.size > 1 }?.let { compare(h, a, goal, it, fresh, allow) } ?: work(h, a, goal, app, id, fresh, allow, eyes, turns, there) } } finally { if (drawn.isNotEmpty()) { store.draw(drawn.values.toList()); drawn.clear() } }
+        try { return h.closely { (a as? Act.Job)?.back?.let { rewind(h, a, it) } ?: (a as? Act.Job)?.among?.takeIf { it.size > 1 }?.let { compare(h, a, goal, it, fresh, allow) } ?: work(h, a, goal, app, id, fresh, allow, eyes, turns, there) } } finally { if (drawn.isNotEmpty()) { store.draw(drawn.values.toList()); drawn.clear() } }
+    }
+
+    // ---- Back to an earlier step ----
+
+    /** Whether there is a job that somebody could go back in. */
+    fun canGoBack(what: String): Pair<String, String>? = mine?.takeIf { j -> SystemClock.elapsedRealtime() - j.at < 40 * 60_000 && j.path.size > 1 && Trail.find(what, j.path, null) != null }?.path?.last()?.app?.let { Tara.apps.label(it) to it }
+
+    /** Walks back page by page until the one is open again where [what] was chosen. What was chosen after it can then be chosen anew. */
+    private suspend fun rewind(h: Hands, a: Act, what: String): Reply {
+        val j = mine ?: return Reply.Ends(a.no("There’s nothing to go back in.")); val app = j.path.lastOrNull()?.app ?: return Reply.Ends(a.no("There’s nothing to go back in.")); val start = SystemClock.elapsedRealtime()
+        if (h.front() != app && !h.bring(app, Tara.apps.label(app))) return Reply.Ends(a.no("${Tara.apps.label(app)} didn’t open.")); h.calm(60, 1500)
+        val at = Trail.find(what, j.path, h.see()?.scene) ?: return Reply.Ends(a.no("She doesn’t remember a step like that.")); val to = j.path[at]; runner.handsOn = true; runner.saying("Back to the $what")
+        for (i in 0..(j.path.size - at + 3)) {
+            runner.breathe(); val s = h.see()?.scene ?: break
+            if (s.app == app && (s.same(to) || Trail.fits(what, s) >= .8f && i > 0)) {
+                while (j.path.size > at + 1) j.path.removeAt(j.path.size - 1); j.back = SystemClock.elapsedRealtime(); Log.i("Tara", "Back at the $what after $i pages, ${SystemClock.elapsedRealtime() - start} ms")
+                return Reply.Ends(a.done("Back at the $what", "Say what you want instead, and she goes on from here"))
+            }
+            if (s.app != app) break
+            h.does(Act.Press(Key.BACK)); h.calm(70, 1200)
+        }
+        return Reply.Ends(a.no("The way back is closed in ${Tara.apps.label(app)}. Say it as a new wish, and she starts again."))
     }
 
     // ---- The same thing in several apps ----
@@ -334,7 +361,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // A few words about what is on the screen. If that takes a minute, it isn't understood.
         val small = there == null && runner.live.value?.here == true && goal.split(' ').size <= 12
         // "Three tickets instead" and "the seven o'clock show" belong to the booking that is open. What it is about was said before, and so was everything that is done already.
-        val on = prev?.takeIf { old == null && there == null && it.where != null && it.where == goes && SystemClock.elapsedRealtime() - it.at < 25 * 60_000 }
+        val on = prev?.takeIf { old == null && there == null && it.where != null && it.where == goes && SystemClock.elapsedRealtime() - maxOf(it.at, it.back) < 25 * 60_000 }
         val name = app ?: goes?.let(Tara.apps::label).orEmpty(); val mean = dev.tara.engine.Wants.of(goal, name, java.time.LocalDateTime.now())
         val more = on?.wants?.let { dev.tara.engine.Wants.change(goal, name, java.time.LocalDateTime.now(), it) }
         val far = dev.tara.engine.Here.errand(goal) || more != null
@@ -378,6 +405,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             l = ticked(h, numbered(h, l!!))
             val s = l.scene
             val here = Tara.apps.label(s.app)
+            // Every page of the job is remembered, so that somebody can go back to it later.
+            if (there == null && j.path.lastOrNull()?.same(s) != true) { j.path += s; if (j.path.size > 24) j.path.removeAt(0) }
             // A page with a turning wheel on it isn't there yet. Asking somebody about it would only cost time.
             if (s.loading && there == null) { val t = SystemClock.elapsedRealtime(); if (j.spins == 0L) j.spins = t; if (t - j.spins < 6000) { delay(80); h.fresh(); if (turn > 0) turn--; continue } } else j.spins = 0
             // "Make it three tickets for the seven o'clock show", said while she is at it: that goes into what is wanted, and the rest stays as it was.

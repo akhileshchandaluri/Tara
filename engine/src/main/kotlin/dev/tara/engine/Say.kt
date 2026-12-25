@@ -208,7 +208,7 @@ object Say {
         is Act.Seek -> Phrase("Scroll to ${a.label}")
         is Act.Point -> Phrase("Show me ${a.label}", a.app?.let { "In $it" })
         is Act.Numbers -> Phrase(if (a.to == Switch.OFF) "Hide the numbers" else "Number everything", if (a.to == Switch.OFF) null else "Then say “tap 7”")
-        is Act.Job -> if (a.among.isNotEmpty()) Phrase("Compare ${a.goal}", "In ${Say.count(a.among.size.toLong(), "app")} at once") else if (a.roam) Phrase(a.goal, "She looks around and presses nothing that does something") else if (a.show) Phrase("Show you how to ${a.goal.replaceFirstChar(Char::lowercaseChar)}", "She points, you press") else Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
+        is Act.Job -> if (a.back != null) Phrase("Back to ${a.back}", "Without starting again") else if (a.among.isNotEmpty()) Phrase("Compare ${a.goal}", "In ${Say.count(a.among.size.toLong(), "app")} at once") else if (a.roam) Phrase(a.goal, "She looks around and presses nothing that does something") else if (a.show) Phrase("Show you how to ${a.goal.replaceFirstChar(Char::lowercaseChar)}", "She points, you press") else Phrase(up(a.goal), a.app?.let { "In $it" } ?: "On this screen")
         is Act.Game -> if (a.hint) Phrase("Find the best move", "You make it yourself") else Phrase("Play ${a.name ?: "this game"}", "Tap her to stop")
         is Act.Draw -> Phrase("Draw ${a.what}", if (a.here) "On this canvas" else null)
         is Act.Snap -> Phrase(if (a.self) "Take a selfie" else "Take a photo", a.after?.let { "In ${span(it.toLong())}" })
@@ -330,7 +330,7 @@ object Say {
         is Act.Seek -> "scroll until ${a.label}"
         is Act.Point -> if (a.app != null) "where is ${a.label} in ${a.app}" else "point to ${a.label}"
         is Act.Numbers -> if (a.to == Switch.OFF) "hide the numbers" else "show numbers"
-        is Act.Job -> if (a.among.isNotEmpty()) "compare the prices of ${a.goal}" else if (a.roam) a.goal.replaceFirstChar(Char::lowercaseChar) else if (a.show) "show me how to ${a.goal}" else if (a.app != null) "in ${a.app}, ${a.goal}" else "on this screen, ${a.goal}"
+        is Act.Job -> if (a.back != null) "go back to ${a.back}" else if (a.among.isNotEmpty()) "compare the prices of ${a.goal}" else if (a.roam) a.goal.replaceFirstChar(Char::lowercaseChar) else if (a.show) "show me how to ${a.goal}" else if (a.app != null) "in ${a.app}, ${a.goal}" else "on this screen, ${a.goal}"
         is Act.Game -> if (a.hint) "what is the best move" else "play ${a.name ?: "this game"}"
         is Act.Draw -> "draw ${a.what}" + if (a.here) " on this canvas" else ""
         is Act.Snap -> (if (a.self) "take a selfie" else "take a photo") + (a.after?.let { " in ${span(it.toLong())}" } ?: "")

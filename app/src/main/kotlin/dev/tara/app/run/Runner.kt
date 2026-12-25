@@ -157,6 +157,9 @@ class Runner(
             if (lately != null) dev.tara.engine.Slips.meant(said.text, lately) { x -> Tara.read(x, deep = false).let { r -> r.known && r.gap == null && r.acts.none { a -> a is Act.Search } } }?.let { t ->
                 val r = Tara.read(t); if (r.acts.isNotEmpty() && r.gap == null && r.acts.none { it is Act.Ask }) { android.util.Log.i("Tara", "“$lately” means “$t” from now on"); if (state.value?.busy == true) stop(); store.learn(lately, r.acts); meantFor = null; run(r, by); return }
             }
+            // "Go back to where we chose the theatre", in the middle of a booking or right after it.
+            dev.tara.engine.Trail.asked(said.text)?.let { x -> if (Names.only(x, Tara.apps.list.value) { it.label }?.let { it.score > .84 } != true) agent.worker.canGoBack(x)?.let { (label, id) ->
+                android.util.Log.i("Tara", "Back to an earlier step: $x"); later.clear(); begin(said.text, listOf(Act.Job(said.text, label, id, back = x)), by); return } }
             meantFor = said.text to SystemClock.elapsedRealtime()
         }
         // "Send it" and "tell her I'm late" need no name while a conversation is open. Which one it is shows on the screen.
