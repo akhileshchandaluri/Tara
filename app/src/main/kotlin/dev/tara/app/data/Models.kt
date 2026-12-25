@@ -38,6 +38,7 @@ sealed interface Undo {
     @Serializable @SerialName("timer") data class DropTimer(val id: Long) : Undo
     @Serializable @SerialName("timers") data class PutTimers(val timers: List<Countdown>) : Undo
     @Serializable @SerialName("task") data class DropTask(val id: Long) : Undo
+    @Serializable @SerialName("events") data class DropEvents(val ids: List<Long>) : Undo
     @Serializable @SerialName("memo") data class DropMemo(val id: Long) : Undo
     @Serializable @SerialName("memos") data class PutMemos(val memos: List<Memo>) : Undo
     @Serializable @SerialName("routine") data class DropRoutine(val id: String) : Undo

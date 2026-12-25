@@ -254,6 +254,25 @@ class Errands(private val context: Context, private val apps: Apps, private val 
         return a.go(i, "Calendar", a.title, listOfNotNull(a.at?.let { Say.moment(it, now).replaceFirstChar(Char::uppercase) }, "Press save in your calendar").joinToString(". "), none = "There's no calendar app.")
     }
 
+    /** Writes all of [l] into the calendar, after somebody has seen the list and said yes. Returns their numbers, so they can be taken back. */
+    suspend fun enter(l: List<dev.tara.engine.Leaflet.Item>, title: (dev.tara.engine.Leaflet.Item) -> String): List<Long>? = withContext(Dispatchers.IO) {
+        val c = context.contentResolver; val zone = ZoneId.systemDefault(); val k = CalendarContract.Calendars.CONTENT_URI
+        fun mine(): Long? = runCatching { c.query(k, arrayOf(CalendarContract.Calendars._ID, CalendarContract.Calendars.IS_PRIMARY, CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL), "${CalendarContract.Calendars.VISIBLE} = 1", null, null)?.use { q -> val all = ArrayList<Triple<Long, Int, Int>>(); while (q.moveToNext()) all += Triple(q.getLong(0), q.getInt(1), q.getInt(2)); all.filter { it.third >= CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR }.maxByOrNull { it.second }?.first } }.getOrNull()
+        // A phone without any account has no calendar yet. Then it gets one that stays on it.
+        fun local(): Long? = runCatching {
+            val u = k.buildUpon().appendQueryParameter(CalendarContract.CALLER_IS_SYNCADAPTER, "true").appendQueryParameter(CalendarContract.Calendars.ACCOUNT_NAME, "Tara").appendQueryParameter(CalendarContract.Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL).build()
+            c.insert(u, android.content.ContentValues().apply { put(CalendarContract.Calendars.ACCOUNT_NAME, "Tara"); put(CalendarContract.Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL); put(CalendarContract.Calendars.NAME, "Tara"); put(CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, "Tara"); put(CalendarContract.Calendars.CALENDAR_COLOR, 0xFFFFB01F.toInt()); put(CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL, CalendarContract.Calendars.CAL_ACCESS_OWNER); put(CalendarContract.Calendars.OWNER_ACCOUNT, "Tara"); put(CalendarContract.Calendars.VISIBLE, 1); put(CalendarContract.Calendars.SYNC_EVENTS, 1) })?.lastPathSegment?.toLong()
+        }.getOrNull()
+        val at = mine() ?: local() ?: return@withContext null
+        l.mapNotNull { i ->
+            val d = i.date ?: return@mapNotNull null; val day = i.time == null
+            val from = if (day) d.atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli() else d.atTime(i.time).atZone(zone).toInstant().toEpochMilli()
+            val to = if (day) from + 86_400_000 else i.until?.takeIf { it.isAfter(i.time) }?.let { d.atTime(it).atZone(zone).toInstant().toEpochMilli() } ?: (from + 3_600_000)
+            runCatching { c.insert(CalendarContract.Events.CONTENT_URI, android.content.ContentValues().apply { put(CalendarContract.Events.CALENDAR_ID, at); put(CalendarContract.Events.TITLE, title(i)); i.place?.let { put(CalendarContract.Events.EVENT_LOCATION, it) }; put(CalendarContract.Events.DTSTART, from); put(CalendarContract.Events.DTEND, to); put(CalendarContract.Events.ALL_DAY, if (day) 1 else 0); put(CalendarContract.Events.EVENT_TIMEZONE, if (day) "UTC" else zone.id) })?.lastPathSegment?.toLong() }.getOrNull()
+        }.ifEmpty { null }
+    }
+    suspend fun strike(ids: List<Long>): Boolean = withContext(Dispatchers.IO) { ids.count { runCatching { context.contentResolver.delete(android.content.ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, it), null, null) }.getOrDefault(0) > 0 } == ids.size }
+
     suspend fun agenda(a: Act.Agenda): Outcome {
         if (!can(Manifest.permission.READ_CALENDAR)) return a.needs(Need.CALENDAR, "Tara reads your calendar on the phone and nowhere else")
         val day = LocalDate.now().plusDays(a.inDays.toLong())
