@@ -44,4 +44,10 @@ class PaintedTest {
         for (s in listOf("copy the text from this picture", "what does this poster say", "extract text from this screenshot", "copy all the text in this photo", "scan this receipt", "what is written here")) assertEquals(s, listOf(Act.Letters), Phone.reader.read(s).acts)
         assertTrue(Phone.reader.read("read this screen").acts.single() is Act.ReadScreen); assertTrue(Phone.reader.read("copy hello").acts.none { it is Act.Letters })
     }
+
+    @Test fun opensWhatIsNamed() {
+        val s = Scene("in.food", listOf(Node(0, -1, Role.OTHER, box = Box(0, 0, 1080, 2400)), Node(1, 0, Role.OTHER, box = Box(0, 0, 1080, 2400)))).with(listOf(Painted("What would you like to eat?", Box(50, 200, 800, 250), .99f), Painted("Udupi Garden", Box(80, 400, 400, 450), .99f), Painted("South Indian, Coffee", Box(80, 470, 430, 510), .98f), Painted("24 mins", Box(860, 400, 1000, 440), .99f),
+            Painted("Paradise Biryani", Box(80, 680, 460, 730), .99f), Painted("Biryani, Kebabs", Box(80, 750, 380, 790), .98f), Painted("38 mins", Box(860, 680, 1000, 720), .99f)))
+        assertEquals("Paradise Biryani", s.name((s.find("paradise biryani") as Found.One).node)); assertEquals("paradise biryani", Here.direct("open paradise biryani", s, true)); assertEquals("udupi garden", Here.direct("open udupi garden", s, true))
+    }
 }
