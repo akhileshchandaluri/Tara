@@ -48,6 +48,7 @@ class Remote : BroadcastReceiver() {
         i.getStringExtra("pick")?.let { r.say(it.toInt()) }
         // Plays a recording into her ears instead of the microphone: 16 kHz, mono, 16 bits, as a wav file in her own folder.
         i.getStringExtra("hear")?.let { f -> val b = java.io.File(c.filesDir, f).readBytes().drop(44).toByteArray(); Tara.ears.tape = ShortArray(b.size / 2) { n -> ((b[n * 2].toInt() and 255) or (b[n * 2 + 1].toInt() shl 8)).toShort() }; out("hear $f, ${b.size / 32} ms, ears ${Tara.ears.state.value} ${Tara.ears.trouble.value.orEmpty()}") }
+        i.getStringExtra("hear64")?.let { f -> val b = android.util.Base64.decode(f, 0); Tara.ears.tape = ShortArray(b.size / 2) { n -> ((b[n * 2].toInt() and 255) or (b[n * 2 + 1].toInt() shl 8)).toShort() }; out("hear, ${b.size / 32} ms, ears ${Tara.ears.state.value}") }
         // The same words without any sound, as if the recogniser had just finished.
         i.getStringExtra("heard")?.let { Hands.live?.rehearse = names; out("heard: $it -> ${Tara.ears.take(it, clear = true)}") }
         // A sentence as it grows, word by word, the way the recogniser hands it over while someone speaks.
