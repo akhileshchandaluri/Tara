@@ -38,6 +38,7 @@ import dev.tara.engine.Way
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
@@ -96,7 +97,15 @@ class Hands : AccessibilityService() {
         // Android restarts this service after an update or a reboot. If she was awake before, she is awake again.
         Tara.hear()
         Tara.updater.back(true)
+        lost = false; Tara.scope.launch { for (t in longArrayOf(900, 2000, 5000)) { delay(t); if (live !== this@Hands) return@launch; if (cut) { blind(); return@launch } } }
     }
+
+    /**
+     * Android has taken her view away without telling her: she looks connected and sees nothing. That happens when her access goes off and on again in the
+     * very moment in which the app is replaced by a newer one. Only switching it off and on once more helps, so she says that and doesn't blame an app.
+     */
+    val cut get() = runCatching { serviceInfo == null }.getOrDefault(false)
+    fun blind() { Log.w("Tara", "Android has cut her view off"); lost = true; gone() }
 
     override fun onUnbind(intent: Intent?): Boolean { gone(); return super.onUnbind(intent) }
     override fun onDestroy() { gone(); super.onDestroy() }
@@ -1155,6 +1164,8 @@ class Hands : AccessibilityService() {
         /** How a list says that there is more below, and more above. */
         private val DOWNWARD = setOf(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id); private val UPWARD = setOf(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP.id)
         @Volatile var live: Hands? = null; private set
+        /** Her access is switched on, and still Android gives her no view. */
+        @Volatile var lost = false; private set
         private val state = MutableStateFlow(false)
         val on: StateFlow<Boolean> get() = state
         /** The service, or a short wait for it when it is allowed but Android hasn't started it yet, such as right after an update. */
