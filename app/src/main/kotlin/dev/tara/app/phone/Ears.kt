@@ -518,8 +518,11 @@ class Ears(private val context: Context, private val store: Store, private val s
         known = null; Log.i("Tara", "Learned that “${s.heard}” means “${s.meant}”")
     }
 
+    /** Whether the words name something that lies on another page of the app in front. She has been there, so she knows. */
+    private fun charted(text: String): Boolean { val f = Tara.runner.front()?.id ?: return false; val m = Tara.store.map(f).takeIf { it.rooms.size > 1 } ?: return false; return Overheard.about(text, m.rooms.flatMap { r -> r.doors.map { it.stem } }.distinct()) }
+
     /** What is going on around the words. */
-    private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } } + Tara.store.map(s.app).rooms.flatMap { r -> r.doors.map { it.stem } }.distinct()) } == true, talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, others = text.isNotEmpty() && Tara.elsewhere(text), clean = clean || clear)
+    private fun scene(text: String = "", clear: Boolean = false) = Overheard.Scene(about = text.isNotEmpty() && (Hands.live?.gaze?.now?.value?.let { s -> Overheard.about(text, s.nodes.filter(s::visible).map { it.text.ifBlank { it.hint } }) } == true || charted(text)), talking = SystemClock.elapsedRealtime() < attentive, noisy = noisy, strict = store.prefs.value.byName, busy = Tara.runner.live.value?.busy == true, meant = text.isNotEmpty() && Tara.meant(text, noisy && !clear), numbers = Hands.live?.numbering == true, app = Tara.runner.front() != null, others = text.isNotEmpty() && Tara.elsewhere(text), clean = clean || clear)
 
     /** Decides who the words were for and passes them on. Returns whether they were used. */
     fun take(said: String, /** It is known that nothing but these words was heard. */ clear: Boolean = false): Boolean {
