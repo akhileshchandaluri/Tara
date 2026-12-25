@@ -72,7 +72,8 @@ class Shots(private val context: Context, private val store: Store) {
         if ((best.firstOrNull()?.second ?: 0f) < .8f || q.nth > best.size) left = learn { done, more -> if (done > 0 && done % 6 == 0) { best = hits(); saying("Read $done, $more to go") }; (best.firstOrNull()?.second ?: 0f) >= .8f && best.size >= q.nth || SystemClock.elapsedRealtime() - start > 45_000 }.also { best = hits() }
         val hit = best.getOrNull(q.nth - 1)?.first ?: return if (left > 0) a.no("Not among the newest ones. $left are still unread, ask again and she goes on.") else a.no("None of your ${store.shots.value.size} screenshots says that.")
         val zone = ZoneId.systemDefault(); fun day(s: Snapped) = Instant.ofEpochMilli(s.at).atZone(zone).toLocalDate().let { d -> val t = LocalDate.now(); if (d == t) "Today" else if (d == t.minusDays(1)) "Yesterday" else "${d.dayOfMonth} ${d.month.name.lowercase().replaceFirstChar(Char::uppercase)}${if (d.year != t.year) " ${d.year}" else ""}" }
-        val open = Intent(Intent.ACTION_VIEW).setDataAndType(uri(hit.id), "image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        // A photo app that is still open would only come to the front, with the last picture in it. So it begins anew with this one.
+        val open = Intent(Intent.ACTION_VIEW).setDataAndType(uri(hit.id), "image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         if (Door.open(open, "the picture") != Door.Went.OPENED) return a.no("There is no app to show pictures with.")
         Log.i("Tara", "Found a screenshot among ${store.shots.value.size} in ${SystemClock.elapsedRealtime() - start} ms, ${(best[q.nth - 1].second * 100).toInt()}%")
         val base = a.ask.replace(Regex("(?i)\\s*\\b(?:number|no) \\d+\\b"), ""); val more = best.withIndex().filter { it.index != q.nth - 1 }.take(4)
