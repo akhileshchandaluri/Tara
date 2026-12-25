@@ -10,9 +10,12 @@ import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Log
 import dev.tara.app.PickActivity
+import dev.tara.app.Tara
 import dev.tara.engine.Box
 import dev.tara.engine.Painted
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -25,15 +28,17 @@ class Papers(private val context: Context) {
     /** Why the last paper couldn't be read. */
     var why = ""; private set
     /** Whether something was shared with her a moment ago, so that "this" means that and not the screen. */
-    val holds get() = hand?.let { SystemClock.elapsedRealtime() - it.second < 15 * 60_000 && it.first.exists() } == true
-    fun drop() { hand?.first?.delete(); hand = null }
+    val holds get() = hand?.let { SystemClock.elapsedRealtime() - it.second < KEPT && it.first.exists() } == true
+    fun drop() { hand = null; File(context.cacheDir, "papers").listFiles()?.forEach { it.delete() } }
+    // The app was closed in the meantime: nothing of an earlier day stays behind. Done at once, before another paper can come in.
+    init { drop() }
 
     /** Keeps a copy of what was shared. The permission to read the original ends with the window it came through. */
     suspend fun take(u: Uri): Boolean = withContext(Dispatchers.IO) {
         runCatching {
             val f = File(context.cacheDir, "papers").apply { mkdirs(); listFiles()?.forEach { it.delete() } }.resolve("paper")
             context.contentResolver.openInputStream(u)!!.use { i -> f.outputStream().use { o -> val b = ByteArray(1 shl 16); var all = 0L; while (true) { val n = i.read(b); if (n < 0) break; all += n; check(all < 60L * 1024 * 1024) { "too big" }; o.write(b, 0, n) } } }
-            hand = f to SystemClock.elapsedRealtime()
+            val at = SystemClock.elapsedRealtime(); hand = f to at; Tara.scope.launch { delay(KEPT); if (hand?.second == at) drop() }
         }.onFailure { Log.w("Tara", "The file couldn't be kept", it); why = "She couldn’t open that file." }.isSuccess
     }
 
@@ -60,5 +65,5 @@ class Papers(private val context: Context) {
     }
     private val own by lazy { Glasses(context) }
 
-    companion object { const val HANDS = "hands"; private const val PAGES = 8; private const val TALL = 3400; private val FILE = Regex("(?i)\\b(?:pdf|downloaded|download|file|document|attachment)\\b") }
+    companion object { const val HANDS = "hands"; private const val PAGES = 8; private const val KEPT = 15 * 60_000L; private const val TALL = 3400; private val FILE = Regex("(?i)\\b(?:pdf|downloaded|download|file|document|attachment)\\b") }
 }
