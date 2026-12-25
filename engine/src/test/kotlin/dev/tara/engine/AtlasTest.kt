@@ -46,7 +46,7 @@ class AtlasTest {
 
     /** While she only looks around, she touches nothing that does something. */
     @Test fun looksWithoutTouching() {
-        for (x in listOf("log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
+        for (x in listOf("open", "force stop", "uninstall", "archive", "log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
         for (x in listOf("your orders", "account settings", "categories", "help centre")) assertTrue(x, Atlas.harmless(Door(x, role = Role.BUTTON)))
         assertTrue(!Atlas.harmless(Door("dark theme", role = Role.SWITCH)))
         // Her first walk through the settings switched off the mobile data of a test phone. Never again.

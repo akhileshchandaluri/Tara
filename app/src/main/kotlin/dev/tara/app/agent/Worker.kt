@@ -253,11 +253,13 @@ class Worker(private val runner: Runner, private val store: Store, private val t
     private suspend fun wander(h: Hands, j: Job, app: String): Reply {
         val name = Tara.apps.label(app); val start = SystemClock.elapsedRealtime(); val end = start + 100_000; var m = map(app); val had = m.doors; var presses = 0; var stuck = 0; val done = HashSet<Int>()
         runner.plan("Looking around"); runner.handsOn = true
+        // In the settings every installed app has a page. Those are about the apps, and not about the settings.
+        val names = if (dev.tara.engine.Signpost.settings(app)) Tara.apps.list.value.map { dev.tara.engine.Atlas.stem(it.label) }.toSet() else emptySet(); val skip = { x: String -> x in names || person(x) }
         suspend fun back() { h.does(Act.Press(Key.BACK)); h.calm(70, 900); if (h.front() != app) { h.bring(app, name); h.calm(90, 1800) } }
         while (SystemClock.elapsedRealtime() < end && presses < 90 && stuck < 6 && !runner.noted) {
             runner.breathe(); h.calm(80, 1500); val l = h.see(); val s = l?.scene
             if (l == null || s!!.app != app || aside(h, l) != null || s.keyboard) { stuck++; back(); continue }
-            val (now, room) = m.meet(s, System.currentTimeMillis(), ::person) ?: run { stuck++; back(); null } ?: continue; m = now; drawn[app] = m
+            val (now, room) = m.meet(s, System.currentTimeMillis(), skip) ?: run { stuck++; back(); null } ?: continue; m = now; drawn[app] = m
             runner.saying("${Say.count(m.rooms.size.toLong(), "page")}, ${Say.count(m.doors.toLong(), "button")}")
             val door = if (m.path(m.rooms.firstOrNull { it.front }?.n ?: room.n, room.n).orEmpty().size >= 4) null else m.fresh(room).firstOrNull { it.find(s) != null }
             if (door != null) {
@@ -265,7 +267,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 presses++; val after = h.peek(l, n)?.scene
                 // It has done something right here instead of leading somewhere. That is put back at once.
                 if (after != null && after.app == app && FLIPPED.containsMatchIn(s.news(after))) { Log.i("Tara", "“${door.stem}” switched something, so she puts it back"); h.see()?.let { x -> door.find(x.scene)?.let { h.peek(x, it) } }; m = m.tried(room.n, door.stem); drawn[app] = m; continue }
-                m = if (after == null || after.app != app || after.same(s) && after.words == s.words) m.tried(room.n, door.stem) else m.walk(s, n, after, System.currentTimeMillis(), ::person).tried(room.n, door.stem); drawn[app] = m
+                m = if (after == null || after.app != app || after.same(s) && after.words == s.words) m.tried(room.n, door.stem) else m.walk(s, n, after, System.currentTimeMillis(), skip).tried(room.n, door.stem); drawn[app] = m
                 stuck = 0; if (after != null && after.app != app) back(); continue
             }
             // Nothing new here. On to the nearest page that still has something, or one step back towards it.
