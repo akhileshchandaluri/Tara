@@ -15,6 +15,7 @@ object Signpost {
         \bblue light|\beye (?:comfort|care|protection)|\bnight light|\byellow = night light; eye comfort shield; eye comfort; reading mode; eye care; eye protection | display
         \b(?:screen|display|phone)\b.*\b(?:on longer|stays?|awake|time ?out|sleep|switch(?:es)? off|turn(?:s|ing)? off|go(?:es|ing)? off|(?:go|goes|going|turns?|turning) (?:dark|black))\b|\bkeep\b.*\bscreen on = screen timeout; screen time-out; auto screen off; automatic screen off; auto-lock; auto lock; screen off; sleep | display; lock screen
         \bbright|\bdim(?:mer)?\b = brightness level; brightness; adaptive brightness; auto brightness | display
+        \banimations?\b|\bmotion effects? = remove animations; reduce animations; reduce motion; disable animations; remove animation | colour and motion; color and motion; accessibility; vision enhancements; visibility enhancements; vision; additional settings
         \brotat|\bsideways|\blandscape = auto-rotate screen; auto-rotate; auto rotate; rotate | display; accessibility
         \brefresh rate|\bsmooth|\b(?:60|90|120|144) ?hz = smooth display; motion smoothness; screen refresh rate; refresh rate | display; accessibility
         \balways on display|\bclock.*(?:locked|lock screen) = always on display; always show time and info; ambient display; lock screen | display; lock screen and aod; lock screen; always-on display and lock screen
