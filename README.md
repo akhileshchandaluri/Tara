@@ -222,7 +222,7 @@ Measured on a Galaxy S22+ with Android 16 on 23 and 24 December 2026, in the rea
 
 Everything down to the chess game went without FreeAI, except the shirt and the bus, which were measured with an older version. When she does need FreeAI, one answer takes 2 to 7 seconds, and at busy hours up to 30. Listening costs about 1 percent of the battery an hour.
 
-**What isn't proven yet:** her new ear with many real voices. So far it's tested with 359 recordings made by a computer, on a pretend phone, where the words were there within 0.2 seconds of the last one. The same goes for reading hidden pages and *“show me how”*, which were tried with a pretend food app and in Android's settings. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
+**What isn't proven yet:** her new ear with many real voices. So far it's measured on a laptop with 359 recordings made by computer voices, and only some of them went through the app, on a pretend phone. There the words were ready within 0.2 seconds once a sentence was over. No version from 0.10 on has run on a real phone yet. Reading hidden pages and *“show me how”* were only tried with a pretend food app and in Android's settings. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
 ## Build her yourself
 
