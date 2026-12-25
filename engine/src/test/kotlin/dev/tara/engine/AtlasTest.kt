@@ -49,6 +49,11 @@ class AtlasTest {
         for (x in listOf("log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
         for (x in listOf("your orders", "account settings", "categories", "help centre")) assertTrue(x, Atlas.harmless(Door(x, role = Role.BUTTON)))
         assertTrue(!Atlas.harmless(Door("dark theme", role = Role.SWITCH)))
+        // Her first walk through the settings switched off the mobile data of a test phone. Never again.
+        for (x in listOf("network internet", "t mobile data", "use data saver", "connected devices", "airplane mode", "security privacy", "system update", "reset options", "default apps")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.ITEM), true))
+        for (x in listOf("battery", "storage", "display touch", "sound vibration", "about phone", "notifications", "accessibility")) assertTrue(x, Atlas.harmless(Door(x, role = Role.ITEM), true))
+        val s = Scene("com.android.settings", listOf(Node(0, -1, Role.ITEM, "Show previews", box = Box(0, 400, 1080, 560), clickable = true), Node(1, -1, Role.SWITCH, "", box = Box(900, 440, 1020, 520), checkable = true), Node(2, -1, Role.ITEM, "Battery usage", box = Box(0, 700, 1080, 860), clickable = true)))
+        assertTrue(Atlas.touchy(s, s.nodes[0])); assertTrue(!Atlas.touchy(s, s.nodes[2]))
     }
 
     /** The app at the end of the sentence says where, and what is before it says what. */

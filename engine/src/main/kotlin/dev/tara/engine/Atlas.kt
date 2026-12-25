@@ -98,7 +98,7 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
     }
 
     /** What she may press to get to know the app: something that leads somewhere, does nothing by itself and hasn't been tried. */
-    fun fresh(room: Room): List<Door> = room.doors.filter { it.to < 0 && it.lost == 0 && harmless(it) }.sortedBy { if (it.role == Role.TAB) 0 else if (MENU.containsMatchIn(it.stem)) 1 else 2 }
+    fun fresh(room: Room): List<Door> = room.doors.filter { it.to < 0 && it.lost == 0 && harmless(it, Signpost.settings(app)) }.sortedBy { if (it.role == Role.TAB) 0 else if (MENU.containsMatchIn(it.stem)) 1 else 2 }
     /** She tried it, and it led nowhere new. */
     fun tried(room: Int, stem: String) = copy(rooms = rooms.map { r -> if (r.n != room) r else r.copy(doors = r.doors.map { if (it.stem == stem && it.to < 0) it.copy(lost = 1) else it }) })
 
@@ -109,7 +109,10 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
         private val DOES = Regex("\\b(?:log ?(?:out|in)|sign ?(?:out|in|up)|register|delete|remove|clear|reset|erase|call|dial|video call|record|camera|scan|mic|microphone|voice|share|invite|refer|post|publish|upload|send|reply|comment|buy|pay|payment|wallet|recharge|donate|order now|place order|" +
             "book|checkout|proceed|add|create|new|edit|save|apply|submit|confirm|done|ok|okay|yes|no|follow|unfollow|like|dislike|love|react|subscribe|join|leave|install|uninstall|update|upgrade|download|open in|allow|accept|agree|decline|deny|enable|disable|turn|switch|block|report|rate|review|refresh|retry|play|pause|start|stop|begin|skip|" +
             "permissions?|premium|sponsored|advert|ads?|offer|win|spin|claim|redeem|back|navigate up|close|cancel|dismiss|undo|sos|emergency|factory|developer|incognito|torch|lock)\\b")
-        fun harmless(d: Door) = d.role !in setOf(Role.SWITCH, Role.CHECK, Role.OPTION, Role.SLIDER, Role.FIELD, Role.DROPDOWN) && !DOES.containsMatchIn(d.stem) && !Guard.isFinal(d.stem)
+        /** In the settings whole pages are about things that act the moment they are touched: the name of a network disconnects it, and nothing about it says so. */
+        private val RISKY = Regex("\\b(?:use|internet|wi ?fi|networks?|mobile|sims?|data|bluetooth|connect\\w*|connection\\w*|pair\\w*|hotspot|tether\\w*|vpn|nfc|cast|airplane|aeroplane|flight|roaming|modes?|disturb|location|reset|back ?up|updates?|languages?|sync|accounts?|" +
+            "passwords?|passkeys?|security|privacy|emergency|safety|saver|default|assistant|wallpaper|shortcuts?|usb|unlock|fingerprints?|face|pin|date|time|timeout|rotat\\w*|theme|select|choose|set|optimi[sz]\\w*|sleep|google|payments?|parental|family|users?|guest|work profile|adaptive|developer|build)\\b")
+        fun harmless(d: Door, settings: Boolean = false) = !(settings && RISKY.containsMatchIn(d.stem)) && d.role !in setOf(Role.SWITCH, Role.CHECK, Role.OPTION, Role.SLIDER, Role.FIELD, Role.DROPDOWN) && !DOES.containsMatchIn(d.stem) && !Guard.isFinal(d.stem)
 
         fun stem(label: String): String = Reflex.stem(label.substringBefore(", ").ifBlank { label }).takeIf { it.length in 2..32 && it.split(' ').size <= 5 }.orEmpty()
         private fun marks(s: Scene): Set<Int> = s.nodes.filter { s.visible(it) && (it.clickable || it.editable || it.role == Role.TAB) && !content(s, it) }.map { n -> (n.id + "|" + stem(s.name(n))).hashCode() }.toSet()
@@ -118,6 +121,9 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
         /** Rows that look alike show what is there today: chats, films, dishes. Only in the settings they are the same every day. */
         private fun content(s: Scene, n: Node): Boolean { if (n.role != Role.ITEM && n.role != Role.IMAGE && n.role != Role.OTHER || Signpost.settings(s.app)) return false
             return s.nodes.count { s.visible(it) && it.clickable && it.at != n.at && it.role == n.role && kotlin.math.abs(it.box.height - n.box.height) < 6 && it.box.width == n.box.width } >= 2 }
+
+        /** Something that would switch or choose instead of leading somewhere: it is a switch, or there is one in its row. */
+        fun touchy(s: Scene, n: Node): Boolean { val t = s.touchable(n); return Here.switches(s, n) || s.nodes.any { x -> s.visible(x) && (x.checkable || x.role == Role.SWITCH || x.role == Role.CHECK || x.role == Role.OPTION || x.role == Role.SLIDER) && (t.box.holds(x.box) || x.box.y in t.box.top..t.box.bottom) } }
 
         /** What on [s] belongs to the app and not to today, and isn't the name of somebody. */
         fun things(s: Scene, person: (String) -> Boolean = { false }, proven: Boolean = false): List<Door> {

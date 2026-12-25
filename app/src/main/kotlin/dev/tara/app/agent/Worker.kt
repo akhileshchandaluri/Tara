@@ -261,7 +261,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             runner.saying("${Say.count(m.rooms.size.toLong(), "page")}, ${Say.count(m.doors.toLong(), "button")}")
             val door = if (m.path(m.rooms.firstOrNull { it.front }?.n ?: room.n, room.n).orEmpty().size >= 4) null else m.fresh(room).firstOrNull { it.find(s) != null }
             if (door != null) {
-                val n = door.find(s)!!; presses++; val after = h.peek(l, n)?.scene
+                val n = door.find(s)!!; if (dev.tara.engine.Atlas.touchy(s, n)) { m = m.tried(room.n, door.stem); drawn[app] = m; continue }
+                presses++; val after = h.peek(l, n)?.scene
+                // It has done something right here instead of leading somewhere. That is put back at once.
+                if (after != null && after.app == app && FLIPPED.containsMatchIn(s.news(after))) { Log.i("Tara", "“${door.stem}” switched something, so she puts it back"); h.see()?.let { x -> door.find(x.scene)?.let { h.peek(x, it) } }; m = m.tried(room.n, door.stem); drawn[app] = m; continue }
                 m = if (after == null || after.app != app || after.same(s) && after.words == s.words) m.tried(room.n, door.stem) else m.walk(s, n, after, System.currentTimeMillis(), ::person).tried(room.n, door.stem); drawn[app] = m
                 stuck = 0; if (after != null && after.app != app) back(); continue
             }
@@ -1158,6 +1161,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         private val SEND = Regex("(?i)^(send|send message|send sms|send encrypted message|reply|post|send now)\\b")
         const val MOST = 8 * 60_000L
         /** Android's own questions about permissions and installing. A model never answers those. */
+        private val FLIPPED = Regex("\\bis now (?:on|off)\\b")
         private val DOTS = Regex("(?i)\\bmore options\\b|\\boverflow menu\\b")
         /** So long a page has to stand still before she believes that nothing better is about to come. */
         private const val CALM = 170L
