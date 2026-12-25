@@ -2,6 +2,17 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.1 (25 December 2026)
+
+- If you come from 0.9: she has an ear of her own now, made for the way English and names sound in India. A minute of practice in Settings helps her get used to your voice
+- “Show me how to make the text bigger”: she puts a ring around the next button, you press, until it's done. She knows what phones call things, so the settings need no FreeAI for it
+- In a lesson she waits until the page stands still, looks over all of it before she points, and goes on for as long as there is something to press
+- Pressing something else no longer counts as done, and her ring goes away when you stop a lesson
+- An app opens properly even when a page of another app lies on top of it, such as a picker for photos or ringtones
+- “Copy the text from this picture” leaves out the app's own buttons
+- The practice in Settings can copy its result, if you want to tell us how she hears you
+- She's never on the screen twice after her screen access was switched off and on
+
 ## 0.10.0 (25 December 2026)
 
 - Has an ear of her own inside the app, made for the way English and names sound in India. It needs no internet, and your voice stays on the phone
