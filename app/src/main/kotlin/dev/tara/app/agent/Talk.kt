@@ -65,7 +65,11 @@ class Talk(private val context: Context, private val store: Store, private val v
     val link: Link? get() = store.prefs.value.link
     val name: String get() = link?.provider ?: "FreeAI"
 
-    private fun routes(l: Link) = (listOf(l.model) + l.spare + if (l.url == Wire.FREEAI) listOf(Wire.QUICK, Wire.CLEVER, Wire.CAREFUL) else emptyList()).distinct().take(4).let { if (it.size == 1) it + it else it }
+    private fun form(model: String, work: Boolean) = store.forms.value[(if (work) "w " else "q ") + model]
+    private fun felt(model: String, work: Boolean, ok: Boolean, ms: Int) = store.forms.change { m -> val k = (if (work) "w " else "q ") + model; (m + (k to (m[k] ?: dev.tara.engine.Form()).after(ok, ms, System.currentTimeMillis()))).let { if (it.size > 40) it.entries.sortedByDescending { e -> e.value.at }.take(30).associate { e -> e.key to e.value } else it } }
+    /** Ordered by how they have been doing lately on this very phone. */
+    private fun routes(l: Link) = dev.tara.engine.Form.order(named(l), named(l).mapNotNull { r -> form(r, false)?.let { r to it } }.toMap(), System.currentTimeMillis())
+    private fun named(l: Link) = (listOf(l.model) + l.spare + if (l.url == Wire.FREEAI) listOf(Wire.QUICK, Wire.CLEVER, Wire.CAREFUL) else emptyList()).distinct().take(4).let { if (it.size == 1) it + it else it }
 
     /** Whether pictures can go to the service itself. */
     val sees get() = link?.let { it.eyes != null || it.sight } == true
@@ -133,11 +137,11 @@ class Talk(private val context: Context, private val store: Store, private val v
             }
         }
         start(first)
-        val patience = if (e.lines.any { it.image != null }) PATIENCE * 2 else if (e.work) PATIENCE * 3 / 2 else PATIENCE
+        val patience = if (e.lines.any { it.image != null }) PATIENCE * 2 else if (e.work) PATIENCE * 3 / 2 else dev.tara.engine.Form.patience(form(first, false), PATIENCE)
         val hedge = second?.let { launch {
             // Finding the way in an app takes judgement, so the good one is asked once more before a weaker one gets a turn.
             // It is never the other way round: a weaker one that presses the wrong things does more harm than a moment of waiting.
-            if (e.work) { delay(AGAIN); if (winner == 0 && !e.begun && !end.isCompleted) { Log.i("Tara", "$first is quiet, asking it again"); start(first) }; return@launch }
+            if (e.work) { delay(dev.tara.engine.Form.patience(form(first, true), AGAIN, 1100)); if (winner == 0 && !e.begun && !end.isCompleted) { Log.i("Tara", "$first is quiet, asking it again"); start(first) }; return@launch }
             delay(patience)
             if (winner == 0 && !end.isCompleted) { Log.i("Tara", "$first is quiet, also asking $it"); start(it) }
         } }
@@ -150,8 +154,16 @@ class Talk(private val context: Context, private val store: Store, private val v
     }
 
     private suspend fun once(l: Link, model: String, e: Errand, grow: (String) -> Unit): Said {
-        var ok = false
-        try { return send(l, model, e, grow).also { ok = it is Said.Words } } finally { note(l, e, ok) }
+        var said: Said? = null; val at = SystemClock.elapsedRealtime()
+        try { return send(l, model, e, grow).also { said = it } } finally {
+            note(l, e, said is Said.Words); val s = said; val ms = (SystemClock.elapsedRealtime() - at).toInt()
+            if (e.lines.none { it.image != null }) when {
+                s is Said.Words -> felt(model, e.work, true, s.first)
+                // Another one was quicker, or somebody pressed stop. All that is known is how long it had been silent by then.
+                s == null -> if (!e.begun && ms > 1200 && ms > (form(model, e.work)?.first ?: 0f)) felt(model, e.work, true, ms)
+                s is Said.Failed && s.trouble.snag in setOf(Snag.BUSY, Snag.DOWN, Snag.SLOW, Snag.EMPTY, Snag.OTHER) && online() -> felt(model, e.work, false, 0)
+            }
+        }
     }
 
     private suspend fun send(l: Link, model: String, e: Errand, grow: (String) -> Unit, key: String? = vault.get()): Said = coroutineScope {
