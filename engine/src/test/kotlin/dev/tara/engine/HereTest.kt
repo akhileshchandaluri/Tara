@@ -359,6 +359,9 @@ class HereTest {
         for (s in listOf("then open youtube", "open youtube", "after that play some music on spotify", "scroll down", "open whatsapp and read the last message")) if (s != "scroll down") assertEquals(s, Here.When.AFTER, Here.turn(at, job, r.read(s)))
         for (s in listOf("leave that and open youtube", "no no open instagram instead", "book me a ticket for dune at amb in the evening")) assertEquals(s, Here.When.NOW, Here.turn(at, job, r.read(s)))
         // Said again in other words, or never clear in the first place.
+        // While she asks "Which one?", a wish for something else doesn't have to wait for the answer.
+        for (s in listOf("open youtube", "compare chips on amazon and flipkart", "call rahul", "every morning at 8 turn on wifi", "book two tickets for dune on youtube", "take a selfie")) assertTrue(s, Here.elsewhere(r.read(s), "in.amazon.mShop.android.shopping"))
+        for (s in listOf("the second one", "scroll down", "turn on the torch", "the cheaper one", "what time is it", "2 pm", "open amazon")) assertFalse(s, Here.elsewhere(r.read(s), "in.amazon.mShop.android.shopping"))
         assertEquals(Here.When.NOW, Here.turn("jungle", listOf(Act.Job("jungle", "Instagram", "ig")), r.read("open the comments"))); assertEquals(Here.When.NOW, Here.turn("open the last message from rahul", listOf(Act.Job("x")), r.read("the message from rahul please")))
         assertEquals(Here.When.NOW, Here.turn("keep scrolling", listOf(Act.Scroll(Way.DOWN, steady = true)), r.read("open the comments")))
         assertEquals("open youtube", Here.later("then open youtube")); assertEquals("play some music", Here.later("after that play some music")); assertEquals("open youtube", Here.later("open youtube"))
