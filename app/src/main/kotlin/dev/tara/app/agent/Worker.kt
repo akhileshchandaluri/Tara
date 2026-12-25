@@ -454,13 +454,18 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // The title of a page leads nowhere, however well it fits. What does may be further down, and when nobody can be asked for the way she looks for it herself.
         val leads = p != null && (p.there && !j.near || s.touchable(p.node).clickable || p.node.painted || p.node.role == dev.tara.engine.Role.SLIDER || dev.tara.engine.Here.switches(s, p.node))
         // Whoever only points may be less certain than somebody who presses. The person sees where it says "Dark theme", and decides.
-        val need = if (j.show && p?.there == true) { if (j.near) .6f else .38f } else .8f
+        // The title of the page is just what was asked for, and there is nothing to press on it: this is the place.
+        if (j.show && p != null && p.there && p.sure >= .6f && p.node.box.y < s.height / 6 && !p.node.painted && p.node.role == dev.tara.engine.Role.TEXT && !s.touchable(p.node).clickable && !dev.tara.engine.Here.switches(s, p.node))
+            return Next.Over(j.ends(j.a.done(if (j.trail.size > 1) "That’s how it’s done" else "You’re in the right place", j.trail.joinToString(" › ").ifBlank { p.label.take(60) })))
+        // Nobody to ask means that a likely way is better than none. In the settings she knows what things are called.
+        val alone = store.prefs.value.link == null; val sets = dev.tara.engine.Signpost.settings(s.app)
+        val need = if (j.show && p?.there == true) { if (j.near && !sets) .85f else if (j.near || !alone && !sets) .6f else .38f } else .8f
         // "Ring volume" fits a little, but "Phone ringtone" may stand further down. Before she points at something half certain, she looks at the rest of the page.
         if (j.show && s.scrolls && !j.all && j.trail.size < 3) {
-            val fits = p != null && leads && key !in j.pressed0 && p.sure >= (if (p.there) need else .84f); val worth = if (fits) p!!.sure + .2f * dev.tara.engine.Here.word(goal, p.label) else 0f
+            val fits = p != null && leads && key !in j.pressed0 && p.sure >= (if (p.there) need else if (alone && !j.near) .55f else .84f); val worth = if (fits) p!!.sure + .2f * dev.tara.engine.Here.word(goal, p.label) else 0f
             if (worth > (j.best?.second ?: 0f)) { j.best = p!!.label to worth; j.depth = j.scans }
             if ((j.best?.second ?: 0f) < .85f && (!j.near || j.best != null || j.scans < 1)) {
-                if (j.scans < (if (j.near) 2 else 6)) {
+                if (j.scans < (if (j.near || !sets) 2 else 6)) {
                     j.scans++; runner.saying("Looking for the way")
                     if (h.closely { h.does(Act.Scroll(dev.tara.engine.Way.DOWN)) }.status == Status.DONE) { h.settle(140, 900); return Next.Again }
                     j.scans--
@@ -479,7 +484,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         if (!leads) { j.lost = true; return null }
         // Words that take no touch are only pressed when nothing else could be meant.
         if (p != null && !s.touchable(p.node).let { it.clickable || it.editable } && !j.show && p.sure < .95f) { j.lost = true; return null }
-        if (p == null || p.sure < (if (p.there) need else if (ANY.containsMatchIn(p.label)) .92f else .84f) || key in j.pressed0 || j.byHand >= 5 || !p.there && s.nodes.none { it.at == p.node.at && it.enabled }) { j.lost = true; return null }
+        if (p == null || p.sure < (if (p.there) need else if (j.show && alone) .55f else if (ANY.containsMatchIn(p.label)) .92f else .84f) || key in j.pressed0 || j.byHand >= 5 || !p.there && s.nodes.none { it.at == p.node.at && it.enabled }) { j.lost = true; return null }
         if (faint && p.sure < .93f) { j.lost = true; return null }
         // Three times "Add", and nobody said which: that takes someone who looks at what stands beside them.
         if (p.twins > 0 && !POINTS.containsMatchIn(Names.plain(goal))) { j.lost = true; return null }
@@ -629,8 +634,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 if (Guard.spends(name, s.app)) return yours(name)
                 if (j.show) {
                     val short = Names.short(name.replace('\n', ' ').let { x -> if (x.length > 24 || dev.tara.engine.Signpost.settings(s.app)) x.substringBefore(", ") else x }.ifBlank { w.label ?: "this" }, 30)
-                    runner.saying("${if (n.role == dev.tara.engine.Role.SLIDER) "Slide" else if (w.hold) "Hold" else "Tap"} “$short”"); if (j.trail.isEmpty()) j.trail += here
-                    val o = h.closely { h.lead(a, now, n, short) { runner.noted } }; if (o.status == Status.FAILED) return Next.Over(j.ends(o)); j.stray = o.big.startsWith("You pressed something"); if (o.big.startsWith("You tapped")) j.trail += short
+                    // Nobody sees the words "More options". They see three dots.
+                    val dots = DOTS.containsMatchIn(name) && n.text.isBlank() || DOTS.matches(name)
+                    runner.saying(if (dots) "Tap the three dots" else "${if (n.role == dev.tara.engine.Role.SLIDER) "Slide" else if (w.hold) "Hold" else "Tap"} “$short”"); if (j.trail.isEmpty()) j.trail += here
+                    val o = h.closely { h.lead(a, now, n, short) { runner.noted } }; if (o.status == Status.FAILED) return Next.Over(j.ends(o)); j.stray = o.big.startsWith("You pressed something"); if (o.big.startsWith("You tapped")) j.trail += if (dots) "⋮" else short
                     return note("the owner was shown \"${name.take(50)}\" and pressed it", o, o.big)
                 }
                 // Where someone is, a permission, an agreement: she asks once for each app, and remembers the answer.
@@ -1005,6 +1012,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         private val SEND = Regex("(?i)^(send|send message|send sms|send encrypted message|reply|post|send now)\\b")
         const val MOST = 8 * 60_000L
         /** Android's own questions about permissions and installing. A model never answers those. */
+        private val DOTS = Regex("(?i)\\bmore options\\b|\\boverflow menu\\b")
         val FORBIDDEN = setOf("com.google.android.permissioncontroller", "com.android.permissioncontroller", "com.google.android.packageinstaller", "com.android.packageinstaller")
         /** The phone's own settings. Many of their switches, the ones that matter most, take no touch while anything lies over the page. */
         fun settings(app: String) = app == "com.android.settings" || app.startsWith("com.samsung.accessibility") || app.endsWith(".settings") || app == "com.miui.securitycenter" || app == "com.coloros.safecenter" || app == "com.oplus.safecenter" || app == "com.iqoo.secure"
