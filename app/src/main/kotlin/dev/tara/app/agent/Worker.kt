@@ -370,7 +370,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             val s = l.scene
             val here = Tara.apps.label(s.app)
             // A page with a turning wheel on it isn't there yet. Asking somebody about it would only cost time.
-            if (s.loading && there == null) { val t = SystemClock.elapsedRealtime(); if (j.spins == 0L) j.spins = t; if (t - j.spins < 8000) { delay(80); h.fresh(); if (turn > 0) turn--; continue } } else j.spins = 0
+            if (s.loading && there == null) { val t = SystemClock.elapsedRealtime(); if (j.spins == 0L) j.spins = t; if (t - j.spins < 6000) { delay(80); h.fresh(); if (turn > 0) turn--; continue } } else j.spins = 0
             // "Make it three tickets for the seven o'clock show", said while she is at it: that goes into what is wanted, and the rest stays as it was.
             if (there == null && runner.noted) for (x in runner.heard()) {
                 val was = j.wants; val new = was?.let { dev.tara.engine.Wants.change(x, name, java.time.LocalDateTime.now(), it) }
@@ -420,6 +420,9 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 // A page that has only just opened doesn't always show everything at once.
                 if (j.waited++ < 4) { delay(200); h.fresh(); turn--; continue } else j.parts.clear()
             }
+            // An answer takes seconds. It should be about the whole page, and not about the half of it that was quicker.
+            if (h.quiet < 240 && there == null && j.hurried++ < 4) { h.calm(240, 1200); if (turn > 0) turn--; continue }
+            j.hurried = 0
             // From here on somebody else has to think. That takes a connection, and their yes to what is sent.
             if (talk.link == null) return j.ends(a.needs(dev.tara.app.data.Need.MODEL, if (j.steps == 0) "Connect FreeAI once and Tara can do this" else "The first part is done. For the rest she needs FreeAI"))
             if (!j.may) { if (!allow(About.SCREEN, "The text of each screen while it works")) return j.ends(Outcome(a, Status.STOPPED, "Left as it was", null)); j.may = true }
