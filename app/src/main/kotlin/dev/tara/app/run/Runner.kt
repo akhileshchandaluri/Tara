@@ -1093,6 +1093,8 @@ class Runner(
         foresee(a, a.acts)?.let { return it }
         for (x in a.acts) if (x is Act.Ask && !agent.permit(x)) return stopped(a)
         val what = Say.several(a.acts, name = ::name)
+        // Said twice, it is still one rule. Otherwise the same reminder would come twice as well.
+        store.routines.value.routines.firstOrNull { it.trigger == a.trigger && it.acts == a.acts }?.let { r -> if (!r.on) { store.put(r.copy(on = true)); clock.schedule(); Tara.sentry.attach() }; return a.done(what, (if (r.on) "You have that already: " else "On again: ") + Say.trigger(a.trigger).replaceFirstChar(Char::lowercase) + provided(a.acts)) }
         val watched = (a.acts.singleOrNull() as? Act.Job)?.takeIf { it.below != null }?.goal
         val r = Routine("r" + UUID.randomUUID().toString().take(8), (if (watched != null) "Price of $watched" else what).take(48), a.acts, a.trigger, made = System.currentTimeMillis())
         store.put(r); clock.schedule(); Tara.sentry.attach()
