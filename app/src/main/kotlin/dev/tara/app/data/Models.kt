@@ -172,6 +172,10 @@ data class Prefs(
     val drags: Set<String> = emptySet(),
     val language: String = "en-IN",
     val online: Boolean = false,
+    /** The rough area a routine asks the weather for, to about 10 km. Android gives none while nobody is looking at the phone. */
+    val area: String? = null,
+    /** Whether she warns about messages that look like a trick. */
+    val wary: Boolean = true,
     /** Looks for a new version of herself when she is opened, and about once a day. */
     val fresh: Boolean = true,
     /** Whether she draws maps of apps while they are used. */

@@ -97,6 +97,8 @@ class Store(private val context: Context) {
     val heard = Shelf(File(dir, "heard.json"), ListSerializer(dev.tara.engine.Slip.serializer()), emptyList()) { it.sortedBy { s -> s.at }.takeLast(200) }
     /** What words led to in which app, so the same words need no thinking the next time. Never leaves the phone. */
     val reflexes = Shelf(File(dir, "reflexes.json"), ListSerializer(dev.tara.engine.Reflex.serializer()), emptyList()) { it.takeLast(400) }
+    /** How the models have been doing lately, by what they were asked for. */
+    val forms = Shelf(File(dir, "forms.json"), kotlinx.serialization.builtins.MapSerializer(String.serializer(), dev.tara.engine.Form.serializer()), emptyMap())
     /** The words on somebody's screenshots, read on the phone. */
     val shots = Shelf(File(dir, "shots.json"), ListSerializer(dev.tara.engine.Snapped.serializer()), emptyList())
     /** The maps of the apps she has walked through: which button is on which page, and where it leads. Never what is written there. */
@@ -159,8 +161,8 @@ class Store(private val context: Context) {
 
     fun erase() {
         prefs.change { Prefs(look = it.look, calm = it.calm) }; routines.change { Shelved(Routine.starters) }
-        letters.change { emptyList() }; memos.change { emptyList() }; clocks.change { Clocks() }; diary.change { emptyList() }; ledger.change { emptyList() }; lessons.change { emptyList() }; reflexes.change { emptyList() }; answers.change { emptyList() }; looks.change { emptyMap() }; chats.change { emptyList() }; easel.deleteRecursively()
+        letters.change { emptyList() }; memos.change { emptyList() }; clocks.change { Clocks() }; diary.change { emptyList() }; ledger.change { emptyList() }; lessons.change { emptyList() }; reflexes.change { emptyList() }; answers.change { emptyList() }; looks.change { emptyMap() }; chats.change { emptyList() }; shots.change { emptyList() }; maps.change { emptyList() }; heard.change { emptyList() }; forms.change { emptyMap() }; easel.deleteRecursively()
     }
 
-    fun flush() { prefs.flush(); fresh.flush(); letters.flush(); routines.flush(); memos.flush(); clocks.flush(); diary.flush(); ledger.flush(); lessons.flush(); reflexes.flush(); answers.flush(); looks.flush(); chats.flush() }
+    fun flush() { prefs.flush(); fresh.flush(); letters.flush(); routines.flush(); memos.flush(); clocks.flush(); diary.flush(); ledger.flush(); lessons.flush(); reflexes.flush(); answers.flush(); looks.flush(); chats.flush(); shots.flush(); maps.flush(); heard.flush(); forms.flush() }
 }
