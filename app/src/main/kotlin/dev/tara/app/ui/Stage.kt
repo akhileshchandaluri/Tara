@@ -417,7 +417,7 @@ private fun Proof(l: Live, o: Outcome?) {
         else -> listOfNotNull(o.small?.trimEnd('.'), "Checked in ${took(l.ms)}").joinToString(". ")
     } ?: return
     Row(Modifier.aside().padding(top = 10.dp), verticalAlignment = Alignment.Top) {
-        if (o.status != Status.FAILED && !quiet) { Icon(if (l.undone) Glyph.UNDO else if (o.status == Status.SENT) Glyph.FORWARD else Glyph.CHECK, Modifier.padding(top = 2.dp), size = 20.dp, pen = 2.6f); Spacer(Modifier.width(8.dp)) }
+        if (o.status != Status.FAILED && !quiet) { Icon(if (l.undone) Glyph.UNDO else if (o.warns) Glyph.CARE else if (o.status == Status.SENT) Glyph.FORWARD else Glyph.CHECK, Modifier.padding(top = 2.dp), size = 20.dp, pen = 2.6f); Spacer(Modifier.width(8.dp)) }
         Words(parts, style = Type.strong, lines = 5)
     }
 }
