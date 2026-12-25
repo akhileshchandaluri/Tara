@@ -94,6 +94,8 @@ open class AskActivity : Front() {
     private fun hear(i: Intent) {
         val text = (i.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT) ?: i.getStringExtra(Intent.EXTRA_TEXT))?.toString()?.trim()?.take(12_000)
         quote = text?.takeIf { it.isNotBlank() }?.let { Quote(it, i.action == Intent.ACTION_PROCESS_TEXT && !i.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false)) }
+        // A routine from a friend. It is laid open step by step in the app, and nothing of it has run by then.
+        if (text != null && dev.tara.engine.Parcel.holds(text)) { quote = null; if (Tara.runner.gift(text)) { full(); return }; Tara.runner.begin("Take a routine from a friend", listOf(Act.Answer("This routine is broken", "Ask for it again, and share the whole message."))); return }
         // Yesterday's result has no place in a fresh panel.
         if (Tara.runner.live.value?.busy == false) Tara.runner.dismiss()
         // A bill or a timetable from another app. What stands on it is shown at once, and what to do with it comes after that.

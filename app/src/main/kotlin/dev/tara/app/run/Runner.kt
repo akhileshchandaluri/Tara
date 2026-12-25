@@ -54,6 +54,7 @@ import dev.tara.engine.Leaflet
 import dev.tara.engine.Say
 import dev.tara.engine.SelfOp
 import dev.tara.engine.Trigger
+import dev.tara.engine.Whether
 import dev.tara.engine.care
 import dev.tara.engine.needsScreen
 import kotlinx.coroutines.CancellationException
@@ -144,6 +145,7 @@ class Runner(
     /** [faint] marks words that were only overheard. If they turn out not to be for her, nothing is shown. */
     fun run(said: Reading, by: By = By.YOU, faint: Boolean = false) {
         if (by == By.YOU && !bare && answered(said.text)) return
+        if (dev.tara.engine.Parcel.holds(said.text)) { if (!gift(said.text)) begin("Take a routine from a friend", listOf(Act.Answer("This routine is broken", "Ask for it again, and take over the whole message."))); return }
         if (!faint && (by == By.YOU || by == By.VOICE)) {
             // "Order my usual breakfast". What that is, was said once, or can be seen from what they ordered before.
             if (dev.tara.engine.Usually.asked(said.text) && said.acts.none { it is Act.Run }) {
@@ -734,6 +736,7 @@ class Runner(
         is Act.Event -> errands.event(a)
         is Act.Leaflet -> leaflet(a)
         is Act.Shots -> Tara.shots.find(a, ::saying)
+        Act.Trust -> trust(a)
         is Act.Agenda -> errands.agenda(a)
 
         is Act.Call -> call(a)
@@ -795,6 +798,7 @@ class Runner(
         is Act.Run -> a.no("That routine isn't here any more.")
         is Act.Teach -> hands(a) { h -> h.recorder.start(a.name); h.buddy.teach(); a.done("Show Tara", "Do it once, then press Done on the star") }
         is Act.Automate -> automate(a)
+        is Act.Either -> either(a, by)
         is Act.Self -> { if (a.op == SelfOp.UNDO) undo(); a.done("Done", null) }
         is Act.Ask -> when (val r = agent.answer(a)) {
             is Reply.Ends -> r.outcome
@@ -1015,6 +1019,37 @@ class Runner(
         return a.done(o.big, "Until ${Say.time(Clockwork.local(t.at).toLocalTime())}, then back to how it was", Undo.All(listOf(Undo.DropTask(t.id), back)))
     }
 
+    /** "Is this a scam?" Looked at on the phone: the page in front, or the newest messages when there is none. */
+    private fun trust(a: Act): Outcome {
+        val page = Hands.live?.look()?.scene?.takeIf { it.app != context.packageName && Hands.live?.home(it.app) != true }
+        val texts = page?.let { s -> listOf(s.nodes.filter { s.visible(it) && !it.editable }.map { n -> s.name(n).ifBlank { n.text } }.filter { it.length > 1 }.distinct()).flatMap { l -> l.filter { it.length > 23 } + l.joinToString(" ").take(4000) } } ?: Notices.all().take(6).map { it.text }
+        if (texts.isEmpty()) return if (page == null && !Notices.on) a.needs(Need.NOTICES, "Open the message first, or let Tara see your notifications") else a.no("There’s no message here to check. Open it first.")
+        val v = texts.mapNotNull { dev.tara.engine.Bait.look(it) }.maxByOrNull { it.score } ?: return a.done("Nothing here looks like a trick", "She knows the usual ones, not every one. Never give a code or a PIN to somebody who writes or calls you.")
+        return a.done("Careful. ${v.kind}", v.advice).copy(rows = v.why.map { dev.tara.app.data.Row(it.replaceFirstChar(Char::uppercase), "") })
+    }
+
+    /** Looks how it is, and does the one or the other. */
+    private suspend fun either(a: Act.Either, by: By): Outcome {
+        val now = LocalDateTime.now(); val w = a.whether; val sticky = context.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val so: Boolean? = when (w) {
+            is Whether.Battery -> sticky?.let { i -> val p = i.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, 0) * 100 / maxOf(1, i.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100)); if (w.below) p <= w.percent else p >= w.percent }
+            is Whether.Charging -> sticky?.let { (it.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0) == w.on }
+            is Whether.Wifi -> context.getSystemService(android.net.ConnectivityManager::class.java).let { n -> (n.getNetworkCapabilities(n.activeNetwork)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true) == w.on }
+            is Whether.Headphones -> (context.getSystemService(android.media.AudioManager::class.java).getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).any { it.type in dev.tara.app.phone.Sentry.WORN }) == w.on
+            is Whether.Clock -> now.toLocalTime().let { t -> val at = java.time.LocalTime.parse(w.time); if (w.after) !t.isBefore(at) else t.isBefore(at) }
+            is Whether.Days -> now.dayOfWeek.value in w.days
+            is Whether.Rain -> web.outlook()?.let { (it.second >= 50) == w.on }
+            is Whether.Heat -> web.outlook()?.let { if (w.above) it.first > w.degrees else it.first < w.degrees }
+        }
+        if (so == null) return if ((w is Whether.Rain || w is Whether.Heat) && !store.prefs.value.online) a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.") else a.no("She couldn’t find out whether ${Whether.say(w)}.")
+        val why = (if (so) "Because " else "Not so: ") + Whether.say(w); val todo = if (so) a.then else a.other; if (todo.isEmpty()) return a.done("Nothing to do", why)
+        val all = expand(todo).first.map { does(it, by) }; val bad = all.firstOrNull { it.status != Status.DONE && it.status != Status.SENT }; val o = bad ?: all.last(); val undo = all.mapNotNull { it.undo }
+        return o.copy(act = a, small = listOfNotNull(o.small, why).joinToString(". "), undo = if (undo.isEmpty()) null else undo.singleOrNull() ?: Undo.All(undo))
+    }
+
+    /** A routine somebody else has made. It opens step by step, and only its new owner can keep it. */
+    fun gift(text: String): Boolean { val r = dev.tara.engine.Parcel.open(text) ?: return false; made.value = r.copy(id = "gift" + UUID.randomUUID().toString().take(8), made = System.currentTimeMillis()); return true }
+
     private suspend fun automate(a: Act.Automate): Outcome {
         if (!Routine.safeAlone(a.acts)) return a.no("Calls, replies and deletions always wait for your yes, so they can't run by themselves.")
         when (a.trigger) {
@@ -1024,6 +1059,11 @@ class Runner(
             else -> if (Hands.live == null && !Notices.on) return a.needs(Need.HANDS, "Android only lets Tara notice this while she has screen access")
         }
         // Asked now, while someone is here to answer, because it will run when nobody is.
+        if (a.acts.any { it is Act.Either && (it.whether is Whether.Rain || it.whether is Whether.Heat) }) {
+            if (!store.prefs.value.online) return a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.")
+            if (store.prefs.value.area == null && context.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) return a.needs(Need.PLACE, "Tara needs your rough area to know whether it rains there")
+            web.outlook()
+        }
         for (x in a.acts) if (x is Act.Ask && !agent.permit(x)) return stopped(a)
         val what = Say.several(a.acts, name = ::name)
         val r = Routine("r" + UUID.randomUUID().toString().take(8), what.take(48), a.acts, a.trigger, made = System.currentTimeMillis())

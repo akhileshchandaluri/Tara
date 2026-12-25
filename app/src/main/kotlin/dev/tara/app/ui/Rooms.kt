@@ -221,6 +221,8 @@ fun Editor(r: Routine, close: () -> Unit) {
     var editing by remember { mutableStateOf<Int?>(null) }
     var trouble by remember { mutableStateOf<String?>(null) }
     var thinking by remember { mutableStateOf(false) }
+    var warned by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val acts = steps.map { it.act }
     val g = p.of(ground(acts))
     BackHandler { close() }
@@ -257,6 +259,10 @@ fun Editor(r: Routine, close: () -> Unit) {
                     Row(Modifier.fillMaxWidth().padding(top = 6.dp).offset(x = (-12).dp), verticalAlignment = Alignment.CenterVertically) {
                         Round(Glyph.CLOSE, "Close without saving", icon = 20.dp) { close() }
                         Spacer(Modifier.weight(1f))
+                        if (known && acts.isNotEmpty()) Round(Glyph.SHARE, "Share this routine") { val all = acts.flatMap { if (it is Act.Either) it.then + it.other else listOf(it) }
+                            // Names and messages in it go to whoever gets it, so nobody sends them by accident.
+                            if (!warned && all.any { it is Act.Message || it is Act.Call || it is Act.Mail || it is Act.Type || it is Act.Note || it is Act.Remind || it is Act.Job || it is Act.Touch }) { warned = true; trouble = "Names, messages and notes in these steps go along with it. Press share once more if that’s all right." }
+                            else { trouble = null; val i = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, dev.tara.engine.Parcel.letter(r.copy(name = name.trim().ifBlank { r.name }, acts = acts, trigger = cue, sample = sample))); runCatching { context.startActivity(android.content.Intent.createChooser(i, "Share ${name.trim()}").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } } }
                         if (known) Round(Glyph.TRASH, "Delete this routine") { Tara.runner.forget(r); close() }
                     }
                     Flex(name.ifBlank { "New routine" }, Modifier.fillMaxWidth(), max = 64.sp, min = 26.sp, lines = 2, weight = 860f, title = true)
@@ -265,6 +271,7 @@ fun Editor(r: Routine, close: () -> Unit) {
             }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).lane()) {
+            if (r.id.startsWith("gift") && !known) { Gap(18.dp); Words("Somebody shared this routine with you. Look at every step first. Nothing in it has run, and nothing will until you save it.", style = Type.line) }
             Gap(20.dp)
             Words("Name", style = Type.strong); Gap(8.dp)
             Field(name, "Bedtime, Gym, Exam mode", action = ImeAction.Next) { name = it.take(40); trouble = null }
