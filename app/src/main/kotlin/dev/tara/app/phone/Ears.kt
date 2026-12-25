@@ -536,6 +536,7 @@ class Ears(private val context: Context, private val store: Store, private val s
             Log.i("Tara", "Heard “$before”, but “$meant” was meant"); learn(Slips.between(before, meant)); prior = meant to SystemClock.elapsedRealtime(); this.said.value = meant; attend()
             if (l?.check != null || l?.pick != null) run.stop(); run.run(Tara.read(meant), By.VOICE); return true
         }
+        if (before != null && l?.asks == null && Regex("(?i)^(?:(?:no|nope|nah|wrong|sorry)[\\s,.]+)+(?:i|we) (?:meant?|was talking about) ").containsMatchIn(text)) { attend(); run.run(Tara.read(text), By.VOICE); return true }
         // An answer to something she asked comes before everything else.
         if (run.answered(text)) return true
         // The same thing said again, because the first time went wrong.

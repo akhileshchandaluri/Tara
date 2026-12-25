@@ -129,6 +129,8 @@ class Runner(
     val live: StateFlow<Live?> get() = state
     private var job: Job? = null
     private var answer: CompletableDeferred<Any?>? = null
+    /** What was asked for last, in case it turns out to have been meant differently. */
+    private var meantFor: Pair<String, Long>? = null
     /** Counts up when someone asks what Tara can do, so whichever screen is open can show it. */
     val help = MutableStateFlow(0)
     val agent by lazy { Agent(this, store, talk) }
@@ -142,6 +144,21 @@ class Runner(
     /** [faint] marks words that were only overheard. If they turn out not to be for her, nothing is shown. */
     fun run(said: Reading, by: By = By.YOU, faint: Boolean = false) {
         if (by == By.YOU && !bare && answered(said.text)) return
+        if (!faint && (by == By.YOU || by == By.VOICE)) {
+            // "Order my usual breakfast". What that is, was said once, or can be seen from what they ordered before.
+            if (dev.tara.engine.Usually.asked(said.text) && said.acts.none { it is Act.Run }) {
+                val told = store.prefs.value.know.asReversed().firstNotNullOfOrNull { k -> dev.tara.engine.Usually.told(k)?.takeIf { (name, _) -> name.removePrefix("my ") in Names.plain(said.text) }?.let { (name, what) -> said.text.replace(Regex("(?i)(?:my |the )?" + Regex.escape(name.removePrefix("my "))), what) } }
+                val t = told ?: dev.tara.engine.Usually.find(said.text, store.deeds(), LocalDateTime.now())
+                if (t != null) { android.util.Log.i("Tara", "The usual: $t"); run(Tara.read(t), by); return }
+                if (said.acts.singleOrNull().let { it is Act.Ask || it is Act.Job && it.app == null || it == null }) { begin(said.text, listOf(Act.Answer("She doesn’t know your usual yet", "Say it once, like this: my usual breakfast is masala dosa from Udupi Garden on Swiggy")), by); return }
+            }
+            // "No, I meant the college portal": that is done instead, and the next time she knows it.
+            val lately = meantFor?.takeIf { SystemClock.elapsedRealtime() - it.second < 90_000 }?.first
+            if (lately != null) dev.tara.engine.Slips.meant(said.text, lately) { x -> Tara.read(x, deep = false).let { r -> r.known && r.gap == null && r.acts.none { a -> a is Act.Search } } }?.let { t ->
+                val r = Tara.read(t); if (r.acts.isNotEmpty() && r.gap == null && r.acts.none { it is Act.Ask }) { android.util.Log.i("Tara", "“$lately” means “$t” from now on"); if (state.value?.busy == true) stop(); store.learn(lately, r.acts); meantFor = null; run(r, by); return }
+            }
+            meantFor = said.text to SystemClock.elapsedRealtime()
+        }
         // "Send it" and "tell her I'm late" need no name while a conversation is open. Which one it is shows on the screen.
         val r = if (!faint && (Here.sends(said.text) || Here.toChat(said.text) != null || Here.toPhrase(said.text) || Here.wipes(said.text)) && front() != null) Reading(said.text, listOf(Act.Ask(said.text))) else said
         // "Continue" with no music about is for the job that was left unfinished, and not a wish for a song.

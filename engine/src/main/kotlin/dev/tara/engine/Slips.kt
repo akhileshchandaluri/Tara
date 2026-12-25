@@ -54,6 +54,19 @@ object Slips {
     private val not = Regex("(?i)^(?:(?:no|nope|wrong|sorry|tara)[\\s,.!]+)*not (.+?)[\\s,]+(?:but |i (?:said|meant|mean) |it's )?(\\S.*?)[.!]?$")
     private val both = Regex("(?i)^(.+?)[\\s,]+not (.+)$")
 
+    private val meantIt = Regex("(?i)^(?:(?:no|nope|nah|wrong|not that(?: one)?|sorry)[\\s,.]+)*(?:i|we) (?:meant?|was talking about|want(?:ed)?)(?: to say)? (.+?)[.!]?$")
+    /**
+     * "No, I meant the college portal": she heard it well and took it for something else. Returns the sentence as it was meant: a whole
+     * wish if they said one, and otherwise the old one with the new thing in it.
+     */
+    fun meant(text: String, before: String, whole: (String) -> Boolean): String? {
+        val m = meantIt.find(text.trim()) ?: return null; if (!Regex("(?i)^(?:no|nope|nah|wrong|not|sorry|i meant?|we meant?)\\b").containsMatchIn(text.trim())) return null
+        val x = m.groupValues[1].trim().ifEmpty { return null }; if (whole(x)) return x.replaceFirstChar(Char::uppercase)
+        val b = Words.split(before).filter { it.low.any(Char::isLetterOrDigit) }; val verb = b.indexOfFirst { it.low in DOES }.takeIf { it >= 0 } ?: return null
+        return (before.substring(0, b[verb].end) + " " + x).trim().replaceFirstChar(Char::uppercase)
+    }
+    private val DOES = "open launch start go show check play call text message search find order book buy get turn set switch read send take navigate close".split(' ').toSet()
+
     /** "No, I said Bhavana": the sentence before, the way it was meant. Null when [text] is no correction, or fits nowhere. */
     fun told(text: String, before: String, /** The names in the sentence before, which are what is most easily misheard. */ names: List<String> = emptyList()): String? {
         val m = again.find(text.trim()); val n = if (m == null) not.find(text.trim()) else null
