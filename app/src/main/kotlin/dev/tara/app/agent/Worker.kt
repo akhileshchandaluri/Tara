@@ -63,6 +63,12 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val show = (a as? Act.Job)?.show == true
         /** How many screens of this page she has looked through for the way on. */
         var scans = 0
+        /** In a lesson: something that fits has been pressed already. */
+        var near = false
+        /** In a lesson: the person pressed something else than what was shown. */
+        var stray = false; var strays = 0
+        /** In a lesson: what fitted best on this page so far, how far down that was, and whether the whole page has been looked at. */
+        var best: Pair<String, Float>? = null; var depth = 0; var all = false
         /** How often she has waited for a page to stand still. Some never do. */
         var calm = 0
         /** What the person was shown, one after the other. */
@@ -172,7 +178,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             // The app is where she left it. It only has to come to the front again.
             val to = old.where ?: goes
             // Opened the way a tap on its icon does, or its pages would be gone.
-            if (to != null && h.front() != to) { val name = Tara.apps.label(to); runner.saying("Back to $name"); val i = Tara.apps.launcher(to); if (i == null || Door.open(i, name) != Door.Went.OPENED || !h.comes(to, 9000)) return j.ends(a.no("It can’t go on, because $name didn’t open.")); h.settle(250, 2500) }
+            if (to != null && h.front() != to) { val name = Tara.apps.label(to); runner.saying("Back to $name"); if (!h.bring(to, name)) return j.ends(a.no("It can’t go on, because $name didn’t open.")); h.settle(250, 2500) }
             // What is chosen already can be seen on the page. What was only half done can't.
             j.pilot = null
             j.log += "the owner had something else done in between, and now you go on with this from the screen as it is"; Log.i("Tara", "Goes on in ${to?.let(Tara.apps::label)} after ${j.steps} steps")
@@ -235,6 +241,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                     // Pages for signing in hide themselves from everyone but the person. When that page is all they were talking about, there is nothing to go on with afterwards.
                     if (h.front() != "com.google.android.gms" && already && j.steps == 0) return j.ends(a.no("There's nothing to read on this page. It may still be loading."))
                     if (already && j.steps == 0) return j.ends(Outcome(a, Status.STOPPED, "This page is yours", "It hides itself from apps like Tara, the way pages for signing in do. So she can't press anything here."))
+                    // Android keeps its pages about locks and passwords from every helper. A lesson can still say what to look for there.
+                    if (j.show && j.trail.size > 1) return j.ends(a.done("The rest is yours", dev.tara.engine.Signpost.hint(goal)?.let { "Look for “$it” on this page. Android doesn’t let her see it." } ?: "Android doesn’t let her see this page."))
                     if (!runner.handOver("This screen hides itself from Tara, as pages for signing in do. Do this part yourself and she goes on.") { h.fresh(); (h.look()?.scene?.nodes?.size ?: 0) > 3 }) return j.ends(a.no("Tara lost sight of the screen."))
                     j.log += "the owner took care of a page that hides itself"; turn--; continue
                 }
@@ -409,8 +417,10 @@ class Worker(private val runner: Runner, private val store: Store, private val t
 
     // ---- By herself ----
 
-    private fun finger(words: String, s: Scene): dev.tara.engine.Finger.Pick? {
+    private fun finger(words: String, s: Scene, done: (String) -> Boolean = { false }): dev.tara.engine.Finger.Pick? {
         val t = SystemClock.elapsedRealtime(); val p = runCatching { dev.tara.engine.Finger.own?.pick(words, s) }.onFailure { Log.w("Tara", "The model on the phone failed", it) }.getOrNull()
+        // In the settings it helps to know what phones call the things people ask for.
+        if (dev.tara.engine.Signpost.settings(s.app)) dev.tara.engine.Signpost.pick(words, s, done)?.let { q -> if (q.sure > .9f || p == null || p.sure < .85f) { Log.i("Tara", "Phones call it “${q.label.take(50)}”"); return q } }
         Log.i("Tara", "On the phone in ${SystemClock.elapsedRealtime() - t} ms: “${words.take(50)}” is ${p?.let { (if (it.there) "" else "on the way ") + "“${it.label.take(40)}”, ${(it.sure * 100).toInt()}%" } ?: "not here"}"); return p
     }
 
@@ -435,16 +445,35 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // The words to be written say nothing about where to press.
         // Whoever only points has time to wait until the page stands still.
         if (j.show) { h.settle(260, 1800); h.fresh(); h.see()?.let { now -> if (now.scene.print() != s.print() && j.calm++ < 4) return Next.Again } }
-        val p = finger((if (say != null) goal.replace(say, " ") else goal).trim().ifEmpty { goal }, s)
+        val p = finger((if (say != null) goal.replace(say, " ") else goal).trim().ifEmpty { goal }, s) { x -> s.app + Names.plain(x).take(60) in j.pressed0 }
             // It found the name, and the button for it stands beside it.
             ?.let { p -> if (!p.there) p else dev.tara.engine.Here.button(goal, s, p.node)?.let { b -> Log.i("Tara", "Its button is “${s.name(b).take(20)}”"); dev.tara.engine.Finger.Pick(b, p.sure, true, p.label, 0) }
                 ?: (if (p.there && dev.tara.engine.Here.flips(goal)) dev.tara.engine.Here.switch(s, p.node) else null)?.let { b -> dev.tara.engine.Finger.Pick(b, p.sure, true, p.label.substringBefore(", "), 0) } ?: p }
+            ?.let { p -> if (!j.show || !p.there || s.touchable(p.node).clickable) p else dev.tara.engine.Here.slider(s, p.node)?.let { b -> dev.tara.engine.Finger.Pick(b, p.sure, true, p.label, 0) } ?: p }
         val key = p?.let { s.app + Names.plain(it.label).take(60) }
         // The title of a page leads nowhere, however well it fits. What does may be further down, and when nobody can be asked for the way she looks for it herself.
-        val leads = p != null && (p.there || s.touchable(p.node).clickable || p.node.painted)
+        val leads = p != null && (p.there && !j.near || s.touchable(p.node).clickable || p.node.painted || p.node.role == dev.tara.engine.Role.SLIDER || dev.tara.engine.Here.switches(s, p.node))
         // Whoever only points may be less certain than somebody who presses. The person sees where it says "Dark theme", and decides.
-        val need = if (j.show && p?.there == true) .38f else .8f
-        if ((p == null || !leads || p.sure < need || key in j.pressed0) && (j.show || store.prefs.value.link == null) && s.scrolls && j.scans < 6) {
+        val need = if (j.show && p?.there == true) { if (j.near) .6f else .38f } else .8f
+        // "Ring volume" fits a little, but "Phone ringtone" may stand further down. Before she points at something half certain, she looks at the rest of the page.
+        if (j.show && s.scrolls && !j.all && j.trail.size < 3) {
+            val fits = p != null && leads && key !in j.pressed0 && p.sure >= (if (p.there) need else .84f); val worth = if (fits) p!!.sure + .2f * dev.tara.engine.Here.word(goal, p.label) else 0f
+            if (worth > (j.best?.second ?: 0f)) { j.best = p!!.label to worth; j.depth = j.scans }
+            if ((j.best?.second ?: 0f) < .85f && (!j.near || j.best != null || j.scans < 1)) {
+                if (j.scans < (if (j.near) 2 else 6)) {
+                    j.scans++; runner.saying("Looking for the way")
+                    if (h.closely { h.does(Act.Scroll(dev.tara.engine.Way.DOWN)) }.status == Status.DONE) { h.settle(140, 900); return Next.Again }
+                    j.scans--
+                }
+                j.all = true
+                if (j.best != null && j.depth < j.scans) { repeat(j.scans - j.depth) { h.closely { h.does(Act.Scroll(dev.tara.engine.Way.UP)) }; h.settle(120, 700) }; return Next.Again }
+            }
+        }
+        // The person has pressed something that fits, and a new page came up. The lesson goes on for as long as there is something on it that fits as well.
+        if (j.near && (p == null || !leads || p.sure < (if (p.there) need else .84f) || key in j.pressed0)) {
+            return Next.Over(j.ends(j.a.done("That’s how it’s done", j.trail.joinToString(" › "))))
+        }
+        if ((p == null || !leads || p.sure < need || key in j.pressed0) && (j.show && !j.all || store.prefs.value.link == null) && s.scrolls && j.scans < 6) {
             j.scans++; runner.saying("Looking for the way"); if (h.closely { h.does(Act.Scroll(dev.tara.engine.Way.DOWN)) }.status == Status.DONE) { h.settle(140, 900); return Next.Again }
         }
         if (!leads) { j.lost = true; return null }
@@ -457,9 +486,14 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         if (faint) runner.clear()
         j.pressed0 += key!!; j.byHand++; j.scans = 0; j.where = s.app; j.worked = false; runner.plan(if (j.show) "She points, you press" else if (p.there) p.label.take(50) else "Going there through ${p.label.take(40)}")
         val n = step(h, j, Wish.Tap(p.node.at, null), l, null, false, emptyMap(), ""); if (n is Next.Over) return n
+        if (j.show) {
+            j.best = null; j.depth = 0; j.all = false
+            // They went another way. That isn't the lesson done: the same button may be shown again, from wherever they are now.
+            if (j.stray) { j.pressed0 -= key; j.byHand--; if (++j.strays > 3) return Next.Over(j.ends(j.a.no("You went another way. Ask again whenever you like."))); h.settle(200, 1800); return Next.Again }
+        }
         // "Display" has dark mode in it, but it isn't dark until a switch was pressed.
         if (!p.there || j.worked && dev.tara.engine.Here.flips(goal) && !dev.tara.engine.Here.switches(s, p.node) && j.byHand < 5) { if (!j.worked) j.lost = true; h.settle(150, 1800); return Next.Again }
-        if (j.show) return Next.Over(j.ends(j.a.done("That’s how it’s done", j.trail.joinToString(" › "))))
+        if (j.show) { if (j.worked && !dev.tara.engine.Here.switches(s, p.node) && j.trail.size < 7) { j.near = true; h.settle(200, 1800); return Next.Again }; return Next.Over(j.ends(j.a.done("That’s how it’s done", j.trail.joinToString(" › ")))) }
         if (say != null) { j.write = say; h.settle(150, 1500); return Next.Again }
         if (!j.worked && p.node.role != dev.tara.engine.Role.SWITCH && !p.node.selected) {
             // A heart that only changes its colour says nothing about it. When it was certainly the right button, it has been pressed, and that is all anybody asked for.
@@ -594,9 +628,9 @@ class Worker(private val runner: Runner, private val store: Store, private val t
                 val name = s.name(n).ifBlank { n.id.replace('_', ' ') }.ifBlank { "this" }
                 if (Guard.spends(name, s.app)) return yours(name)
                 if (j.show) {
-                    val short = Names.short(name.replace('\n', ' ').let { x -> if (x.length > 24) x.substringBefore(", ") else x }.ifBlank { w.label ?: "this" }, 30)
-                    runner.saying("${if (w.hold) "Hold" else "Tap"} “$short”"); if (j.trail.isEmpty()) j.trail += here
-                    val o = h.closely { h.lead(a, now, n, short) { runner.noted } }; if (o.status == Status.FAILED) return Next.Over(j.ends(o)); if (o.big.endsWith(short)) j.trail += short
+                    val short = Names.short(name.replace('\n', ' ').let { x -> if (x.length > 24 || dev.tara.engine.Signpost.settings(s.app)) x.substringBefore(", ") else x }.ifBlank { w.label ?: "this" }, 30)
+                    runner.saying("${if (n.role == dev.tara.engine.Role.SLIDER) "Slide" else if (w.hold) "Hold" else "Tap"} “$short”"); if (j.trail.isEmpty()) j.trail += here
+                    val o = h.closely { h.lead(a, now, n, short) { runner.noted } }; if (o.status == Status.FAILED) return Next.Over(j.ends(o)); j.stray = o.big.startsWith("You pressed something"); if (o.big.startsWith("You tapped")) j.trail += short
                     return note("the owner was shown \"${name.take(50)}\" and pressed it", o, o.big)
                 }
                 // Where someone is, a permission, an agreement: she asks once for each app, and remembers the answer.
@@ -946,7 +980,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         runner.saying("Opening ${hit.label}")
         val t = Act.Touch(SkillStep(Does.OPEN, hit.id, hit.label))
         // The way a tap on its icon does it: whatever was open in the app is still open afterwards.
-        val i = Tara.apps.launcher(hit.id); val up = i != null && (h.front() == hit.id || Door.open(i, hit.label) == Door.Went.OPENED && (h.comes(hit.id, 6_000) || run { Door.open(i, hit.label); h.comes(hit.id, 8_000) }))
+        val up = h.bring(hit.id, hit.label)
         Log.i("Tara", "${hit.label} is in front after ${SystemClock.elapsedRealtime() - j.at} ms"); if (up) h.settle(180, 3500); val o = if (up) t.done("Open ${hit.label}", null) else t.no("${hit.label} didn't open.")
         j.steps++; j.log += "opened ${hit.label}" + if (o.status == Status.DONE) "" else ": it didn't open"; runner.step("Opened ${hit.label}", o.status == Status.DONE)
         if (o.status == Status.DONE) { j.lesson += t; j.opened += hit.id }
