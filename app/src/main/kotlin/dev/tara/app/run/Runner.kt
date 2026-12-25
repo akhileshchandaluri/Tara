@@ -798,8 +798,9 @@ class Runner(
         is Act.Wait -> { delay(a.seconds * 1000); a.done("Waited ${Say.span(a.seconds)}", null) }
         is Act.Briefly -> briefly(a, by)
         is Act.Later -> if (a.acts.any { it.care == Care.ASK } && by == By.MODEL) a.no("A model can't schedule that.") else {
+            foresee(a, a.acts)?.let { return it }
             val t = clock.later(Say.several(a.acts, name = ::name), a.at, a.acts)
-            a.done(Say.several(a.acts, name = ::name), Say.moment(a.at, LocalDateTime.now()).replaceFirstChar(Char::uppercase), Undo.DropTask(t.id))
+            a.done(Say.several(a.acts, name = ::name), Say.moment(a.at, LocalDateTime.now()).replaceFirstChar(Char::uppercase) + provided(a.acts), Undo.DropTask(t.id))
         }
         is Act.Run -> a.no("That routine isn't here any more.")
         is Act.Teach -> hands(a) { h -> h.recorder.start(a.name); h.buddy.teach(); a.done("Show Tara", "Do it once, then press Done on the star") }
@@ -1046,17 +1047,28 @@ class Runner(
             is Whether.Headphones -> (context.getSystemService(android.media.AudioManager::class.java).getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).any { it.type in dev.tara.app.phone.Sentry.WORN }) == w.on
             is Whether.Clock -> now.toLocalTime().let { t -> val at = java.time.LocalTime.parse(w.time); if (w.after) !t.isBefore(at) else t.isBefore(at) }
             is Whether.Days -> now.dayOfWeek.value in w.days
-            is Whether.Rain -> web.outlook()?.let { (it.second >= 50) == w.on }
-            is Whether.Heat -> web.outlook()?.let { if (w.above) it.first > w.degrees else it.first < w.degrees }
+            is Whether.Rain -> web.outlook(w.day)?.let { (it.second >= 50) == w.on }
+            is Whether.Heat -> web.outlook(w.day)?.let { if (w.above) it.first > w.degrees else it.first < w.degrees }
         }
         if (so == null) return if ((w is Whether.Rain || w is Whether.Heat) && !store.prefs.value.online) a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.") else a.no("She couldn’t find out whether ${Whether.say(w)}.")
-        val why = "Because " + Whether.say(if (so) w else Whether.not(w)); val todo = if (so) a.then else a.other; if (todo.isEmpty()) return a.done("Nothing to do", why)
+        val why = "Because " + Whether.say(if (so) w else Whether.not(w)); val todo = if (so) a.then else a.other; if (todo.isEmpty()) return a.done(IDLE, why)
         val all = expand(todo).first.map { does(it, by) }; val bad = all.firstOrNull { it.status != Status.DONE && it.status != Status.SENT }; val o = bad ?: all.last(); val undo = all.mapNotNull { it.undo }
         return o.copy(act = a, small = listOfNotNull(o.small, why).joinToString(". "), undo = if (undo.isEmpty()) null else undo.singleOrNull() ?: Undo.All(undo))
     }
 
     /** A routine somebody else has made. It opens step by step, and only its new owner can keep it. */
     fun gift(text: String): Boolean { val r = dev.tara.engine.Parcel.open(text) ?: return false; made.value = r.copy(id = "gift" + UUID.randomUUID().toString().take(8), made = System.currentTimeMillis()); return true }
+
+    /** ", if it rains". The day goes without saying, because it is the one on which she looks. */
+    private fun provided(acts: List<Act>) = acts.firstNotNullOfOrNull { it as? Act.Either }?.let { (if (it.other.isEmpty()) ", if " else ", depending on whether ") + Whether.say(it.whether).removeSuffix(" today") }.orEmpty()
+
+    /** A rule about the weather needs the forecast and the area. Asked now, while someone is here to answer, because it will run when nobody is. */
+    private suspend fun foresee(a: Act, acts: List<Act>): Outcome? {
+        if (acts.none { it is Act.Either && (it.whether is Whether.Rain || it.whether is Whether.Heat) }) return null
+        if (!store.prefs.value.online) return a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.")
+        if (store.prefs.value.area == null && context.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) return a.needs(Need.PLACE, "Tara needs your rough area to know whether it rains there")
+        web.outlook(); return null
+    }
 
     private suspend fun automate(a: Act.Automate): Outcome {
         if (!Routine.safeAlone(a.acts)) return a.no("Calls, replies and deletions always wait for your yes, so they can't run by themselves.")
@@ -1066,19 +1078,14 @@ class Runner(
             is Trigger.AppOpened -> if (Hands.live == null) return a.needs(Need.HANDS, "Tara has to see which app is open to notice this")
             else -> if (Hands.live == null && !Notices.on) return a.needs(Need.HANDS, "Android only lets Tara notice this while she has screen access")
         }
-        // Asked now, while someone is here to answer, because it will run when nobody is.
-        if (a.acts.any { it is Act.Either && (it.whether is Whether.Rain || it.whether is Whether.Heat) }) {
-            if (!store.prefs.value.online) return a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.")
-            if (store.prefs.value.area == null && context.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) return a.needs(Need.PLACE, "Tara needs your rough area to know whether it rains there")
-            web.outlook()
-        }
+        foresee(a, a.acts)?.let { return it }
         for (x in a.acts) if (x is Act.Ask && !agent.permit(x)) return stopped(a)
         val what = Say.several(a.acts, name = ::name)
         val watched = (a.acts.singleOrNull() as? Act.Job)?.takeIf { it.below != null }?.goal
         val r = Routine("r" + UUID.randomUUID().toString().take(8), (if (watched != null) "Price of $watched" else what).take(48), a.acts, a.trigger, made = System.currentTimeMillis())
         store.put(r); clock.schedule(); Tara.sentry.attach()
         (a.acts.singleOrNull() as? Act.Job)?.let { j -> j.below?.let { return a.done("Watching the price of ${j.goal}", "She looks once a day, and tells you at ${Leaflet.rupees(it)} or less", Undo.DropRoutine(r.id)) } }
-        return a.done(what, Say.trigger(a.trigger) + (a.acts.firstNotNullOfOrNull { it as? Act.Either }?.let { ", depending on whether ${Whether.say(it.whether)}" } ?: ""), Undo.DropRoutine(r.id))
+        return a.done(what, Say.trigger(a.trigger) + provided(a.acts), Undo.DropRoutine(r.id))
     }
 
     /** A trigger or the clock started this. It runs quietly, and never anything that needs a yes. */
@@ -1113,6 +1120,8 @@ class Runner(
         val e = Entry(id, id, title, steps, done.map(::discreet), By.TRIGGER, ((SystemClock.elapsedRealtimeNanos() - start) / 1_000_000).toInt(), why)
         store.log(e)
         val (bad, good) = done.partition { it.status == Status.FAILED || it.status == Status.NEEDS }; android.util.Log.i("Tara", "By itself: $title, ${good.size} of ${done.size} steps")
+        // "If it rains", and it stays dry: nobody wants to hear that every morning. A reminder has spoken for itself, too.
+        if (bad.isEmpty() && good.all { it.big == IDLE || (it.act as? Act.Either)?.let { e -> (e.then + e.other).isNotEmpty() && (e.then + e.other).all { x -> x is Act.Remind } } == true }) return
         val back = if (e.canUndo) "Undo" to Bell.intent(context, UNDO, id) else null
         val text = listOfNotNull(good.joinToString(", ") { it.big }.ifEmpty { null }, bad.joinToString(" ") { "Not done: ${Say.plan(it.act, name = ::name).big}. ${it.small ?: it.big}" }.ifEmpty { null }).joinToString(". ")
         post.note(post.slot(id), title, text, button = back)
@@ -1204,6 +1213,8 @@ class Runner(
     private fun now() = System.currentTimeMillis()
 
     companion object {
+        /** What stands there when a condition isn't met. */
+        private const val IDLE = "Nothing to do"
         private val ONWARD = Regex("^(?:(?:ok|okay|now|please|and|just|tara) )*(?:continue|go on|carry on|resume|proceed|keep going|go ahead|aage karo|aage badho|continue karo|continue cheyyi)(?: (?:it|now|please|then|from there|with it))*$")
         const val UNDO = "undo"
         private val WRONG = Regex("^(?:no|nah|nope|not|wrong|undo|i said|i meant|that s not|thats not|nahi|nahin|galat)\\b")
