@@ -123,6 +123,7 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime, /** What 
     fun undo() { val w = was ?: return; fun <T> MutableSet<T>.back(x: Set<T>) { clear(); addAll(x) }; settled.back(w.settled); tried.back(w.tried); looked.back(w.looked); picks.clear(); picks.putAll(w.picks); got.clear(); got.putAll(w.got); last = w.last; adding = w.adding; was = null }
 
     /** A cab: the destination is what it is about, and which car it will be is chosen by whoever sits in it. */
+    val cab: Boolean get() = ride
     private val ride = RIDE.containsMatchIn(Names.plain("$goal $app"))
     private val kept = HashSet<String>(); private val looked = HashSet<String>(); private val settled = HashSet<String>(); private val tried = HashSet<String>(); private val picks = LinkedHashMap<String, String>(); private var last: String? = null
     private fun plain(s: String) = Names.plain(s).replace(Regex("\\b(\\d) (dx?)\\b"), "$1$2")
