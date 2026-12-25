@@ -251,12 +251,14 @@ class Worker(private val runner: Runner, private val store: Store, private val t
      * Afterwards she finds things in it that aren't even on the screen.
      */
     private suspend fun wander(h: Hands, j: Job, app: String): Reply {
-        val name = Tara.apps.label(app); val start = SystemClock.elapsedRealtime(); val end = start + 100_000; var m = map(app); val had = m.doors; var presses = 0; var stuck = 0; val done = HashSet<Int>()
+        val name = Tara.apps.label(app); val start = SystemClock.elapsedRealtime(); val end = start + 100_000; var m = map(app); val had = m.doors; var presses = 0; var stuck = 0; val done = HashSet<Int>(); var size = 0; var news = start
         runner.plan("Looking around"); runner.handsOn = true
         // In the settings every installed app has a page. Those are about the apps, and not about the settings.
         val names = if (dev.tara.engine.Signpost.settings(app)) Tara.apps.list.value.map { dev.tara.engine.Atlas.stem(it.label) }.toSet() else emptySet(); val skip = { x: String -> x in names || person(x) }
         suspend fun back() { h.does(Act.Press(Key.BACK)); h.calm(70, 900); if (h.front() != app) { h.bring(app, name); h.calm(90, 1800) } }
         while (SystemClock.elapsedRealtime() < end && presses < 90 && stuck < 6 && !runner.noted) {
+            // For a while nothing has been new. Then she knows it.
+            if (m.rooms.size + m.doors > size) { size = m.rooms.size + m.doors; news = SystemClock.elapsedRealtime() } else if (SystemClock.elapsedRealtime() - news > 16_000) break
             runner.breathe(); h.calm(80, 1500); val l = h.see(); val s = l?.scene
             if (l == null || s!!.app != app || aside(h, l) != null || s.keyboard) { stuck++; back(); continue }
             val (now, room) = m.meet(s, System.currentTimeMillis(), skip) ?: run { stuck++; back(); null } ?: continue; m = now; drawn[app] = m
