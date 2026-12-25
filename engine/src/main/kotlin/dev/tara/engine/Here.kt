@@ -22,6 +22,15 @@ object Here {
     /** The switch in the same line as [n], if [n] is only the name of it. */
     fun switch(s: Scene, n: Node): Node? = if (switches(s, n)) null else s.nodes.filter { s.visible(it) && it.enabled && it.role == Role.SWITCH && it.box.y in n.box.top - n.box.height..n.box.bottom + n.box.height && it.box.left >= n.box.left }.minByOrNull { kotlin.math.abs(it.box.y - n.box.y) }
 
+    /** The slider that [n] is the name of: the nearest one just below it or beside it. */
+    fun slider(s: Scene, n: Node): Node? = if (n.role == Role.SLIDER) n else s.nodes.filter { s.visible(it) && it.enabled && it.role == Role.SLIDER && it.box.y in n.box.top..n.box.bottom + s.height / 10 }.minByOrNull { it.box.y - n.box.y }
+
+    private val SMALL = ("a an the my your his her our their this that it to of on off in into for from with at by and or how do does i you me we is are be can could please now change set turn switch put make let get give " +
+        "show teach tell open go use find see look up down more less enable disable start stop add remove new phone app settings setting").split(' ').toSet()
+    private fun core(s: String) = Names.plain(s).split(' ').filter { it.length > 2 && it !in SMALL }.map { it.removeSuffix("s") }.distinct()
+    /** How much of what was asked for stands on a button word for word, from 0 to 1. "Phone ringtone" has all of "change my ringtone", "Dial pad tones" has nothing of it. */
+    fun word(goal: String, label: String): Float { val want = core(goal).ifEmpty { return 0f }; val has = core(label); return want.count { it in has }.toFloat() / want.size }
+
     private fun said(s: String) = s.trim().let { if (it in setOf("+", "-", "−")) it else Names.plain(it) }
 
     /**
