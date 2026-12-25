@@ -45,12 +45,22 @@ class Notices : NotificationListenerService() {
         if (System.currentTimeMillis() - s.postTime > 15_000 || s.key == lastKey && text(s) == lastText) return
         lastKey = s.key; lastText = text(s)
         Tara.sentry.noticed(s.packageName, title(s))
+        if (Tara.store.prefs.value.wary && (s.notification.category in LETTERS || s.notification.extras.containsKey(Notification.EXTRA_MESSAGES) || s.packageName == android.provider.Telephony.Sms.getDefaultSmsPackage(this))) beware(title(s), text(s))
+    }
+
+    private val warned = HashMap<String, Long>()
+    /** A message that looks like a trick. Judged here on the phone, and said once for every sender and day. */
+    private fun beware(from: String, words: String) {
+        val now = System.currentTimeMillis(); if (words.length < 24 || now - (warned[from] ?: 0L) < 86_400_000L) return
+        val v = dev.tara.engine.Bait.look(words, known = Tara.people.list.value.any { Names.plain(it.name) == Names.plain(from) }) ?: return
+        warned[from] = now; val why = v.why.take(3); Tara.post.beware(from, v.kind, (if (why.size > 1) why.dropLast(1).joinToString(", ") + " and " + why.last() else why.single()).replaceFirstChar(Char::uppercase) + ". " + v.advice)
     }
 
     private var lastKey = ""
     private var lastText = ""
 
     companion object {
+        private val LETTERS = setOf(Notification.CATEGORY_MESSAGE, Notification.CATEGORY_EMAIL, "sms")
         @Volatile private var live: Notices? = null
         private val beat = MutableStateFlow(0)
         val pulse: StateFlow<Int> get() = beat

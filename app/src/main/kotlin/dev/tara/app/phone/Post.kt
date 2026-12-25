@@ -34,6 +34,7 @@ class Post(private val context: Context) {
             NotificationChannel("reminders", "Reminders", NotificationManager.IMPORTANCE_HIGH).apply { description = "What you asked to be reminded of" },
             NotificationChannel("awake", "While Tara listens", NotificationManager.IMPORTANCE_LOW).apply { description = "Shown the whole time she is awake, with a button to pause her"; setShowBadge(false) },
             NotificationChannel("updates", "New versions of Tara", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "Tells you once when there is a new version"; setSound(null, null) },
+            NotificationChannel("careful", "Messages that look like a trick", NotificationManager.IMPORTANCE_HIGH).apply { description = "Tara checks new messages on the phone and warns you about the usual tricks" },
             NotificationChannel("routines", "Routines", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "What a routine did, and anything it needs you for" },
         ))
     }
@@ -65,6 +66,9 @@ class Post(private val context: Context) {
     /** Says what a routine did on its own, or offers the part Android wouldn't let it finish. */
     fun note(id: Int, title: String, text: String, tap: PendingIntent? = null, button: Pair<String, PendingIntent>? = null) = show(id, base("routines").setContentTitle(title).setContentText(text).setStyle(Notification.BigTextStyle().bigText(text))
         .setAutoCancel(true).setContentIntent(tap ?: home()).apply { button?.let { addAction(Notification.Action.Builder(null as Icon?, it.first, it.second).build()) } }.build())
+
+    /** Somebody seems to be after the owner's money or a code. */
+    fun beware(from: String, kind: String, why: String) = show(slot(from.hashCode().toLong() and 0xffff) + 2_000_000, base("careful").setCategory(Notification.CATEGORY_STATUS).setContentTitle("Careful with ${from.take(30)}. $kind").setContentText(why).setStyle(Notification.BigTextStyle().bigText(why)).setAutoCancel(true).setContentIntent(home()).build())
 
     /** There for as long as Tara is awake. Pausing her is one tap from anywhere. */
     fun awake(): Notification = base("awake").setOngoing(true).setShowWhen(false).setContentTitle("Tara is listening").setContentText("Just say what you need. She watches the screen too.").setContentIntent(home())
