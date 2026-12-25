@@ -686,6 +686,13 @@ class Runner(
     }
 
     /** What Tara was asked to look out for has happened. */
+    /** A message that is open right now looks like a trick. The star says so at once, because the next tap may be the one on its link. */
+    fun warn(v: dev.tara.engine.Bait.Verdict) {
+        if (state.value?.busy == true) return; phone.buzz()
+        state.value = Live(now(), "The message on the screen", listOf(Act.Trust), By.TRIGGER, outcomes = listOf(careful(Act.Trust, v)), busy = false)
+    }
+    private fun careful(a: Act, v: dev.tara.engine.Bait.Verdict) = a.done("Careful. ${v.kind}", v.advice).copy(rows = v.why.map { dev.tara.app.data.Row(it.replaceFirstChar(Char::uppercase), "") })
+
     fun spotted(l: dev.tara.app.phone.Lookout) {
         val say = l.what.trim('“', '”', ' ').replaceFirstChar(Char::uppercase)
         phone.buzz()
@@ -1037,7 +1044,7 @@ class Runner(
             Notices.all().filter { page == null || System.currentTimeMillis() - it.at < 5 * 60_000 }.take(6).map { it.text }
         if (texts.isEmpty()) return if (page == null && !Notices.on) a.needs(Need.NOTICES, "Open the message first, or let Tara see your notifications") else a.no("There’s no message here to check. Open it first.")
         val v = texts.mapNotNull { dev.tara.engine.Bait.look(it) }.maxByOrNull { it.score } ?: return a.done("Nothing here looks like a trick", "She knows the usual ones, not every one. Never give a code or a PIN to somebody who writes or calls you.")
-        return a.done("Careful. ${v.kind}", v.advice).copy(rows = v.why.map { dev.tara.app.data.Row(it.replaceFirstChar(Char::uppercase), "") })
+        return careful(a, v)
     }
 
     /** Looks how it is, and does the one or the other. */
