@@ -31,7 +31,9 @@ object Door {
         val from: Context = activity?.takeIf { showing.value } ?: Hands.live ?: activity ?: Tara.app
         val was = showing.value
         if (from !is Activity || i.flags and Intent.FLAG_ACTIVITY_NEW_TASK == 0) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try { from.startActivity(i) } catch (e: ActivityNotFoundException) { return Went.NOWHERE } catch (e: SecurityException) { return Went.NOWHERE }
+        // Nobody has asked for the show. Without it an app is there a third of a second earlier.
+        val quick = runCatching { android.app.ActivityOptions.makeCustomAnimation(from, 0, 0).toBundle() }.getOrNull()
+        try { from.startActivity(i, quick) } catch (e: ActivityNotFoundException) { return Went.NOWHERE } catch (e: SecurityException) { return Went.NOWHERE }
         val target = i.`package` ?: i.component?.packageName
         val seen = withTimeoutOrNull(1600) {
             if (was) { showing.first { !it }; true }
