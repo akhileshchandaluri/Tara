@@ -4,7 +4,7 @@ Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she h
 
 ## 0.10.0 (25 December 2026)
 
-- Hears you far better, with an ear of her own inside the app. It works on nearly every phone, needs no internet, and your voice never leaves it
+- Has an ear of her own inside the app, made for the way English and names sound in India. It needs no internet, and your voice stays on the phone
 - “Show me how to turn on dark mode”: she puts a ring around the next button and waits for your finger, step by step, in any app
 - Reads pages that apps keep to themselves, and copies the text out of any picture: “copy the text from this picture”
 - “No, I said Kiran” puts a name right, and she remembers it. Settings has a new minute of practice in which she gets used to your voice
