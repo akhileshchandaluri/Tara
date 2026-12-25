@@ -53,7 +53,7 @@ class AtlasTest {
         val chats = rows(0, 1080, "Amma", "Rahul", "Cricket on Sunday", "Neha", "Work"); assertFalse(chats.menu); assertTrue(Atlas.things(chats).isEmpty())
     }
     @Test fun looksWithoutTouching() {
-        for (x in listOf("open", "force stop", "uninstall", "archive", "log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
+        for (x in listOf("open", "force stop", "uninstall", "archive", "log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send", "get started", "continue", "set up now", "screen saver", "import contacts", "mute notifications")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
         for (x in listOf("your orders", "account settings", "categories", "help centre")) assertTrue(x, Atlas.harmless(Door(x, role = Role.BUTTON)))
         assertTrue(!Atlas.harmless(Door("dark theme", role = Role.SWITCH)))
         // Her first walk through the settings switched off the mobile data of a test phone. Never again.
