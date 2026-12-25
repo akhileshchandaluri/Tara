@@ -70,11 +70,15 @@ class ShopHome : Page() {
     companion object { val cart = LinkedHashMap<String, Int>(); val shelf = listOf("Paneer roll" to 180, "Masala dosa" to 90, "Veg momos" to 120, "Samosa, 2 pieces" to 40, "Cold coffee" to 110, "Mango lassi" to 80, "Filter coffee" to 35, "Gulab jamun" to 70) }
     override val skin = SHOP
     private var find = ""
+    private val rival get() = packageName.endsWith("bazaar"); private var loaded = false
+    private fun price(p: Int) = if (rival) p * 9 / 10 + 5 else p
     override fun build() {
-        text("Snack Shop", 30f); text("Delivery in 25 minutes to Home", 15f, Color.DKGRAY)
+        // The rival has slow servers, as real shops do.
+        if (rival && !loaded) { text("Bazaar", 30f); text("Loading…", 18f, Color.DKGRAY); body.postDelayed({ loaded = true; redo() }, 1300); return }
+        text(if (rival) "Bazaar" else "Snack Shop", 30f); text("Delivery in 25 minutes to Home", 15f, Color.DKGRAY)
         val f = field("Search snacks"); f.setText(find); f.setOnEditorActionListener { _, _, _ -> find = f.text.toString(); redo(); true }; f.imeOptions = 3; f.setSingleLine(); f.backgroundTintList = null; f.background = plate(0xFFF1EADF.toInt(), 16f); f.setPadding((16 * d).toInt(), (11 * d).toInt(), (16 * d).toInt(), (11 * d).toInt())
         body.addView(View(this), LinearLayout.LayoutParams(1, (8 * d).toInt()))
-        for ((name, price) in shelf.filter { it.first.contains(find.trim(), true) }) item(name, "₹$price" + (cart[name]?.let { ", $it in the cart" } ?: ""), "Add") { cart[name] = (cart[name] ?: 0) + 1; note("added $name"); redo() }
+        for ((name, price) in shelf.filter { it.first.contains(find.trim(), true) }) item(name, "₹${price(price)}" + (cart[name]?.let { ", $it in the cart" } ?: ""), "Add") { cart[name] = (cart[name] ?: 0) + 1; note("added $name"); redo() }
         if (cart.isNotEmpty()) button("View cart (${cart.values.sum()})", true) { startActivity(Intent(this, Cart::class.java)) }
         button("My orders") { startActivity(Intent(this, SignIn::class.java)) }
     }

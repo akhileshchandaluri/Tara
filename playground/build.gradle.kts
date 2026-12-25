@@ -15,6 +15,7 @@ android {
     productFlavors {
         create("chess") { applicationId = "dev.tara.playground.chess"; manifestPlaceholders["home"] = ".ChessHome"; manifestPlaceholders["name"] = "Chess Club" }
         create("shop") { applicationId = "dev.tara.playground.shop"; manifestPlaceholders["home"] = ".ShopHome"; manifestPlaceholders["name"] = "Snack Shop" }
+        create("bazaar") { applicationId = "dev.tara.playground.bazaar"; manifestPlaceholders["home"] = ".ShopHome"; manifestPlaceholders["name"] = "Bazaar" }
         create("cinema") { applicationId = "dev.tara.playground.cinema"; manifestPlaceholders["home"] = ".CinemaHome"; manifestPlaceholders["name"] = "Show Time" }
         create("food") { applicationId = "dev.tara.playground.food"; manifestPlaceholders["home"] = ".FoodHome"; manifestPlaceholders["name"] = "Tiffin" }
         create("work") { applicationId = "dev.tara.playground.work"; manifestPlaceholders["home"] = ".WorkHome"; manifestPlaceholders["name"] = "Linkup" }
