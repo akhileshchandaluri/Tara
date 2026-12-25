@@ -58,7 +58,10 @@ class Glasses(private val context: Context) {
                         for (z in 0 until 3) for (y in 0 until TALL) System.arraycopy(v, (z * TALL + y) * wide[i], x, ((j * 3 + z) * TALL + y) * most, wide[i])
                     }
                     val y = run(m.read, x, longArrayOf(g.size.toLong(), 3, TALL.toLong(), most.toLong())); val kinds = m.letters.size + 1; val moments = y.size / g.size / kinds
-                    for ((j, i) in g.withIndex()) { val r = Painting.words(y, j * moments * kinds, moments, kinds, m.letters); had[keys[i]] = r; put(i, r) }
+                    for ((j, i) in g.withIndex()) {
+                        val at = ArrayList<Int>(); val (t, sure) = Painting.words(y, j * moments * kinds, moments, kinds, m.letters, at); val each = most.toFloat() / moments
+                        val r = dev.tara.engine.Rupee.mend(t, IntArray(at.size) { ((at[it] + .5f) * each).toInt() }, looks[i], wide[i], TALL) to sure; had[keys[i]] = r; put(i, r)
+                    }
                 }
                 out.filterNotNull().filter { it.text.isNotBlank() }.also { Log.i("Tara", "Read ${it.size} lines from the picture in ${SystemClock.elapsedRealtime() - at} ms") }
             }.onFailure { Log.w("Tara", "Reading the picture failed: $it") }.getOrDefault(emptyList())
