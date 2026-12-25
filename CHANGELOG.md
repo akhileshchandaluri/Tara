@@ -2,6 +2,13 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.6 (25 December 2026)
+
+- Warns you the moment you open a message that looks like a trick, in any app with a chat. Android 15 and newer hide many such messages from her while they are only notifications, so the warning often didn't come
+- “Show me the screenshot with…” opens the right picture, also when the photo app still had another one open
+- A note below a timetable, such as “Doors close at 9:45”, is no longer taken for one more exam. And right after a timetable, “remind me to take an umbrella” is about the umbrella
+- A rule you say twice is kept once, so its reminder comes once
+
 ## 0.10.5 (25 December 2026)
 
 - Share a bill, a timetable or an invitation with her, as a picture or a PDF: she says what it costs and when it's due, and puts the dates in your calendar once you've said yes
