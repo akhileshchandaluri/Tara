@@ -56,6 +56,7 @@ import dev.tara.engine.SelfOp
 import dev.tara.engine.Trigger
 import dev.tara.engine.Whether
 import dev.tara.engine.care
+import dev.tara.engine.leansOn
 import dev.tara.engine.needsScreen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -562,12 +563,16 @@ class Runner(
             }
             mine(id) { x -> x.copy(outcomes = x.outcomes + o, check = null, pick = null, saying = null, words = null) }
             if (r is Reply.Ends && r.lesson.isNotEmpty() && !agent.secret.value && !l.here && state.value?.here != true && l.acts.size == 1 && l.by != By.TRIGGER && teachable(l.text)) store.learn(l.text, r.lesson)
-            if (o.status == Status.NEEDS || o.status == Status.FAILED || o.status == Status.STOPPED) break
+            if (o.status == Status.NEEDS || o.status == Status.STOPPED) break
+            // One thing that doesn't work is no reason to leave out the others, unless they build on it.
+            if (o.status == Status.FAILED) { val now = state.value?.takeIf { it.id == id } ?: break; val rest = now.acts.drop(now.outcomes.size); if (rest.isEmpty() || rest.any { it.leansOn(a) }) break }
             // Opening two apps in the same breath makes Android drop the first.
             if (l.outcomes.size + 1 < l.acts.size && o.status == Status.SENT) delay(650)
         }
         val ms = ((SystemClock.elapsedRealtimeNanos() - start) / 1_000_000).toInt()
         handsOn = false
+        // What went wrong on the way is said at the end as well, or nobody would know.
+        mine(id) { x -> val bad = x.outcomes.dropLast(1).filter { it.status == Status.FAILED }; val end = x.outcomes.lastOrNull(); if (bad.isEmpty() || end == null || end.status != Status.DONE && end.status != Status.SENT) x else x.copy(outcomes = x.outcomes.dropLast(1) + end.copy(small = listOfNotNull(end.small, bad.joinToString(" ") { "Not done: ${Say.plan(it.act, name = ::name).big}. ${it.small ?: it.big}" }).joinToString(". "))) }
         mine(id) { it.copy(busy = false, ms = ms, held = null, plan = null) }
         state.value?.takeIf { it.id == id }?.let(::finish)
         follow()
@@ -1095,18 +1100,20 @@ class Runner(
             post.note(post.slot(id), title, "It's time. Tap to go ahead.", go)
             return
         }
-        val done = ArrayList<Outcome>()
+        val done = ArrayList<Outcome>(); val lost = ArrayList<Act>()
         for (a in steps) {
+            // One thing that doesn't work is no reason to leave out the others.
+            if (lost.any { a.leansOn(it) }) { lost += a; done += a.no("The step before it didn’t work."); continue }
             val o = try { does(a, By.TRIGGER) } catch (e: CancellationException) { throw e } catch (e: Exception) { a.no("Something unexpected went wrong: ${e.javaClass.simpleName}.") }
             done += o
-            if (o.status == Status.FAILED || o.status == Status.NEEDS) break
+            if (o.status == Status.FAILED || o.status == Status.NEEDS) { lost += a; android.util.Log.i("Tara", "$title: ${o.big} ${o.small.orEmpty()}"); continue }
             if (o.status == Status.SENT) delay(650)
         }
         val e = Entry(id, id, title, steps, done.map(::discreet), By.TRIGGER, ((SystemClock.elapsedRealtimeNanos() - start) / 1_000_000).toInt(), why)
         store.log(e)
-        val bad = done.lastOrNull { it.status == Status.FAILED || it.status == Status.NEEDS }
+        val (bad, good) = done.partition { it.status == Status.FAILED || it.status == Status.NEEDS }; android.util.Log.i("Tara", "By itself: $title, ${good.size} of ${done.size} steps")
         val back = if (e.canUndo) "Undo" to Bell.intent(context, UNDO, id) else null
-        val text = if (bad != null) "${Say.plan(bad.act, name = ::name).big}: ${bad.small ?: bad.big}" else done.joinToString(", ") { it.big }
+        val text = listOfNotNull(good.joinToString(", ") { it.big }.ifEmpty { null }, bad.joinToString(" ") { "Not done: ${Say.plan(it.act, name = ::name).big}. ${it.small ?: it.big}" }.ifEmpty { null }).joinToString(". ")
         post.note(post.slot(id), title, text, button = back)
     }
 
