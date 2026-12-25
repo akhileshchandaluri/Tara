@@ -251,7 +251,9 @@ fun DeskView(desk: Desk, small: Boolean, link: () -> Unit, day: () -> Unit, foot
             if (wash <= 0f) return@drawBehind
             fun paper() {
                 drawRect(pale); drawRect(Brush.linearGradient(listOf(Color.White.copy(alpha = if (p.dark) .05f else .34f), Color.Transparent, Color.Black.copy(alpha = .06f)), Offset.Zero, Offset(this.size.width, this.size.height)))
-                if (l?.art == null && l?.last?.art == null) motif(kind, paint.copy(pale = pale, solid = solid, deep = deep, on = on), if (pour > 0) level * pour else plan ?: 0f, if (g.linear) line.coerceAtMost(room) else line.coerceAtMost(top + (room - top) * .5f), top + 58 * d, wind(), wash * wash, (l?.text ?: desk.text.text).hashCode(), pictured)
+                // In the small panel there is hardly any room above the words, and a picture there would only lie across them.
+                val under = if (g.linear) line.coerceAtMost(room) else line.coerceAtMost(top + (room - top) * .5f)
+                if (l?.art == null && l?.last?.art == null && !(small && under - top < 210 * d)) motif(kind, paint.copy(pale = pale, solid = solid, deep = deep, on = on), if (pour > 0) level * pour else plan ?: 0f, under, top + 58 * d, wind(), wash * wash, (l?.text ?: desk.text.text).hashCode(), pictured)
                 if (line < this.size.height) {
                     val round = CornerRadius((34 * d).coerceAtMost(line.coerceAtLeast(0f))); val at = Offset(0f, line); val sheet = Size(this.size.width, this.size.height - line + 60 * d)
                     // The solid sheet lies on top of the pale one, so its edge throws a shadow and catches the light.
