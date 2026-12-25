@@ -67,7 +67,25 @@ class Gaze(private val h: Hands) {
         if (s?.app == h.packageName) return
         sight.value = s ?: return; last = s to SystemClock.uptimeMillis()
         withContext(Dispatchers.Default) { remember(s); if (Tara.store.prefs.value.awake && !h.home(s.app)) runCatching { Tara.charter.saw(s) }.onFailure { Log.w("Tara", "The map: $it") } }
-        notice(s)
+        notice(s); withContext(Dispatchers.Default) { runCatching { suspicious(s) }.getOrNull() }?.let { Tara.runner.warn(it) }
+    }
+
+    private val judged = LinkedHashSet<Int>()
+    /**
+     * Somebody has opened a conversation, and a message in it looks like one of the usual tricks. It is pointed out once. Android 15 and newer hide
+     * such messages from her while they are only notifications. Once one is open, she can read it as well as the person can.
+     */
+    private fun suspicious(s: Scene): dev.tara.engine.Bait.Verdict? {
+        val p = Tara.store.prefs.value; if (!p.wary || !p.awake || Tara.runner.live.value?.busy == true) return null
+        // A place to write an answer in the lower half makes it a conversation, in whatever app. A page that only tells about scams has none.
+        val box = s.nodes.firstOrNull { s.visible(it) && it.editable && !it.password && it.box.top > s.height * 45 / 100 } ?: return null
+        val top = s.nodes.filter { s.visible(it) && it.text.isNotBlank() && it.box.bottom < s.height * 14 / 100 }.map { Names.plain(it.text) }; val known = Tara.people.list.value.any { Names.plain(it.name) in top }
+        for (n in s.nodes.asReversed()) {
+            if (n.text.length < 24 || !s.visible(n) || n.box.top > box.box.top || !judged.add(n.text.hashCode())) continue
+            while (judged.size > 600) judged.remove(judged.first())
+            dev.tara.engine.Bait.look(n.text, known)?.let { v -> Log.i("Tara", "An open message looks like a trick: ${v.kind}"); return v }
+        }
+        return null
     }
 
     private fun remember(s: Scene) {
