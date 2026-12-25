@@ -182,6 +182,8 @@ sealed interface Act {
     @Serializable @SerialName("read") data object ReadScreen : Act
     /** Takes the words out of a picture that is open, a photo of a page or a poster, and copies them. */
     @Serializable @SerialName("letters") data object Letters : Act
+    /** Reads a bill, a timetable or an invitation and does with it what [ask] says: reminders, alarms, the calendar. */
+    @Serializable @SerialName("leaflet") data class Leaflet(val ask: String) : Act
     /** Reads the screen aloud. */
     @Serializable @SerialName("drag") data class Drag(val from: String, val to: String) : Act
     /** Scrolls until something comes into view. */
@@ -259,7 +261,7 @@ val Act.domain: Domain
         is Act.Call, is Act.Message, is Act.Mail, is Act.Inbox, is Act.Reply, is Act.Draft, is Act.Compose, Act.CopyCode, is Act.Share, is Act.Post, is Act.Give -> Domain.PEOPLE
         is Act.Directions, is Act.Place, is Act.Weather -> Domain.PLACES
         is Act.Open, is Act.AppInfo, is Act.Uninstall, is Act.Search, is Act.Link, is Act.Settings, is Act.Toggle,
-        is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, Act.Letters, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
+        is Act.Press, is Act.Camera, is Act.Tap, is Act.Type, is Act.Scroll, is Act.Zoom, Act.ReadScreen, Act.Letters, is Act.Leaflet, is Act.Touch, is Act.Drag, is Act.Seek, is Act.Point,
         is Act.Numbers, is Act.Job, is Act.Game, is Act.Watch, is Act.Run, is Act.Teach -> Domain.APPS
         is Act.Draw, is Act.Snap, is Act.Fetch, is Act.Edit, Act.Keep -> Domain.PLACES
         is Act.Automate -> acts.firstOrNull()?.domain ?: Domain.TIME

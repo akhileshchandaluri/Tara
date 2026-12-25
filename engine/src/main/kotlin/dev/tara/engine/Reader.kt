@@ -81,6 +81,7 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         ASIDE.find(text)?.let { m -> val r = read(text.substring(0, m.range.first), last); if (r.gap == null && r.acts.singleOrNull() is Act.Tell) return r.copy(text = text) }
         if (text.length > 1200) return Reading(text, listOf(Act.Ask(text)))
         roam(text)?.let { return it }
+        if (Leaflet.asked(text, clock()) != null) return Reading(text, listOf(Act.Leaflet(text)))
         if (OPENS.containsMatchIn(text)) within(text)?.let { r -> if (settle(text, last).acts.singleOrNull().let { it is Act.Open && it.id == null || it is Act.Ask }) return r }
         Stall.asked(text, lexicon.apps)?.let { (what, at) -> return Reading(text, listOf(Act.Job(what, among = at.mapNotNull { it.id }))) }
         // "Like this song" is a wish, and not the question which song this is.
