@@ -377,7 +377,11 @@ class Hands : AccessibilityService() {
         if (rehearse?.let { r -> r.containsMatchIn(name) || l.scene.name(n).isBlank() && r.containsMatchIn(n.id.replace('_', ' ')) } == true) { buddy.fly(n.box.x, n.box.y); Log.i("Tara", "Rehearsal: would press “${name.take(70)}”"); return a.done("Would press ${Names.short(name)}", Tara.apps.label(l.scene.app)) }
         val before = l.scene.print(); val at = SystemClock.uptimeMillis(); val painted = n.painted || l.scene.nodes.any { it.painted }
         if (!press(l, n, hold)) return a.no("“$name” went away just before the tap.")
-        var after = brings(before, at, 850, painted)
+        // A switch that is slow to answer must not be flipped back by a second press. What counts is how it really stands, and it gets time for that.
+        val lever = if (painted) null else (listOf(n, l.scene.touchable(n)) + l.scene.nodes.filter { x -> x.checkable && l.scene.touchable(n).box.holds(x.box) }).firstOrNull { it.checkable }?.let { x -> l.real(x) to x.checked }
+        fun flipped() = lever?.let { (x, was) -> runCatching { x.refresh() && x.isChecked != was }.getOrDefault(false) } == true
+        var after = brings(before, at, if (lever != null) 1700 else 850, painted)
+        if (lever != null && flipped()) { calm(60, 500); return a.done("Tapped ${Names.short(name)}", Tara.apps.label(l.scene.app)) }
         // Some buttons only listen to one of the two ways of pressing. If nothing at all has come of the first, the other one is tried once,
         // but never with something that would be undone or done twice.
         if (after != null && !hold && after.scene.print() == before && !Guard.isFinal(name) && !TWICE.containsMatchIn(name)) {
