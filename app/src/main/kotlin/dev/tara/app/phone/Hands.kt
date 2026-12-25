@@ -109,7 +109,7 @@ class Hands : AccessibilityService() {
         close = closely
         val watch = gaze.wanted
         serviceInfo = (serviceInfo ?: return).apply {
-            eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or (if (closely || watch) AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED or AccessibilityEvent.TYPE_WINDOWS_CHANGED or AccessibilityEvent.TYPE_VIEW_SCROLLED else 0) or
+            eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or (if (closely || watch) AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED or AccessibilityEvent.TYPE_WINDOWS_CHANGED or AccessibilityEvent.TYPE_VIEW_SCROLLED or AccessibilityEvent.TYPE_VIEW_CLICKED else 0) or
                 (if (closely) AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_VIEW_LONG_CLICKED or AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED else 0)
             notificationTimeout = if (closely) 0 else if (watch) 120 else 60
         }
@@ -128,6 +128,7 @@ class Hands : AccessibilityService() {
             }
         }
         recorder.hear(e)
+        if (near.get() == 0 && e.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && app != null && app != packageName) Tara.charter.pressed(app, (e.contentDescription ?: e.text.joinToString(", ")).toString())
         if (leading && e.eventType == AccessibilityEvent.TYPE_VIEW_CLICKED && app != packageName) e.source?.let { s -> pressed = Rect().also(s::getBoundsInScreen) }
         if (app != packageName) gaze.stir()
     }
@@ -280,19 +281,22 @@ class Hands : AccessibilityService() {
      * Waits for what a press brings: the first look in which something is different, and that is still the same a moment later. The animation
      * goes on meanwhile, and nobody has to wait for its end: Android knows a button wherever it is sliding to.
      */
-    private suspend fun brings(before: Int, since: Long, most: Long): Look? {
+    private suspend fun brings(before: Int, since: Long, most: Long, /** The page is known from its picture only. */ painted: Boolean = false): Look? {
         var last: Look? = null; var print = before; var looked = 0L
         while (true) {
             val now = SystemClock.uptimeMillis()
             // Something was reported, or it is time to look anyway, because some pages never say a word.
             if (changed >= looked || now - looked > 150) {
-                looked = now; val l = glance(); val p = l?.scene?.print()
+                looked = now; val l = if (painted) glance() else bare(); val p = l?.scene?.print()
                 if (l != null && p != null) { last = l; if (p != before && p == print) return l; print = p }
             } else if (print != before) return last
             if (SystemClock.uptimeMillis() - since > most) return last
             delay(if (print != before) 48 else 14)
         }
     }
+
+    /** What Android says about the screen, and nothing else. Whether something has changed shows without a picture. */
+    private suspend fun bare(): Look? = withContext(Dispatchers.Default) { val t = SystemClock.uptimeMillis(); look()?.also { if (!it.scene.blank) kept = it to t } }
 
     private suspend fun glance() = withContext(Dispatchers.Default) {
         val t = SystemClock.uptimeMillis(); val l = look() ?: return@withContext null; if (!l.scene.blank) { kept = l to t; return@withContext l }
@@ -371,17 +375,17 @@ class Hands : AccessibilityService() {
         val name = l.scene.name(n).ifBlank { "it" }
         if (Guard.spends(name, l.scene.app)) return a.no("“$name” spends money, so that tap is yours.")
         if (rehearse?.let { r -> r.containsMatchIn(name) || l.scene.name(n).isBlank() && r.containsMatchIn(n.id.replace('_', ' ')) } == true) { buddy.fly(n.box.x, n.box.y); Log.i("Tara", "Rehearsal: would press “${name.take(70)}”"); return a.done("Would press ${Names.short(name)}", Tara.apps.label(l.scene.app)) }
-        val before = l.scene.print(); val at = SystemClock.uptimeMillis()
+        val before = l.scene.print(); val at = SystemClock.uptimeMillis(); val painted = n.painted || l.scene.nodes.any { it.painted }
         if (!press(l, n, hold)) return a.no("“$name” went away just before the tap.")
-        var after = brings(before, at, 850)
+        var after = brings(before, at, 850, painted)
         // Some buttons only listen to one of the two ways of pressing. If nothing at all has come of the first, the other one is tried once,
         // but never with something that would be undone or done twice.
         if (after != null && !hold && after.scene.print() == before && !Guard.isFinal(name) && !TWICE.containsMatchIn(name)) {
             val same = after.scene.still(n)
-            if (same != null) { Log.i("Tara", "Nothing came of pressing “${name.take(40)}”, so she presses it the other way"); press(after, same, false, other = true); after = brings(before, SystemClock.uptimeMillis(), 500) }
+            if (same != null) { Log.i("Tara", "Nothing came of pressing “${name.take(40)}”, so she presses it the other way"); press(after, same, false, other = true); after = brings(before, SystemClock.uptimeMillis(), 500, painted) }
         }
         // Pages that load over the network show nothing at first. A little patience now saves pressing it twice.
-        if (after != null && after.scene.print() == before) after = brings(before, SystemClock.uptimeMillis(), 1800)
+        if (after != null && after.scene.print() == before) after = brings(before, SystemClock.uptimeMillis(), 1800, painted)
         val moved = after == null || after.scene.print() != before
         val short = Names.short(name)
         return if (moved) a.done("${if (hold) "Held" else "Tapped"} $short", Tara.apps.label(l.scene.app)) else Outcome(a, Status.SENT, "Tapped $short", "Nothing on the screen changed")
