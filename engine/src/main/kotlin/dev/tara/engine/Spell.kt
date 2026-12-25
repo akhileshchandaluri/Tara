@@ -124,25 +124,25 @@ class Spell(private val joint: Joint, private val likely: Likely = Likely.NOTHIN
     private val letters = Array(bits.size) { bits[it].map { c -> if (c == '▁') ' ' else c.lowercaseChar() }.filter { c -> c == ' ' || c.isLetterOrDigit() || c == '\'' }.toCharArray() }
 
     /** One reading, bit by bit. What a bit adds is worked out once, however often it is looked at. */
-    private inner class Path(val before: Path?, val bit: Int, val trail: Likely.Trail, val frame: Likely.Trail, /** The last two whole words, and the one that is being said. */ val first: String, val second: String, val word: String, /** What usual words have earned. */ val used: Float) {
+    private inner class Path(val before: Path?, val bit: Int, val trail: Likely.Trail, val frame: Likely.Trail, /** The last two whole words, and the one that is being said. */ val first: String, val second: String, val word: String, /** What usual words have earned. */ val used: Float, private val long: Int) {
         val next = HashMap<Int, Path>(4)
         val a: Int get() = before?.bit ?: -1
         /** A name counts by its letters or by its bones, whichever says more. */
-        val worth = pull * max(trail.sum, BONE * frame.sum) + lean * used
+        val worth = pull * max(trail.sum, BONE * frame.sum) + lean * used + EACH * long
         fun grow(b: Int): Path = next.getOrPut(b) {
             var t = trail; var f = first; var s = second; var w = word; var u = used; var x = frame
             for (c in letters[b]) { if (c != '\'') t = likely.step(t, c); if (c == ' ') { if (w.isNotEmpty()) { u += usual?.gain(f, s, w) ?: 0f; x = likely.word(x, w); f = s; s = w; w = "" } } else if (c != '\'') w += c }
-            Path(this, b, t, x, f, s, w, u)
+            Path(this, b, t, x, f, s, w, u, long + 1)
         }
         /** The same for a whole word, without looking at bits. */
-        fun word(x: String): Path { var t = likely.step(trail, ' '); for (c in x) t = likely.step(t, c); val u = used + if (word.isNotEmpty()) usual?.gain(first, second, word) ?: 0f else 0f; return Path(this, BLANK, t, if (word.isNotEmpty()) likely.word(frame, word) else frame, if (word.isEmpty()) first else second, if (word.isEmpty()) second else word, x, u) }
+        fun word(x: String): Path { var t = likely.step(trail, ' '); for (c in x) t = likely.step(t, c); val u = used + if (word.isNotEmpty()) usual?.gain(first, second, word) ?: 0f else 0f; return Path(this, BLANK, t, if (word.isNotEmpty()) likely.word(frame, word) else frame, if (word.isEmpty()) first else second, if (word.isEmpty()) second else word, x, u, long + max(1, x.length / 3)) }
         /** What it is worth if nothing comes after it. */
-        fun whole() = pull * max(likely.total(trail), BONE * likely.total(if (word.isNotEmpty()) likely.word(frame, word) else frame)) + lean * (used + (if (word.isNotEmpty() && usual != null) usual.gain(first, second, word) + usual.gain(second, word, Usual.END) else 0f))
+        fun whole() = pull * max(likely.total(trail), BONE * likely.total(if (word.isNotEmpty()) likely.word(frame, word) else frame)) + lean * (used + (if (word.isNotEmpty() && usual != null) usual.gain(first, second, word) + usual.gain(second, word, Usual.END) else 0f)) + EACH * long
         fun text(): String { val l = ArrayList<String>(); var x: Path = this; while (x.before != null) { l += bits[x.bit]; x = x.before!! }; return l.asReversed().joinToString("").replace('▁', ' ').trim() }
     }
     private class Way(val path: Any, val sound: Float, val worth: Float)
 
-    private var ways = listOf(Way(Path(null, BLANK, likely.start, likely.startBones, "", Usual.BEGIN, "", 0f), 0f, 0f))
+    private var ways = listOf(Way(Path(null, BLANK, likely.start, likely.startBones, "", Usual.BEGIN, "", 0f, 0), 0f, 0f))
     private val room = ArrayList<FloatArray>()
 
     /** Goes on from here without changing this one: for looking at a sentence that isn't over yet. */
@@ -178,7 +178,7 @@ class Spell(private val joint: Joint, private val likely: Likely = Likely.NOTHIN
     }
 
     /** What [text] is worth apart from its sound: the names in it, and how usual it is to say that. */
-    private fun worth(text: String): Float { var p = Path(null, BLANK, likely.start, likely.startBones, "", Usual.BEGIN, "", 0f); for (w in Names.plain(text).split(' ')) p = p.word(w); return p.whole() }
+    private fun worth(text: String): Float { var p = Path(null, BLANK, likely.start, likely.startBones, "", Usual.BEGIN, "", 0f, 0); for (w in Names.plain(text).split(' ')) p = p.word(w); return p.whole() }
 
     /**
      * Holds sentences that came from somewhere else, such as the phone's own recogniser, against the same sound. What can't
@@ -203,6 +203,8 @@ class Spell(private val joint: Joint, private val likely: Likely = Likely.NOTHIN
         private val COMMON: (String) -> Boolean = { Sense.own?.common(it) == true }
         /** There are about half as many bones in a name as letters. */
         private const val BONE = 1.7f
+        /** Following several readings at once favours the short ones, so every bit that was heard counts a little. */
+        private const val EACH = .6f
         const val PULL = .3f; const val LEAN = .2f
         private const val BLANK = 0; /** The first bit that is one: before it come the blank and two that are never said. */ private const val FIRST = 3
         private const val FAR = -8f; private const val SURE = -.012f
