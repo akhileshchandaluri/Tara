@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -123,6 +124,10 @@ fun Settings(connect: () -> Unit, ledger: () -> Unit, about: () -> Unit, foot: @
             Column(Modifier.lane().padding(top = 26.dp)) {
                 Head("The English you speak")
                 Choice(TONGUES, prefs.tongue) { v -> set { it.copy(language = v) } }
+                VoicePractice()
+                // Read again on every return, because Android fetches the pack in its own time.
+                LaunchedEffect(beat, prefs.tongue) { Tara.ears.pack() }; val more by Tara.ears.second.collectAsStateWithLifecycle()
+                if (more) Line("A second ear", "Android can listen along, without internet, and the two help each other out. It needs its own language pack for that, about 110 MB.", tail = { Press("Get it") { Tara.ears.pack(true) } })
             }
         }
         item(key = "look") {
