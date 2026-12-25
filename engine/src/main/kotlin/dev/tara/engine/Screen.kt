@@ -98,7 +98,12 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
     private val children: Map<Int, List<Node>> by lazy { nodes.groupBy { it.parent } }
 
     /** Android says next to nothing about this page, although there is one: a game, or an app that keeps its page to itself. */
-    val blank: Boolean by lazy { (canvas != null || nodes.size < 12) && player == null && nodes.count { !it.painted && visible(it) && it.text.ifBlank { it.hint }.count(Char::isLetter) >= 2 } < 6 }
+    val blank: Boolean by lazy {
+        val said = nodes.count { !it.painted && visible(it) && it.text.ifBlank { it.hint }.count(Char::isLetter) >= 2 }
+        // A button with a name is proof enough that Android knows this page, however little there is on it. Reading its picture as well would only take time.
+        val able = nodes.any { !it.painted && visible(it) && it.enabled && (it.clickable || it.editable) && name(it).count(Char::isLetter) >= 2 }
+        player == null && said < 6 && (canvas != null || nodes.size < 12) && (!able || canvas != null && said < 3)
+    }
 
     /** The same page together with what could be read in its picture. */
     fun with(lines: List<Painted>): Scene {
@@ -337,6 +342,9 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
     /** True when the words on the screen say too little to work with, so a picture is needed. A page with nothing but a search box to fill says enough. */
     val thin: Boolean by lazy { val said = nodes.count { visible(it) && (it.clickable || it.editable || it.checkable) && name(it).isNotBlank() }; said < 3 && words.size < 5 && nodes.none { it.editable && visible(it) } || said < 9 && words.size < 9 && canvas?.let { it.box.area > width.toLong() * height * 2 / 5 } == true }
 
+    /** The page is still being fetched: a wheel turns, or grey boxes stand where the words will be. Nobody can do anything with it yet. */
+    val loading: Boolean by lazy { words.size < 14 && nodes.any { visible(it) && !it.editable && (LOADS.containsMatchIn(it.id.replace('_', ' ')) || WAITS.matches(it.text.ifBlank { it.hint }.trim())) } }
+
     /** The words on the screen, each line once. */
     val words: List<String> by lazy { nodes.filter { visible(it) && !it.password && it.text.isNotBlank() && it.text.any(Char::isLetterOrDigit) }.map { it.text.trim().replace(Regex("""\s+"""), " ").take(60) }.distinct() }
 
@@ -449,6 +457,7 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
     }
 
     companion object {
+        private val LOADS = Regex("(?i)\\b(?:progress ?(?:bar|wheel|indicator|circular)?|loading|loader|shimmer\\w*|skeleton\\w*|spinner|lottie loader)\\b"); private val WAITS = Regex("(?i)(?:loading|please wait|fetching|one moment|hang on|almost there)[.!]?|(?:loading|please wait|fetching|getting|searching|finding|one moment|just a (?:sec|second|moment)|hang on|almost there)\\b.{0,40}(?:…|\\.\\.\\.)")
         private val CLOCK = Regex("""(?i)\d{1,2}[:.]\d{2}([:.]\d{2})?\s*([ap]\.?m\.?)?|\d{1,3}\s?%""")
         private val ROLES = mapOf(
             "button" to Role.BUTTON, "icon" to Role.BUTTON, "btn" to Role.BUTTON, "tab" to Role.TAB, "option" to Role.ITEM, "item" to Role.ITEM,

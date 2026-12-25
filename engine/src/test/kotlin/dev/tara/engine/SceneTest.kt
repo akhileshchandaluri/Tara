@@ -159,4 +159,11 @@ class SceneTest {
         val p = page("0 minutes 48 seconds of 3 minutes 15 seconds").player!!; assertEquals(Box(0, 680 - 607, 1080, 680), p.box)
         assertNotNull(page("0:48 of 3:15").player); assertNull("a volume bar is no video", page("Media volume, 40%").player); assertNull("music at the very top", page("0 minutes 48 seconds of 3 minutes 15 seconds", 120).player)
     }
+
+    /** A turning wheel is no page yet, and a page with a progress bar for a film on it is one. */
+    @Test fun knowsAPageThatIsStillLoading() {
+        fun page(id: String, vararg t: String) = Scene("in.app", t.mapIndexed { i, x -> Node(i, -1, Role.TEXT, x, box = Box(40, 200 + i * 60, 900, 250 + i * 60)) } + Node(90, -1, Role.OTHER, "", id = id, box = Box(500, 1100, 600, 1200)))
+        assertTrue(page("progress_bar", "Checkout").loading); assertTrue(page("", "Loading…").loading); assertTrue(page("shimmer_view_container").loading)
+        assertTrue(!page("", "Getting started").loading); assertTrue(!page("", "Your orders", "Loading dock 4 is closed today for repairs, please use the other one").loading); assertTrue(!page("progress_bar", *Array(20) { "Line $it" }).loading)
+    }
 }
