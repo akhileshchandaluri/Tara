@@ -147,6 +147,8 @@ class Runner(
         if (by == By.YOU && !bare && answered(said.text)) return
         if (dev.tara.engine.Parcel.holds(said.text)) { if (!gift(said.text)) begin("Take a routine from a friend", listOf(Act.Answer("This routine is broken", "Ask for it again, and take over the whole message."))); return }
         if (!faint && (by == By.YOU || by == By.VOICE)) {
+            // "Remind me two days before", right after she has read a bill: that is about the bill.
+            if (said.acts.none { it is Act.Leaflet } && lastAct() is Act.Leaflet && Leaflet.after(said.text, LocalDateTime.now()) != null) { run(Reading(said.text, listOf(Act.Leaflet(said.text))), by); return }
             // "Order my usual breakfast". What that is, was said once, or can be seen from what they ordered before.
             if (dev.tara.engine.Usually.asked(said.text) && said.acts.none { it is Act.Run }) {
                 val told = store.prefs.value.know.asReversed().firstNotNullOfOrNull { k -> dev.tara.engine.Usually.told(k)?.takeIf { (name, _) -> name.removePrefix("my ") in Names.plain(said.text) }?.let { (name, what) -> said.text.replace(Regex("(?i)(?:my |the )?" + Regex.escape(name.removePrefix("my "))), what) } }
@@ -693,7 +695,7 @@ class Runner(
 
     /** A bill, a timetable, an invitation: she reads it on the phone, shows what she found, and sets nothing more than one reminder without a yes. */
     private suspend fun leaflet(a: Act.Leaflet): Outcome {
-        val now = LocalDateTime.now(); val wish = Leaflet.asked(a.ask, now) ?: Leaflet.Ask(false, false, false, null, null)
+        val now = LocalDateTime.now(); val wish = Leaflet.asked(a.ask, now) ?: Leaflet.after(a.ask, now) ?: Leaflet.Ask(false, false, false, null, null)
         saying("Reading it"); val lines = Tara.papers.lines(a.ask) ?: return if (Tara.papers.why == dev.tara.app.phone.Papers.HANDS) a.needs(Need.HANDS, "She has to see the page for this") else a.no(Tara.papers.why)
         val s = Leaflet.read(lines, now); val told = Leaflet.tell(s); android.util.Log.i("Tara", "A paper: ${s.kind}, ${s.items.size} things on it")
         if (s.items.isEmpty()) return a.no("She found no day on it that something happens on.")
@@ -1022,7 +1024,9 @@ class Runner(
     /** "Is this a scam?" Looked at on the phone: the page in front, or the newest messages when there is none. */
     private fun trust(a: Act): Outcome {
         val page = Hands.live?.look()?.scene?.takeIf { it.app != context.packageName && Hands.live?.home(it.app) != true }
-        val texts = page?.let { s -> listOf(s.nodes.filter { s.visible(it) && !it.editable }.map { n -> s.name(n).ifBlank { n.text } }.filter { it.length > 1 }.distinct()).flatMap { l -> l.filter { it.length > 23 } + l.joinToString(" ").take(4000) } } ?: Notices.all().take(6).map { it.text }
+        val texts = page?.let { s -> listOf(s.nodes.filter { s.visible(it) && !it.editable }.map { n -> s.name(n).ifBlank { n.text } }.filter { it.length > 1 }.distinct()).flatMap { l -> l.filter { it.length > 23 } + l.joinToString(" ").take(4000) } }.orEmpty() +
+            // The message may only have popped up a moment ago, over whatever is open.
+            Notices.all().filter { page == null || System.currentTimeMillis() - it.at < 5 * 60_000 }.take(6).map { it.text }
         if (texts.isEmpty()) return if (page == null && !Notices.on) a.needs(Need.NOTICES, "Open the message first, or let Tara see your notifications") else a.no("There’s no message here to check. Open it first.")
         val v = texts.mapNotNull { dev.tara.engine.Bait.look(it) }.maxByOrNull { it.score } ?: return a.done("Nothing here looks like a trick", "She knows the usual ones, not every one. Never give a code or a PIN to somebody who writes or calls you.")
         return a.done("Careful. ${v.kind}", v.advice).copy(rows = v.why.map { dev.tara.app.data.Row(it.replaceFirstChar(Char::uppercase), "") })
@@ -1042,7 +1046,7 @@ class Runner(
             is Whether.Heat -> web.outlook()?.let { if (w.above) it.first > w.degrees else it.first < w.degrees }
         }
         if (so == null) return if ((w is Whether.Rain || w is Whether.Heat) && !store.prefs.value.online) a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.") else a.no("She couldn’t find out whether ${Whether.say(w)}.")
-        val why = (if (so) "Because " else "Not so: ") + Whether.say(w); val todo = if (so) a.then else a.other; if (todo.isEmpty()) return a.done("Nothing to do", why)
+        val why = "Because " + Whether.say(if (so) w else Whether.not(w)); val todo = if (so) a.then else a.other; if (todo.isEmpty()) return a.done("Nothing to do", why)
         val all = expand(todo).first.map { does(it, by) }; val bad = all.firstOrNull { it.status != Status.DONE && it.status != Status.SENT }; val o = bad ?: all.last(); val undo = all.mapNotNull { it.undo }
         return o.copy(act = a, small = listOfNotNull(o.small, why).joinToString(". "), undo = if (undo.isEmpty()) null else undo.singleOrNull() ?: Undo.All(undo))
     }
@@ -1068,7 +1072,7 @@ class Runner(
         val what = Say.several(a.acts, name = ::name)
         val r = Routine("r" + UUID.randomUUID().toString().take(8), what.take(48), a.acts, a.trigger, made = System.currentTimeMillis())
         store.put(r); clock.schedule(); Tara.sentry.attach()
-        return a.done(what, Say.trigger(a.trigger), Undo.DropRoutine(r.id))
+        return a.done(what, Say.trigger(a.trigger) + (a.acts.firstNotNullOfOrNull { it as? Act.Either }?.let { ", depending on whether ${Whether.say(it.whether)}" } ?: ""), Undo.DropRoutine(r.id))
     }
 
     /** A trigger or the clock started this. It runs quietly, and never anything that needs a yes. */

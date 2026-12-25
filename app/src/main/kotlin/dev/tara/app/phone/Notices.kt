@@ -42,7 +42,7 @@ class Notices : NotificationListenerService() {
         val s = n ?: return
         if (s.packageName == packageName || s.isOngoing || s.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         // An app re-posting an old message must not set off a routine again.
-        if (System.currentTimeMillis() - s.postTime > 15_000 || s.key == lastKey && text(s) == lastText) return
+        if (System.currentTimeMillis() - s.postTime > 15_000 || s.key == lastKey && text(s) == lastText) { if (dev.tara.app.BuildConfig.DEBUG) android.util.Log.i("Tara", "Passed over a message, ${System.currentTimeMillis() - s.postTime} ms old"); return }
         lastKey = s.key; lastText = text(s)
         Tara.sentry.noticed(s.packageName, title(s))
         if (Tara.store.prefs.value.wary && (s.notification.category in LETTERS || s.notification.extras.containsKey(Notification.EXTRA_MESSAGES) || s.packageName == android.provider.Telephony.Sms.getDefaultSmsPackage(this))) beware(title(s), text(s))
@@ -52,7 +52,7 @@ class Notices : NotificationListenerService() {
     /** A message that looks like a trick. Judged here on the phone, and said once for every sender and day. */
     private fun beware(from: String, words: String) {
         val now = System.currentTimeMillis(); if (words.length < 24 || now - (warned[from] ?: 0L) < 86_400_000L) return
-        val v = dev.tara.engine.Bait.look(words, known = Tara.people.list.value.any { Names.plain(it.name) == Names.plain(from) }) ?: return
+        val v = dev.tara.engine.Bait.look(words, known = Tara.people.list.value.any { Names.plain(it.name) == Names.plain(from) }); android.util.Log.i("Tara", "A message of ${words.length} letters: ${v?.kind ?: "fine"}"); if (v == null) return
         warned[from] = now; val why = v.why.take(3); Tara.post.beware(from, v.kind, (if (why.size > 1) why.dropLast(1).joinToString(", ") + " and " + why.last() else why.single()).replaceFirstChar(Char::uppercase) + ". " + v.advice)
     }
 

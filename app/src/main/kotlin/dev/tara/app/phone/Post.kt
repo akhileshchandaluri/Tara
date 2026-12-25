@@ -68,7 +68,7 @@ class Post(private val context: Context) {
         .setAutoCancel(true).setContentIntent(tap ?: home()).apply { button?.let { addAction(Notification.Action.Builder(null as Icon?, it.first, it.second).build()) } }.build())
 
     /** Somebody seems to be after the owner's money or a code. */
-    fun beware(from: String, kind: String, why: String) = show(slot(from.hashCode().toLong() and 0xffff) + 2_000_000, base("careful").setCategory(Notification.CATEGORY_STATUS).setContentTitle("Careful with ${from.take(30)}. $kind").setContentText(why).setStyle(Notification.BigTextStyle().bigText(why)).setAutoCancel(true).setContentIntent(home()).build())
+    fun beware(from: String, kind: String, why: String) = show(slot(from.hashCode().toLong() and 0xffff) + 2_000_000, base("careful").setCategory(Notification.CATEGORY_STATUS).setContentTitle("Careful: ${kind.replaceFirstChar(Char::lowercaseChar)}").setContentText("From ${from.take(30)}. $why").setStyle(Notification.BigTextStyle().bigText("From ${from.take(30)}. $why")).setAutoCancel(true).setContentIntent(home()).build())
 
     /** There for as long as Tara is awake. Pausing her is one tap from anywhere. */
     fun awake(): Notification = base("awake").setOngoing(true).setShowWhen(false).setContentTitle("Tara is listening").setContentText("Just say what you need. She watches the screen too.").setContentIntent(home())
