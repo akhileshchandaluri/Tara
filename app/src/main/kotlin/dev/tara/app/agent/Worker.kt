@@ -63,6 +63,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val show = (a as? Act.Job)?.show == true
         /** How many screens of this page she has looked through for the way on. */
         var scans = 0
+        /** How often she has waited for a page to stand still. Some never do. */
+        var calm = 0
         /** What the person was shown, one after the other. */
         val trail = ArrayList<String>()
         /** What the errand is about, also for whatever is said about it afterwards. */
@@ -431,6 +433,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             return Next.Over(j.ends(j.a.done(j.told.ifBlank { "Done" }, "In $here")))
         }
         // The words to be written say nothing about where to press.
+        // Whoever only points has time to wait until the page stands still.
+        if (j.show) { h.settle(260, 1800); h.fresh(); h.see()?.let { now -> if (now.scene.print() != s.print() && j.calm++ < 4) return Next.Again } }
         val p = finger((if (say != null) goal.replace(say, " ") else goal).trim().ifEmpty { goal }, s)
             // It found the name, and the button for it stands beside it.
             ?.let { p -> if (!p.there) p else dev.tara.engine.Here.button(goal, s, p.node)?.let { b -> Log.i("Tara", "Its button is “${s.name(b).take(20)}”"); dev.tara.engine.Finger.Pick(b, p.sure, true, p.label, 0) }
@@ -439,7 +443,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // The title of a page leads nowhere, however well it fits. What does may be further down, and when nobody can be asked for the way she looks for it herself.
         val leads = p != null && (p.there || s.touchable(p.node).clickable || p.node.painted)
         // Whoever only points may be less certain than somebody who presses. The person sees where it says "Dark theme", and decides.
-        val need = if (j.show && p?.there == true) .45f else .8f
+        val need = if (j.show && p?.there == true) .38f else .8f
         if ((p == null || !leads || p.sure < need || key in j.pressed0) && (j.show || store.prefs.value.link == null) && s.scrolls && j.scans < 6) {
             j.scans++; runner.saying("Looking for the way"); if (h.closely { h.does(Act.Scroll(dev.tara.engine.Way.DOWN)) }.status == Status.DONE) { h.settle(140, 900); return Next.Again }
         }

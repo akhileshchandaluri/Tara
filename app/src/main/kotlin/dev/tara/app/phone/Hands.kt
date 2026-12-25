@@ -84,7 +84,8 @@ class Hands : AccessibilityService() {
     override fun onServiceConnected() {
         live = this
         listen(false)
-        buddy = Buddy(this)
+        // Should Android have connected her twice, the one before has to go, or there would be two of her.
+        if (::buddy.isInitialized) buddy.remove(); buddy = Buddy(this)
         // Android may be asking something at this very moment.
         if (buddy.inTheWay()) buddy.shy(true)
         state.value = true
@@ -232,7 +233,12 @@ class Hands : AccessibilityService() {
 
     suspend fun <T> closely(f: suspend () -> T): T { listen(true); try { return f() } finally { if (!recorder.on) listen(false) } }
 
-    private suspend fun glance() = withContext(Dispatchers.Default) { look()?.let { wear(it) } }
+    private suspend fun glance() = withContext(Dispatchers.Default) {
+        val l = look() ?: return@withContext null; if (!l.scene.blank) return@withContext l
+        // A page that is only just opening has no words yet either. Those are worth a moment, and need no picture.
+        if (SystemClock.uptimeMillis() - changed < 500) { settle(260, 900); look()?.let { if (!it.scene.blank) return@withContext it } }
+        wear(look() ?: l)
+    }
 
     val glasses = Glasses(this)
     private class Read(val app: String, val at: Long, val lines: List<dev.tara.engine.Painted>, /** What the picture looked like. */ val look: Int)
@@ -705,8 +711,11 @@ class Hands : AccessibilityService() {
      * Shows where the next press goes and waits for the person's own finger. If they press something else, that counts as
      * well, and she goes on from wherever that has led.
      */
-    suspend fun lead(a: Act, l: Look, n: Node, short: String, enough: () -> Boolean): Outcome {
-        val before = l.scene.print(); var box = n.box; val here = Tara.apps.label(l.scene.app)
+    suspend fun lead(a: Act, from: Look, what: Node, short: String, enough: () -> Boolean): Outcome {
+        // A page that is still sliding in would look as if something had been pressed.
+        settle(180, 1600); fresh(); val l = glance() ?: from; val name = from.scene.name(what); val s0 = l.scene
+        fun same(s: Scene): Node? = s.still(what) ?: s.nodes.filter { s.visible(it) && it.role == what.role && s.name(it) == name }.minByOrNull { kotlin.math.abs(it.box.y - what.box.y) }
+        val n = same(s0) ?: what; val before = s0.print(); var box = n.box; val here = Tara.apps.label(s0.app)
         pressed = null; leading = true; buddy.lead(box)
         try {
             val end = SystemClock.uptimeMillis() + 120_000; var looked = SystemClock.uptimeMillis(); var shown = looked
@@ -714,12 +723,14 @@ class Hands : AccessibilityService() {
                 delay(80); if (enough()) return a.done("Showing you $short", here)
                 pressed?.let { r -> buddy.lead(null); settle(220, 2600); return a.done(if (Rect.intersects(r, Rect(box.left, box.top, box.right, box.bottom))) "You tapped $short" else "You pressed something else", here) }
                 val t = SystemClock.uptimeMillis(); if (changed <= looked && t - looked < (if (n.painted) 1300 else 4000)) continue; looked = t
-                val s = glance()?.scene ?: continue
-                if (s.app != l.scene.app) { settle(200, 2000); return a.done("You tapped $short", here) }
+                var s = glance()?.scene ?: continue
+                if (s.app != s0.app) { settle(200, 2000); return a.done("You tapped $short", here) }
                 if (s.print() == before) continue
-                // Something moved. If the button is still there, only the clock has ticked or the page was pushed a little.
-                val m = s.still(n) 
+                var m = same(s)
+                // Gone? Only if it still is once everything has come to rest.
+                if (m == null) { settle(260, 2000); s = glance()?.scene ?: continue; m = if (s.app == s0.app) same(s) else null }
                 if (m == null || m.checked != n.checked || m.selected && !n.selected || m.text != n.text && n.role == Role.BUTTON) { settle(220, 2000); return a.done("You tapped $short", here) }
+                // The page was pushed a little, or only the clock has ticked.
                 if (m.box != box || t - shown > 15_000) { box = m.box; shown = t; buddy.lead(box) }
             }
             return a.no("Nobody pressed “$short”. Ask her again whenever you like.")
