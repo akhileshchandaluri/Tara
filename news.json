@@ -1,16 +1,16 @@
 {
-  "code": 23,
-  "name": "0.10.6",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.6/Tara-0.10.6.apk",
-  "size": 113362233,
-  "sha256": "540086b09f2bf953dd705bda84a41658c263f8b76a08a528b02ed9df562b5c02",
+  "code": 24,
+  "name": "0.10.7",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.7/Tara-0.10.7.apk",
+  "size": 113361497,
+  "sha256": "b57ded6c88374bc8f4c5f378a0e30ce0f80bfe2c1d0293648a5257cae90df503",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Warns you the moment you open a message that looks like a trick, in any app with a chat. Android 15 and newer hide many such messages from her while they are only notifications, so the warning often didn't come",
+    "Warns you the moment you open a message that looks like a trick, in any app with a chat, and the warning now stays for 20 seconds. In 0.10.6 it was gone after three, which is no time to read it",
     "“Show me the screenshot with…” opens the right picture, also when the photo app still had another one open",
-    "A note below a timetable, such as “Doors close at 9:45”, is no longer taken for one more exam. And right after a timetable, “remind me to take an umbrella” is about the umbrella",
-    "A rule you say twice is kept once, so its reminder comes once"
+    "A note below a timetable, such as “Doors close at 9:45”, is no longer taken for one more exam, and a rule you say twice is kept once",
+    "“Is there a new version” asks her for one"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
