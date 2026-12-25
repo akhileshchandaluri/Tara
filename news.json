@@ -1,14 +1,16 @@
 {
-  "code": 16,
-  "name": "0.9.2",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.9.2/Tara-0.9.2.apk",
-  "size": 31912928,
-  "sha256": "142129d117f764f795740a535208d9da6a83c0946c78b22734ea86740eeec670",
+  "code": 17,
+  "name": "0.10.0",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.0/Tara-0.10.0.apk",
+  "size": 113028816,
+  "sha256": "00a249b75e1294383df4164da880dc3b03d5b24e3cff1459f4ce57fb891c2b9c",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "A picture or drawing always leaves room for its title, on every phone",
-    "The settings offer English only: India, US or UK"
+    "Hears you far better, with an ear of her own inside the app. It works on nearly every phone, needs no internet, and your voice never leaves it",
+    "“Show me how to turn on dark mode”: she puts a ring around the next button and waits for your finger, step by step, in any app",
+    "Reads pages that apps keep to themselves, and copies the text out of any picture: “copy the text from this picture”",
+    "“No, I said Kiran” puts a name right, and she remembers it. Settings has a new minute of practice in which she gets used to your voice"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
