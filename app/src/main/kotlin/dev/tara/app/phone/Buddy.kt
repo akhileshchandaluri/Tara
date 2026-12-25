@@ -521,7 +521,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
                 }
                 o != null -> Column {
                 Row(Modifier.padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (l.undone) Glyph.UNDO else if (o.status == Status.STOPPED) Glyph.STOP else if (o.status == Status.FAILED) Glyph.CLOSE else if (o.status == Status.SENT) Glyph.FORWARD else Glyph.CHECK, size = 20.dp, pen = 2.6f); Spacer(Modifier.width(10.dp))
+                    Icon(if (l.undone) Glyph.UNDO else if (o.warns) Glyph.CARE else if (o.status == Status.STOPPED) Glyph.STOP else if (o.status == Status.FAILED) Glyph.CLOSE else if (o.status == Status.SENT) Glyph.FORWARD else Glyph.CHECK, size = 20.dp, pen = 2.6f); Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f, false).padding(vertical = 6.dp)) {
                         Words(if (l.undone) "Put back" else if (l.acts.size > 1 && o.status == Status.DONE) l.why ?: if (l.acts.size == 2) "Both done" else "All ${l.acts.size} done" else if (o.status == Status.FAILED) Say.plan(o.act, name = name).big else o.big, style = Type.strong, lines = 3)
                         (if (l.undone || l.small) null else o.small)?.let { Words(it, style = Type.small, lines = 6) }
