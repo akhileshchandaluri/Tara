@@ -601,7 +601,7 @@ internal object Rules {
         on(95, "[i (want|would like) to] (send|give|leave|write) [some|my] feedback (about|on|for|to) (you|tara|your (maker|developer|creator))", "i have [some|an|a] (feedback|idea|suggestion|complaint) (about|for) (you|tara|your (maker|developer|creator))", "report a (bug|problem) (with|in) (you|tara)") { self(SelfOp.FEEDBACK) }
         on(94, "help [me]", "what can (you|i) (do|say|ask)", "[show|list] [me] [all|the|your] commands", "[show] examples", "(kya kya|kya) kar sakte ho", "how does this work", "how do i use (this|you)") { self(SelfOp.HELP) }
         on(86, "teach [you|tara] [to|how to|a skill|a routine|something] [new]", "(watch|learn from) me", "let me (show|teach) you [something|how]", "record a (skill|routine|task|macro)", "learn [a] [new] (skill|routine|task)") { act(Act.Teach()) }
-        on(84, "teach (you|tara) [to|how to] {x:text}", "(learn how to|let me show you how to|watch me|i will teach you to|record a skill for|record a routine for) {x:text}") { act(Act.Teach(it.text("x")!!.replaceFirstChar(Char::uppercase))) }
+        on(84, "teach (you|tara) [to|how to] {x:text}", "(learn how to|let me show you how to|watch me|i will teach you to|record a skill for|record a routine for) {x:text}", "(learn|watch|remember|see|look|notice|save) how i {x:text}", "(remember|save) how to {x:text}", "(let me|i will|i|now i) (teach|show) you [how] (i|to) {x:text}", "learn [this|a|my|the] [new] way (i|to) {x:text}") { act(Act.Teach(it.text("x")!!.replaceFirstChar(Char::uppercase))) }
     }
 
     /** What can follow "when". Built as automations with nothing to do yet. */
