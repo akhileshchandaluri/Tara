@@ -105,7 +105,7 @@ class Suggest(private val lexicon: Lexicon, private val log: List<Deed> = emptyL
     companion object {
         private val HERE = Regex("""(?i)\b(this|that|these|those|here|it)\b""")
         /** What people don't expect a phone to do for them, one or two a day among the everyday things. */
-        val SHOW = listOf("Draw a sailing boat", "Take a selfie, put a crown on me", "Play chess for me", "Write a birthday wish for a friend", "Tell me a story in five lines", "Draw a cat on a windowsill", "Give me three ideas for dinner", "Explain black holes simply", "Draw a mountain at sunset", "Write an email asking for a day off", "Quiz me on capitals")
+        val SHOW = listOf("Show me how to make the text bigger", "Draw a sailing boat", "Take a selfie, put a crown on me", "Play chess for me", "Write a birthday wish for a friend", "Tell me a story in five lines", "Draw a cat on a windowsill", "Give me three ideas for dinner", "Explain black holes simply", "Draw a mountain at sunset", "Write an email asking for a day off", "Quiz me on capitals")
         fun minutesApart(a: LocalTime, b: LocalTime): Int = abs(ChronoUnit.MINUTES.between(a, b).toInt()).let { minOf(it, 1440 - it) }
 
         val IDEAS = """
@@ -116,6 +116,7 @@ class Suggest(private val lexicon: Lexicon, private val log: List<Deed> = emptyL
             Dark mode on|Airplane mode on|Turn on hotspot|Turn on battery saver|Auto rotate off|Open settings|Open display settings|Recent apps|Go home|Go back|Scroll down|Read this screen
             Search|Search YouTube for|Take a selfie|Record a video|Scan QR code|Start the stopwatch|Snooze|Stop the alarm|Show timers|Cancel the timer|Add 5 minutes to the timer|Undo
             When I plug in headphones play music|When battery is below 20% turn on battery saver|Every weekday at 7 am turn off Do Not Disturb|Turn off Wi-Fi in 30 minutes|Flip a coin|Roll a dice
+            Show me how to turn on dark mode|Show me how to change my ringtone|Show me how to change the wallpaper|Copy the text from this picture
             Teach you something|What can you do|Split 1800 between 4|Louder|Quieter|Brighter|Dimmer|Mute notifications|Reply|Call|Text|WhatsApp
         """.trim().split('|', '\n').map { it.trim() }
     }

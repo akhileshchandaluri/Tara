@@ -23,7 +23,7 @@ data class Reading(
     /** True when the phone can do all of this by itself. */
     /** It is about a picture that is taken, changed or given to someone. */
     val pictures get() = acts.any { it is Act.Snap || it is Act.Fetch || it is Act.Edit || it is Act.Post || it is Act.Give || it is Act.Keep }
-    val local get() = acts.isNotEmpty() && acts.none { it is Act.Ask || it is Act.Rewrite || it is Act.Draft || it is Act.Job && it.or == null || it is Act.Compose && it.or == null || it is Act.Draw }
+    val local get() = acts.isNotEmpty() && acts.none { it is Act.Ask || it is Act.Rewrite || it is Act.Draft || it is Act.Job && it.or == null && !(it.show && it.id == "com.android.settings") || it is Act.Compose && it.or == null || it is Act.Draw }
     /** True when Tara knows what this is, even if a model has to help with it. */
     val known get() = acts.isNotEmpty() && acts.none { it is Act.Ask && it.about == null }
 }
