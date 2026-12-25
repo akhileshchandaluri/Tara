@@ -112,7 +112,15 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime, /** What 
     /** Whether this is a job she can help with at all. */
     val able = wants.thing != null && !wants.judged && (given != null || GETS.containsMatchIn(Names.plain(goal)))
     /** One step, what it is for, and what to tell. */
-    class Move(val wish: Wish, val why: String)
+    class Move(val wish: Wish, val why: String) {
+        /** What was named stands there. Anything else is the next best thing, and on a page that is still filling up the best may be about to come. */
+        val sure: Boolean get() = why.endsWith("is what was asked for") || wish is Wish.Tap && CLEAR.containsMatchIn(why)
+        private companion object { val CLEAR = Regex("^\\d{1,2}[:.]\\d{2}.{0,8} at \\S") }
+    }
+    private class Was(val settled: Set<String>, val tried: Set<String>, val looked: Set<String>, val picks: Map<String, String>, val got: Map<String, Int>, val last: String?, val adding: String?)
+    private var was: Was? = null
+    /** Takes the last move back, as if she had never looked. */
+    fun undo() { val w = was ?: return; fun <T> MutableSet<T>.back(x: Set<T>) { clear(); addAll(x) }; settled.back(w.settled); tried.back(w.tried); looked.back(w.looked); picks.clear(); picks.putAll(w.picks); got.clear(); got.putAll(w.got); last = w.last; adding = w.adding; was = null }
 
     /** A cab: the destination is what it is about, and which car it will be is chosen by whoever sits in it. */
     private val ride = RIDE.containsMatchIn(Names.plain("$goal $app"))
@@ -136,6 +144,7 @@ class Pilot(goal: String, app: String, private val now: LocalDateTime, /** What 
     /** The next step on [s], or null when somebody has to think about it. */
     fun next(s: Scene): Move? {
         if (!able) return null
+        was = Was(settled.toSet(), tried.toSet(), looked.toSet(), LinkedHashMap(picks), HashMap(got), last, adding)
         // What was settled before the change still is, unless the app stands at its front door again.
         if (kept.isNotEmpty()) { if (!s.front) settled += kept; kept.clear() }
         val can = s.nodes.filter { s.visible(it) && it.enabled && !it.editable && !it.password && s.touchable(it).let { t -> t.clickable && t.enabled } && s.name(it).length in 1..140 && !Scene.advert(s.name(it)) }.distinctBy { s.touchable(it).at to plain(s.name(it)) }
