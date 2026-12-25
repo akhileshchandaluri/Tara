@@ -302,7 +302,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             for ((d, _) in doors) {
                 if (presses >= most || SystemClock.elapsedRealtime() > end || runner.noted) return false; runner.breathe()
                 tried += room.n.toString() + d.stem; val here = h.see() ?: return false; val n = d.find(here.scene) ?: continue; if (dev.tara.engine.Atlas.touchy(here.scene, n)) continue
-                presses++; val after = h.peek(here, n)?.scene ?: continue
+                presses++; val was = SystemClock.elapsedRealtime(); val after = h.peek(here, n)?.scene; Log.i("Tara", "Looks behind “${d.stem}” of ${doors.size}, ${SystemClock.elapsedRealtime() - was} ms: ${if (after == null) "nothing new" else if (after.app != app) "another app" else "a page of ${after.nodes.size} things"}"); if (after == null) continue
                 if (after.app == app && FLIPPED.containsMatchIn(here.scene.news(after))) { h.see()?.let { x -> d.find(x.scene)?.let { h.peek(x, it) } }; continue }
                 if (after.app != app) { h.does(Act.Press(Key.BACK)); h.calm(70, 900); if (h.front() != app) { h.bring(app, name); h.calm(90, 1500) }; continue }
                 if (after.same(here.scene) && after.words == here.scene.words) continue
