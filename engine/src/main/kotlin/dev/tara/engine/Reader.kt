@@ -42,12 +42,16 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
     /** [asked] says that it was only a question. Those are for her to show when they are about this phone, and for her to answer otherwise. */
     private fun guide(what: String, asked: Boolean): Reading? {
         val goal = what.trim().trimEnd('?', '.', '!').replace(Regex("(?i)\\s*\\b(?:step by step|please|tara|on (?:my|this) (?:phone|mobile)|in (?:my|this) phone)$"), ""); if (goal.length < 4) return null
-        val r = settle(goal, null); val app = Early.mentioned(goal, lexicon.apps)
-        val set = r.acts.isNotEmpty() && r.acts.all { it is Act.Toggle || it is Act.Settings || it is Act.Brightness || it is Act.ScreenTimeout || it is Act.Quiet || it is Act.Ringer } || SETTING.containsMatchIn(Names.plain(goal))
+        val r = settle(goal, null); val known = Signpost.knows(what, asked)
+        // "Keep the screen on longer" has nothing to do with an app called Keep Notes.
+        val app = Early.mentioned(goal, lexicon.apps)?.takeUnless { known && Names.plain(it.label) !in Names.plain(goal) }
+        val set = r.acts.isNotEmpty() && r.acts.all { it is Act.Toggle || it is Act.Settings || it is Act.Brightness || it is Act.ScreenTimeout || it is Act.Quiet || it is Act.Ringer } || SETTING.containsMatchIn(Names.plain(goal)) || app == null && known
         // "Show me how to tie a tie" is no matter of a phone.
         if (app == null && !set && (asked || !PHONE.containsMatchIn(Names.plain(goal)))) return null
         val at = app ?: if (set) lexicon.apps.firstOrNull { it.id == "com.android.settings" } else null
-        return Reading(goal, listOf(Act.Job(goal.replaceFirstChar(Char::uppercaseChar), at?.label, at?.id, show = true)))
+        // "Put a password on my phone" is about the lock. Without the phone it would be about passwords.
+        val whole = if (known && !Signpost.knows(goal, false)) what.trim().trimEnd('?', '.', '!') else goal
+        return Reading(goal, listOf(Act.Job(whole.replaceFirstChar(Char::uppercaseChar), at?.label, at?.id, show = true)))
     }
 
     internal class Heard(val acts: List<Act>, val gap: Gap?, val score: Int, val sure: Boolean = true)
