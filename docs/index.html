@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tara: say it, and she does it on your phone</title>
+<meta name="description" content="A free, open-source Android assistant that works inside your apps. She taps, types, scrolls and books, and stops at Pay. Your voice stays on your phone.">
+<meta property="og:title" content="Say it. She does it on your phone.">
+<meta property="og:description" content="Tara is a free Android assistant that works inside your apps. Your voice stays on your phone.">
+<meta property="og:image" content="https://raw.githubusercontent.com/akhileshchandaluri/Tara/main/docs/images/social.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2236">
+<style>
+@font-face { font-family: Tara; src: url(fonts/tara.woff2) format("woff2"); font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap }
+:root { --paper: #f4f7f0; --ink: #12241b; --turmeric: #ffb020; --geru: #b8431d; --sky: #0b2236; --words: var(--paper); --faint: #b9cbd2 }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { font: 430 18px/1.55 Tara, Roboto, system-ui, sans-serif; color: var(--words); background: var(--sky); transition: background-color .9s ease, color .5s ease }
+body[data-sky=dawn] { --sky: #f7d9b4; --words: #2b1a10; --faint: #6d4a33 }
+body[data-sky=noon] { --sky: #d5ebe9; --words: #0f2a2c; --faint: #35595c }
+body[data-sky=evening] { --sky: #7a2f4a; --words: #fff1e6; --faint: #f0c4c0 }
+body[data-sky=night] { --sky: #0b2236; --words: #f4f7f0; --faint: #b9cbd2 }
+h1, h2, .said { font-weight: 860; font-stretch: 130%; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance }
+h1 { font-size: clamp(2.6rem, 8.4vw, 6.4rem) } h2 { font-size: clamp(1.9rem, 5vw, 3.6rem) }
+p { max-width: 62ch; text-wrap: pretty } a { color: inherit; text-underline-offset: .18em }
+.wide { width: min(1160px, 100% - 40px); margin-inline: auto }
+.top { background: #061722; color: var(--paper); --faint: #b9cbd2 } .top img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; max-height: 54vh }
+.intro { padding: clamp(28px, 6vw, 72px) 0 clamp(60px, 9vw, 120px); display: grid; gap: 24px }
+.intro p { font-size: clamp(1.1rem, 2.1vw, 1.45rem); line-height: 1.45 }
+.get { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center }
+.button { display: inline-flex; align-items: center; gap: .6em; background: var(--turmeric); color: #1d1402; text-decoration: none; font-weight: 680; font-size: 1.15rem; padding: .95em 1.6em; border-radius: 999px; transition: transform .18s ease, background-color .18s ease }
+.button:hover { background: #ffc24d; transform: translateY(-2px) } .button:active { transform: translateY(1px) }
+:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 4px; border-radius: 8px } .button:focus-visible { border-radius: 999px; outline-color: currentColor }
+.small { color: var(--faint); font-size: 1rem }
+section { padding: clamp(56px, 10vw, 130px) 0 }
+.hour { display: grid; gap: clamp(22px, 4vw, 48px) } .hour > div:first-child { display: grid; gap: 14px }
+.clock { font-weight: 640; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--faint) }
+.said { font-size: clamp(1.8rem, 5.4vw, 4rem) }
+.film { width: 100%; height: auto; border-radius: 22px; display: block; background: #061722 }
+.tall .film { max-width: 400px; justify-self: center; border-radius: 30px }
+@media (min-width: 860px) { .hour.tall { grid-template-columns: 1.15fr .85fr; align-items: center } .hour.tall.turn > div { order: 2 } }
+.rules { list-style: none; padding: 0; display: grid; gap: 0; margin-top: 26px } .rules li { display: grid; grid-template-columns: minmax(8.5em, 1fr) 2.4fr; gap: 8px 28px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent) } .rules b { font-weight: 700 }
+@media (max-width: 640px) { .rules li { grid-template-columns: 1fr } }
+ol.steps { padding-left: 1.25em; display: grid; gap: 14px; margin-top: 22px; max-width: 62ch } ol.steps li::marker { font-weight: 800 }
+details { border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding: 18px 0; max-width: 74ch } summary { cursor: pointer; font-weight: 640; font-size: 1.12rem } details p { margin-top: 10px }
+footer { padding: 46px 0 70px; color: var(--faint) } footer p + p { margin-top: 10px }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } html { scroll-behavior: auto } }
+</style>
+</head>
+<body data-sky="night">
+
+<header class="top" data-sky-of="night">
+  <img src="images/hero.webp" width="1280" height="720" alt="Two eyes open in a dark hall. A phone as tall as a door lights up behind them, and Tara, a smiling golden star, comes out of it.">
+  <div class="wide intro">
+    <h1>Say it. She does it on your phone.</h1>
+    <p>Tara is an Android assistant that works inside your apps. She taps, types, scrolls and books for you, and she stops at Pay. Your voice stays on the phone.</p>
+    <div class="get">
+      <a class="button" data-get href="https://github.com/akhileshchandaluri/Tara/releases/latest">Download for Android</a>
+      <span class="small">Free and open source. <span data-size>130 MB</span>, Android 9 and newer, no account.</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section data-sky-of="dawn"><div class="wide hour">
+  <div><p class="clock">6:30 in the morning</p><p class="said">“Remind me to… call the bank at five.”</p>
+  <p>You may think in the middle of a sentence. Tara listens to your words, not to a clock, so she knows when you're done and when you aren't. And she knows how names in India sound: Karthik, Kartik and Carthick are one person to her.</p></div>
+</div></section>
+
+<section data-sky-of="noon"><div class="wide hour">
+  <div><p class="clock">12 noon</p><p class="said">“Book two tickets for tomorrow, 12 pm.”</p>
+  <p>One sentence, nine steps, 23 seconds, in the real BookMyShow. Every word turns golden once it's done. Then “make it four tickets”, and she changes it without starting over. The last button says Pay, and that one is yours.</p></div>
+  <img class="film" loading="lazy" src="images/booking.webp" width="1200" height="675" alt="One long sentence turns golden word by word while Tara goes through BookMyShow and stops at Pay">
+</div></section>
+
+<section data-sky-of="noon"><div class="wide hour">
+  <div><p class="clock">4 in the afternoon</p><p class="said">“Show me how to turn on dark mode.”</p>
+  <p>Sometimes you don't want it done, you want to learn it. Then she only points. A ring around the next button, your finger, and on to the next one. Made for parents and grandparents, and for every app you've just installed.</p></div>
+  <img class="film" loading="lazy" src="images/guide.webp" width="2000" height="1250" alt="Tara puts a ring around Display and touch, then around the switch beside Dark theme, and then the phone is dark">
+</div></section>
+
+<section data-sky-of="evening"><div class="wide hour tall">
+  <div><p class="clock">7 in the evening</p><p class="said">“Play chess for me.”</p>
+  <p>She sees the board, thinks and moves. 23 moves later it was checkmate, against the computer on Chess.com. She doesn't play rated games against people, because that would be cheating.</p></div>
+  <img class="film" loading="lazy" src="images/chess.webp" alt="Tara plays against the computer on Chess.com until it says checkmate">
+</div></section>
+
+<section data-sky-of="evening"><div class="wide hour tall turn">
+  <div><p class="clock">8:30 in the evening</p><p class="said">“Draw a sailing boat at sunset.”</p>
+  <p>Line by line, while you watch. Then “add a red balloon”, if you like.</p></div>
+  <img class="film" loading="lazy" src="images/drawing.webp" alt="A sailing boat at sunset appears line by line">
+</div></section>
+
+<section data-sky-of="night"><div class="wide hour tall">
+  <div><p class="clock">11 at night</p><p class="said">“It's too dark in here.”</p>
+  <p>And the torch is on, a tenth of a second later. There are no commands to learn. Say it the way you'd say it to a friend.</p></div>
+  <img class="film" loading="lazy" src="images/little.webp" alt="Open calculator, open Play Store, it's too dark in here, volume 40 percent, each done at once">
+</div></section>
+
+<section data-sky-of="night"><div class="wide">
+  <h2>What she never does</h2>
+  <ul class="rules">
+    <li><b>Pay</b><span>Pay, Place order, Subscribe: she gets everything ready and leaves that button to you.</span></li>
+    <li><b>Type a password</b><span>On a page with a password, a code or a card number she types nothing at all.</span></li>
+    <li><b>Go near your bank</b><span>She stays out of banking, payment and password apps.</span></li>
+    <li><b>Send without asking</b><span>You see exactly what goes out, and to whom, and say yes.</span></li>
+    <li><b>Give your voice away</b><span>Speech is understood inside the app, without internet. The exception is an old or very small phone that can't do it. <a href="https://github.com/akhileshchandaluri/Tara/blob/main/PRIVACY.md">Everything in detail</a></span></li>
+  </ul>
+</div></section>
+
+<section id="get" data-sky-of="dawn"><div class="wide">
+  <h2>Get her in two minutes</h2>
+  <ol class="steps">
+    <li>Open this page on your phone and tap <b>Download for Android</b>. Android asks once whether your browser may install apps.</li>
+    <li>Open Tara. She asks for the microphone, the screen and your notifications, one page each, and shows what to tap on your phone. You can skip any of them.</li>
+    <li>Talk. In Settings she can get used to your voice in a minute.</li>
+  </ol>
+  <p class="get" style="margin-top:30px"><a class="button" data-get href="https://github.com/akhileshchandaluri/Tara/releases/latest">Download for Android</a> <a href="https://github.com/akhileshchandaluri/Tara">See the code on GitHub</a></p>
+  <div style="margin-top:44px">
+    <details><summary>Android says “Restricted setting”</summary><p>Android is stricter with apps that don't come from a store. Open Tara's app info, tap the three dots at the top, choose “Allow restricted settings”, and turn the switch on again. Tara shows you the way when it happens.</p></details>
+    <details><summary>Google Play Protect or Samsung blocks her</summary><p>Play Protect stops many apps from outside the Play Store that ask for screen access, and Tara needs that to press buttons for you. Samsung's Auto Blocker stops every app from outside a store. The <a href="https://github.com/akhileshchandaluri/Tara#get-her-on-your-phone">readme</a> explains both, and what turning them off means.</p></details>
+    <details><summary>Does she need the internet or an AI account?</summary><p>For everyday things, no: opening, tapping, scrolling, alarms, messages, film tickets and orders. With a free key from FreeAI, a separate service that isn't part of Tara, she also answers questions, draws and thinks through long errands.</p></details>
+    <details><summary>What doesn't work yet?</summary><p>Her new ear has been tested with recordings made by a computer, not with many real voices. She has met one phone model so far, a Galaxy S22+. If something doesn't work on yours, <a href="https://github.com/akhileshchandaluri/Tara/issues/new/choose">please tell us</a>.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer data-sky-of="night"><div class="wide">
+  <p>Made in India by <a href="https://github.com/akhileshchandaluri">Akhilesh Chandaluri</a>. Free under the Apache License 2.0.</p>
+  <p>Names of apps belong to their owners, and Tara isn't connected to any of them. This page counts nobody and keeps nothing.</p>
+</div></footer>
+
+<script>
+// The sky follows the hour that is being read.
+const seen = new IntersectionObserver(all => { for (const e of all) if (e.isIntersecting) document.body.dataset.sky = e.target.dataset.skyOf }, { rootMargin: "-48% 0px -48% 0px" })
+document.querySelectorAll("[data-sky-of]").forEach(x => seen.observe(x))
+// The newest version, straight from the file that every Tara reads. Without it the buttons lead to the release page.
+fetch("https://raw.githubusercontent.com/akhileshchandaluri/Tara/main/news.json").then(r => r.json()).then(n => {
+  if (!/^https:\/\/github\.com\/akhileshchandaluri\/Tara\/releases\//.test(n.apk)) return
+  document.querySelectorAll("[data-get]").forEach(a => a.href = n.apk); document.querySelectorAll("[data-size]").forEach(s => s.textContent = Math.round(n.size / 1e6) + " MB")
+}).catch(() => {})
+</script>
+</body>
+</html>
