@@ -241,7 +241,7 @@ object Say {
         is Act.Later -> Phrase(several(a.acts, now, name), up(moment(a.at, now)))
         is Act.Run -> Phrase(name(a.routine), if (a.item != null) "Routine with ${a.item}" else "Routine")
         is Act.Teach -> Phrase(a.name ?: "Teach Tara", "Show it once. Tara repeats it.")
-        is Act.Either -> Phrase(several(a.then, now, name).ifBlank { "Nothing" } + (if (a.other.isEmpty()) "" else ", or ${several(a.other, now, name).replaceFirstChar(Char::lowercaseChar)}"), "Depending on whether ${Whether.say(a.whether)}")
+        is Act.Either -> Phrase(several(a.then, now, name).ifBlank { "Nothing" } + (if (a.other.isEmpty()) "" else ", or ${several(a.other, now, name).replaceFirstChar(Char::lowercaseChar)}"), (if (a.other.isEmpty()) "If " else "Depending on whether ") + Whether.say(a.whether))
         is Act.Automate -> Phrase(several(a.acts, now, name), trigger(a.trigger))
         is Act.Self -> Phrase(when (a.op) { SelfOp.UNDO -> "Undo"; SelfOp.AGAIN -> "Do it again"; SelfOp.STOP -> "Stop"; SelfOp.HELP -> "What Tara can do"; SelfOp.SLEEP -> "Stop listening"; SelfOp.WAKE -> "Start listening"; SelfOp.GO_ON -> "Go on"; SelfOp.FRESH -> "Start a new conversation"; SelfOp.SECRET -> "Talk without keeping anything"; SelfOp.UPDATE -> "Look for a new version"; SelfOp.FEEDBACK -> "Send feedback" })
         is Act.Ask -> Phrase(a.text, a.about?.let { "About ${it.what}" })
