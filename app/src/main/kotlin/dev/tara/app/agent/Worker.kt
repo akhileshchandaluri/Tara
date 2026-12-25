@@ -182,7 +182,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
      */
     private suspend fun compare(h: Hands, a: Act, what: String, among: List<String>, fresh: Shield, allow: suspend (About, String) -> Boolean): Reply {
         val start = SystemClock.elapsedRealtime(); val shops = among.map { Shop(it, Tara.apps.label(it)) }; runner.handsOn = true; runner.plan("Compares ${shops.joinToString(", ") { it.name }}")
-        val cabs = shops.all { dev.tara.engine.Pilot("ride to $what", it.name, java.time.LocalDateTime.now()).cab }
+        val cabs = shops.all { dev.tara.engine.Stall.cab(it.name) }
         if (cabs) for (x in shops) {
             val to = what.split(' ').filter { it !in setOf("ride", "cab", "taxi", "auto", "bike", "trip") }.joinToString(" ").ifBlank { what }
             val o = (work(h, a, "Book a ride to $to", x.name, x.id, fresh, allow, false, 30, null) as? Reply.Ends)?.outcome; x.open = o?.status == Status.DONE; x.what = o?.big.orEmpty()
@@ -190,7 +190,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         } else {
             for (x in shops) {
                 runner.breathe(); runner.saying("Searching ${x.name}"); val site = dev.tara.engine.Here.site(x.id)
-                x.open = site != null && Tara.errands.inside(x.id, site, what) && h.comes(x.id, 4500) || h.bring(x.id, x.name) && run { h.calm(90, 1800); runCatching { h.lookUp(a, what).status == Status.DONE }.getOrDefault(false) || true }
+                x.open = site != null && Tara.errands.inside(x.id, site, what) && h.comes(x.id, 4500) || h.bring(x.id, x.name) && run { h.calm(90, 1800); runCatching { h.lookUp(a, what, wait = false).status == Status.DONE }.getOrDefault(false) || true }
                 Log.i("Tara", "${x.name} is searching after ${SystemClock.elapsedRealtime() - start} ms")
             }
             for (x in shops) if (x.open) {
@@ -548,7 +548,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
      * that has opened. Null when it isn't sure, and then somebody who can think has to look.
      */
     private suspend fun hand(h: Hands, j: Job, l: Look, goal: String, faint: Boolean): Next? {
-        val s = l.scene; val here = Tara.apps.label(s.app); val x = Tara.mind.value.weave.parts(goal).singleOrNull(); val say = x?.get(dev.tara.engine.Sort.TEXT)
+        val s = l.scene; val here = Tara.apps.label(s.app); val goal = goal.replace(Regex("(?i)\\s+(?:in|on|from|inside|within)\\s+(?:the |my )?${Regex.escape(here)}(?: app)?$"), "").ifBlank { goal }; val x = Tara.mind.value.weave.parts(goal).singleOrNull(); val say = x?.get(dev.tara.engine.Sort.TEXT)
         if (goal.split(' ').size > 22) { j.lost = true; return null }
         j.write?.let { words ->
             // "Comment nice picture": the box is open now, and what is left is to write that and send it off.

@@ -554,29 +554,34 @@ class Hands : AccessibilityService() {
     }
 
     /** Searches in whatever app is open, the way a thumb does it: the box, or the magnifier and then the box, the words, and enter. */
-    suspend fun lookUp(a: Act, words: String): Outcome = closely {
+    /** Waits until something came of a search: a few new words, or a page that has changed and stands still. */
+    private suspend fun answers(was: Set<String>, words: String) {
+        val start = SystemClock.uptimeMillis(); while (SystemClock.uptimeMillis() - start < 2600) { val s = glance()?.scene ?: break; val new = s.words.count { it !in was && it != words.trim() }; if (new >= 3 || (new > 0 || SystemClock.uptimeMillis() - start > 900) && quiet > 260) break; delay(50) }
+    }
+
+    suspend fun lookUp(a: Act, words: String, /** Without it she goes on at once and lets the app search by itself. */ wait: Boolean = true): Outcome = closely {
         var l = patient() ?: return@closely a.no("There's nothing here to search in."); blocked(l)?.let { return@closely a.no(it) }
         val start = SystemClock.uptimeMillis(); var last: String? = null; var box = l.scene.searchBox
         for (k in 0..1) {
             if (box != null) break
             val g = l.scene.glass(last) ?: break; last = l.scene.name(g).trim().ifBlank { g.id.replace('_', ' ') }; press(l, g, false)
             val end = SystemClock.uptimeMillis() + 2200
-            while (SystemClock.uptimeMillis() < end) { delay(90); fresh(); val now = look() ?: continue; l = now; box = now.scene.searchBox ?: now.scene.nodes.filter { now.scene.visible(it) && it.editable && it.enabled && !it.password }.singleOrNull(); if (box != null || writing && now.scene.nodes.none { it.editable }) break }
+            while (SystemClock.uptimeMillis() < end) { delay(40); fresh(); val now = look() ?: continue; l = now; box = now.scene.searchBox ?: now.scene.nodes.filter { now.scene.visible(it) && it.editable && it.enabled && !it.password }.singleOrNull(); if (box != null || writing && now.scene.nodes.none { it.editable }) break }
             if (box == null && writing) break
         }
         // Some apps draw the box themselves. Android doesn't list it then, but the keyboard writes into it all the same.
         if (box == null && writing && last != null) {
             settle(80, 500); val was = l.scene.words.toSet(); val o = byKeys(a, words, true) ?: return@closely a.no("The search box doesn't take words."); if (o.status != Status.DONE) return@closely o
-            val end = SystemClock.uptimeMillis() + 2600; while (SystemClock.uptimeMillis() < end) { val s = glance()?.scene ?: break; if (s.words.count { it !in was && it != words.trim() } >= 3) break; delay(120) }
+            if (wait) answers(was, words)
             Log.i("Tara", "Searched in ${front()} by keys within ${SystemClock.uptimeMillis() - start} ms"); return@closely a.done("“${words.take(60)}”", "Searched ${front()?.let(Tara.apps::label) ?: "here"}")
         }
         val b = box ?: return@closely a.no("This page has no search.").also { Log.i("Tara", "No search box in ${front()}, pressed ${last ?: "nothing"}") }
-        settle(60, 400); l = glance() ?: l; val f = l.scene.still(b) ?: l.scene.searchBox ?: l.scene.nodes.firstOrNull { it.editable && l.scene.visible(it) } ?: return@closely a.no("The search box went away.")
+        calm(40, 400); l = glance() ?: l; val f = l.scene.still(b) ?: l.scene.searchBox ?: l.scene.nodes.firstOrNull { it.editable && l.scene.visible(it) } ?: return@closely a.no("The search box went away.")
         val was = l.scene.words.toSet(); val o = put(a, l, f, words, true)
         if (o.status == Status.FAILED) return@closely o
         // The keyboard's search key doesn't reach every app. Then the suggestion that says the same thing does.
         if (o.status == Status.SENT) { val now = glance() ?: return@closely o; val hit = now.scene.nodes.firstOrNull { now.scene.visible(it) && !it.editable && Names.plain(now.scene.name(it)) == Names.plain(words) && now.scene.touchable(it).clickable } ?: return@closely a.no("The search didn't start."); press(now, hit, false) }
-        val end = SystemClock.uptimeMillis() + 2600; while (SystemClock.uptimeMillis() < end) { val s = glance()?.scene ?: break; if (s.words.count { it !in was && it != words.trim() } >= 3) break; delay(120) }
+        if (wait) answers(was, words)
         Log.i("Tara", "Searched in ${front()} within ${SystemClock.uptimeMillis() - start} ms")
         a.done("“${words.take(60)}”", "Searched ${front()?.let(Tara.apps::label) ?: "here"}")
     }
