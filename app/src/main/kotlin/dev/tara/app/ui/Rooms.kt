@@ -241,7 +241,8 @@ fun Editor(r: Routine, close: () -> Unit) {
         trouble = when { name.isBlank() -> "Give it a name you can say."; steps.isEmpty() -> "Add at least one step."
             Tara.store.routines.value.routines.any { it.id != r.id && Names.plain(it.name) == Names.plain(name) } -> "There’s already a routine called ${name.trim()}."
             cue != null && !Routine.safeAlone(acts) -> "Calls, replies and deletions always wait for your yes, so this can’t run by itself."
-            Tara.mind.value.reader.read(name).let { it.local && it.acts.none { a -> a is Act.Run } } -> "“${name.trim()}” already means something to Tara. Pick another name."
+            // "Check my attendance" could be a box to tick on some page. Whoever shows her what it means knows better than such a guess.
+            Tara.mind.value.reader.read(name).let { it.local && it.acts.none { a -> a is Act.Run || a is Act.Tap || a is Act.Seek || a is Act.Type || a is Act.Search || a is Act.Open && a.id == null } } -> "“${name.trim()}” already means something to Tara. Pick another name."
             else -> null }
         if (trouble != null) return
         val done = r.copy(name = name.trim(), acts = acts, trigger = cue, on = on, sample = sample.takeIf { acts.any { a -> Routine("", "", listOf(a)).takesItem } })
