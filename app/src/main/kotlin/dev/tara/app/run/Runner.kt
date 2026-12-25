@@ -160,7 +160,7 @@ class Runner(
             // "No, I meant the college portal": that is done instead, and the next time she knows it.
             val lately = meantFor?.takeIf { SystemClock.elapsedRealtime() - it.second < 90_000 }?.first
             if (lately != null) dev.tara.engine.Slips.meant(said.text, lately) { x -> Tara.read(x, deep = false).let { r -> r.known && r.gap == null && r.acts.none { a -> a is Act.Search } } }?.let { t ->
-                val r = Tara.read(t); if (r.acts.isNotEmpty() && r.gap == null && r.acts.none { it is Act.Ask }) { android.util.Log.i("Tara", "“$lately” means “$t” from now on"); if (state.value?.busy == true) stop(); store.learn(lately, r.acts); meantFor = null; run(r, by); return }
+                val r = Tara.read(t); if (r.acts.isNotEmpty() && r.gap == null && r.acts.none { it is Act.Ask }) { android.util.Log.i("Tara", "“$lately” means “$t” from now on"); if (state.value?.busy == true) stop(); meantFor = null; scope.launch { takeBack(lately); store.learn(lately, r.acts, mine = true); run(r, by) }; return }
             }
             // "Go back to where we chose the theatre", in the middle of a booking or right after it.
             dev.tara.engine.Trail.asked(said.text)?.let { x -> if (Names.only(x, Tara.apps.list.value) { it.label }?.let { it.score > .84 } != true) agent.worker.canGoBack(x)?.let { (label, id) ->
@@ -180,9 +180,8 @@ class Runner(
         if (dev.tara.app.SnapActivity.open && l?.busy == true) { if (plain in PAUSES || plain == "slow down") { dev.tara.app.SnapActivity.steady(); return }; if (plain in SHOOTS) { dev.tara.app.SnapActivity.now(); return } }
         if (!faint && !bare && self != SelfOp.SLEEP && self != SelfOp.WAKE && (by == By.VOICE || by == By.YOU) && turned(r, by, l, self)) return
         // "Do it now": what is waiting is dropped, and what she is at is put aside, so that "go on" still finds it.
-        // While she asks "Which one?", somebody who names another app doesn't answer her. The question waits until they say "go on".
-        val aside = l?.busy == true && l.pick != null && !l.faint && self == null && r.gap == null && !bare && (by == By.VOICE || by == By.YOU) &&
-            r.acts.any { x -> ((x as? Act.Open)?.id ?: (x as? Act.Job)?.id).let { it != null && it != ((l.acts.lastOrNull { a -> a is Act.Job } as? Act.Job)?.id ?: front()) } }
+        // While she asks "Which one?" or "Send it?", somebody who wants something else doesn't answer her. The question waits until they say "go on".
+        val aside = l?.busy == true && (l.pick != null || l.check != null) && !l.faint && self == null && !bare && (by == By.VOICE || by == By.YOU) && Here.elsewhere(r, (l.acts.lastOrNull { a -> a is Act.Job } as? Act.Job)?.id ?: front()?.id)
         val now1 = r.acts.singleOrNull(); val once = aside || l?.busy == true && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU) && Here.atOnce(r.text) &&
             !(now1 is Act.Ask || now1 is Act.Tap || now1 is Act.Seek || now1 is Act.Job && (now1.id == null || now1.id == (l.acts.lastOrNull { it is Act.Job } as? Act.Job)?.id))
         if (once) { android.util.Log.i("Tara", "At once: ${r.text}, and ${if (aside) 0 else later.size} more are dropped"); if (!aside) later.clear(); park(false) }
@@ -1144,6 +1143,12 @@ class Runner(
             state.value = if (back) Live(e.id, e.text, e.acts, e.by, e.why, after, busy = false, undone = true) else Live(now(), "Undo", listOf(Act.Self(SelfOp.UNDO)), outcomes = listOf(Act.Self(SelfOp.UNDO).no("It has changed since, so Tara left it alone.")), busy = false)
             phone.tick()
         }
+    }
+
+    /** What was done for [text] a moment ago was the wrong thing, so it is put back before the right one is done. */
+    private suspend fun takeBack(text: String) {
+        val e = store.diary.value.lastOrNull { it.text == text && System.currentTimeMillis() - it.at < 120_000 } ?: return
+        store.log(e.copy(outcomes = e.outcomes.reversed().map { o -> if (o.undo != null && o.status != Status.UNDONE && runCatching { restore(o.undo) }.getOrDefault(false)) o.copy(status = Status.UNDONE) else o }.reversed()))
     }
 
     private suspend fun restore(u: Undo): Boolean = when (u) {
