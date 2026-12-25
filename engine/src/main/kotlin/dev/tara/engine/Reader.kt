@@ -23,7 +23,7 @@ data class Reading(
     /** True when the phone can do all of this by itself. */
     /** It is about a picture that is taken, changed or given to someone. */
     val pictures get() = acts.any { it is Act.Snap || it is Act.Fetch || it is Act.Edit || it is Act.Post || it is Act.Give || it is Act.Keep }
-    val local get() = acts.isNotEmpty() && acts.none { it is Act.Ask || it is Act.Rewrite || it is Act.Draft || it is Act.Job && it.or == null && !(it.show && it.id == "com.android.settings") || it is Act.Compose && it.or == null || it is Act.Draw }
+    val local get() = acts.isNotEmpty() && acts.none { it is Act.Ask || it is Act.Rewrite || it is Act.Draft || it is Act.Job && it.or == null && !it.roam && it.among.isEmpty() && !(it.show && it.id == "com.android.settings") || it is Act.Compose && it.or == null || it is Act.Draw }
     /** True when Tara knows what this is, even if a model has to help with it. */
     val known get() = acts.isNotEmpty() && acts.none { it is Act.Ask && it.about == null }
 }
@@ -55,6 +55,14 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         return Reading(goal, listOf(Act.Job(whole.replaceFirstChar(Char::uppercaseChar), at?.label, at?.id, show = true)))
     }
 
+    /** "Get to know Amazon", "learn this app". "Learn how I check my attendance" is something else, and so is learning Spanish. */
+    private fun roam(text: String): Reading? {
+        val x = ROAMS.find(text)?.groupValues?.get(1)?.trim() ?: return null
+        if (Names.plain(x) in setOf("this", "this app", "it", "the app", "this one", "this application")) return Reading(text, listOf(Act.Job("Get to know this app", roam = true)))
+        val app = Names.only(x.replace(Regex("(?i) (?:app|application)$"), ""), lexicon.apps) { it.label }?.takeIf { it.score > .84 }?.item ?: return null
+        return Reading(text, listOf(Act.Job("Get to know ${app.label}", app.label, app.id, roam = true)))
+    }
+
     internal class Heard(val acts: List<Act>, val gap: Gap?, val score: Int, val sure: Boolean = true)
 
     fun read(raw: String, last: Act? = null): Reading {
@@ -63,6 +71,8 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         // "What's my battery at, look it up in settings" is one question, and where the answer comes from is Tara's business.
         ASIDE.find(text)?.let { m -> val r = read(text.substring(0, m.range.first), last); if (r.gap == null && r.acts.singleOrNull() is Act.Tell) return r.copy(text = text) }
         if (text.length > 1200) return Reading(text, listOf(Act.Ask(text)))
+        roam(text)?.let { return it }
+        Stall.asked(text, lexicon.apps)?.let { (what, at) -> return Reading(text, listOf(Act.Job(what, among = at.mapNotNull { it.id }))) }
         // "Like this song" is a wish, and not the question which song this is.
         if (LIKES.matches(Names.plain(text))) return Reading(text, listOf(Act.Job(text, null, null)))
         val plain = Names.plain(text)
@@ -518,6 +528,7 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         private val UNDOES = Regex("\\b(?:reminders?|alarms?|timers?|notes?)\\b.*\\b(?:cancel|delete|remove|hatao|clear|off|show|list)\\b")
         private val FINDS = Regex("^(?:(?:please|can you|could you|let me|just|now|ok|okay) )*(?:find|search|look for|get|see) (?:it|that|this|them|him|her|one)(?: (?:for me|please|now))*$")
         private val LIKES = Regex("^(?:(?:please|can you|could you|now|ok|okay) )*(?:like|love|heart|dislike) (?:this|that|the|it)(?: (?:song|track|video|reel|post|photo|picture|short|one|tweet|please|now|too|also))*$")
+        private val ROAMS = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|go and|go)[\\s,]+)*(?:learn|get to know|explore|study|map(?: out)?|look around(?: in)?|walk through|find your way (?:around|in|through)|learn your way (?:around|in|through)) (?:the |my )?(.{2,40}?)[.!]?$")
         private val HOWTO = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|just)[\\s,]+)*(?:show me (?:how (?:to|i can|i could|do i|you)|the way to)|teach me (?:how )?to|guide me (?:through (?:how to )?|to |how to |on how to )|walk me through (?:how to )?|help me learn (?:how )?to|i want to learn (?:how )?to|how (?:do|can|could|should|would) (?:i|we|you) |how to |tell me how to )(.+)$")
         private val STEPS = Regex("(?i)^(?:(?:please|can you|could you|help me|hey|tara)[\\s,]+)*(.+?) step by step[.!?]?$")
         private val SETTING = Regex("\\b(?:wi ?fi|bluetooth|hotspot|ring ?tone|wallpaper|brightness|dark (?:mode|theme)|light (?:mode|theme)|font|(?:text|letters?|screen|display|writing) (?:size|bigger|larger|smaller)|screen (?:lock|timeout|time out|saver)|finger ?print|face unlock|battery saver|power saving|notification sounds?|system language|phone language|storage|airplane mode|flight mode|mobile data|data usage|sim card|auto ?rotat\\w+|do not disturb|dnd|nfc|vpn|(?:software|system|phone) update|default (?:app|browser)|always on display|lock ?screen|home ?screen|app permissions?|permissions)\\b")
