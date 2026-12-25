@@ -1,16 +1,16 @@
 {
-  "code": 22,
-  "name": "0.10.5",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.5/Tara-0.10.5.apk",
-  "size": 113357197,
-  "sha256": "33d49222623e1ff37922fd11f391aca1ce051f3066429af7cd0afcdbd6744698",
+  "code": 23,
+  "name": "0.10.6",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.6/Tara-0.10.6.apk",
+  "size": 113362233,
+  "sha256": "540086b09f2bf953dd705bda84a41658c263f8b76a08a528b02ed9df562b5c02",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Share a bill, a timetable or an invitation with her, as a picture or a PDF: she says what it costs and when it's due, and puts the dates in your calendar once you've said yes",
-    "“Show me the screenshot with the Wi-Fi password” finds it by what is written on it",
-    "Routines work again, and one sentence makes one: “every morning, if it rains, remind me to take an umbrella”. There are ready-made ones to begin with, each has a button to try it, and you can share one with a friend",
-    "“No, I meant the torch”: she takes the wrong thing back, does the right one, and knows it the next time"
+    "Warns you the moment you open a message that looks like a trick, in any app with a chat. Android 15 and newer hide many such messages from her while they are only notifications, so the warning often didn't come",
+    "“Show me the screenshot with…” opens the right picture, also when the photo app still had another one open",
+    "A note below a timetable, such as “Doors close at 9:45”, is no longer taken for one more exam. And right after a timetable, “remind me to take an umbrella” is about the umbrella",
+    "A rule you say twice is kept once, so its reminder comes once"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
