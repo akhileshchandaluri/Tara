@@ -312,6 +312,16 @@ object Here {
     private val rather = Regex("\\b(?:instead|leave (?:it|that|this)|forget (?:it|that|this|about)|never mind|rather|not that|cancel (?:it|that|this)|stop (?:it|that|this)|no no|nahi|nahin|vaddu|voddu|first|right now|immediately)\\b")
     private val then = Regex("^(?:(?:and|ok|okay|so|please|now) )*(?:then|after that|after this|afterwards|next|later|once (?:you re|youre|its|it s|that s|thats) done|when (?:you re|youre|its|it s|that s|thats) done|uske baad|iske baad|taruvata|tarvata)\\b ?")
     fun beside(a: Act) = a is Act.Torch || a is Act.Brightness || a is Act.Volume || a is Act.Mute || a is Act.Ringer || a is Act.Quiet || a is Act.Timer || a is Act.TimerControl || a is Act.Stopwatch || a is Act.Alarm || a is Act.Remind || a is Act.Note || a is Act.Answer || a is Act.Convert || a is Act.Chance || a is Act.ScreenTimeout || a is Act.Tell && a.fact != Fact.DEEDS
+    /** While she asks "Which one?", this can't be the answer: it names something else to do. [app] is where the question comes from. */
+    fun elsewhere(said: Reading, app: String?): Boolean = said.gap == null && said.acts.any { when (it) {
+        is Act.Open -> it.id != app
+        is Act.Job -> it.among.isNotEmpty() || it.roam || it.id != null && it.id != app
+        is Act.Search -> web.containsMatchIn(Names.plain(said.text))
+        // These can be about the page with the question on it.
+        is Act.Ask, is Act.Tap, is Act.Seek, is Act.Type, is Act.Scroll, is Act.Zoom, is Act.Drag, is Act.Point, is Act.Numbers, is Act.Press, is Act.ReadScreen, is Act.Touch, is Act.Media, is Act.Self, is Act.Wait, is Act.Tell, is Act.Copy -> false
+        else -> !beside(it)
+    } }
+    private val web = Regex("\\b(?:on|in) (?:google|youtube|the web|chrome)\\b")
     private val tunes = Regex("\\b(?:music|songs?|gaan[ae]|gana|pata|paata|track|playlist|spotify|podcast|audio|sound)\\b")
     /** "Play", "pause" and "next" with an app open are about that app, unless something to listen to is named. */
     fun tune(words: String) = tunes.containsMatchIn(Names.plain(words))
