@@ -97,6 +97,9 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
 
     private val children: Map<Int, List<Node>> by lazy { nodes.groupBy { it.parent } }
 
+    /** A small menu that has opened over a page: a few rows of one width below each other, and nothing else to press. The makers of the app have written what stands in it. */
+    val menu: Boolean by lazy { val r = nodes.filter { visible(it) && it.clickable }; r.size in 2..14 && nodes.none { it.editable } && r[0].box.width < width * .8f && r.all { kotlin.math.abs(it.box.left - r[0].box.left) < 9 && kotlin.math.abs(it.box.width - r[0].box.width) < 9 } && r.map { it.box.top }.distinct().size == r.size }
+
     /** Android says next to nothing about this page, although there is one: a game, or an app that keeps its page to itself. */
     val blank: Boolean by lazy {
         val said = nodes.count { !it.painted && visible(it) && it.text.ifBlank { it.hint }.count(Char::isLetter) >= 2 }
