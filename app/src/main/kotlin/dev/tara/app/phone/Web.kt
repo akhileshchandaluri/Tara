@@ -95,6 +95,14 @@ class Web(private val context: Context, private val store: Store) {
         }.getOrElse { a.no("The forecast came back in a shape Tara didn't expect.") }
     }
 
+    /** Today's highest temperature and the chance of rain in percent, for a routine that depends on them. Null when nobody can tell. */
+    suspend fun outlook(): Pair<Int, Int>? {
+        if (!store.prefs.value.online) return null
+        val spot = (if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PERMISSION_GRANTED) here()?.let { "${(it.latitude * 10).roundToInt() / 10.0},${(it.longitude * 10).roundToInt() / 10.0}" } else null)?.also { x -> if (store.prefs.value.area != x) store.prefs.change { it.copy(area = x) } } ?: store.prefs.value.area ?: return null
+        val f = get("https://api.open-meteo.com/v1/forecast?latitude=${spot.substringBefore(',')}&longitude=${spot.substringAfter(',')}&daily=temperature_2m_max,precipitation_probability_max&timezone=auto&forecast_days=1", "Weather", "Your rough area, for a routine") ?: return null
+        return runCatching { val d = f["daily"]!!.jsonObject; val n = { k: String -> d[k]!!.jsonArray[0].jsonPrimitive.double.roundToInt() }; n("temperature_2m_max") to n("precipitation_probability_max") }.getOrNull()
+    }
+
     /** Where the phone is, as a link to the map that anyone can open. Null when it can't tell. */
     suspend fun spot(): String? = here(10)?.let { l -> "https://maps.google.com/?q=${"%.5f".format(java.util.Locale.ROOT, l.latitude)},${"%.5f".format(java.util.Locale.ROOT, l.longitude)}" }
 

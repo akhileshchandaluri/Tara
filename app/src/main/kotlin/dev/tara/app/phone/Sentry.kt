@@ -104,7 +104,7 @@ class Sentry(private val context: Context, private val store: Store) {
     fun opened(id: String) = fire { it is Trigger.AppOpened && it.id == id }
     fun noticed(id: String, title: String) = fire { it is Trigger.Notified && (if (it.id != null) it.id == id else Names.score(it.from, title) >= .8 || Names.plain(title).contains(Names.plain(it.from))) }
 
-    private companion object {
+    companion object {
         val WORN = setOf(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_USB_HEADSET, 26 /* BLE headset */)
     }
 }
