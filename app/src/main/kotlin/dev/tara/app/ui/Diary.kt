@@ -173,7 +173,7 @@ private fun Deed(e: Entry, open: Boolean, toggle: () -> Unit, go: () -> Unit) {
 @Composable
 fun Ledger(close: () -> Unit) {
     BackHandler { close() }
-    val p = LocalPaints.current
+    val p = LocalPaints.current; dev.tara.app.Bars(p.dark); dev.tara.app.Feet(p.dark)
     val trips by Tara.store.ledger.flow.collectAsStateWithLifecycle()
     val today = LocalDate.now()
     val days = remember(trips) { trips.asReversed().groupBy { Clockwork.local(it.at).toLocalDate() }.toList() }
