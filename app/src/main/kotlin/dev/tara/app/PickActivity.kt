@@ -14,6 +14,7 @@ class PickActivity : ComponentActivity() {
     /** Whoever waits for this very window. The next one may be open before this one is quite gone, and has its own. */
     private val pick = picked; private val ask = allowed
     private val picker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> pick?.complete(u); done() }
+    private val files = registerForActivityResult(ActivityResultContracts.OpenDocument()) { u -> pick?.complete(u); done() }
     private val question = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> ask?.complete(ok); done() }
     /** Android wants the exact place and the rough one asked for together. Either of them will do. */
     private val questions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r -> ask?.complete(r.values.any { it }); done() }
@@ -22,12 +23,12 @@ class PickActivity : ComponentActivity() {
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved); top = this; dev.tara.app.phone.Hands.live?.buddy?.shy(true); if (saved != null) return
         val p = intent.getStringExtra(ASK)
-        if (p == EXACT) questions.launch(arrayOf(EXACT, android.Manifest.permission.ACCESS_COARSE_LOCATION)) else if (p != null) question.launch(p) else picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        if (p == EXACT) questions.launch(arrayOf(EXACT, android.Manifest.permission.ACCESS_COARSE_LOCATION)) else if (p == FILE) files.launch(arrayOf("application/pdf", "image/*")) else if (p != null) question.launch(p) else picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
-    override fun onDestroy() { super.onDestroy(); if (top === this) top = null; if (isFinishing) { if (intent.hasExtra(ASK)) ask?.complete(false) else pick?.complete(null) } }
+    override fun onDestroy() { super.onDestroy(); if (top === this) top = null; if (isFinishing) { if (intent.hasExtra(ASK) && intent.getStringExtra(ASK) != FILE) ask?.complete(false) else pick?.complete(null) } }
 
     companion object {
-        private const val ASK = "ask"; private const val EXACT = android.Manifest.permission.ACCESS_FINE_LOCATION
+        private const val ASK = "ask"; private const val FILE = "file"; private const val EXACT = android.Manifest.permission.ACCESS_FINE_LOCATION
         /** While this is so, something of Android's lies on top, and nothing of Tara may cover it. */
         val open get() = top != null
         @Volatile private var top: PickActivity? = null
@@ -35,6 +36,8 @@ class PickActivity : ComponentActivity() {
         private fun go(c: Context, f: Intent.() -> Unit) = c.startActivity(Intent(c, PickActivity::class.java).apply(f).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_CLEAR_TOP))
 
         suspend fun choose(c: Context): Uri? { val d = CompletableDeferred<Uri?>(); picked?.complete(null); picked = d; go(c) {}; return d.await() }
+        /** Lets somebody pick a PDF or a picture of a paper. */
+        suspend fun file(c: Context): Uri? { val d = CompletableDeferred<Uri?>(); picked?.complete(null); picked = d; go(c) { putExtra(ASK, FILE) }; return d.await() }
         /** Has Android ask for [permission]. Only the person can answer that. */
         suspend fun allow(c: Context, permission: String): Boolean {
             if (c.checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) return true

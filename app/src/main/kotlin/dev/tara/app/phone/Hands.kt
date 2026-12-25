@@ -911,6 +911,22 @@ class Hands : AccessibilityService() {
     }
 
     /** The words in a picture, as text. A photo of a page, a poster or a business card, and even a screen that can't be marked. */
+    /** Everything on the page that is open, with its place, also what is further down. Pictures and PDFs she reads with her own eyes. */
+    suspend fun sheet(most: Int = 5): List<dev.tara.engine.Painted> = closely {
+        val out = ArrayList<dev.tara.engine.Painted>(); var was = emptyList<dev.tara.engine.Painted>(); var down = 0; var end = 0
+        for (k in 0..most) {
+            val l = patient() ?: break; val s = l.scene; if (blocked(l) != null) break
+            val said = s.nodes.filter { s.visible(it) && !it.password && !it.editable && !it.painted && it.text.isNotBlank() }
+            val now = if ((s.canvas != null || said.sumOf { it.text.length } < 80) && eyes.able && glasses.able) eyes.still(1200)?.let { p -> glasses.read(p).filter { it.sure > .6f && it.box.y > s.height * 35 / 1000 } }.orEmpty()
+                else said.flatMap { n -> val t = n.text.lines().filter { it.isNotBlank() }; val high = n.box.height / maxOf(1, t.size); t.mapIndexed { i, x -> dev.tara.engine.Painted(x.trim(), dev.tara.engine.Box(n.box.left, n.box.top + i * high, n.box.right, n.box.top + (i + 1) * high), 1f) } }
+            val by = if (k == 0) 0 else dev.tara.engine.Leaflet.moved(was, now, s.height); if (k > 0 && by == 0) break; down += by
+            val new = now.map { dev.tara.engine.Painted(it.text, dev.tara.engine.Box(it.box.left, it.box.top + down, it.box.right, it.box.bottom + down), it.sure) }.filter { k == 0 || it.box.y > end }
+            if (k > 0 && new.isEmpty()) break; out += new; end = maxOf(end, now.maxOfOrNull { it.box.bottom + down } ?: end); was = now
+            if (scroll(Act.Scroll(Way.DOWN), Way.DOWN).status != Status.DONE) break
+        }
+        Log.i("Tara", "Read ${out.size} lines from the page"); out
+    }
+
     private suspend fun letters(a: Act): Outcome {
         val l = patient(); l?.let { blocked(it) }?.let { return a.no(it) }
         if (!eyes.able || !glasses.able) return a.no("Reading pictures needs Android 11 or newer.")
