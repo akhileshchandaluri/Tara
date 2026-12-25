@@ -239,9 +239,13 @@ private val HERS = setOf("stop", "pause", "wait", "cancel", "yes", "no", "ok", "
 
 /** Reads "every weekday at 7 am" or "when I plug in" on its own, by seeing what it would mean in front of a command. */
 fun trigger(text: String): Trigger? {
-    val t = text.trim().trimEnd(',', '.')
-    if (t.isEmpty()) return null
+    val said = text.trim().trimEnd(',', '.')
+    if (said.isEmpty()) return null
+    // "In the morning" is a time as well. Which one exactly can be changed by saying it.
+    val t = when (Names.plain(said)) { "in the morning", "every morning", "morning", "mornings" -> "every day at 8 am"; "at night", "every night", "night", "nights" -> "every day at 10 pm"; "in the evening", "every evening", "evening", "evenings" -> "every day at 6 pm"; "at noon", "noon", "every noon" -> "every day at 12 pm"; else -> said }
     val r = Tara.mind.value.reader
+    // "7 am" without a day means every day here.
+    (r.read("$t turn on torch").acts.singleOrNull() as? Act.Later)?.at?.takeIf { it.date == null && it.time != null && it.inSeconds == null }?.let { return Trigger.At(it.time!!, (1..7).toSet()) }
     return listOf("$t turn on torch", "$t, turn on torch", "when $t turn on torch", "every day $t turn on torch").firstNotNullOfOrNull { s -> (r.read(s).acts.singleOrNull() as? Act.Automate)?.takeIf { it.acts == listOf(Act.Torch(dev.tara.engine.Switch.ON)) }?.trigger }
 }
 
