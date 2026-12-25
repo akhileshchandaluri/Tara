@@ -1050,8 +1050,8 @@ class Runner(
             is Whether.Headphones -> (context.getSystemService(android.media.AudioManager::class.java).getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS).any { it.type in dev.tara.app.phone.Sentry.WORN }) == w.on
             is Whether.Clock -> now.toLocalTime().let { t -> val at = java.time.LocalTime.parse(w.time); if (w.after) !t.isBefore(at) else t.isBefore(at) }
             is Whether.Days -> now.dayOfWeek.value in w.days
-            is Whether.Rain -> web.outlook(w.day)?.let { (it.second >= 50) == w.on }
-            is Whether.Heat -> web.outlook(w.day)?.let { if (w.above) it.first > w.degrees else it.first < w.degrees }
+            is Whether.Rain -> web.outlook(w.day, by == By.TRIGGER || unattended())?.let { (it.second >= 50) == w.on }
+            is Whether.Heat -> web.outlook(w.day, by == By.TRIGGER || unattended())?.let { if (w.above) it.first > w.degrees else it.first < w.degrees }
         }
         if (so == null) return if ((w is Whether.Rain || w is Whether.Heat) && !store.prefs.value.online) a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.") else a.no("She couldn’t find out whether ${Whether.say(w)}.")
         val why = "Because " + Whether.say(if (so) w else Whether.not(w)); val todo = if (so) a.then else a.other; if (todo.isEmpty()) return a.done(IDLE, why)
@@ -1070,7 +1070,9 @@ class Runner(
         if (acts.none { it is Act.Either && (it.whether is Whether.Rain || it.whether is Whether.Heat) }) return null
         if (!store.prefs.value.online) return a.needs(Need.ONLINE, "The forecast comes from Open-Meteo. Tara sends it the place and nothing else.")
         if (store.prefs.value.area == null && context.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) return a.needs(Need.PLACE, "Tara needs your rough area to know whether it rains there")
-        web.outlook(); return null
+        saying("Finding out where you are"); web.outlook()
+        // A rule that can never come true is no rule.
+        return if (store.prefs.value.area == null) a.no("The phone doesn’t know where it is right now. Switch location on, and say it once more.") else null
     }
 
     private suspend fun automate(a: Act.Automate): Outcome {
