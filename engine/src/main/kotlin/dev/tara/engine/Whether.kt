@@ -19,22 +19,26 @@ sealed interface Whether {
     /** Later than [time], or earlier. */
     @Serializable @SerialName("clock") data class Clock(val time: String, val after: Boolean = true) : Whether
     @Serializable @SerialName("days") data class Days(val days: Set<Int>) : Whether
-    /** Rain today, from the forecast. */
-    @Serializable @SerialName("rain") data class Rain(val on: Boolean = true) : Whether
-    /** Warmer than so many degrees today, or colder. */
-    @Serializable @SerialName("heat") data class Heat(val degrees: Int, val above: Boolean = true) : Whether
+    /** Rain, from the forecast for today, or for the day that is [day] days away. */
+    @Serializable @SerialName("rain") data class Rain(val on: Boolean = true, val day: Int = 0) : Whether
+    /** Warmer than so many degrees, or colder. */
+    @Serializable @SerialName("heat") data class Heat(val degrees: Int, val above: Boolean = true, val day: Int = 0) : Whether
 
     companion object {
-        private val rain = Regex("^(?:it|there)(?: (?:s|is|will|going|gonna|might|may|be|to|a chance of|chance of))* (?:rain|rains|raining|rainy)(?: (?:today|now|outside|later))?$|^(?:rain|rains|raining)(?: today)?$")
-        private val dry = Regex("^it(?: (?:s|is|will|isn t|won t|doesn t|not|going|to|be))* (?:not|isn t|won t|doesn t)(?: \\w+)? (?:rain|raining|rainy)(?: today)?$"); private val heat = Regex("^it(?: (?:s|is|gets|will|be))* (?:(hotter|warmer|above|over|more) (?:than )?|(colder|cooler|below|under|less) (?:than )?)(\\d{1,2})(?: degrees?)?(?: today| outside)?$")
+        private val rain = Regex("^(?:it|there)(?: (?:s|is|will|going|gonna|might|may|be|to|a chance of|chance of))* (?:rain|rains|raining|rainy)(?: (?:today|tonight|now|outside|later))?$|^(?:rain|rains|raining)(?: today)?$")
+        private val dry = Regex("^it(?: (?:s|is|will|isn t|won t|doesn t|not|going|to|be))* (?:not|isn t|won t|doesn t)(?: \\w+)? (?:rain|raining|rainy)(?: today| tonight)?$|^(?:it|the weather)(?: (?:s|is|stays|will|be))* (?:dry|sunny)(?: today| outside)?$"); private val heat = Regex("^it(?: (?:s|is|gets|will|be))* (?:(hotter|warmer|above|over|more) (?:than )?|(colder|cooler|below|under|less) (?:than )?)(\\d{1,2})(?: degrees?)?(?: today| outside)?$")
         private val net = Regex("^(?:i am|i m|im|the phone is|we are|my phone is)(?: (not))? (?:on|connected to) (?:the |my )?(wi ?fi|mobile data|data)$"); private val power = Regex("^(?:the phone is|my phone is|it is|it s|its|i am)(?: (not))? (?:charging|plugged in|on charge)$"); private val ears = Regex("^(?:my |the )?(?:headphones?|earphones?|earbuds) (?:are|is)(?: (not))? (?:connected|plugged in|in|on)$")
         private val time = Regex("^it (?:s|is)(?: already)? (after|past|later than|before|earlier than) (.+)$"); private val day = Regex("^(?:it|today)(?: (?:s|is))? (?:a |an |the )?(.+)$")
+
+        private val tomorrow = Regex("^tomorrow | tomorrow$")
 
         /** What [t] says about the moment, or null when it is no such thing. */
         internal fun read(t: List<Token>, now: java.time.LocalDateTime): Whether? {
             val w = t.dropLastWhile { it.low in setOf(",", "then") }.dropWhile { it.low == "," }; if (w.isEmpty() || w.size > 12) return null; val p = Names.plain(w.joinToString(" ") { it.low }.replace(Regex("(?<=\\w)['’](?=\\w)"), " ")).replace(Regex("^its\\b"), "it s")
-            if (dry.matches(p)) return Rain(false); if (rain.matches(p)) return Rain()
-            heat.find(p)?.let { return Heat(it.groupValues[3].toInt(), it.groupValues[1].isNotEmpty()) }
+            // "It rains tomorrow", "tomorrow it's hotter than 35 degrees"
+            val q = p.replace(tomorrow, "").trim(); val off = if (q != p) 1 else 0
+            if (dry.matches(q)) return Rain(false, off); if (rain.matches(q)) return Rain(day = off)
+            heat.find(q)?.let { return Heat(it.groupValues[3].toInt(), it.groupValues[1].isNotEmpty(), off) }
             net.find(p)?.let { val on = it.groupValues[1].isEmpty(); return Wifi(if ("data" in it.groupValues[2]) !on else on) }
             power.find(p)?.let { return Charging(it.groupValues[1].isEmpty()) }; ears.find(p)?.let { return Headphones(it.groupValues[1].isEmpty()) }
             time.find(p)?.let { m -> val k = w.indexOfFirst { it.low in setOf("after", "past", "than", "before") }; if (k >= 0) Times.clock(w, k + 1)?.takeIf { it.end == w.size }?.let { c -> return Clock(Times.settle(c.value, now.withHour(0).withMinute(0), null, Purpose.DO).let { x -> "%02d:%02d".format(x.hour, x.minute) }, m.groupValues[1] in setOf("after", "past", "later than")) } }
@@ -50,7 +54,7 @@ sealed interface Whether {
         fun say(w: Whether): String = when (w) {
             is Battery -> "the battery is ${if (w.below) "below" else "above"} ${w.percent}%"; is Charging -> if (w.on) "the phone is charging" else "the phone isn’t charging"; is Wifi -> if (w.on) "there is Wi-Fi" else "there is no Wi-Fi"
             is Headphones -> if (w.on) "headphones are connected" else "no headphones are connected"; is Clock -> "it’s ${if (w.after) "after" else "before"} ${Say.time(LocalTime.parse(w.time))}"; is Days -> "it’s ${if (w.days == setOf(1, 2, 3, 4, 5)) "a weekday" else if (w.days == setOf(6, 7)) "the weekend" else w.days.sorted().joinToString(" or ") { java.time.DayOfWeek.of(it).name.lowercase().replaceFirstChar(Char::uppercase) }}"
-            is Rain -> if (w.on) "it rains today" else "it stays dry today"; is Heat -> "it gets ${if (w.above) "warmer" else "colder"} than ${w.degrees}°"
+            is Rain -> (if (w.on) "it rains " else "it stays dry ") + if (w.day > 0) "tomorrow" else "today"; is Heat -> "it gets ${if (w.above) "warmer" else "colder"} than ${w.degrees}°" + if (w.day > 0) " tomorrow" else ""
         }
     }
 }
