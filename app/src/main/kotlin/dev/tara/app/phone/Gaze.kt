@@ -22,7 +22,7 @@ class Lookout(val what: String, val come: List<String>, val go: List<String>, va
 /**
  * Keeps an eye on the screen while Tara is awake, so she already knows what someone means by "this", can say what was
  * there a minute ago, and notices what she was asked to look out for. All of it stays in memory on the phone: nothing is
- * written down or sent, private screens are skipped, and pausing her forgets everything.
+ * written down or sent, private screens are skipped, and pausing her forgets everything. The one exception is the map of an app, see [Charter].
  */
 class Gaze(private val h: Hands) {
     /** One screen that was seen, in the words that were on it. */
@@ -66,7 +66,7 @@ class Gaze(private val h: Hands) {
         val s = withContext(Dispatchers.Default) { h.look()?.let { l -> if (l.scene.blank && Tara.store.prefs.value.awake) h.wear(l, anew).also { if (anew) pictured = SystemClock.uptimeMillis() } else l }?.scene?.let { s -> if (s.offLimits() != null) null else s } }
         if (s?.app == h.packageName) return
         sight.value = s ?: return; last = s to SystemClock.uptimeMillis()
-        withContext(Dispatchers.Default) { remember(s) }
+        withContext(Dispatchers.Default) { remember(s); if (Tara.store.prefs.value.awake && !h.home(s.app)) runCatching { Tara.charter.saw(s) }.onFailure { Log.w("Tara", "The map: $it") } }
         notice(s)
     }
 
