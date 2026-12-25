@@ -206,8 +206,11 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         setContent { Shell(content) }
     }
 
+    /** Set once she has been taken away for good. */
+    private var over = false
     /** Shows or hides her for the moment the phone is in. She never sits over Tara's own screens or the lock screen. */
     fun refresh() {
+        if (over) return
         val l = Tara.runner.live.value
         val locked = h.getSystemService(KeyguardManager::class.java).isKeyguardLocked
         val want = !locked && !shy && (teaching || !Door.showing.value && (Tara.store.prefs.value.companion || note != null || Tara.ears.state.value == Ears.State.HEARING || l != null && !l.faint && l.id != told && (l.busy || l.check != null || l.pick != null || l.outcomes.isNotEmpty())))
@@ -223,6 +226,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
     }
 
     fun remove() {
+        over = true
         runCatching { h.unregisterReceiver(watch) }
         scope.cancel()
         dock?.let { runCatching { wm.removeView(it) } }; dock = null
