@@ -17,7 +17,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.nio.FloatBuffer
-import java.nio.channels.FileChannel
 
 /**
  * Reads the writing in a picture, on the phone: one small model finds the lines, another one reads them. Both are the
@@ -32,7 +31,7 @@ class Glasses(private val context: Context) {
 
     private fun open(): Pair2? = on ?: try {
         val env = OrtEnvironment.getEnvironment(); val o = OrtSession.SessionOptions().apply { setIntraOpNumThreads(if (Runtime.getRuntime().availableProcessors() >= 6) 4 else 2) }
-        fun model(f: String) = context.assets.openFd(f).use { a -> a.createInputStream().channel.use { c -> env.createSession(c.map(FileChannel.MapMode.READ_ONLY, a.startOffset, a.length), o) } }
+        fun model(f: String) = env.createSession(Unpacked.model(context, f), o)
         Pair2(model("lines.onnx"), model("letters.onnx"), context.assets.open("letters.txt").bufferedReader().readLines().filter { it.isNotEmpty() } + " ").also { on = it }
     } catch (e: Throwable) { failed = true; Log.w("Tara", "She can't read pictures on this phone: $e"); null }
 

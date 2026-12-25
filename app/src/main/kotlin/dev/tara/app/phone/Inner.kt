@@ -15,7 +15,6 @@ import dev.tara.engine.Spell
 import dev.tara.engine.Usual
 import java.nio.FloatBuffer
 import java.nio.LongBuffer
-import java.nio.channels.FileChannel
 
 /**
  * Her own ear: a speech model that lives in the app. It works on every phone in the same way, needs no internet, and sends
@@ -78,8 +77,7 @@ class Inner private constructor(private val env: OrtEnvironment, private val net
         fun open(context: Context): Inner? = try {
             val at = SystemClock.elapsedRealtime(); val env = OrtEnvironment.getEnvironment()
             val o = OrtSession.SessionOptions().apply { setIntraOpNumThreads(if (Runtime.getRuntime().availableProcessors() >= 6) 3 else 2); setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT) }
-            // Mapped, not read: it stays where it is, in the APK.
-            val net = context.assets.openFd("ear.onnx").use { f -> f.createInputStream().channel.use { c -> env.createSession(c.map(FileChannel.MapMode.READ_ONLY, f.startOffset, f.length), o) } }
+            val net = env.createSession(Unpacked.model(context, "ear.onnx"), o)
             Inner(env, net, Joint.own!!).also { i -> Usual.own; i.Line { Likely.NOTHING }.use { l -> l.add(ShortArray(8000)); l.look(); l.look() }; Log.i("Tara", "Her own ear is open after ${SystemClock.elapsedRealtime() - at} ms, ${i.cost} ms for one piece") }
         } catch (e: Throwable) { Log.w("Tara", "Her own ear doesn't work on this phone: $e"); null }
     }

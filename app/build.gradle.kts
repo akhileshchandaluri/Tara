@@ -59,8 +59,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
-    // Her ear is read straight from the APK, so it isn't packed. The code that runs it is.
-    androidResources { noCompress += "onnx" }
+    // Everything travels packed, so an update stays small. Her models are unpacked once on the phone, see Unpacked.kt.
     packaging { jniLibs { useLegacyPackaging = true }; resources.excludes += setOf("META-INF/*.kotlin_module", "META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "kotlin/**") }
     lint { abortOnError = true; checkReleaseBuilds = false }
 }
