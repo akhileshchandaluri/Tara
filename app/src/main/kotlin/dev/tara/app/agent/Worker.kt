@@ -489,7 +489,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             // What is asked for in one breath: she knows what such things are called, and what leads to them, without asking anyone.
             if (there == null && !eyes && !runner.bare && (!far || inside) && !j.lost && j.parts.isEmpty() && j.hint == null && j.page == null && !j.picture && !runner.noted) when (val n = hand(h, j, l, goal, faint && turn == 1)) { null -> Unit; is Next.Over -> return n.reply; else -> { before = 0; if (turn > 0 && again++ < 40) turn--; continue } }
             // It isn't on this page and not on her map either. What sits in the menus of an app she finds herself, faster than anybody could answer. Without FreeAI she looks further.
-            if (there == null && !eyes && !runner.bare && !far && j.lost && !j.hunted && !j.show && j.write == null && j.parts.isEmpty() && j.hint == null && j.page == null && !j.picture && !runner.noted && !h.home(s.app) && goal.split(' ').size <= 9) {
+            if (there == null && !eyes && !runner.bare && !far && j.lost && !j.hunted && !j.show && j.write == null && j.parts.isEmpty() && j.hint == null && j.page == null && !j.picture && !runner.noted && !h.home(s.app) && goal.split(' ').size <= 9 && !STANDING.containsMatchIn(Names.plain(goal))) {
                 val alone = talk.link == null || !talk.online(); j.hunted = true
                 if (alone && !s.clips || INNER.containsMatchIn(Names.plain(goal))) if (hunt(h, j, goal, s.app, if (alone) 16 else 6, if (alone) 32_000 else 6_500)) { j.lost = false; before = 0; if (turn > 0) turn--; continue } else { h.calm(60, 900); if (turn > 0) turn--; continue }
             }
@@ -1262,6 +1262,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         /** Buttons that have the rest of an app behind them. */
         private val HUB = Regex("\\b(?:menu|more|account|profile|settings|preferences|options|library|help|support|general|categories|all|manage|you|me|my \\w+|navigation drawer|overflow)\\b")
         /** What nearly every app keeps in a menu, and hardly any on its first page. */
+        /** A rule for later is nothing that could be behind a button. */
+        private val STANDING = Regex("^(?:every|each|if|when|whenever|unless|daily|tomorrow|tonight)\\b|\\b(?:every (?:day|morning|evening|night|week)|(?:if|unless|when) (?:it|the|i|my)\\b)")
         private val INNER = Regex("\\b(?:settings?|language|dark (?:mode|theme)|theme|notifications?|orders?|history|saved|bookmarks?|downloads?|profile|account|address(?:es)?|help|support|contact|about|version|privacy|preferences?|subscriptions?|coupons?|vouchers?|rewards?|wish ?list|favou?rites?|blocked|storage|backup|appearance|font|quality|autoplay|tickets|bookings|trips|statements?|invoices?|certificates?|attendance|time ?table|results?|marks|fees?)\\b")
         private val FLIPPED = Regex("\\bis now (?:on|off)\\b")
         private val DOTS = Regex("(?i)\\bmore options\\b|\\boverflow menu\\b")
