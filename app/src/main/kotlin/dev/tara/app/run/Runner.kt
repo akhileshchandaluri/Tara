@@ -1074,8 +1074,10 @@ class Runner(
         }
         for (x in a.acts) if (x is Act.Ask && !agent.permit(x)) return stopped(a)
         val what = Say.several(a.acts, name = ::name)
-        val r = Routine("r" + UUID.randomUUID().toString().take(8), what.take(48), a.acts, a.trigger, made = System.currentTimeMillis())
+        val watched = (a.acts.singleOrNull() as? Act.Job)?.takeIf { it.below != null }?.goal
+        val r = Routine("r" + UUID.randomUUID().toString().take(8), (if (watched != null) "Price of $watched" else what).take(48), a.acts, a.trigger, made = System.currentTimeMillis())
         store.put(r); clock.schedule(); Tara.sentry.attach()
+        (a.acts.singleOrNull() as? Act.Job)?.let { j -> j.below?.let { return a.done("Watching the price of ${j.goal}", "She looks once a day, and tells you at ${Leaflet.rupees(it)} or less", Undo.DropRoutine(r.id)) } }
         return a.done(what, Say.trigger(a.trigger) + (a.acts.firstNotNullOfOrNull { it as? Act.Either }?.let { ", depending on whether ${Whether.say(it.whether)}" } ?: ""), Undo.DropRoutine(r.id))
     }
 
