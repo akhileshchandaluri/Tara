@@ -386,7 +386,7 @@ class Runner(
     @Volatile var bare = false
 
     fun begin(text: String, acts: List<Act>, by: By = By.YOU, why: String? = null, known: Boolean = false, faint: Boolean = false) {
-        halt()
+        halt(); Hands.live?.let { if (it.cut) it.blind() }
         val start = SystemClock.elapsedRealtimeNanos()
         val (steps, need) = expand(acts)
         val id = now()
