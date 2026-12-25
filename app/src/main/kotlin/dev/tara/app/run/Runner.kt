@@ -469,7 +469,7 @@ class Runner(
             if (l.outcomes.size >= l.acts.size) break
             val at = l.outcomes.size
             var a = l.acts[at]
-            val own = (l.by == By.YOU || l.by == By.VOICE) && l.why == null && !l.known && (a as? Act.Job)?.show != true
+            val own = (l.by == By.YOU || l.by == By.VOICE) && l.why == null && !l.known && (a as? Act.Job)?.let { it.show || it.roam || it.among.isNotEmpty() } != true
             val words = if (l.acts.size == 1) l.text else dev.tara.engine.Say.line(a)
             // With an app open, "the first video" is on the screen and not the name of a song.
             // Words for the person whose chat is open come before anything that could be pressed there.
