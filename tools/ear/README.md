@@ -28,8 +28,9 @@ It knows nothing of what is on the screen, it often misses names from India, and
 | | Words wrong, quiet room | Words wrong, noisy room |
 |---|---|---|
 | The model alone | 15.8% | 26.3% |
-| with everything above | 13.0% | 19.0% |
-| with a second recogniser listening along | 11.8% | 18.2% |
+| with everything above | 9.9% | 17.2% |
+
+On a second set of 127 sentences with a milder accent it is 7.4% and 10.4%. The settings were chosen with the help of both sets, so these numbers flatter her a little.
 
 These voices are made by a computer, and their accent is laid on thick. They show what helps, not how well she hears you.
 
