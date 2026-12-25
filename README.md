@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="340" alt="Download for Android"></a><br>
-  <sub>Free and open source, no account needed. 130 MB, because her ears and eyes live inside the app. For Android 9 and newer.</sub>
+  <sub>Free and open source, no account needed. 113 MB, because her ears and eyes live inside the app. For Android 9 and newer.</sub>
 </p>
 
 <p align="center">

@@ -16,7 +16,7 @@ Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she h
 - “What's the weather”, a breath, “in Hyderabad” belongs together
 - A name she doesn't know no longer ends a call
 - Finds her way in the phone's settings without FreeAI, also when it's further down the page
-- The app is about 130 MB now, because her ears and eyes live inside it
+- The app is about 113 MB now, because her ears and eyes live inside it
 
 ## 0.9.2 (24 December 2026)
 
