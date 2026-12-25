@@ -10,7 +10,8 @@ object Signpost {
 
     private val WAYS: List<Way> by lazy { """
         \b(?:text|fonts?|letters?|words|writing)\b.*\b(?:big|larg|small|tin|size|huge|increase|read)|\b(?:big|larg|small)\w* (?:text|fonts?|letters?|words|writing) = font size; font size and style; text size; display size and text; font and display size; font size and weight; font | display; accessibility
-        \bdark (?:mode|theme)|\bnight mode|\bblack (?:mode|theme|background)|\blight (?:mode|theme) = dark theme; dark mode; dark mode settings; colour scheme | display
+        \bdark (?:mode|theme)|\bnight mode|\bblack (?:mode|theme|background)|\blight (?:mode|theme) = dark; dark theme; dark mode; dark mode settings; colour scheme | display
+        \beasy mode|\b(?:everything|icons?|phone) (?:is |are |look )?(?:bigger|larger|simpler|easier)|\bsimpl(?:e|er|ify)\b|\bfor (?:my |an? )?(?:grand\w*|mother|father|mom|dad|parents?|elder\w*|old) = easy mode; simple mode; simple view; screen zoom; display size and text; font size and style | display; accessibility; additional settings; special features
         \bblue light|\beye (?:comfort|care|protection)|\bnight light|\byellow = night light; eye comfort shield; eye comfort; reading mode; eye care; eye protection | display
         \b(?:screen|display|phone)\b.*\b(?:on longer|stays?|awake|time ?out|sleep|switch(?:es)? off|turn(?:s|ing)? off|go(?:es|ing)? off|(?:go|goes|going|turns?|turning) (?:dark|black))\b|\bkeep\b.*\bscreen on = screen timeout; screen time-out; auto screen off; automatic screen off; auto-lock; auto lock; screen off; sleep | display; lock screen
         \bbright|\bdim(?:mer)?\b = brightness level; brightness; adaptive brightness; auto brightness | display
@@ -78,6 +79,21 @@ object Signpost {
 
     /** What to look for on a page she can't see herself: "Screen lock" for a password on the phone. */
     fun hint(goal: String): String? { val g = goal.lowercase(); return WAYS.firstOrNull { it.asked.containsMatchIn(g) }?.there?.first()?.replaceFirstChar(Char::uppercaseChar) }
+
+    private val HOMES = """
+        contacts?\b|phone ?book|address book = contacts
+        block\w* .*\b(?:number|caller|calls?|person)|call (?:log|history|record\w*|forward\w*|waiting)|missed calls?|speed dial|voice ?mail = dialer; .phone; incallui
+        alarms?\b|timers?\b|stop ?watch|world clock = clock
+        calendar|(?:add|create|make|delete|move|change) (?:an? |the |my )?(?:event|appointment)|birthdays? = calendar
+        albums?\b|gallery|(?:edit|crop|delete|hide|find|recover|rotate|sort) (?:an? |the |my |some |old |deleted )*(?:photos?|pictures?|pics?|videos?) = photos; gallery
+        (?:take|record|shoot) (?:an? |the )?(?:photo|picture|selfie|video|panorama)|portrait mode|camera = camera
+        (?:sms|text messages?)\b = messaging; .mms
+        downloads?\b|downloaded|files?\b|zip\b = documentsui; myfiles; .files; filemanager; fileexplorer
+        notes?\b = notes; .keep
+        offline maps?|save (?:a |my )?(?:place|location) = apps.maps
+    """.trim().lines().map { l -> val (asked, ids) = l.trim().split(" = "); Regex("\\b(?:$asked)") to ids.split("; ") }
+    /** Where somebody learns this when they named no app: contacts live in the contacts, whoever made them. */
+    fun home(goal: String, apps: List<AppName>): AppName? { val g = goal.lowercase(); return HOMES.firstOrNull { it.first.containsMatchIn(g) }?.second?.firstNotNullOfOrNull { k -> apps.firstOrNull { a -> k in ("." + a.id.lowercase()) } } }
 
     /** Whether [app] is where a phone keeps its settings. Some makers have put parts of them into apps of their own. */
     fun settings(app: String) = app.contains("settings") || app in setOf("com.samsung.android.lool", "com.samsung.accessibility", "com.google.android.apps.wellbeing", "com.samsung.android.forest", "com.miui.securitycenter", "com.android.wallpaper", "com.google.android.apps.wallpaper", "com.samsung.android.app.dressroom")
