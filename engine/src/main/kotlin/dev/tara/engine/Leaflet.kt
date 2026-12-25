@@ -121,7 +121,7 @@ object Leaflet {
     private fun table(r: List<List<Painted>>, text: String, today: LocalDate): List<Item> {
         // One time for all of them often stands above the table.
         val common = r.firstOrNull { row -> val t = row.joinToString("  ") { it.text }; dates(t, today).isEmpty() && times(t)?.value?.second != null }?.let { times(it.joinToString("  ") { x -> x.text })!!.value }
-        class Raw(val date: LocalDate, val time: Pair<LocalTime, LocalTime?>?, var what: String, val left: Int, val right: Int, var bottom: Int, val high: Int)
+        class Raw(val date: LocalDate, val time: Pair<LocalTime, LocalTime?>?, var what: String, val left: Int, val right: Int, var bottom: Int, val high: Int, /** The day stands in its own row and wasn't taken over from the one above. */ val own: Boolean)
         val out = ArrayList<Raw>(); var last: LocalDate? = null
         for (row in r) {
             var date: LocalDate? = null; var time: Pair<LocalTime, LocalTime?>? = null; val rest = ArrayList<Pair<String, Painted>>()
@@ -136,8 +136,10 @@ object Leaflet {
             val d = date ?: last ?: continue; last = d; if (rest.isEmpty()) continue
             // A code beside the name says nothing to anybody.
             val named = rest.filter { (t, _) -> !Regex("(?i)^[a-z]{0,4}\\s?-?\\d{2,}[a-z0-9-]*$").matches(t) }.ifEmpty { rest }; val best = named.maxBy { it.first.count(Char::isLetter) }
-            out += Raw(d, time, best.first, best.second.box.left, best.second.box.right, row.maxOf { it.box.bottom }, high)
+            out += Raw(d, time, best.first, best.second.box.left, best.second.box.right, row.maxOf { it.box.bottom }, high, date != null)
         }
+        // "Doors close at 9:45" below a table isn't one more exam. What has no day of its own only belongs to it when it stands in the same column as the others.
+        val own = out.filter { it.own }; if (own.size >= 2) out.removeAll { x -> !x.own && own.none { x.left < it.right && x.right > it.left } }
         return out.map { o -> val t = o.time ?: common; Item(o.what.take(70), o.date, t?.first, t?.second) }.filter { it.what.isNotEmpty() && !generic.matches(it.what) }.distinct()
     }
 
