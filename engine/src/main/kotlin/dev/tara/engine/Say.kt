@@ -202,6 +202,7 @@ object Say {
         is Act.Zoom -> Phrase(if (a.into) "Zoom in" else "Zoom out")
         Act.ReadScreen -> Phrase("Read this screen")
         Act.Letters -> Phrase("Copy the words", "Out of the picture that is open")
+        is Act.Shots -> Phrase("Look through your screenshots", "By what is written on them, and only on the phone")
         is Act.Leaflet -> Phrase("Read the paper", "On the phone, and nowhere else")
         is Act.Drag -> Phrase("Drag ${a.from}", "Onto ${a.to}")
         is Act.Seek -> Phrase("Scroll to ${a.label}")
@@ -324,6 +325,7 @@ object Say {
         Act.ReadScreen -> "read this screen"
         Act.Letters -> "copy the text from this picture"
         is Act.Leaflet -> a.ask
+        is Act.Shots -> a.ask
         is Act.Drag -> "drag ${a.from} to ${a.to}"
         is Act.Seek -> "scroll until ${a.label}"
         is Act.Point -> if (a.app != null) "where is ${a.label} in ${a.app}" else "point to ${a.label}"
