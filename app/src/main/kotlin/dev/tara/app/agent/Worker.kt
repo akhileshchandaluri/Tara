@@ -69,6 +69,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         var stray = false; var strays = 0
         /** In a lesson: what fitted best on this page so far, how far down that was, and whether the whole page has been looked at. */
         var best: Pair<String, Float>? = null; var depth = 0; var all = false
+        /** How often she has pressed the switch this is about. */
+        var levers = 0
         /** Since when a page has only been loading. */
         var spins = 0L
         /** How often a "done" wasn't true. */
@@ -631,12 +633,22 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // Three times "Add", and nobody said which: that takes someone who looks at what stands beside them.
         if (p.twins > 0 && !POINTS.containsMatchIn(Names.plain(goal))) { j.lost = true; return null }
         if (faint) runner.clear()
+        // "Turn it on" while it is on already: pressing would switch it off.
+        val lever = !j.show && p.there && dev.tara.engine.Here.flips(goal)
+        if (lever) dev.tara.engine.Proof.of(goal, "", s).takeIf { it.verdict == dev.tara.engine.Proof.Verdict.SEEN && it.why.isNotEmpty() }?.let { return Next.Over(j.ends(j.a.done(it.why.replaceFirstChar(Char::uppercaseChar), if (j.levers == 0) "It was like that already" else "In $here"))) }
         j.pressed0 += key!!; j.byHand++; j.scans = 0; j.where = s.app; j.worked = false; runner.plan(if (j.show) "She points, you press" else if (p.there) p.label.take(50) else "Going there through ${p.label.take(40)}")
         val n = step(h, j, Wish.Tap(p.node.at, null), l, null, false, emptyMap(), ""); if (n is Next.Over) return n
         if (j.show) {
             j.best = null; j.depth = 0; j.all = false
             // They went another way. That isn't the lesson done: the same button may be shown again, from wherever they are now.
             if (j.stray) { j.pressed0 -= key; j.byHand--; if (++j.strays > 3) return Next.Over(j.ends(j.a.no("You went another way. Ask again whenever you like."))); h.settle(200, 1800); return Next.Again }
+        }
+        // It is only done when the switch says so. A slow one gets a moment, and one that didn't take the press gets another.
+        if (lever && j.worked) {
+            j.levers++; var seen = h.see()?.scene?.let { dev.tara.engine.Proof.of(goal, "", it) }; val until = SystemClock.elapsedRealtime() + 1500
+            while (seen?.verdict == dev.tara.engine.Proof.Verdict.DENIED && SystemClock.elapsedRealtime() < until) { delay(120); h.fresh(); seen = h.see()?.scene?.let { dev.tara.engine.Proof.of(goal, "", it) } }
+            if (seen?.verdict == dev.tara.engine.Proof.Verdict.SEEN && seen.why.isNotEmpty()) return Next.Over(j.ends(j.a.done(seen.why.replaceFirstChar(Char::uppercaseChar), "In $here")))
+            if (seen?.verdict == dev.tara.engine.Proof.Verdict.DENIED) { Log.i("Tara", "Pressed, and ${seen.why}"); if (j.levers < 3) { j.pressed0 -= key; return Next.Again }; return Next.Over(j.ends(j.a.no("She pressed it, but ${seen.why}."))) }
         }
         // "Display" has dark mode in it, but it isn't dark until a switch was pressed.
         if (!p.there || j.worked && dev.tara.engine.Here.flips(goal) && !dev.tara.engine.Here.switches(s, p.node) && j.byHand < 5) { if (!j.worked) j.lost = true; h.calm(130, 1800); return Next.Again }
