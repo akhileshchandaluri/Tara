@@ -1,16 +1,16 @@
 {
-  "code": 18,
-  "name": "0.10.1",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.1/Tara-0.10.1.apk",
-  "size": 113058492,
-  "sha256": "94159f627190ceb49987e775a878c809dc07e47624c8bd9a8d0e33dd6aa8accc",
+  "code": 19,
+  "name": "0.10.2",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.2/Tara-0.10.2.apk",
+  "size": 113061448,
+  "sha256": "a9b5d2d73796898caaa4709fdcabf6d6280f19844d5e9e99620d9b4cf91e1578",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
     "If you come from 0.9: she has an ear of her own now, made for the way English and names sound in India. A minute of practice in Settings helps her get used to your voice",
-    "“Show me how to make the text bigger”: she puts a ring around the next button, you press, until it's done. She knows what phones call things, so the settings need no FreeAI for it",
-    "In a lesson she waits until the page stands still, looks over all of it before she points, and goes on for as long as there is something to press",
-    "Pressing something else no longer counts as done, and her ring goes away when you stop a lesson"
+    "Ask “how do I block a number” or “show me how to add a contact”, and she knows which app that's in. She puts a ring around the next button, you press, until it's done",
+    "In lessons she points at the three dots when the way leads through them, and says so when you're in the right place already",
+    "She knows the names of more settings pages, on more kinds of phones"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
