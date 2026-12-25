@@ -6,7 +6,7 @@
 
 What was on the screen (for 15 minutes, in memory only), what you asked, routines, notes, reminders, answers you gave and shortcuts she learned. **Settings › Erase everything** deletes all of it. No sound is recorded. Words she once heard wrong are kept with what you meant, so she gets used to your voice, and **Settings** forgets them one by one. When an app hides its page, she reads the picture of the screen on the phone and throws it away at once.
 
-She draws a map of the apps she works in: what is written on their buttons, and which page is behind them. Never what the pages say, and not the names of your contacts. The map stays on the phone, and **Settings › Her maps** forgets it.
+She draws maps of apps, while she works in them and while you use them with her awake: what is written on a button, and which page is behind it. When you use an app yourself, only words that its makers have written on it are kept. She looks those up in the app, so a name, a message or a price is never among them. When she works in an app that keeps its words elsewhere, she leaves out lists and the names of your contacts. The maps stay on the phone. **Settings › Her maps** forgets them, and **Get to know my apps** switches it off.
 
 Tara understands most of what you say, and finds most buttons on the screen, with two small models inside the app. They need no internet, and nothing you say or see goes into them or is learned from.
 

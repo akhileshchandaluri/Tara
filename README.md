@@ -223,7 +223,7 @@ Measured on a Galaxy S22+ with Android 16 on 23 and 24 December 2026, in the rea
 | a night bus on redBus, up to choosing the bus | 54 s |
 | a whole game of chess against Chess.com's computer, won in 23 moves | 110 s |
 
-Since version 0.10.3 she presses a button the moment it exists and no longer waits for the page to stand still. These times are from before that. On a pretend phone the same cinema booking went from 18.9 to 6.9 seconds, and comparing a price in two pretend shops takes 3.6.
+Since version 0.10.3 she presses a button the moment it exists and no longer waits for the page to stand still. These times are from before that. On a pretend phone the same cinema booking went from 11.6 to 5.9 seconds (the middle of five and six runs, old and new in turns), and comparing a price in two pretend shops takes about 4.
 
 Everything down to the chess game went without FreeAI, except the shirt and the bus, which were measured with an older version. When she does need FreeAI, one answer takes 2 to 7 seconds, and at busy hours up to 30. Listening costs about 1 percent of the battery an hour.
 
