@@ -2,6 +2,22 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.0 (25 December 2026)
+
+- Hears you far better, with an ear of her own inside the app. It works on nearly every phone, needs no internet, and your voice never leaves it
+- “Show me how to turn on dark mode”: she puts a ring around the next button and waits for your finger, step by step, in any app
+- Reads pages that apps keep to themselves, and copies the text out of any picture: “copy the text from this picture”
+- “No, I said Kiran” puts a name right, and she remembers it. Settings has a new minute of practice in which she gets used to your voice
+- Waits as long as your words need. “Remind me to…” gives you time to think, and a sentence with a long breath in it stays one sentence
+- Knows names by their sound: from your contacts and apps, from the screen, and some 600 places, dishes, films, singers and brands in India
+- Where Android can understand your English on the phone, both ears listen together and check each other. Settings offers the language pack for it
+- Works without Google's speech service, and on phones from Android 9 on she no longer misses words between two sentences
+- “Add masala dosa” presses the button that belongs to the dish, and not its name
+- “What's the weather”, a breath, “in Hyderabad” belongs together
+- A name she doesn't know no longer ends a call
+- Finds her way in the phone's settings without FreeAI, also when it's further down the page
+- The app is about 130 MB now, because her ears and eyes live inside it
+
 ## 0.9.2 (24 December 2026)
 
 - A picture or drawing always leaves room for its title, on every phone
