@@ -6,7 +6,7 @@ Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she h
 
 - Twice as fast inside apps. She presses a button the moment it exists and no longer waits for the page to stand still. On our test phone the same booking took 12 seconds before and 6 now
 - Knows whole apps and not only the page in front. She draws a map of the buttons while you use an app, and only with words its makers wrote. Say “get to know Settings”, and she walks through it by herself, without touching anything that does something
-- “Compare headphones on Amazon and Flipkart”: she searches all of them right behind each other, so they load at the same time, and puts the prices side by side
+- “Compare headphones on Amazon and Flipkart”: she searches all of them right behind each other, so they load at the same time, and puts the prices side by side. Tried in two pretend shops so far, so tell us how it goes in the real ones
 - Believes the screen and not the words. “Done” only counts when the switch is on, and a price only when it stood there
 - Works out what you said while she still waits for you to go on, so she begins earlier
 - “Learn how I check my attendance”: show her once, and she does it the next time
