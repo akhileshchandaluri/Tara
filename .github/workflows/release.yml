@@ -21,6 +21,8 @@ jobs:
         run: |
           name="$(jq -r .name news.json)"
           test "v$name" = "$GITHUB_REF_NAME"
+          # A push takes no file over 100 MB, so the app arrives in parts.
+          if ls "Tara-$name.apk".part* > /dev/null 2>&1; then cat "Tara-$name.apk".part* > "Tara-$name.apk"; fi
           echo "$(jq -r .sha256 news.json)  Tara-$name.apk" | sha256sum --check
           echo "NAME=$name" >> "$GITHUB_ENV"
 

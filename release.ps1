@@ -57,7 +57,9 @@ $text = ($news | ConvertTo-Json -Depth 5) -replace "`r", ''
 $out = Join-Path $PSScriptRoot 'build/release'
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $out | Out-Null
-Copy-Item $file $out
+# GitHub takes no file over 100 MB this way, so it travels in parts and is put together again over there.
+$in = [IO.File]::OpenRead((Resolve-Path $file)); $piece = New-Object byte[] (45MB); $k = 0
+try { while (($read = $in.Read($piece, 0, $piece.Length)) -gt 0) { $k++; $to = [IO.File]::Create(("$out/Tara-$name.apk.part{0:d2}" -f $k)); try { $to.Write($piece, 0, $read) } finally { $to.Close() } } } finally { $in.Close() }
 $plain = New-Object Text.UTF8Encoding $false
 [IO.File]::WriteAllText("$out/news.json", "$text`n", $plain)
 [IO.File]::WriteAllText("$out/notes.md", "$part`n`n**Install:** open ``Tara-$name.apk`` on your phone. Tara tells everyone who already has her about this version by herself.`n`nSHA-256: ``$sha```n", $plain)
