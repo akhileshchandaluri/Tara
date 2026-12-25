@@ -119,7 +119,7 @@ data class Atlas(val app: String, val rooms: List<Room> = emptyList(), val at: L
         private fun alike(a: Set<Int>, b: Set<Int>): Float { val both = a.count { it in b }; return both.toFloat() / minOf(maxOf(a.size, b.size), maxOf(1, minOf(a.size, b.size) + 4)) }
 
         /** Rows that look alike show what is there today: chats, films, dishes. Only in the settings they are the same every day. */
-        private fun content(s: Scene, n: Node): Boolean { if (n.role != Role.ITEM && n.role != Role.IMAGE && n.role != Role.OTHER || Signpost.settings(s.app)) return false
+        private fun content(s: Scene, n: Node): Boolean { if (n.role != Role.ITEM && n.role != Role.IMAGE && n.role != Role.OTHER || Signpost.settings(s.app) || s.menu) return false
             return s.nodes.count { s.visible(it) && it.clickable && it.at != n.at && it.role == n.role && kotlin.math.abs(it.box.height - n.box.height) < 6 && it.box.width == n.box.width } >= 2 }
 
         /** Something that would switch or choose instead of leading somewhere: it is a switch, or there is one in its row. */
