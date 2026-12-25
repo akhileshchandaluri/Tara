@@ -8,10 +8,17 @@ class GuideTest {
     private fun job(s: String) = Phone.reader.read(s).acts.singleOrNull() as? Act.Job
 
     @Test fun showsInsteadOfDoing() {
-        for ((s, app) in listOf("how do I keep the screen on longer" to "Settings", "show me how to make the text bigger" to "Settings", "show me how to change the language" to "Settings", "how do I put a password on my phone" to "Settings", "how can I stop an app from sending notifications" to "Settings", "show me how to turn on dark mode" to "Settings", "how do I change my ringtone" to "Settings", "teach me to connect to wifi" to "Settings", "can you show me how to send a photo in WhatsApp?" to "WhatsApp", "how can I make the text bigger" to "Settings", "guide me to book a ticket on BookMyShow step by step" to null, "walk me through changing my wallpaper" to "Settings", "show me how to block a number" to null, "how do i post a story on instagram" to "Instagram")) {
+        for ((s, app) in listOf("how do I keep the screen on longer" to "Settings", "show me how to make the text bigger" to "Settings", "show me how to change the language" to "Settings", "how do I put a password on my phone" to "Settings", "how can I stop an app from sending notifications" to "Settings", "show me how to turn on dark mode" to "Settings", "how do I change my ringtone" to "Settings", "teach me to connect to wifi" to "Settings", "can you show me how to send a photo in WhatsApp?" to "WhatsApp", "how can I make the text bigger" to "Settings", "guide me to book a ticket on BookMyShow step by step" to null, "walk me through changing my wallpaper" to "Settings", "show me how to block a number" to "Phone", "how do i post a story on instagram" to "Instagram")) {
             val j = job(s); assertTrue("$s -> ${Phone.reader.read(s).acts}", j?.show == true); assertEquals(s, app, j!!.app)
         }
         assertEquals("Turn on dark mode", job("show me how to turn on dark mode, please")!!.goal.trimEnd(','))
+    }
+
+    /** Nobody says "in the contacts app". */
+    @Test fun knowsWhereThingsLive() {
+        val apps = listOf("Contacts" to "com.samsung.android.app.contacts", "Phone" to "com.samsung.android.dialer", "Clock" to "com.sec.android.app.clockpackage", "Gallery" to "com.sec.android.gallery3d", "Messages" to "com.google.android.apps.messaging", "My Files" to "com.sec.android.app.myfiles", "Camera" to "com.sec.android.app.camera").map { AppName(it.first, it.second) }
+        for ((s, app) in listOf("add a new contact" to "Contacts", "block a number" to "Phone", "set an alarm" to "Clock", "crop a photo" to "Gallery", "find my downloads" to "My Files", "take a panorama" to "Camera")) assertEquals(s, app, Signpost.home(s, apps)?.label)
+        assertEquals(null, Signpost.home("tie a tie", apps))
     }
 
     /** Two buttons fit about as well as each other. The one with the very word on it is meant. */

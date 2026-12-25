@@ -47,8 +47,9 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         val app = Early.mentioned(goal, lexicon.apps)?.takeUnless { known && Names.plain(it.label) !in Names.plain(goal) }
         val set = r.acts.isNotEmpty() && r.acts.all { it is Act.Toggle || it is Act.Settings || it is Act.Brightness || it is Act.ScreenTimeout || it is Act.Quiet || it is Act.Ringer } || SETTING.containsMatchIn(Names.plain(goal)) || app == null && known
         // "Show me how to tie a tie" is no matter of a phone.
-        if (app == null && !set && (asked || !PHONE.containsMatchIn(Names.plain(goal)))) return null
-        val at = app ?: if (set) lexicon.apps.firstOrNull { it.id == "com.android.settings" } else null
+        val home = if (app == null && !set) Signpost.home(goal, lexicon.apps) else null
+        if (app == null && home == null && !set && (asked || !PHONE.containsMatchIn(Names.plain(goal)))) return null
+        val at = app ?: home ?: if (set) lexicon.apps.firstOrNull { it.id == "com.android.settings" } else null
         // "Put a password on my phone" is about the lock. Without the phone it would be about passwords.
         val whole = if (known && !Signpost.knows(goal, false)) what.trim().trimEnd('?', '.', '!') else goal
         return Reading(goal, listOf(Act.Job(whole.replaceFirstChar(Char::uppercaseChar), at?.label, at?.id, show = true)))
