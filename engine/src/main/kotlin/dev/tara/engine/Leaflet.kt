@@ -179,9 +179,12 @@ object Leaflet {
     }
 
     private val points = Regex("\\b(?:this|these|it|its|them|all|each|everything|that|those|every one)\\b"); private val own = Regex("\\b(?:at|by|around) (?:\\d|noon|midnight)|\\b(?:tomorrow|tonight|today|in \\w+ (?:minutes?|mins?|hours?|days?)|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|next (?:week|month))\\b(?! ?s\\b)")
+    private val rule = Regex("\\b(?:if|unless|when|whenever|agar|daily)\\b|\\bevery (?!one\\b|exams?\\b|papers?\\b|tests?\\b|single\\b)\\w+"); private val paperwork = setOf("pay", "study", "prepare", "revise", "attend", "submit", "go", "leave", "renew", "be", "do", "write")
     /** What is wanted of the paper that has just been read: "remind me two days before", "add all of these to my calendar". With a day of its own it is an ordinary reminder. */
     fun after(text: String, now: LocalDateTime): Ask? {
         val p = Names.plain(text); if (p.split(' ').size > 18 || !does.containsMatchIn(p) || !Regex("\\b(?:remind\\w*|alarms?|calendar|save|note|wake me)\\b").containsMatchIn(p)) return null
+        // "Every morning, if it rains, remind me to take an umbrella" has a subject and a time of its own, whatever was read before it.
+        if (rule.containsMatchIn(p)) return null; val to = Regex("\\bremind me to (\\w+)").find(p)?.groupValues?.get(1); if (to != null && to !in paperwork && !Regex("\\b(?:this|these|that|those|them|it)\\b").containsMatchIn(p)) return null
         val lead = before.containsMatchIn(p); return if ((lead || points.containsMatchIn(p) || Regex("^(?:set|put|add) (?:the |an? )?(?:alarms?|reminders?)$").matches(p)) && (lead || !own.containsMatchIn(p))) wish(p, now) else null
     }
 
