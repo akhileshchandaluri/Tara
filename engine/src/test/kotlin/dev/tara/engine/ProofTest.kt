@@ -12,6 +12,13 @@ class ProofTest {
     @Test fun believesTheSwitch() {
         check(Proof.Verdict.SEEN, "turn on dark theme", "Dark mode is now on.", dark(true)); check(Proof.Verdict.DENIED, "turn on dark theme", "Dark mode is now on.", dark(false)); check(Proof.Verdict.SEEN, "turn off dark theme", "It is off.", dark(false))
     }
+    /** Some switches are named after what they take away. */
+    @Test fun knowsSwitchesThatTakeSomethingAway() {
+        fun page(on: Boolean) = Scene("com.android.settings", listOf(Node(0, -1, Role.ITEM, "Remove animations, Reduce movement on the screen", box = Box(0, 1400, 1080, 1560), clickable = true), Node(1, 0, Role.SWITCH, "", id = "switchWidget", box = Box(890, 1440, 1030, 1520), checkable = true, checked = on), Node(2, -1, Role.ITEM, "Color correction, Off", box = Box(0, 1200, 1080, 1360), clickable = true)))
+        check(Proof.Verdict.SEEN, "turn on remove animations", "", page(true)); check(Proof.Verdict.DENIED, "turn on remove animations", "", page(false))
+        check(Proof.Verdict.SEEN, "turn off the animations", "", page(true)); check(Proof.Verdict.DENIED, "turn off the animations", "", page(false)); check(Proof.Verdict.SEEN, "turn on animations", "", page(false))
+    }
+
     @Test fun aNumberThatStoodNowhereIsMadeUp() {
         val p = page("Uber Go", "₹249", "5 min away"); check(Proof.Verdict.DENIED, "how much is an uber to the airport", "Uber Go costs ₹310.", p); check(Proof.Verdict.SEEN, "how much is an uber to the airport", "Uber Go costs ₹249.", p)
         check(Proof.Verdict.SEEN, "compare", "Uber Go is ₹249 and Ola Mini ₹262.", p, seen = listOf("Ola Mini", "₹262"))

@@ -8,6 +8,7 @@ object Proof {
     enum class Verdict { /** It can be seen. */ SEEN, /** Nothing speaks against it, and nothing for it. */ OPEN, /** The screen says otherwise. */ DENIED }
     class Found(val verdict: Verdict, /** What was seen or missed, in a few words. */ val why: String = "")
 
+    private val AGAINST = setOf("remove", "disable", "block", "hide", "mute", "reduce", "pause", "stop", "prevent", "no")
     private val on = Regex("\\b(?:on|enable|enabled|activate|start)\\b"); private val off = Regex("\\b(?:off|disable|disabled|deactivate|stop)\\b")
     private val cart = Regex("\\b(?:cart|basket|bag|order|buy)\\b"); private val sent = Regex("\\b(?:sent|posted|shared|uploaded|published|replied|commented)\\b")
     private val inCart = Regex("(?i)\\b(?:\\d+ (?:added|items?)|added(?: to (?:the |your )?(?:cart|bag|basket))?|(?:view|go to|open|your) (?:cart|bag|basket)|in (?:the |your )?(?:cart|bag|basket)|remove|proceed|check ?out)\\b")
@@ -18,7 +19,9 @@ object Proof {
     fun of(goal: String, claim: String, s: Scene, seen: List<String> = emptyList()): Found {
         val g = Names.plain(goal); val c = Names.plain(claim)
         if (Here.flips(goal)) switch(goal, s)?.let { (name, checked) ->
-            val want = if (off.containsMatchIn(g)) false else if (on.containsMatchIn(g)) true else null
+            // "Turn off the animations" is done once "Remove animations" is on.
+            val against = Names.plain(name).substringBefore(' ').let { w -> w in AGAINST && !Regex("\\b$w\\b").containsMatchIn(g) }
+            val want = (if (off.containsMatchIn(g)) false else if (on.containsMatchIn(g)) true else null)?.let { it != against }
             if (want != null) return if (checked == want) Found(Verdict.SEEN, "“$name” is ${if (checked) "on" else "off"}") else Found(Verdict.DENIED, "“$name” is still ${if (checked) "on" else "off"}")
         }
         val now = s.nodes.filter { s.visible(it) && !it.password }.flatMap { listOf(it.text, it.hint) }.filter { it.isNotBlank() }; val all = now + seen + goal
