@@ -69,7 +69,12 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done” |
 | **Show me how** | “show me how to make the text bigger”, “how do I block a number”. She points, you press |
 | **Whole apps** | “get to know Settings”: she walks through an app by herself and draws a map. Then “open battery usage in Settings” takes her straight there |
-| **Prices** | “compare headphones on Amazon and Flipkart”: all of them searched at once, side by side |
+| **Prices** | “compare headphones on Amazon and Flipkart”: all of them searched at once, side by side. “Tell me when headphones cost less than 1500 on Amazon”: she looks once a day |
+| **Bills and timetables** | Share a picture or a PDF with her: what it costs, when it's due, and “put these exams in my calendar” |
+| **Old screenshots** | “show me the screenshot with the Wi-Fi password” |
+| **Routines** | “every morning, if it rains, remind me to take an umbrella”, “when I plug in my headphones, play music”. You can share them with friends |
+| **Your usual** | “my usual breakfast is masala dosa from Udupi Garden on Swiggy”, and then just “order my usual breakfast” |
+| **Tricks** | “is this message a scam”. She also warns you by herself when a new message looks like one |
 | **What you show her** | “learn how I check my attendance”: do it once, and she does it the next time |
 | **Words in a picture** | “copy the text from this picture”, “what does this poster say” |
 | **Questions and writing** | “why is the sky blue”, “make this email friendlier”, “draft a reply” |
@@ -85,6 +90,8 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 |---|---|
 | “no, the evening one” | She takes that on board and goes on from there |
 | “no, I said Kiran” | She puts the name right, goes on, and remembers how you say it |
+| “no, I meant the torch” | She takes the wrong thing back, does the right one, and knows it the next time |
+| “go back to where we chose the theatre” | She goes back to that page, and on from there with what you say instead |
 | “open Maps now” | It happens at once, whatever else is waiting |
 | “wait, first call Mom” | She does that, then goes on by herself |
 | “add some drawing to the picture” | It's on the picture within a second, and everything done so far stays done |
@@ -227,7 +234,7 @@ Since version 0.10.3 she presses a button the moment it exists and no longer wai
 
 Everything down to the chess game went without FreeAI, except the shirt and the bus, which were measured with an older version. When she does need FreeAI, one answer takes 2 to 7 seconds, and at busy hours up to 30. Listening costs about 1 percent of the battery an hour.
 
-**What isn't proven yet:** her new ear with many real voices. So far it's measured on a laptop with 359 recordings made by computer voices, and only some of them went through the app, on a pretend phone. There the words were ready within 0.2 seconds once a sentence was over. No version from 0.10 on has been tested on a real phone yet. On the pretend phone, reading hidden pages was tried with a pretend food app, *“show me how”* in the settings, Chrome, Contacts, Phone and Clock, her maps in the settings and the clock (her walk through the settings changed none of 351 settings), and comparing prices only in two pretend shops, not in the real Amazon or Flipkart. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
+**What isn't proven yet:** her new ear with many real voices. So far it's measured on a laptop with 359 recordings made by computer voices, and only some of them went through the app, on a pretend phone. There the words were ready within 0.2 seconds once a sentence was over. No version from 0.10 on has been tested on a real phone yet. On the pretend phone, reading hidden pages was tried with a pretend food app, *“show me how”* in the settings, Chrome, Contacts, Phone and Clock, her maps in the settings and the clock (her walk through the settings changed none of 351 settings), and comparing prices only in two pretend shops, not in the real Amazon or Flipkart. The papers, screenshots and trick messages of 0.10.5 were made up as well: her check for tricks caught all 22 invented ones and left 30 honest messages alone, but it was tuned on them, so real ones may slip through. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
 ## Build her yourself
 
@@ -236,7 +243,7 @@ You need JDK 21 and the Android SDK 35. Android Studio brings both.
 ```bash
 git clone https://github.com/akhileshchandaluri/Tara.git
 cd Tara
-./gradlew :engine:test          # over 260 tests, no phone and no key needed
+./gradlew :engine:test          # over 320 tests, no phone and no key needed
 ./gradlew :app:installDebug     # onto the phone that's connected
 ```
 
