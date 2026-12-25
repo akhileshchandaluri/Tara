@@ -243,8 +243,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         // Nobody asked just now, she only keeps an eye on it. Unless it is cheap enough, the phone goes back to where it was.
         (a as? Act.Job)?.below?.let { most ->
             val low = found.firstOrNull(); if (low == null || low.price!! > most) { if (from != null && from !in among) h.bring(from, Tara.apps.label(from), through = false) else h.does(Act.Press(Key.HOME)); return Reply.Ends(a.done(if (low == null) "No price for “$what” today" else "Still ${money(low.price!!)}", "She tells you at ${money(most)} or less").copy(rows = found.map { dev.tara.app.data.Row("${money(it.price!!)} · ${it.name}", it.what.take(80)) })) }
-            if (h.front() != low.id) h.bring(low.id, low.name); Tara.post.note(41, "$what: ${money(low.price!!)}", "At ${low.name}, ${money(most - low.price!!)} under your limit", null)
-            return Reply.Ends(a.done("$what costs ${money(low.price!!)} now", "At ${low.name}. You wanted to know at ${money(most)} or less").copy(rows = listOf(dev.tara.app.data.Row("${money(low.price!!)} · ${low.name}", low.what.take(80)))))
+            if (h.front() != low.id) h.bring(low.id, low.name); Tara.post.note(41, "${what.replaceFirstChar(Char::uppercaseChar)}: ${money(low.price!!)}", "At ${low.name}, " + if (most - low.price!! < 1) "which is what you wanted" else "${money(most - low.price!!)} under your limit", null)
+            return Reply.Ends(a.done("${what.replaceFirstChar(Char::uppercaseChar)} costs ${money(low.price!!)} now", "At ${low.name}. You wanted to know at ${money(most)} or less").copy(rows = listOf(dev.tara.app.data.Row("${money(low.price!!)} · ${low.name}", low.what.take(80)))))
         }
         if (found.isEmpty()) return Reply.Ends(a.no("She found no price for “$what” in ${shops.joinToString(" or ") { it.name }}."))
         val rows = found.map { dev.tara.app.data.Row("${money(it.price!!)} · ${it.name}", it.what.take(80)) } + shops.filter { it.price == null }.map { dev.tara.app.data.Row(it.name, "Nothing found") }
