@@ -290,23 +290,27 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
     /** Shows a move on a board, from one square to another. Stays until it is taken away. */
     fun arrow(at: IntArray?) { scope.launch { arrow = at; if (at != null) rise() else ground() } }
 
-    /** Flies to what is about to be pressed. It takes less time than looking there would. */
-    suspend fun fly(x: Int, y: Int) {
+    private var flight: kotlinx.coroutines.Job? = null
+    /** Flies to what is being pressed. Only for the eye: the press doesn't wait for her to arrive. */
+    fun fly(x: Int, y: Int) {
         if (still || dock == null || hidden || shy) return
-        val to = Offset(x.toFloat(), y.toFloat())
-        // Whatever happens to the job on the way, she comes home again.
-        try { withContext(AndroidUiDispatcher.Main) {
-            home?.cancel()
-            if (!away) {
-                at.snapTo(seat())
-                if (!rise()) return@withContext
-                withFrameNanos { }
-                away = true
-            }
-            val far = hypot(to.x - at.value.x, to.y - at.value.y) / size().second
-            at.animateTo(to, tween((80 + far * 80).toInt().coerceIn(80, 150), easing = Rush))
-            ringAt = to; rings++
-        } } finally { home = scope.launch { delay(850); at.animateTo(seat(), tween(220, easing = Glide)); ground() } }
+        val to = Offset(x.toFloat(), y.toFloat()); val before = flight
+        flight = scope.launch(AndroidUiDispatcher.Main) {
+            before?.cancel(); home?.cancel()
+            // Whatever happens to the job on the way, she comes home again.
+            try {
+                if (!away) {
+                    at.snapTo(seat())
+                    if (!rise()) return@launch
+                    withFrameNanos { }
+                    away = true
+                }
+                val far = hypot(to.x - at.value.x, to.y - at.value.y) / size().second
+                at.animateTo(to, tween((80 + far * 80).toInt().coerceIn(80, 150), easing = Rush))
+                ringAt = to; rings++
+                home = scope.launch { delay(850); at.animateTo(seat(), tween(220, easing = Glide)); ground() }
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+        }
     }
 
     @Composable
