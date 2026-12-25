@@ -791,8 +791,8 @@ explain this => Ask(text=explain this, about=SCREEN, or=null)
 explain this error in simple words => Ask(text=explain this error in simple words, about=SCREEN, or=null)
 what is this about => Ask(text=what is this about, about=SCREEN, or=null)
 what does this mean => Ask(text=what does this mean, about=SCREEN, or=null)
-is this a scam => Ask(text=is this a scam, about=SCREEN, or=null)
-is this message real => Ask(text=is this message real, about=SCREEN, or=null)
+is this a scam => Trust
+is this message real => Trust
 translate this to kannada => Ask(text=translate this to kannada, about=SCREEN, or=null)
 translate this page into hindi => Ask(text=translate this page into hindi, about=SCREEN, or=null)
 summarise what i copied => Ask(text=summarise what i copied, about=CLIP, or=null)

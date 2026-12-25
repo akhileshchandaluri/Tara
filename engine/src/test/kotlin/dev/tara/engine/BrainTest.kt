@@ -175,7 +175,7 @@ class BrainTest {
     @Test fun knowsWhatAQuestionIsAbout() {
         fun a(s: String, last: Act? = null) = Phone.reader.read(s, last).acts.singleOrNull()
         for (s in listOf("summarise my notifications", "summarize my unread messages", "anything important in my notifications", "any urgent messages")) assertEquals(s, About.INBOX, (a(s) as? Act.Ask)?.about)
-        for (s in listOf("summarise this", "summarize this page", "explain this", "tldr", "what is this about", "what does this mean", "is this a scam", "translate this to kannada", "translate this page into hindi", "explain this error", "iska matlab kya hai")) assertEquals(s, About.SCREEN, (a(s) as? Act.Ask)?.about)
+        for (s in listOf("summarise this", "summarize this page", "explain this", "tldr", "what is this about", "what does this mean", "translate this to kannada", "translate this page into hindi", "explain this error", "iska matlab kya hai")) assertEquals(s, About.SCREEN, (a(s) as? Act.Ask)?.about)
         assertEquals(About.CLIP, (a("summarise what i copied") as? Act.Ask)?.about)
         assertEquals(Act.Rewrite("Fix the spelling and grammar"), a("fix my grammar"))
         assertEquals(Act.Rewrite("Fix the spelling and grammar"), a("fix the spelling"))
