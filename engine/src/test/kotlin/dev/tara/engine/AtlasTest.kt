@@ -43,10 +43,24 @@ class AtlasTest {
         assertTrue(!Atlas.harmless(Door("dark theme", role = Role.SWITCH)))
     }
 
+    /** The app at the end of the sentence says where, and what is before it says what. */
+    @Test fun openingSomethingInsideAnApp() {
+        fun job(s: String) = Phone.reader.read(s).acts.singleOrNull() as? Act.Job
+        for ((s, g) in listOf("open battery usage in settings" to "Open battery usage", "open notification history in settings" to "Open notification history")) { val j = job(s); assertEquals("$s ${Phone.reader.read(s).acts}", g, j?.goal); assertTrue(s, j?.id != null) }
+        assertTrue(Phone.reader.read("open settings").acts.single() is Act.Open); assertTrue(Phone.reader.read("open youtube").acts.single() is Act.Open)
+    }
+
     @Test fun knowsWhenSheIsToLookAround() {
         fun job(s: String) = Phone.reader.read(s).acts.singleOrNull() as? Act.Job
         for (s in listOf("get to know settings", "learn the settings app", "explore youtube", "get to know this app")) assertTrue("$s ${Phone.reader.read(s).acts}", job(s)?.roam == true)
         for (s in listOf("learn how I check my attendance", "learn spanish", "explore bangalore", "map to the airport", "show me how to turn on dark mode")) assertTrue(s, job(s)?.roam != true)
+    }
+
+    /** However somebody says that they want to show her something, she watches. */
+    @Test fun watchesWhenSomebodyShowsHer() {
+        fun name(s: String) = (Phone.reader.read(s).acts.singleOrNull() as? Act.Teach)?.name
+        for (s in listOf("learn how I check my college attendance", "Tara, learn how I check my college attendance", "watch how I check my college attendance", "remember how I check my college attendance", "let me show you how I check my college attendance", "let me teach you how to check my college attendance"))
+            assertEquals("$s ${Phone.reader.read(s.removePrefix("Tara, ")).acts}", "Check my college attendance", name(s.removePrefix("Tara, ")))
     }
 
     @Test fun forgetsAWayThatHasMoved() {

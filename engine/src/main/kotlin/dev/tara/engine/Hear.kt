@@ -130,7 +130,7 @@ object Overheard {
         if (plain in STEER) return For.Her(text, false)
         if (at.numbers) NUMBERED.find(plain)?.let { m -> val w = m.groupValues[1]; (w.toIntOrNull() ?: (SMALL.indexOf(w) + 1).takeIf { it > 0 })?.let { return For.Her("Tap $it", false) } }
         // "In BookMyShow can you book me a ticket": nobody but a phone can do something in an app.
-        if (!at.strict && (!at.noisy || at.clean) && reader.early(text) != null) return For.Her(text, false)
+        if (!at.strict && (!at.noisy || at.clean) && (reader.early(text) != null || reader.placed(text))) return For.Her(text, false)
         // Courtesies are for whoever was spoken to last.
         if (Regex("^(thanks|thank you|thank u|hello|hi|hey|good (morning|night|evening|afternoon)|how are you|bye|ok|okay|sorry|well done|good job|nice)\\b.{0,18}$").matches(plain)) return if (at.talking) For.Her(text, false) else For.Others
         if (at.strict) return For.Others

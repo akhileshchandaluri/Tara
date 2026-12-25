@@ -55,6 +55,15 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         return Reading(goal, listOf(Act.Job(whole.replaceFirstChar(Char::uppercaseChar), at?.label, at?.id, show = true)))
     }
 
+    /** "Open battery usage in settings" is about a page of that app, and not about an app with a long name. */
+    private fun within(text: String): Reading? {
+        val m = WITHIN.find(text.trim()) ?: return null; val app = Names.only(m.groupValues[2], lexicon.apps) { it.label }?.takeIf { it.score > .9 }?.item ?: return null
+        val what = m.groupValues[1].trim(); if (what.split(' ').size > 9 || Names.only(what.substringAfter(' ', ""), lexicon.apps) { it.label }?.let { it.score > .84 } == true) return null
+        return Reading(text, listOf(Act.Job(what.replaceFirstChar(Char::uppercaseChar), app.label, app.id)))
+    }
+    /** Whether [text] names an app as the place where something is to be done. */
+    fun placed(text: String): Boolean = within(text) != null
+
     /** "Get to know Amazon", "learn this app". "Learn how I check my attendance" is something else, and so is learning Spanish. */
     private fun roam(text: String): Reading? {
         val x = ROAMS.find(text)?.groupValues?.get(1)?.trim() ?: return null
@@ -72,6 +81,7 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         ASIDE.find(text)?.let { m -> val r = read(text.substring(0, m.range.first), last); if (r.gap == null && r.acts.singleOrNull() is Act.Tell) return r.copy(text = text) }
         if (text.length > 1200) return Reading(text, listOf(Act.Ask(text)))
         roam(text)?.let { return it }
+        if (OPENS.containsMatchIn(text)) within(text)?.let { r -> if (settle(text, last).acts.singleOrNull().let { it is Act.Open && it.id == null || it is Act.Ask || it is Act.Job }) return r }
         Stall.asked(text, lexicon.apps)?.let { (what, at) -> return Reading(text, listOf(Act.Job(what, among = at.mapNotNull { it.id }))) }
         // "Like this song" is a wish, and not the question which song this is.
         if (LIKES.matches(Names.plain(text))) return Reading(text, listOf(Act.Job(text, null, null)))
@@ -528,6 +538,8 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         private val UNDOES = Regex("\\b(?:reminders?|alarms?|timers?|notes?)\\b.*\\b(?:cancel|delete|remove|hatao|clear|off|show|list)\\b")
         private val FINDS = Regex("^(?:(?:please|can you|could you|let me|just|now|ok|okay) )*(?:find|search|look for|get|see) (?:it|that|this|them|him|her|one)(?: (?:for me|please|now))*$")
         private val LIKES = Regex("^(?:(?:please|can you|could you|now|ok|okay) )*(?:like|love|heart|dislike) (?:this|that|the|it)(?: (?:song|track|video|reel|post|photo|picture|short|one|tweet|please|now|too|also))*$")
+        private val WITHIN = Regex("(?i)^((?:(?:please|can you|could you|hey|ok|okay|tara|now)[\\s,]+)*(?:open|go to|show(?: me)?|find|take me to|see|view|check|bring up|pull up)\\s+.{2,60}?)\\s+(?:in|on|from|inside|within|under)\\s+(?:the |my )?(.{2,30}?)(?: app)?[.!?]?$")
+        private val OPENS = Regex("(?i)^(?:(?:please|can you|could you|hey|ok|okay|tara|now)[\\s,]+)*(?:open|go to|show|find|take me to|see|view|check|bring up|pull up)\\b")
         private val ROAMS = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|go and|go)[\\s,]+)*(?:learn|get to know|explore|study|map(?: out)?|look around(?: in)?|walk through|find your way (?:around|in|through)|learn your way (?:around|in|through)) (?:the |my )?(.{2,40}?)[.!]?$")
         private val HOWTO = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|just)[\\s,]+)*(?:show me (?:how (?:to|i can|i could|do i|you)|the way to)|teach me (?:how )?to|guide me (?:through (?:how to )?|to |how to |on how to )|walk me through (?:how to )?|help me learn (?:how )?to|i want to learn (?:how )?to|how (?:do|can|could|should|would) (?:i|we|you) |how to |tell me how to )(.+)$")
         private val STEPS = Regex("(?i)^(?:(?:please|can you|could you|help me|hey|tara)[\\s,]+)*(.+?) step by step[.!?]?$")
