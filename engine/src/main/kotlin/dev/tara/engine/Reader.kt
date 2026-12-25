@@ -1,7 +1,9 @@
 package dev.tara.engine
 
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.temporal.ChronoUnit
 
 data class Choice(val label: String, val say: String)
 
@@ -402,6 +404,7 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
                 whenAt(pre, 0)?.let { w -> cue(text, pre.drop(w), now) }?.let { c -> return Heard(listOf(Act.Automate(c, listOf(a), text)), null, 960) }
             }
         }
+        onlyIf(text, t, now) { acts(it) }?.let { return it }
         val lead = whenAt(t, 0)
         if (lead != null) {
             var best: Heard? = null
@@ -441,6 +444,69 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
             acts(part)?.takeIf { a -> a.all { it.canWait } }?.let { return heard(Trigger.At(m.value.time, m.value.days), it) }
         }
         return null
+    }
+
+    /** "Every morning at 7, if it rains remind me to take an umbrella", "wake me at 6 unless it rains". When it isn't so, nothing happens. */
+    private fun onlyIf(text: String, t: List<Token>, now: LocalDateTime, acts: (List<Token>) -> List<Act>?): Heard? = t.indices.firstNotNullOfOrNull { k -> if (t[k].low in IFS && k < t.size - 2) onlyIf(text, t, k, now, acts) else null }
+    private fun onlyIf(text: String, t: List<Token>, k: Int, now: LocalDateTime, acts: (List<Token>) -> List<Act>?): Heard? {
+        val word = t[k].low; val rest = t.drop(k + 1); val today = now.toLocalDate()
+        fun sky(w: Whether) = w is Whether.Rain || w is Whether.Heat
+        fun so(p: List<Token>): Whether? = (Whether.read(p, now) ?: cue(text, p, now)?.let(Whether::of))?.takeIf { sky(it) || word !in setOf("when", "whenever") }?.let { if (word == "unless") Whether.not(it) else it }
+        fun ahead(w: Whether) = (w as? Whether.Rain)?.day ?: (w as? Whether.Heat)?.day ?: 0
+        /** Whoever looks on [day] has to look at the forecast for [goal]. */
+        fun Whether.on(day: LocalDate, goal: LocalDate): Whether { val d = ChronoUnit.DAYS.between(day, goal).toInt().coerceIn(0, 6); return when (this) { is Whether.Rain -> copy(day = d); is Whether.Heat -> copy(day = d); else -> this } }
+        fun Act.said(w: Whether) = if (this is Act.Remind) Act.Remind(this.text.ifBlank { Whether.say(w).replaceFirstChar(Char::uppercaseChar) }, Moment(inSeconds = 0), this.ring) else this
+        /** "If the battery is below 30" alone is a rule for whenever it happens, and not a look at this moment. */
+        fun rule(p: List<Token>, w: Whether) = !sky(w) && word != "unless" && w !is Whether.Clock && w !is Whether.Days && cue(text, p, now) != null
+        /** What is to be done. "Remind me at 5 pm to…" keeps its time. */
+        fun deeds(q: List<Token>): List<Act>? { val p = q.dropWhile { it.low in LEADS }; return (one(text, p, now)?.takeIf { it.gap == null }?.acts?.singleOrNull() as? Act.Remind)?.takeIf { it.at.time != null || it.at.date != null || it.at.days.isNotEmpty() || (it.at.inSeconds ?: 0) > 0 }?.let { listOf(it) } ?: acts(p) }
+        fun heard(a: Act?) = a?.let { Heard(listOf(it), null, 955) }
+
+        fun put(w: Whether, named: Boolean, rule: Boolean, a: List<Act>): Act? {
+            val x = a.singleOrNull(); val goal = today.plusDays(ahead(w).toLong())
+            fun at(m: Moment, then: List<Act>): Act { val d = m.next(now).toLocalDate(); return Act.Later(m, listOf(Act.Either(w.on(d, if (named) goal else d), then))) }
+            return when {
+                x is Act.Automate -> x.copy(acts = listOf(Act.Either(w, x.acts)), text = text)
+                x is Act.Later -> at(x.at, x.acts)
+                x is Act.Remind && x.at.every != null -> null
+                x is Act.Remind && x.at.days.isNotEmpty() -> Act.Automate(Trigger.At(x.at.time ?: DAWN, x.at.days), listOf(Act.Either(w, listOf(x.said(w)))), text)
+                x is Act.Remind && (x.at.time != null || x.at.date != null || (x.at.inSeconds ?: 0) > 0) -> at(if (x.at.inSeconds != null) x.at else x.at.copy(time = x.at.time ?: DAWN).next(now).let { Moment(date = it.toLocalDate().toString(), time = "%02d:%02d".format(it.hour, it.minute)) }, listOf(x.said(w)))
+                rule -> null
+                // An alarm has to be set the evening before, so the forecast for its day is asked now.
+                a.any { it is Act.Alarm } -> if (x is Act.Alarm && x.days.isEmpty()) Act.Either(w.on(today, if (named) goal else today.atTime(x.hour, x.minute).let { d -> if (d.isAfter(now)) today else today.plusDays(1) }), a) else null
+                sky(w) && ahead(w) > 0 -> Act.Later(Moment(date = goal.toString(), time = DAWN), listOf(Act.Either(w.on(goal, goal), a.map { it.said(w.on(goal, goal)) })))
+                sky(w) && !named && a.all { it is Act.Remind } -> Act.Automate(Trigger.At(DAWN, Times.ALL), listOf(Act.Either(w, a.map { it.said(w) })), text)
+                else -> Act.Either(w, a.map { it.said(w) })
+            }
+        }
+        fun named(p: List<Token>) = p.any { it.low in setOf("today", "tomorrow", "tonight", "now", "outside", "later", "currently") }
+
+        // The condition first: "if it rains tomorrow, remind me to take an umbrella", with a time or an occasion before it or without.
+        val pre = t.subList(0, k).dropLastWhile { it.low in setOf(",", "and", "then", "but", "only") }.dropWhile { it.low in LEADS || it.low in Words.soft }
+        for (end in rest.size - 1 downTo 2) {
+            val w = so(rest.take(end)) ?: continue; val tail = rest.drop(end).dropWhile { it.low in setOf(",", "then") }; if (tail.isEmpty()) continue
+            if (pre.size == 2 && pre[0].low == "remind" && pre[1].low == "me") { if (tail.size > 1 && tail[0].low in setOf("to", "about", "that")) return heard(put(w, named(rest.take(end)), rule(rest.take(end), w), listOf(Act.Remind(Words.slice(text, tail, 1, tail.size).replaceFirstChar(Char::uppercase), Moment(inSeconds = 0))))); continue }
+            val a = deeds(tail) ?: continue
+            if (pre.isEmpty()) return heard(put(w, named(rest.take(end)), rule(rest.take(end), w), a))
+            val then = a.map { if (it is Act.Remind && (it.at.inSeconds == 0L || it.text.isBlank())) it.said(w) else it }
+            Times.moment(pre, 0, now)?.takeIf { it.end == pre.size }?.value?.let { x ->
+                // "Every morning" is before they leave the house, when it is about the weather.
+                val m = if (sky(w) && x.time == "09:00" && pre.none { it.low.any(Char::isDigit) }) x.copy(time = DAWN) else x
+                if (m.every != null) return null
+                if (m.inSeconds != null) return heard(Act.Later(m, listOf(Act.Either(w, then)))); if (m.days.isNotEmpty()) return heard(Act.Automate(Trigger.At(m.time ?: DAWN, m.days), listOf(Act.Either(w, then)), text))
+                val at = m.copy(time = m.time ?: DAWN).next(now); val d = at.toLocalDate(); return heard(Act.Later(Moment(date = d.toString(), time = "%02d:%02d".format(at.hour, at.minute)), listOf(Act.Either(w.on(d, d.plusDays(ahead(w).toLong())), then))))
+            }
+            whenAt(pre, 0)?.let { i -> cue(text, pre.drop(i), now) }?.let { c -> return heard(Act.Automate(c, listOf(Act.Either(w, then)), text)) }
+            return null
+        }
+        // The condition last: "wake me at 6 unless it rains". It has to be all that follows, or it belongs to what is to be written.
+        if (k < 2) return null; val w = so(rest) ?: return null; val head = t.subList(0, k).dropLastWhile { it.low in setOf(",", "but", "only", "and") }; if (head.isEmpty()) return null
+        val told = head.joinToString(" ") { it.low }.let { it in TELL || it == "remind me" }
+        // "Tell me if it rains tomorrow" is a question about the weather.
+        if (told && sky(w) && word == "if" && head[0].low != "remind") return heard(Act.Weather(null, ahead(w)))
+        val a = if (told) listOf(Act.Remind("", Moment(inSeconds = 0))).takeIf { sky(w) } else deeds(head) ?: understand(text, head, now)?.takeIf { it.gap == null }?.acts
+        if (a.isNullOrEmpty() || a.any { it is Act.Ask || it is Act.Either || it is Act.Watch || it !is Act.Remind && !it.freeText.isNullOrBlank() }) return null
+        return heard(put(w, named(rest), rule(rest, w), a))
     }
 
     private fun whenAt(t: List<Token>, i: Int): Int? {
@@ -591,6 +657,8 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
 
         private val JOINTS = setOf("and", "then", "aur", "phir", "fir", ",", ";", "plus", "also", "next")
         private val FIRM = setOf("then", "phir", "fir", ";", "next")
+        /** When it is looked up whether it rains, if nobody says when. */
+        private const val DAWN = "07:00"; private val IFS = setOf("if", "agar", "unless", "when", "whenever")
         private val LEADS = setOf(",", "then", "to", "tab", "toh", "please", "and", ":", "automatically", "just")
         private val MORE = setOf("more", "aur", "again", "further")
         private val VERBS = setOf(
