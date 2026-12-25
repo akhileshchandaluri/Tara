@@ -343,7 +343,9 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
     val thin: Boolean by lazy { val said = nodes.count { visible(it) && (it.clickable || it.editable || it.checkable) && name(it).isNotBlank() }; said < 3 && words.size < 5 && nodes.none { it.editable && visible(it) } || said < 9 && words.size < 9 && canvas?.let { it.box.area > width.toLong() * height * 2 / 5 } == true }
 
     /** The page is still being fetched: a wheel turns, or grey boxes stand where the words will be. Nobody can do anything with it yet. */
-    val loading: Boolean by lazy { words.size < 14 && nodes.any { visible(it) && !it.editable && (LOADS.containsMatchIn(it.id.replace('_', ' ')) || WAITS.matches(it.text.ifBlank { it.hint }.trim())) } }
+    val loading: Boolean by lazy { words.size < 14 &&
+        // With more on it than the way back and a search, a page is there, and the bar shows how full the battery is.
+        nodes.filter { visible(it) && it.enabled && (it.clickable || it.editable) && name(it).count(Char::isLetter) >= 2 }.distinctBy { name(it) }.size <= 3 && nodes.any { visible(it) && !it.editable && (LOADS.containsMatchIn(it.id.replace('_', ' ')) || WAITS.matches(it.text.ifBlank { it.hint }.trim())) } }
 
     /** The words on the screen, each line once. */
     val words: List<String> by lazy { nodes.filter { visible(it) && !it.password && it.text.isNotBlank() && it.text.any(Char::isLetterOrDigit) }.map { it.text.trim().replace(Regex("""\s+"""), " ").take(60) }.distinct() }

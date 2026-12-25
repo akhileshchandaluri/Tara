@@ -164,6 +164,8 @@ class SceneTest {
     @Test fun knowsAPageThatIsStillLoading() {
         fun page(id: String, vararg t: String) = Scene("in.app", t.mapIndexed { i, x -> Node(i, -1, Role.TEXT, x, box = Box(40, 200 + i * 60, 900, 250 + i * 60)) } + Node(90, -1, Role.OTHER, "", id = id, box = Box(500, 1100, 600, 1200)))
         assertTrue(page("progress_bar", "Checkout").loading); assertTrue(page("", "Loading…").loading); assertTrue(page("shimmer_view_container").loading)
-        assertTrue(!page("", "Getting started").loading); assertTrue(!page("", "Your orders", "Loading dock 4 is closed today for repairs, please use the other one").loading); assertTrue(!page("progress_bar", *Array(20) { "Line $it" }).loading)
+        assertTrue(!page("", "Getting started").loading)
+        val battery = Scene("com.android.settings", listOf("Battery usage", "Battery Saver", "Battery percentage", "Battery widget").mapIndexed { i, x -> Node(i, -1, Role.ITEM, x, box = Box(0, 900 + i * 180, 1080, 1070 + i * 180), clickable = true) } + Node(9, -1, Role.OTHER, "", id = "battery_usage_progress_bar", box = Box(60, 700, 1020, 730)))
+        assertTrue(!battery.loading); assertTrue(!page("", "Your orders", "Loading dock 4 is closed today for repairs, please use the other one").loading); assertTrue(!page("progress_bar", *Array(20) { "Line $it" }).loading)
     }
 }
