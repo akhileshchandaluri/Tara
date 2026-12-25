@@ -70,7 +70,10 @@ data class Outcome(
     val art: String? = null,
     /** A finished email, for opening in the mail app. */
     @Transient val mail: Mail? = null,
-)
+) {
+    /** Nothing was done here. Somebody is told to be careful, and a tick would be the wrong sign for that. */
+    val warns get() = act == Act.Trust && big.startsWith("Careful")
+}
 
 class Mail(val who: String?, val subject: String?, val body: String)
 
