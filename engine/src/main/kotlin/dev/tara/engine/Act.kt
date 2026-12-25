@@ -291,6 +291,13 @@ val Act.care: Care
     }
 
 /** Acts that touch the current app, so they need it in front rather than Tara. */
+/** Whether this step makes no sense when [before] didn't work. "Battery saver on, brightness 20%" are two things. "Open Maps and tap Start" is one. */
+fun Act.leansOn(before: Act): Boolean {
+    val pages = before.needsScreen || before is Act.Open || before is Act.Settings || before is Act.Camera || before is Act.Search || before is Act.Link || before is Act.Play || before is Act.Place || before is Act.Directions || before is Act.AppInfo
+    val pictures = before is Act.Snap || before is Act.Fetch || before is Act.Edit
+    return pages && (needsScreen || this is Act.Media) || pictures && (this is Act.Edit || this is Act.Post || this is Act.Give || this is Act.Keep || this is Act.Share)
+}
+
 val Act.needsScreen: Boolean
     get() = this is Act.Tap || this is Act.Type || this is Act.Scroll || this is Act.Zoom || this is Act.ReadScreen || this is Act.Letters || this is Act.Touch ||
         this is Act.Press || this is Act.Rewrite || (this is Act.Ask && about == About.SCREEN) || this is Act.Drag || this is Act.Seek || this is Act.Point || this is Act.Numbers ||
