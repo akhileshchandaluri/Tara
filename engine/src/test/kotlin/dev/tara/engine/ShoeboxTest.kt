@@ -33,6 +33,7 @@ class ShoeboxTest {
     }
     @Test fun leavesOtherWishesAlone() {
         for (s in listOf("take a screenshot", "take a screenshot of this", "send the last screenshot to Mom", "show my photos", "open the gallery", "delete this screenshot", "find my phone", "show me the picture")) assertNull(s, Shoebox.asked(s, now))
+        assertEquals(listOf("boarding", "pass"), Shoebox.asked("show me my boarding pass screenshot", now)!!.words); for (s in listOf("show me my last screenshot", "open the latest screenshot", "show my screenshots")) assertNull(s, Shoebox.asked(s, now))
         assertNotNull(Shoebox.asked("find the photo that says no parking", now)); assertEquals(2, Shoebox.asked("open screenshot number 2 with wifi password", now)!!.nth)
     }
 }

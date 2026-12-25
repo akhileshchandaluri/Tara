@@ -16,15 +16,15 @@ object Shoebox {
     class Asked(val words: List<String>, val from: LocalDate?, val to: LocalDate?, /** Which of the hits, counted from 1. */ val nth: Int)
 
     private const val LEAD = "(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now) )*"
-    private val shots = Regex("^$LEAD(?:find|show|open|get|search|pull up|look for|bring up|fetch|where (?:is|s|are)|wheres|which is)\\b.{0,24}?\\bscreen ?shots?\\b(.*)$")
+    private val shots = Regex("^$LEAD(?:find|show|open|get|search|pull up|look for|bring up|fetch|where (?:is|s|are)|wheres|which is)\\b(.{0,44}?)\\bscreen ?shots?\\b(.*)$")
     private val photos = Regex("^$LEAD(?:find|show|open|get|search|pull up|look for|bring up|fetch|where (?:is|s|are)|wheres)\\b.{0,24}?\\b(?:photo|picture|image|pic)s?\\b.{0,12}?\\b(?:that says|which says|with the (?:words?|text)|containing the (?:words?|text)|where it says|that has the (?:words?|text))\\b(.*)$")
     private val nth = Regex("\\b(?:number|no) (\\d{1,2})\\b"); private val firsts = listOf("first", "second", "third", "fourth", "fifth")
-    private val padding = ("of with about containing contains contain that this has have had having says said say shows show showing shown which where i we took take taken made saved save my me the a an it its is was were in on from for at to and or wanted want buy bought looking looked at see saw seen last one some any " +
+    private val padding = ("of with about containing contains contain that this has have had having says said say shows show showing shown which where i we took take taken made saved save my me the a an it its is was were in on from for at to and or wanted want buy bought looking looked at see saw seen last latest newest recent new old one some any all " +
         "please tara where when what whole stuff thing things please ago phone screen screenshot screenshots number one of").split(' ').toSet() - setOf("number", "phone")
     private val months = listOf("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
 
     fun asked(text: String, now: LocalDateTime): Asked? {
-        val p = Names.plain(text); var rest = (shots.find(p) ?: photos.find(p))?.groupValues?.get(1)?.trim() ?: return null; val today = now.toLocalDate(); var from: LocalDate? = null; var to: LocalDate? = null
+        val p = Names.plain(text); var rest = shots.find(p)?.let { (it.groupValues[1] + " " + it.groupValues[2]).trim() } ?: photos.find(p)?.groupValues?.get(1)?.trim() ?: return null; val today = now.toLocalDate(); var from: LocalDate? = null; var to: LocalDate? = null
         var n = 1; nth.find(rest)?.let { n = it.groupValues[1].toInt().coerceIn(1, 20); rest = rest.replace(it.value, " ") }
         fun cut(r: String, a: LocalDate, b: LocalDate) { val m = Regex("\\b(?:from |in |taken |of |i took )*$r\\b").find(rest) ?: return; if (from == null) { from = a; to = b; rest = rest.replace(m.value, " ") } }
         cut("today", today, today); cut("yesterday", today.minusDays(1), today.minusDays(1)); cut("this week", today.minusDays(7), today); cut("last week", today.minusDays(14), today.minusDays(4)); cut("this month", today.withDayOfMonth(1), today)
