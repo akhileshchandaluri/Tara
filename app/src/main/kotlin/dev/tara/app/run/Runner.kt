@@ -154,9 +154,12 @@ class Runner(
         if (dev.tara.app.SnapActivity.open && l?.busy == true) { if (plain in PAUSES || plain == "slow down") { dev.tara.app.SnapActivity.steady(); return }; if (plain in SHOOTS) { dev.tara.app.SnapActivity.now(); return } }
         if (!faint && !bare && self != SelfOp.SLEEP && self != SelfOp.WAKE && (by == By.VOICE || by == By.YOU) && turned(r, by, l, self)) return
         // "Do it now": what is waiting is dropped, and what she is at is put aside, so that "go on" still finds it.
-        val now1 = r.acts.singleOrNull(); val once = l?.busy == true && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU) && Here.atOnce(r.text) &&
+        // While she asks "Which one?", somebody who names another app doesn't answer her. The question waits until they say "go on".
+        val aside = l?.busy == true && l.pick != null && !l.faint && self == null && r.gap == null && !bare && (by == By.VOICE || by == By.YOU) &&
+            r.acts.any { x -> ((x as? Act.Open)?.id ?: (x as? Act.Job)?.id).let { it != null && it != ((l.acts.lastOrNull { a -> a is Act.Job } as? Act.Job)?.id ?: front()) } }
+        val now1 = r.acts.singleOrNull(); val once = aside || l?.busy == true && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU) && Here.atOnce(r.text) &&
             !(now1 is Act.Ask || now1 is Act.Tap || now1 is Act.Seek || now1 is Act.Job && (now1.id == null || now1.id == (l.acts.lastOrNull { it is Act.Job } as? Act.Job)?.id))
-        if (once) { android.util.Log.i("Tara", "At once: ${r.text}, and ${later.size} more are dropped"); later.clear(); park(false) }
+        if (once) { android.util.Log.i("Tara", "At once: ${r.text}, and ${if (aside) 0 else later.size} more are dropped"); if (!aside) later.clear(); park(false) }
         else if (l?.busy == true && handsOn && (l.seems == null || CORRECTS.containsMatchIn(plain))) {
             // While she works in an app, these few words are about that and not about music.
             if (plain in PAUSES) { hold("Paused"); return }
