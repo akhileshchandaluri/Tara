@@ -86,7 +86,7 @@ class Suggest(private val lexicon: Lexicon, private val log: List<Deed> = emptyL
     /** What to offer before anything is typed: what this person tends to do at this hour, then the rest of the day. */
     fun likely(now: LocalDateTime, limit: Int = 4): List<String> {
         // "Play this game" only makes sense while the game is on the screen, and once isn't a habit yet.
-        val recent = log.filter { it.at.isAfter(now.minusDays(30)) && it.acts.isNotEmpty() && it.acts.none { a -> a is Act.Self || a is Act.Ask || a is Act.Answer || a is Act.Tell && a.fact == Fact.DEEDS || a is Act.Watch || a is Act.Draw || a.needsScreen && !(a is Act.Game && a.name != null) && !(a is Act.Job && a.app != null) } && it.text.length in 3..48 && !HERE.containsMatchIn(it.text) }
+        val recent = log.filter { it.at.isAfter(now.minusDays(30)) && it.acts.isNotEmpty() && it.acts.none { a -> a is Act.Self || a is Act.Teach || a is Act.Job && a.roam || a is Act.Ask || a is Act.Answer || a is Act.Tell && a.fact == Fact.DEEDS || a is Act.Watch || a is Act.Draw || a.needsScreen && !(a is Act.Game && a.name != null) && !(a is Act.Job && a.app != null) } && it.text.length in 3..48 && !HERE.containsMatchIn(it.text) }
         val mine = recent.groupBy { Names.plain(it.text) }.filter { (_, v) -> v.size >= 3 || v.map { it.at.toLocalDate() }.distinct().size >= 2 }.map { (_, v) ->
             val near = v.count { minutesApart(it.at.toLocalTime(), now.toLocalTime()) <= 75 }
             val fresh = 1.0 / (1 + ChronoUnit.DAYS.between(v.maxOf { it.at }, now))
