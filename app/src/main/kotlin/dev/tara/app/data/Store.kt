@@ -150,7 +150,7 @@ class Store(private val context: Context) {
 
     /** The same request, with or without a "please" around it. */
     fun lesson(text: String): Lesson? = Names.plain(text).let { t -> lessons.value.firstOrNull { it.text == t } } ?: dev.tara.engine.Reflex.key(text)?.let { k -> lessons.value.lastOrNull { dev.tara.engine.Reflex.key(it.text) == k } }
-    fun learn(text: String, acts: List<Act>) { val t = Names.plain(text); if (t.isNotEmpty() && acts.isNotEmpty()) lessons.change { l -> l.filter { it.text != t } + Lesson(t, acts, System.currentTimeMillis()) } }
+    fun learn(text: String, acts: List<Act>, mine: Boolean = false) { val t = Names.plain(text); if (t.isNotEmpty() && acts.isNotEmpty()) lessons.change { l -> l.filter { it.text != t } + Lesson(t, acts, System.currentTimeMillis(), mine = mine) } }
     fun unlearn(text: String) { val t = Names.plain(text); if (lessons.value.any { it.text == t }) lessons.change { l -> l.filter { it.text != t } } }
 
     fun log(e: Entry) = diary.change { d -> if (d.any { it.id == e.id }) d.map { if (it.id == e.id) e else it } else d + e }
