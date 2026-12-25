@@ -4,7 +4,7 @@
 
 ## What stays on your phone
 
-What was on the screen (for 15 minutes, in memory only), what you asked, routines, notes, reminders, answers you gave and shortcuts she learned. **Settings › Erase everything** deletes all of it. No sound is recorded.
+What was on the screen (for 15 minutes, in memory only), what you asked, routines, notes, reminders, answers you gave and shortcuts she learned. **Settings › Erase everything** deletes all of it. No sound is recorded. Words she once heard wrong are kept with what you meant, so she gets used to your voice, and **Settings** forgets them one by one. When an app hides its page, she reads the picture of the screen on the phone and throws it away at once.
 
 Tara understands most of what you say, and finds most buttons on the screen, with two small models inside the app. They need no internet, and nothing you say or see goes into them or is learned from.
 
@@ -14,12 +14,12 @@ Your FreeAI key is sealed by the phone's own security chip. It isn't part of bac
 
 ## What can leave it, and when
 
-The app writes each of these down under **Settings › What left this phone**, except for your voice, which Android's own speech service handles.
+The app writes each of these down under **Settings › What left this phone**, except for your voice, which stays on the phone, see below.
 
 | To | When | What |
 |---|---|---|
 | FreeAI | You connected it, and Tara can't do something alone | Your words, and the text on the screen if the job needs it. Codes, card numbers, phone numbers and email addresses are taken out first |
-| Android's speech service | You talk, and your phone can't turn speech into words by itself | The sound of that sentence. Most newer phones do this without the internet |
+| Android's speech service | Only on phones where Tara's own ear can't run (a 32-bit system or very little memory) and that can't turn speech into words by themselves | The sound of that sentence. Everywhere else your voice never leaves the phone |
 | The app you name | You ask her to post or send a picture, and say yes | That picture and the words that go with it |
 | The person you name | You ask her to send where you are, and say yes | A link to that place on the map. Android asks you for the exact location only then |
 | Google Lens | You ask what a picture shows and allowed it | That picture |
