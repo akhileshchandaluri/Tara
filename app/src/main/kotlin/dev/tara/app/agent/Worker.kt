@@ -69,6 +69,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         var stray = false; var strays = 0
         /** In a lesson: what fitted best on this page so far, how far down that was, and whether the whole page has been looked at. */
         var best: Pair<String, Float>? = null; var depth = 0; var all = false
+        /** Since when a page has only been loading. */
+        var spins = 0L
         /** How often a "done" wasn't true. */
         var denied = 0
         /** How often she has gone a way from her map. */
@@ -350,8 +352,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             if (l == null || l.scene.nodes.size < 2) {
                 // Slow pages show nothing for a while. Pages for signing in never do.
                 val end = SystemClock.elapsedRealtime() + if (h.front() == "com.google.android.gms") 2500 else 9000
-                while ((l == null || l.scene.nodes.size < 2) && SystemClock.elapsedRealtime() < end) { h.fresh(); delay(350); l = h.see() }
-                if (l != null && l.scene.nodes.size >= 2) { h.settle(200, 2500); l = h.see() ?: l }
+                while ((l == null || l.scene.nodes.size < 2) && SystemClock.elapsedRealtime() < end) { h.fresh(); delay(50); l = h.see() }
+                if (l != null && l.scene.nodes.size >= 2) { h.calm(70, 1500); l = h.see() ?: l }
                 if (l == null || l.scene.nodes.size < 2) {
                     // Pages for signing in hide themselves from everyone but the person. When that page is all they were talking about, there is nothing to go on with afterwards.
                     if (h.front() != "com.google.android.gms" && already && j.steps == 0) return j.ends(a.no("There's nothing to read on this page. It may still be loading."))
@@ -367,6 +369,8 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             l = ticked(h, numbered(h, l!!))
             val s = l.scene
             val here = Tara.apps.label(s.app)
+            // A page with a turning wheel on it isn't there yet. Asking somebody about it would only cost time.
+            if (s.loading && there == null) { val t = SystemClock.elapsedRealtime(); if (j.spins == 0L) j.spins = t; if (t - j.spins < 8000) { delay(80); h.fresh(); if (turn > 0) turn--; continue } } else j.spins = 0
             // "Make it three tickets for the seven o'clock show", said while she is at it: that goes into what is wanted, and the rest stays as it was.
             if (there == null && runner.noted) for (x in runner.heard()) {
                 val was = j.wants; val new = was?.let { dev.tara.engine.Wants.change(x, name, java.time.LocalDateTime.now(), it) }
@@ -956,7 +960,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
         val first = now().ifEmpty { return emptyList<dev.tara.engine.play.Place>() to "The seat map went away." }; var all = first; var cur = first
         val wide = h.screen().width(); val y = first.map { it.box.y }.sorted()[first.size / 2]
         /** Moves the map by [d] pixels to the left, and gives back how far it really went. */
-        suspend fun move(d: Int): Int { val by = d.coerceIn(-wide * 6 / 10, wide * 6 / 10); h.glide(wide / 2 + by / 2, y, wide / 2 - by / 2, y, 260); h.settle(120, 700); val new = now().ifEmpty { return 0 }; val went = list.shift(cur, new)?.first ?: 0; cur = new; all = list.join(all, new); return went }
+        suspend fun move(d: Int): Int { val by = d.coerceIn(-wide * 6 / 10, wide * 6 / 10); h.glide(wide / 2 + by / 2, y, wide / 2 - by / 2, y, 170); h.settle(56, 600); val new = now().ifEmpty { return 0 }; val went = list.shift(cur, new)?.first ?: 0; cur = new; all = list.join(all, new); return went }
         for (way in listOf(1, -1)) for (i in 0..3) { val edge = if (way > 0) cur.any { it.box.right > wide - 70 } else cur.any { it.box.left < 70 }; if (!edge || kotlin.math.abs(move(way * wide * 55 / 100)) < 24) break }
         Log.i("Tara", "Hall: ${all.size} seats, ${all.count { it.free }} free, seen in ${SystemClock.elapsedRealtime() - start} ms")
         var got = list.pick(all, n, where).ifEmpty { return emptyList<dev.tara.engine.play.Place>() to "No ${if (n == 1) "such seat is" else "$n such seats side by side are"} free. Free now: ${list.tell(all).take(400)}" }
@@ -971,7 +975,7 @@ class Worker(private val runner: Runner, private val store: Store, private val t
             for (k in 0..3) { val x = seat?.box?.x ?: (want.box.x - (list.shift(first, cur)?.first ?: 0)); if (seat != null && x in wide / 12..wide * 10 / 12) break; move(x - wide / 2); note(); seat = cur.firstOrNull { it.key == want.key } }
             if (seat == null) { missed++; if (!done.add(want.key)) break; continue }
             if (seat.mine) continue
-            val was = mine.toSet(); h.buddy.fly(seat.box.x, seat.box.y); h.finger(seat.box.x, seat.box.y, 55); h.settle(160, 900); cur = now().ifEmpty { cur }; note()
+            val was = mine.toSet(); h.buddy.fly(seat.box.x, seat.box.y); h.finger(seat.box.x, seat.box.y, 45); h.settle(56, 600); cur = now().ifEmpty { cur }; note()
             if (mine == was) { h.settle(200, 700); cur = now().ifEmpty { cur }; note() }
             if (mine == was) missed++ else missed = 0; done += want.key
         }
