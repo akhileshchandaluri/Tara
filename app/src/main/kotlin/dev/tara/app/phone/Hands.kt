@@ -177,6 +177,40 @@ class Hands : AccessibilityService() {
         return true
     }
 
+    /**
+     * Opens [app] the way a tap on its icon does, and waits until it is there. A page of another app may still lie on top of it, such as
+     * a picker for ringtones or photos. When the way is to go [through] to the app itself, that page is closed first, as a person would do it.
+     * Some icons lead to a different app altogether, the one of Lens for example, and then that is where they were meant to lead.
+     */
+    suspend fun bring(app: String, label: String, through: Boolean = true): Boolean {
+        val was = front(); if (was == app) return true
+        val i = Tara.apps.launcher(app) ?: return false; if (Door.open(i, label) != Door.Went.OPENED) return false
+        val end = SystemClock.uptimeMillis() + 6_000; var other: String? = null; var since = 0L; var backs = 0; var n = 0
+        while (SystemClock.uptimeMillis() < end) {
+            val f = front(); val now = SystemClock.uptimeMillis(); if (f == app) return true
+            // It wants to know something first, such as a permission. That is the app, too.
+            if (f != null && f != was && dev.tara.app.agent.Worker.asks(f)) return true
+            val calls = getSystemService(android.media.AudioManager::class.java).mode != android.media.AudioManager.MODE_NORMAL
+            // What was in front before may only be slow to go, unless it is a page that has no icon of its own.
+            if (f == null || calls || home(f) || f == was && Tara.apps.launcher(f) != null) other = null
+            else if (f != other) { other = f; since = now }
+            else if (now - since > 600) {
+                if (!through) return true
+                if (++backs > 3) break
+                Log.i("Tara", "$f lies on top of $app"); performGlobalAction(GLOBAL_ACTION_BACK)
+                val till = now + 1500; while (front() == f && SystemClock.uptimeMillis() < till) { delay(40); fresh() }
+                val g = front(); if (g == app) return true
+                // There was nothing below it, so that is where the icon leads.
+                if (g != null && f != was && (home(g) || g == was)) { Door.open(Tara.apps.launcher(app)!!, label); val t = SystemClock.uptimeMillis() + 3000; while (front().let { it != f && it != app } && SystemClock.uptimeMillis() < t) delay(40); return front().let { it == f || it == app } }
+                other = null
+            }
+            delay(40); if (++n % 12 == 0) fresh()
+        }
+        // Once more, and this time from its first page, where nothing can lie on top of it.
+        Tara.apps.launcher(app)?.component?.let { c -> Door.open(Intent.makeRestartActivityTask(c), label) }
+        return comes(app, 8_000)
+    }
+
     fun look(): Look? {
         val root = top() ?: return null
         val nodes = ArrayList<Node>(256); val real = ArrayList<AccessibilityNodeInfo>(256)
@@ -716,25 +750,27 @@ class Hands : AccessibilityService() {
         settle(180, 1600); fresh(); val l = glance() ?: from; val name = from.scene.name(what); val s0 = l.scene
         fun same(s: Scene): Node? = s.still(what) ?: s.nodes.filter { s.visible(it) && it.role == what.role && s.name(it) == name }.minByOrNull { kotlin.math.abs(it.box.y - what.box.y) }
         val n = same(s0) ?: what; val before = s0.print(); var box = n.box; val here = Tara.apps.label(s0.app)
-        pressed = null; leading = true; buddy.lead(box)
+        pressed = null; leading = true; buddy.lead(box); Log.i("Tara", "Shows “$short” at ${box.x}, ${box.y}")
         try {
             val end = SystemClock.uptimeMillis() + 120_000; var looked = SystemClock.uptimeMillis(); var shown = looked
             while (SystemClock.uptimeMillis() < end) {
                 delay(80); if (enough()) return a.done("Showing you $short", here)
                 pressed?.let { r -> buddy.lead(null); settle(220, 2600); return a.done(if (Rect.intersects(r, Rect(box.left, box.top, box.right, box.bottom))) "You tapped $short" else "You pressed something else", here) }
-                val t = SystemClock.uptimeMillis(); if (changed <= looked && t - looked < (if (n.painted) 1300 else 4000)) continue; looked = t
+                val t = SystemClock.uptimeMillis(); if (changed <= looked && t - looked < (if (n.painted) 1300 else if (n.role == Role.SLIDER) 1000 else 4000)) continue; looked = t
                 var s = glance()?.scene ?: continue
                 if (s.app != s0.app) { settle(200, 2000); return a.done("You tapped $short", here) }
                 if (s.print() == before) continue
                 var m = same(s)
                 // Gone? Only if it still is once everything has come to rest.
                 if (m == null) { settle(260, 2000); s = glance()?.scene ?: continue; m = if (s.app == s0.app) same(s) else null }
+                if (n.role == Role.SLIDER) { settle(500, 3000); return a.done("You tapped $short", here) }
                 if (m == null || m.checked != n.checked || m.selected && !n.selected || m.text != n.text && n.role == Role.BUTTON) { settle(220, 2000); return a.done("You tapped $short", here) }
                 // The page was pushed a little, or only the clock has ticked.
                 if (m.box != box || t - shown > 15_000) { box = m.box; shown = t; buddy.lead(box) }
             }
             return a.no("Nobody pressed “$short”. Ask her again whenever you like.")
-        } finally { leading = false; buddy.lead(null) }
+            // Also when the lesson was stopped in the middle: a ring that stays would point at nothing.
+        } finally { leading = false; withContext(kotlinx.coroutines.NonCancellable) { buddy.lead(null) } }
     }
 
     /** Presses the first video of a list in a video app. Returns what it is called, or null when none showed up in time. */
@@ -798,8 +834,7 @@ class Hands : AccessibilityService() {
         val here = front()
         val to = trail.lastOrNull { it != here && !home(it) && Tara.apps.launcher(it) != null } ?: return a.no("Tara hasn't seen another app yet.")
         // Without clearing its task, so it opens on the page it was left on.
-        startActivity(Tara.apps.launcher(to)!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        val up = comes(to, 6000)
+        val up = bring(to, Tara.apps.label(to), through = false)
         return if (up) a.done(Tara.apps.label(to), "Back where you were") else a.no("${Tara.apps.label(to)} didn't open.")
     }
 
@@ -844,7 +879,7 @@ class Hands : AccessibilityService() {
         val s = l?.scene; val h = p.height.toFloat()
         // The app's own buttons are no part of the picture. Without a picture of its own, the whole page counts.
         val frame = s?.nodes?.filter { s.visible(it) && it.box.width > s.width / 2 && it.box.height > s.height / 5 && (it.role == Role.IMAGE || Regex("(?i)photo|image|picture").containsMatchIn(it.hint + " " + it.id.replace('_', ' '))) }?.maxByOrNull { it.box.area }?.box
-        val all = glasses.read(p).filter { it.sure > .6f && it.box.y > h * .035f && (frame == null || it.box.y in frame.top..frame.bottom) }.filter { x -> frame == null || s!!.nodes.none { n -> s.visible(n) && n.clickable && n.box.height < s.height / 9 && n.box.holds(x.box) && n.text.isNotBlank() } }
+        val all = glasses.read(p).filter { it.sure > .6f && it.box.y > h * .035f && (frame == null || it.box.y in frame.top..frame.bottom) }.filter { x -> s == null || s.nodes.none { n -> s.visible(n) && n.clickable && n.box.height < s.height / 9 && n.box.holds(x.box) && s.name(n).let { t -> t.isNotBlank() && (frame != null || Names.plain(x.text) in Names.plain(t)) } } }
         if (all.isEmpty()) return a.no("There are no words in this picture.")
         val text = dev.tara.engine.Painting.page(all); if (dev.tara.engine.Guard.words(sequenceOf(text)) != null) return a.no("This looks private, so she leaves it alone.")
         Tara.phone.copy(text); return a.done("Copied", "${text.lines().size} lines from the picture. Paste them wherever you like.").copy(rows = text.lines().map { Row(it) })
