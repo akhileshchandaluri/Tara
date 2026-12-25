@@ -124,6 +124,8 @@ Android is stricter with apps that don't come from a store. This is needed once:
 
 </details>
 
+If you use [Obtainium](https://github.com/ImranR98/Obtainium), you can [add Tara there](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/akhileshchandaluri/Tara) with one tap.
+
 **Updates come by themselves.** Whenever you open her, and about once a day otherwise, Tara looks here for a new version and tells you when there is one. One tap fetches it, checks that it's genuine and puts it in place, and a few seconds later she's listening again.
 
 ## How she does it
