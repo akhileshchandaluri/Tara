@@ -19,6 +19,8 @@ data class Reading(
     val declined: Boolean = false,
     /** Not from the rules: a model worked this out once and Tara remembered. */
     val learned: Boolean = false,
+    /** The whole sentence was recognised as one thing. No guess about its parts may take its place. */
+    val firm: Boolean = false,
 ) {
     /** True when the phone can do all of this by itself. */
     /** It is about a picture that is taken, changed or given to someone. */
@@ -81,16 +83,16 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         ASIDE.find(text)?.let { m -> val r = read(text.substring(0, m.range.first), last); if (r.gap == null && r.acts.singleOrNull() is Act.Tell) return r.copy(text = text) }
         if (text.length > 1200) return Reading(text, listOf(Act.Ask(text)))
         // What somebody has shown her or named themself comes before anything she makes of the words.
-        routine(text)?.let { return it }
-        roam(text)?.let { return it }
-        Usually.told(text)?.let { (name, what) -> return Reading(text, listOf(Act.Learn("${name.replaceFirstChar(Char::uppercase)} is $what"))) }
-        if (Shoebox.asked(text, clock()) != null) return Reading(text, listOf(Act.Shots(text)))
-        if (Bait.asked(text)) return Reading(text, listOf(Act.Trust))
-        if (Leaflet.asked(text, clock()) != null) return Reading(text, listOf(Act.Leaflet(text)))
+        routine(text)?.let { return it.copy(firm = true) }
+        roam(text)?.let { return it.copy(firm = true) }
+        Usually.told(text)?.let { (name, what) -> return Reading(text, listOf(Act.Learn("${name.replaceFirstChar(Char::uppercase)} is $what")), firm = true) }
+        if (Shoebox.asked(text, clock()) != null) return Reading(text, listOf(Act.Shots(text)), firm = true)
+        if (Bait.asked(text)) return Reading(text, listOf(Act.Trust), firm = true)
+        if (Leaflet.asked(text, clock()) != null) return Reading(text, listOf(Act.Leaflet(text)), firm = true)
         if (OPENS.containsMatchIn(text)) within(text)?.let { r -> if (settle(text, last).acts.singleOrNull().let { it is Act.Open && it.id == null || it is Act.Ask }) return r }
         // Once a day, at the first unlock, because a shop only shows its prices to somebody who opens it.
-        Stall.alert(text, lexicon.apps) { Here.site(it.id) in setOf(Site.AMAZON, Site.FLIPKART) }?.let { w -> return Reading(text, listOf(Act.Automate(Trigger.FirstUnlock, listOf(Act.Job(w.what, among = w.apps.mapNotNull { it.id }, below = w.below)), text))) }
-        Stall.asked(text, lexicon.apps)?.let { (what, at) -> return Reading(text, listOf(Act.Job(what, among = at.mapNotNull { it.id }))) }
+        Stall.alert(text, lexicon.apps) { Here.site(it.id) in setOf(Site.AMAZON, Site.FLIPKART) }?.let { w -> return Reading(text, listOf(Act.Automate(Trigger.FirstUnlock, listOf(Act.Job(w.what, among = w.apps.mapNotNull { it.id }, below = w.below)), text)), firm = true) }
+        Stall.asked(text, lexicon.apps)?.let { (what, at) -> return Reading(text, listOf(Act.Job(what, among = at.mapNotNull { it.id })), firm = true) }
         // "Like this song" is a wish, and not the question which song this is.
         if (LIKES.matches(Names.plain(text))) return Reading(text, listOf(Act.Job(text, null, null)))
         val plain = Names.plain(text)
