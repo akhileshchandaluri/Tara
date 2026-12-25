@@ -1,0 +1,56 @@
+package dev.tara.engine
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class AtlasTest {
+    private fun page(vararg labels: String, tabs: List<String> = listOf("Home", "Categories", "You", "Cart")): Scene {
+        val n = ArrayList<Node>(); for ((i, l) in labels.withIndex()) n += Node(n.size, -1, Role.BUTTON, l, box = Box(40, 200 + i * 110, 1040, 300 + i * 110), clickable = true)
+        for ((i, l) in tabs.withIndex()) n += Node(n.size, -1, Role.TAB, l, box = Box(i * 270, 2200, i * 270 + 260, 2340), clickable = true); return Scene("in.shop", n)
+    }
+    private val home = page("Search in the shop", "Deals of the day", "Notifications, 3 new"); private val you = page("Your orders", "Buy again", "Account settings", "Your lists")
+    private val account = page("Navigate up", "Login and security", "Your addresses", "Language settings", "Payment options", tabs = emptyList())
+    private fun press(s: Scene, l: String) = s.nodes.first { s.name(it) == l }
+    private val map = Atlas("in.shop").walk(home, press(home, "You"), you, 1).walk(you, press(you, "Account settings"), account, 2)
+
+    @Test fun drawsItselfWhileSomebodyWalks() {
+        assertEquals(3, map.rooms.size); assertEquals("you", map.path(map.where(home)!!.n, map.where(you)!!.n)!!.single().stem)
+        assertEquals(listOf("you", "account settings"), map.path(map.where(home)!!.n, map.where(account)!!.n)!!.map { it.stem })
+        // The same page with other numbers on it is the same page.
+        assertEquals(map.where(home)!!.n, map.where(page("Search in the shop", "Deals of the day", "Notifications, 12 new"))!!.n)
+    }
+
+    /** The button isn't on the screen. She still knows which one it is and how to get there. */
+    @Test fun seesTheWholeAppAtOnce() {
+        val f = Finger.own!!; val w = map.find("Open my orders", home, f); assertNotNull(w); assertEquals("your orders", w!!.thing.stem); assertEquals(listOf("you"), w.steps.map { it.stem })
+        val a = map.find("Show my addresses", home, f); assertNotNull(a); assertEquals(listOf("you", "account settings"), a!!.steps.map { it.stem })
+        assertNull(map.find("Play some music", home, f))
+    }
+
+    @Test fun keepsQuietAboutPeopleAndContent() {
+        val chats = Scene("in.chat", (0..6).map { Node(it, -1, Role.ITEM, listOf("Asha", "Ravi", "Mom", "Kiran", "Office", "Meera", "Dev")[it], box = Box(0, 200 + it * 180, 1080, 370 + it * 180), clickable = true) } + Node(7, -1, Role.BUTTON, "New chat", box = Box(900, 2000, 1040, 2140), clickable = true) + Node(8, -1, Role.BUTTON, "More options", box = Box(980, 60, 1060, 160), clickable = true))
+        assertEquals(setOf("new chat", "more options"), Atlas.things(chats).map { it.stem }.toSet())
+        assertTrue(Atlas.things(page("Asha Rao", "Settings"), person = { it == "asha rao" }).none { it.stem == "asha rao" })
+    }
+
+    /** While she only looks around, she touches nothing that does something. */
+    @Test fun looksWithoutTouching() {
+        for (x in listOf("log out", "place order", "add to cart", "follow", "delete account", "pay", "call", "send")) assertTrue(x, !Atlas.harmless(Door(x, role = Role.BUTTON)))
+        for (x in listOf("your orders", "account settings", "categories", "help centre")) assertTrue(x, Atlas.harmless(Door(x, role = Role.BUTTON)))
+        assertTrue(!Atlas.harmless(Door("dark theme", role = Role.SWITCH)))
+    }
+
+    @Test fun knowsWhenSheIsToLookAround() {
+        fun job(s: String) = Phone.reader.read(s).acts.singleOrNull() as? Act.Job
+        for (s in listOf("get to know settings", "learn the settings app", "explore youtube", "get to know this app")) assertTrue("$s ${Phone.reader.read(s).acts}", job(s)?.roam == true)
+        for (s in listOf("learn how I check my attendance", "learn spanish", "explore bangalore", "map to the airport", "show me how to turn on dark mode")) assertTrue(s, job(s)?.roam != true)
+    }
+
+    @Test fun forgetsAWayThatHasMoved() {
+        val r = map.where(home)!!; var m = map; repeat(4) { m = m.lost(r.n, "you") }
+        assertNull(m.path(r.n, map.where(you)!!.n))
+    }
+}
