@@ -58,7 +58,7 @@ private fun long(ms: Int) = if (ms < 1000) "${Say.number(ms / 1000.0, 2)}\u00a0s
 @Composable
 fun NumbersView(close: () -> Unit) {
     BackHandler { close() }
-    val p = LocalPaints.current; val context = LocalContext.current
+    val p = LocalPaints.current; dev.tara.app.Bars(p.dark); dev.tara.app.Feet(p.dark); val context = LocalContext.current
     val diary by Tara.store.diary.flow.collectAsStateWithLifecycle()
     val now = remember { System.currentTimeMillis() }; val day = 86_400_000L
     val t = remember(diary) { tally(diary, now - 30 * day) }; val week = remember(diary) { tally(diary, now - 7 * day) }; val before = remember(diary) { tally(diary, now - 14 * day, now - 7 * day) }
