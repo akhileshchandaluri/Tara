@@ -60,7 +60,9 @@ class Look(val scene: Scene, private val real: List<AccessibilityNodeInfo>) {
 class Hands : AccessibilityService() {
 
     lateinit var buddy: Buddy private set
-    private var changed = 0L
+    @Volatile private var changed = 0L
+    /** How long nothing has changed on the screen. */
+    val quiet: Long get() = SystemClock.uptimeMillis() - changed
     private var showing: String? = null
     /** The apps that were in front, latest last, for "go back to where I was". */
     private val trail = ArrayDeque<String>()
@@ -160,7 +162,7 @@ class Hands : AccessibilityService() {
     fun front(): String? = top()?.packageName?.toString()
 
     /** Android remembers what was on the screen until it hears that something changed, and on a busy phone that news can take seconds. This makes it look again. */
-    fun fresh() { if (Build.VERSION.SDK_INT >= 33) runCatching { clearCache() } }
+    fun fresh() { kept = null; if (Build.VERSION.SDK_INT >= 33) runCatching { clearCache() } }
 
     /** The app that showed a new page last, and when. */
     @Volatile var arrived: Pair<String, Long> = "" to 0L; private set
@@ -265,10 +267,35 @@ class Hands : AccessibilityService() {
         }
     }
 
-    suspend fun <T> closely(f: suspend () -> T): T { listen(true); try { return f() } finally { if (!recorder.on) listen(false) } }
+    private val near = java.util.concurrent.atomic.AtomicInteger()
+    /** Hears of every change while [f] is at work. Telling Android so takes time itself, so a job says it once and not with every press. */
+    suspend fun <T> closely(f: suspend () -> T): T { if (near.getAndIncrement() == 0) listen(true); try { return f() } finally { if (near.decrementAndGet() == 0 && !recorder.on) listen(false) } }
+
+    /** Waits until nothing has changed for [still]. Comes back at once if that is so already, which [settle] can't know after a press. */
+    suspend fun calm(still: Long, most: Long) { val end = SystemClock.uptimeMillis() + most; while (quiet < still && SystemClock.uptimeMillis() < end) delay(minOf(16, still)) }
+
+    /** The last look and when it began. As long as nothing has changed since, nobody has to look again. */
+    @Volatile private var kept: Pair<Look, Long>? = null
+    /**
+     * Waits for what a press brings: the first look in which something is different, and that is still the same a moment later. The animation
+     * goes on meanwhile, and nobody has to wait for its end: Android knows a button wherever it is sliding to.
+     */
+    private suspend fun brings(before: Int, since: Long, most: Long): Look? {
+        var last: Look? = null; var print = before; var looked = 0L
+        while (true) {
+            val now = SystemClock.uptimeMillis()
+            // Something was reported, or it is time to look anyway, because some pages never say a word.
+            if (changed >= looked || now - looked > 150) {
+                looked = now; val l = glance(); val p = l?.scene?.print()
+                if (l != null && p != null) { last = l; if (p != before && p == print) return l; print = p }
+            } else if (print != before) return last
+            if (SystemClock.uptimeMillis() - since > most) return last
+            delay(if (print != before) 48 else 14)
+        }
+    }
 
     private suspend fun glance() = withContext(Dispatchers.Default) {
-        val l = look() ?: return@withContext null; if (!l.scene.blank) return@withContext l
+        val t = SystemClock.uptimeMillis(); val l = look() ?: return@withContext null; if (!l.scene.blank) { kept = l to t; return@withContext l }
         // A page that is only just opening has no words yet either. Those are worth a moment, and need no picture.
         if (SystemClock.uptimeMillis() - changed < 500) { settle(260, 900); look()?.let { if (!it.scene.blank) return@withContext it } }
         wear(look() ?: l)
@@ -344,21 +371,17 @@ class Hands : AccessibilityService() {
         val name = l.scene.name(n).ifBlank { "it" }
         if (Guard.spends(name, l.scene.app)) return a.no("“$name” spends money, so that tap is yours.")
         if (rehearse?.let { r -> r.containsMatchIn(name) || l.scene.name(n).isBlank() && r.containsMatchIn(n.id.replace('_', ' ')) } == true) { buddy.fly(n.box.x, n.box.y); Log.i("Tara", "Rehearsal: would press “${name.take(70)}”"); return a.done("Would press ${Names.short(name)}", Tara.apps.label(l.scene.app)) }
-        val before = l.scene.print()
+        val before = l.scene.print(); val at = SystemClock.uptimeMillis()
         if (!press(l, n, hold)) return a.no("“$name” went away just before the tap.")
-        settle()
-        var after = glance()
+        var after = brings(before, at, 850)
         // Some buttons only listen to one of the two ways of pressing. If nothing at all has come of the first, the other one is tried once,
         // but never with something that would be undone or done twice.
         if (after != null && !hold && after.scene.print() == before && !Guard.isFinal(name) && !TWICE.containsMatchIn(name)) {
-            val wait = SystemClock.uptimeMillis() + 650; while (after != null && after.scene.print() == before && SystemClock.uptimeMillis() < wait) { delay(110); after = glance() }
-            val same = after?.takeIf { it.scene.print() == before }?.scene?.still(n)
-            if (same != null) { Log.i("Tara", "Nothing came of pressing “${name.take(40)}”, so she presses it the other way"); press(after!!, same, false, other = true); settle(); after = glance() }
+            val same = after.scene.still(n)
+            if (same != null) { Log.i("Tara", "Nothing came of pressing “${name.take(40)}”, so she presses it the other way"); press(after, same, false, other = true); after = brings(before, SystemClock.uptimeMillis(), 500) }
         }
         // Pages that load over the network show nothing at first. A little patience now saves pressing it twice.
-        val end = SystemClock.uptimeMillis() + 1800
-        while (after != null && after.scene.print() == before && SystemClock.uptimeMillis() < end) { delay(130); after = glance() }
-        if (after != null && after.scene.print() != before) settle(120, 1000)
+        if (after != null && after.scene.print() == before) after = brings(before, SystemClock.uptimeMillis(), 1800)
         val moved = after == null || after.scene.print() != before
         val short = Names.short(name)
         return if (moved) a.done("${if (hold) "Held" else "Tapped"} $short", Tara.apps.label(l.scene.app)) else Outcome(a, Status.SENT, "Tapped $short", "Nothing on the screen changed")
@@ -861,7 +884,7 @@ class Hands : AccessibilityService() {
     /** Puts old words back, but only if nobody has changed the box since. */
     suspend fun unwrite(u: dev.tara.app.data.Undo.Text): Boolean { val p = pad() ?: return false; return p.app == u.app && p.text.trim() == u.now.trim() && write(Act.Type(u.was), p, u.was).status == Status.DONE }
 
-    suspend fun see(): Look? = glance()
+    suspend fun see(): Look? { val k = kept; if (k != null && near.get() > 0 && changed < k.second && SystemClock.uptimeMillis() - k.second < 260) return k.first; return glance() }
 
     private suspend fun read(a: Act): Outcome {
         val l = patient() ?: return a.no("There's nothing on screen to read.")
