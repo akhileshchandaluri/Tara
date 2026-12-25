@@ -179,6 +179,8 @@ object Tara {
 
     private fun plainly(text: String, deep: Boolean): Reading {
         val r = mind.value.reader.read(text, runner.lastAct()).let { r -> if (store.prefs.value.link != null || r.acts.none { (it as? dev.tara.engine.Act.Ask)?.or != null }) r else r.copy(acts = r.acts.map { a -> (a as? dev.tara.engine.Act.Ask)?.or ?: a }) }
+        // "If it rains … otherwise …" is one thing, however many parts it has.
+        if (r.firm || r.acts.singleOrNull().let { a -> a is dev.tara.engine.Act.Either || a is dev.tara.engine.Act.Automate && a.acts.any { it is dev.tara.engine.Act.Either } }) return r
         // A picture that is taken, changed and posted, and wordings nobody wrote a rule for.
         if (deep && !runner.bare) mind.value.weave.read(text, r, runner.picturing, album.fresh != null)?.let { w -> if (r.acts.singleOrNull() !is dev.tara.engine.Act.Ask || w.pictures || w.sure || w.gap != null || store.prefs.value.link == null || w.acts.all { it is dev.tara.engine.Act.Open }) return w }
         // With an app open, a guess from half-understood words is worse than asking someone who sees the screen.
