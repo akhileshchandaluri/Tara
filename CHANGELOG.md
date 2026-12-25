@@ -2,6 +2,13 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.7 (25 December 2026)
+
+- Warns you the moment you open a message that looks like a trick, in any app with a chat, and the warning now stays for 20 seconds. In 0.10.6 it was gone after three, which is no time to read it
+- “Show me the screenshot with…” opens the right picture, also when the photo app still had another one open
+- A note below a timetable, such as “Doors close at 9:45”, is no longer taken for one more exam, and a rule you say twice is kept once
+- “Is there a new version” asks her for one
+
 ## 0.10.6 (25 December 2026)
 
 - Warns you the moment you open a message that looks like a trick, in any app with a chat. Android 15 and newer hide many such messages from her while they are only notifications, so the warning often didn't come
