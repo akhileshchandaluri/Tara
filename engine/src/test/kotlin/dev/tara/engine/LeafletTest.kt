@@ -61,6 +61,15 @@ class LeafletTest {
         """)
         assertEquals(listOf("Mathematics", "Physics and Chemistry", "English"), s.items.map { it.what }); assertTrue(s.items.all { it.time == LocalTime.of(9, 30) && it.until == LocalTime.of(12, 30) })
     }
+    @Test fun aNoteBelowTheTableIsNoExam() {
+        fun row(y: Int, vararg c: Triple<Int, Int, String>) = c.map { (l, r, t) -> Painted(t, Box(l, y, r, y + 40), .95f) }
+        val head = row(100, Triple(92, 700, "End Semester Examination")) + row(300, Triple(92, 160, "Date"), Triple(330, 400, "Time"), Triple(680, 790, "Subject"), Triple(1050, 1130, "Room"))
+        val rows = listOf("05 Jan 2027" to "Operating Systems", "07 Jan 2027" to "Computer Networks", "09 Jan 2027" to "Linear Algebra").flatMapIndexed { i, (d, x) -> row(400 + i * 110, Triple(92, 270, d), Triple(330, 610, "10:00 AM - 1:00 PM"), Triple(680, 960, x), Triple(1050, 1130, "A-204")) }
+        val note = row(780, Triple(92, 560, "Bring your ID card and hall ticket.")) + row(840, Triple(92, 390, "Doors close at 9:45 AM."))
+        assertEquals(listOf("Operating Systems", "Computer Networks", "Linear Algebra"), Leaflet.read(head + rows + note, now)!!.items.map { it.what })
+        // A second exam on the same day stands in the same column, and the day isn't written again.
+        val two = Leaflet.read(head + rows + row(730, Triple(330, 610, "2:30 PM - 5:30 PM"), Triple(680, 960, "Machine Learning")) + note, now)!!.items; assertEquals(4, two.size); assertEquals("Machine Learning" to rows.size.let { java.time.LocalDate.of(2027, 1, 9) }, two.last().let { it.what to it.date })
+    }
     @Test fun readsAWholeWeek() {
         val s = read("""
             Class timetable
