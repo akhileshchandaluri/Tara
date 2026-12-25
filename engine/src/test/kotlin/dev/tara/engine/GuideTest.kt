@@ -34,6 +34,7 @@ class GuideTest {
         first("make the text bigger", "Display size, Larger", "Font size and style, Default", "Screen zoom")!!.let { assertTrue(it.label, it.label.startsWith("Font size")); assertTrue(it.there) }
         first("keep the screen on longer", "Lock screen, Show all notification content", "Screen timeout, After 30 seconds of inactivity")!!.let { assertTrue(it.label, it.label.startsWith("Screen timeout") && it.there) }
         first("find my phone number", "About phone, Pixel", "Security & privacy, Find My Device")!!.let { assertTrue(it.label, it.label.startsWith("About")) }
+        first("open battery widget", "Battery usage, View usage", "Battery Saver, Off", "Battery widget, Add to home screen")!!.let { assertTrue(it.label, it.label.startsWith("Battery widget")) }
         assertEquals(null, first("book two tickets", "Display", "Sound")); assertEquals(null, first("make the text bigger", "Volume", "Storage"))
     }
 

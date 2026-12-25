@@ -105,7 +105,10 @@ object Signpost {
      * [done] holds what has been pressed already.
      */
     fun pick(goal: String, s: Scene, done: (String) -> Boolean = { false }): Finger.Pick? {
-        val g = goal.lowercase(); val w = WAYS.firstOrNull { it.asked.containsMatchIn(g) } ?: return null; val rows = Finger.seen(s).filter { (n, l) -> !done(l) && !n.editable && n.box.y > s.height / 30 }
+        val g = goal.lowercase(); val rows = Finger.seen(s).filter { (n, l) -> !done(l) && !n.editable && n.box.y > s.height / 30 }
+        // Whoever says exactly what stands there means exactly that, whatever else would fit as well.
+        rows.firstOrNull { (n, l) -> val head = l.substringBefore(", "); Here.word(goal, head) >= 1f && Here.word(head, goal) >= 1f && (s.touchable(n).clickable || n.checkable) }?.let { (n, l) -> return Finger.Pick(n, .97f, true, l) }
+        val w = WAYS.firstOrNull { it.asked.containsMatchIn(g) } ?: return null
         var best: Finger.Pick? = null; var least = Int.MAX_VALUE
         for ((n, label) in rows) {
             val l = " " + plain(label) + " "; if (l.length > 200) continue
