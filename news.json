@@ -1,16 +1,16 @@
 {
-  "code": 17,
-  "name": "0.10.0",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.0/Tara-0.10.0.apk",
-  "size": 113028816,
-  "sha256": "00a249b75e1294383df4164da880dc3b03d5b24e3cff1459f4ce57fb891c2b9c",
+  "code": 18,
+  "name": "0.10.1",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.1/Tara-0.10.1.apk",
+  "size": 113058492,
+  "sha256": "94159f627190ceb49987e775a878c809dc07e47624c8bd9a8d0e33dd6aa8accc",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Has an ear of her own inside the app, made for the way English and names sound in India. It needs no internet, and your voice stays on the phone",
-    "“Show me how to turn on dark mode”: she puts a ring around the next button and waits for your finger, step by step, in any app",
-    "Reads pages that apps keep to themselves, and copies the text out of any picture: “copy the text from this picture”",
-    "“No, I said Kiran” puts a name right, and she remembers it. Settings has a new minute of practice in which she gets used to your voice"
+    "If you come from 0.9: she has an ear of her own now, made for the way English and names sound in India. A minute of practice in Settings helps her get used to your voice",
+    "“Show me how to make the text bigger”: she puts a ring around the next button, you press, until it's done. She knows what phones call things, so the settings need no FreeAI for it",
+    "In a lesson she waits until the page stands still, looks over all of it before she points, and goes on for as long as there is something to press",
+    "Pressing something else no longer counts as done, and her ring goes away when you stop a lesson"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
