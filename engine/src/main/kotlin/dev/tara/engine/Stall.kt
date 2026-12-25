@@ -53,7 +53,7 @@ object Stall {
     /** The words of [text] that [plain] was made of: "WH-1000XM5" and not "wh 1000 xm 5". */
     private fun said(text: String, plain: String): String { val w = text.split(Regex("\\s+")).map { it.trim(',', '.', '?', '!', '"', '“', '”') }.filter { it.isNotEmpty() }; val want = plain.replace(" ", "")
         for (i in w.indices) for (j in i until minOf(w.size, i + 10)) if (Names.plain(w.subList(i, j + 1).joinToString(" ")).replace(" ", "") == want) return w.subList(i, j + 1).joinToString(" "); return plain }
-    private val drops = Regex("^(?:(?:please|tara|hey|ok) )*(?:tell|notify|alert|inform|ping|let) me (?:know )?(?:when|if|once|as soon as) (?:the price of |the )?(.+?) (?:(?:is|are|gets?|goes?|drops?|falls?|comes?|costs?|sells?|becomes?)(?: down| available)? )+(?:to |for |at |is )?(?:below|under|less than|cheaper than|lower than|only)(?: rs| rupees| inr)? (\\d+)(?: rs| rupees| rupee| inr)?(?: (?:on|in|at|from) (.+))?$")
+    private val drops = Regex("^(?:(?:please|tara|hey|ok) )*(?:tell|notify|alert|inform|ping|let) me (?:know )?(?:when|if|once|as soon as) (?:the price of |the )?(.+?) (?:(?:is|are|gets?|go(?:es)?|drops?|falls?|comes?|costs?|sells?|becomes?|reach(?:es)?|hits?)(?: down| available)? )+(?:to |for |at |is )?(?:below|under|less than|cheaper than|lower than|only)(?: rs| rupees| inr)? (\\d+)(?: rs| rupees| rupee| inr)?(?: (?:on|in|at|from) (.+))?$")
     class Alert(val what: String, val below: Double, val apps: List<AppName>)
     /** "Tell me when boat headphones cost less than 1000 on Amazon". Without the name of a shop it is every shop that is installed. */
     fun alert(text: String, apps: List<AppName>, shop: (AppName) -> Boolean): Alert? {
