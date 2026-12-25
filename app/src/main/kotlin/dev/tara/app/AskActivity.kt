@@ -96,6 +96,9 @@ open class AskActivity : Front() {
         quote = text?.takeIf { it.isNotBlank() }?.let { Quote(it, i.action == Intent.ACTION_PROCESS_TEXT && !i.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false)) }
         // Yesterday's result has no place in a fresh panel.
         if (Tara.runner.live.value?.busy == false) Tara.runner.dismiss()
+        // A bill or a timetable from another app. What stands on it is shown at once, and what to do with it comes after that.
+        @Suppress("DEPRECATION") val file = if (i.action == Intent.ACTION_SEND && quote == null) i.getParcelableExtra<android.net.Uri>(Intent.EXTRA_STREAM) else null
+        if (file != null) { Tara.scope.launch { if (Tara.papers.take(file)) Tara.runner.begin("Read this paper", listOf(Act.Leaflet("read this document"))) }; return }
         if (quote == null && (i.action == Intent.ACTION_VOICE_COMMAND || i.action == Intent.ACTION_ASSIST) && Tara.ear.allowed) window.decorView.post { desk.listen {} }
     }
 

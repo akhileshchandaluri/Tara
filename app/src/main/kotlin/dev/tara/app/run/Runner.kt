@@ -50,6 +50,7 @@ import dev.tara.engine.Radio
 import dev.tara.engine.Reading
 import dev.tara.engine.Routine
 import dev.tara.engine.Here
+import dev.tara.engine.Leaflet
 import dev.tara.engine.Say
 import dev.tara.engine.SelfOp
 import dev.tara.engine.Trigger
@@ -668,6 +669,29 @@ class Runner(
     fun lastArt(): String? = state.value?.outcomes?.lastOrNull { it.art != null }?.art ?: store.diary.value.takeLast(20).asReversed().firstNotNullOfOrNull { e -> e.outcomes.firstNotNullOfOrNull { it.art } }
     suspend fun confirm(c: Check): Boolean = ask(c) == true
 
+    /** A bill, a timetable, an invitation: she reads it on the phone, shows what she found, and sets nothing more than one reminder without a yes. */
+    private suspend fun leaflet(a: Act.Leaflet): Outcome {
+        val now = LocalDateTime.now(); val wish = Leaflet.asked(a.ask, now) ?: Leaflet.Ask(false, false, false, null, null)
+        saying("Reading it"); val lines = Tara.papers.lines(a.ask) ?: return if (Tara.papers.why == dev.tara.app.phone.Papers.HANDS) a.needs(Need.HANDS, "She has to see the page for this") else a.no(Tara.papers.why)
+        val s = Leaflet.read(lines, now); val told = Leaflet.tell(s); android.util.Log.i("Tara", "A paper: ${s.kind}, ${s.items.size} things on it")
+        if (s.items.isEmpty()) return a.no("She found no day on it that something happens on.")
+        fun rows() = told.take(24).map { (big, small) -> Row(big, small) }
+        val one = told.size == 1
+        if (!wish.alarm && !wish.calendar && !wish.remind) return a.done(told[0].first + if (one) "" else " and ${told.size - 1} more", told[0].second + (s.from?.takeIf { one }?.let { ", from $it" } ?: "")).copy(rows = (if (one) emptyList() else rows()) + listOf(
+            if (s.kind == Leaflet.Kind.BILL) Row("Remind me two days before", say = "remind me two days before this bill is due") else Row("Set alarms for it", say = "set alarms for this timetable"), Row("Put it in my calendar", say = "add this timetable to my calendar")))
+        val plan = Leaflet.plan(s, wish, now); if (plan.isEmpty()) return a.done("Nothing left to set", "Everything on it is over already").copy(rows = rows())
+        val what = if (wish.calendar) "in your calendar" else if (wish.alarm) "as alarms" else "as reminders"
+        // One reminder can be taken back with one word. A whole list wants to be looked at first, because a misread date costs an exam.
+        if (plan.size > 1 || wish.calendar) if (!confirm(Check(a, "${if (plan.size == 1) "Put this" else "Put these ${plan.size}"} $what?", (if (wish.calendar) told.map { "${it.first}: ${it.second}" } else plan.filterIsInstance<Act.Remind>().map { "${Say.moment(it.at, now).replaceFirstChar(Char::uppercase)}: ${it.text}" }).let { l -> l.take(9).joinToString("\n") + if (l.size > 9) "\nand ${l.size - 9} more" else "" }, "Yes, all right"))) return Outcome(a, Status.STOPPED, "Left as it was", "Nothing was set")
+        if (wish.calendar) {
+            if (!dev.tara.app.PickActivity.allow(context, android.Manifest.permission.WRITE_CALENDAR)) return a.needs(Need.CALENDAR, "Then she can write it down there")
+            val items = s.items.filter { i -> plan.any { p -> (p as? Act.Event)?.at?.date == i.date?.toString() } }; val ids = errands.enter(items) { i -> if (s.kind == Leaflet.Kind.BILL) "Pay the ${i.what}${s.amount?.let { ", ${Leaflet.rupees(it)}" } ?: ""}" else i.what } ?: return a.no("Your calendar didn’t take it.")
+            return a.done(if (ids.size == 1) "It’s in your calendar" else "${ids.size} days are in your calendar", told.first().let { "${it.first}, ${it.second}" }, Undo.DropEvents(ids)).copy(rows = if (one) emptyList() else rows())
+        }
+        val set = plan.filterIsInstance<Act.Remind>().map { r -> r to clock.later(r.text, r.at, ring = r.ring) }
+        return a.done(if (set.size == 1) set[0].first.text else "${set.size} ${if (wish.alarm) "alarms" else "reminders"} are set", (if (wish.alarm) "Rings " else "Reminder ") + Say.moment(set[0].first.at, now), Undo.All(set.map { Undo.DropTask(it.second.id) })).copy(rows = if (set.size == 1) emptyList() else set.map { (r, _) -> Row(r.text, Say.moment(r.at, now).replaceFirstChar(Char::uppercase)) })
+    }
+
     /** Runs one act. [by] is the model only when a model chose it, and then nothing irreversible is ever automatic. */
     suspend fun does(a: Act, by: By): Outcome = when (a) {
         is Act.Torch -> phone.torch(a)
@@ -688,6 +712,7 @@ class Runner(
         is Act.Alarms -> alarms(a)
         is Act.Remind -> clock.later(a.text, a.at, ring = a.ring).let { t -> a.done(a.text, (if (a.ring) "Rings " else "Reminder ") + Say.moment(a.at, LocalDateTime.now()), Undo.DropTask(t.id)).let { if (post.allowed) it else it.copy(small = it.small + ". Allow notifications to see it.", need = Need.POST) } }
         is Act.Event -> errands.event(a)
+        is Act.Leaflet -> leaflet(a)
         is Act.Agenda -> errands.agenda(a)
 
         is Act.Call -> call(a)
@@ -1055,6 +1080,7 @@ class Runner(
         is Undo.DropTimer -> { clock.stop(u.id); true }
         is Undo.PutTimers -> { clock.put(u.timers); true }
         is Undo.DropTask -> { clock.drop(u.id); true }
+        is Undo.DropEvents -> errands.strike(u.ids)
         is Undo.DropMemo -> { store.memos.change { m -> m.filter { it.id != u.id } }; true }
         is Undo.PutMemos -> { store.memos.change { m -> (m + u.memos).distinctBy { it.id }.sortedBy { it.id } }; true }
         is Undo.Dabs -> Tara.album.hand.value?.id == u.id && Tara.album.change(u.was)
