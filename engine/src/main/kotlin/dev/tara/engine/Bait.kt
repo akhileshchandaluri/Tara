@@ -49,6 +49,10 @@ object Bait {
             if (o.substringAfterLast('.') in cheap) return "its link leads to an address nobody knows" }
         return null
     }
+    /** Those who really write to their customers, by the name of their page. */
+    private val real = brands.toSet() + "onlinesbi axisbank pnbindia canarabank sbicard hdfcbank icicibank kotakbank bankofbaroda bankofindia unionbankofindia indianbank idfcfirstbank yesbank federalbank indusind rblbank aubank google gmail youtube microsoft live outlook apple icloud facebook instagram linkedin twitter x telegram spotify hotstar primevideo zoom github dropbox adobe swiggy zomato blinkit zepto uber ola rapido myntra meesho ajio nykaa makemytrip goibibo redbus bookmyshow airtelthanks bsnl vi myvi licindia npci paypal razorpay cred groww zerodha upstox delhivery ecomexpress xpressbees shadowfax tatapower adanielectricity".split(' ')
+    /** "Your account will be blocked", and then an address that is nobody's one knows. The real bank sends its customers to its own page. */
+    private fun foreign(text: String): String? = url.findAll(text).map { it.groupValues[1].lowercase() }.firstOrNull { h -> val o = own(h); o.substringBefore('.') !in real && !Regex("(?:^|\\.)(?:gov|nic|bank)\\.in$|\\.(?:bank|sbi|gov)$").containsMatchIn(h) }?.let { "its link isn’t the page of any bank" }
     /** "Share this OTP with the delivery partner" is how a parcel really is handed over. "Never share it" is a warning. */
     private val handover = Regex("(?i)\\b(?:deliver\\w*|driver|captain|rider|valet|ride|trip|pick ?up|cab|auto|parcel|package)\\b"); private val never = Regex("(?i)\\b(?:never|do ?n(?:o|'|’)?t|not to|please do not|avoid|beware|will never|does not)\\b[^.!?\\n]{0,60}\\b(?:share|disclose|tell|give|ask|reveal|send|provide|call|click)\\w*\\b[^.!?\\n]*")
     /** Two people who know each other hurry each other all day. */
@@ -57,7 +61,7 @@ object Bait {
     /** What is wrong with [text], or null when it looks fine. [known] is a sender from the owner's own contacts. */
     fun look(text: String, known: Boolean = false): Verdict? {
         if (text.length < 24) return null; val t = text.replace('\u00a0', ' ').replace(Regex("[ \\t]+"), " ").take(4000); val said = t.replace(never, " "); val hits = signs.filter { s -> s.find.find(said)?.let { m -> !(s.weight == 3 && !s.story && PIN == s.advice && handover.containsMatchIn(said.substring(maxOf(0, m.range.first - 60), minOf(said.length, m.range.last + 60)))) } == true }.toMutableList()
-        val link = strange(t); val story = hits.filter { it.story }; val wants = hits.filter { !it.story && it.weight > 1 }; val score = hits.sumOf { it.weight } + if (link != null) 2 else 0
+        val story = hits.filter { it.story }; val link = strange(t) ?: if (story.any { "blocked" in it.why }) foreign(t) else null; val wants = hits.filter { !it.story && it.weight > 1 }; val score = hits.sumOf { it.weight } + if (link != null) 2 else 0
         // Without a story and something that is wanted there is no trick, however loud the message is.
         val pulls = wants.isNotEmpty() || link != null || hits.any { !it.story && "number" in it.why || "Telegram" in it.why }; val hard = hits.any { it.weight >= 4 }
         if (score < ENOUGH + (if (known) 2 else 0) || !(story.isNotEmpty() && pulls || hard || wants.sumOf { it.weight } + (if (link != null) 2 else 0) >= 5)) return null
