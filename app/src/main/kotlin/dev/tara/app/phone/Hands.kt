@@ -1100,7 +1100,7 @@ class Hands : AccessibilityService() {
             settle(130, 1800)
             if (row(a.what, to) && ok()) { performGlobalAction(GLOBAL_ACTION_BACK); return@closely a.done(big, "Checked with Android", undo()) }
         }
-        if (Tara.phone.radio(a.what) == null) Outcome(a, Status.SENT, big, "Android doesn't report this one, so have a look") else a.no("This phone hides that switch somewhere Tara doesn't know. Its settings are open.")
+        if (Tara.phone.radio(a.what) == null) Outcome(a, Status.SENT, big, "Android doesn't report this one, so have a look") else if (a.what == Radio.BATTERY_SAVER && to && (registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0) a.no("Android doesn’t allow battery saver while the phone is charging.") else a.no("This phone hides that switch somewhere Tara doesn't know. Its settings are open.")
     }
 
     private suspend fun tile(r: Radio, to: Boolean): Boolean {
