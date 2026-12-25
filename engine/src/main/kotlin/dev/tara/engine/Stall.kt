@@ -43,6 +43,10 @@ object Stall {
         val mid = same.map { it.price }.sorted()[same.size / 2]; return same.filter { same.size < 3 || it.price >= mid * .35 }.minByOrNull { it.price }
     }
 
+    private val cabs = Regex("\\b(?:uber|ola|rapido|namma yatri|cab|cabs|taxi|auto|rickshaw|blusmart|indrive)\\b")
+    /** An app that brings people somewhere has no shelf. What a ride costs shows once it knows where to. */
+    fun cab(app: String) = cabs.containsMatchIn(Names.plain(app))
+
     private val asks = Regex("\\b(?:compare|cheaper|cheapest|lowest price|best price|better price|less expensive|prices?|costs? less|which (?:one )?is (?:cheap\\w*|better))\\b")
     private val padding = "compare check find show tell me please can you could the a an price prices of for on in at from and or between which where who what is are has have it its cheaper cheapest cheap lowest best better less more expensive costs cost than one see get look up search with tara hey now both all apps app shops shop stores store online buy to do does sells selling i want should vs versus including delivery option then tell lowest also my".split(' ').toSet()
 
