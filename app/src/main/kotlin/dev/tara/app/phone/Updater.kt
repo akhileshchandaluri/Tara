@@ -142,16 +142,20 @@ class Updater(private val context: Context, private val store: Store, private va
     private suspend fun load(n: News, tell: (Float) -> Unit): File = withContext(Dispatchers.IO) {
         dir.mkdirs()
         val whole = File(dir, "tara-${n.code}.apk"); val part = File(dir, "tara-${n.code}.part")
-        dir.listFiles()?.forEach { if (it != whole) it.delete() }
+        dir.listFiles()?.forEach { if (it != whole && it != part) it.delete() }
         if (whole.exists()) { if (finger(whole) == n.sha256.lowercase()) return@withContext whole else whole.delete() }
         val client = web.client.newBuilder().callTimeout(0, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build()
-        val sum = sha()
-        client.newCall(Request.Builder().url(n.apk).header("User-Agent", "Tara").build()).execute().use { r ->
-            if (!r.isSuccessful) throw IOException("The page answered ${r.code}")
+        var sum = sha(); val b = ByteArray(64 * 1024)
+        // What came before the connection broke isn't fetched again.
+        var got = if (n.size > 0 && part.length() in 1 until n.size) part.length() else 0L
+        if (got > 0) part.inputStream().use { i -> while (true) { val c = i.read(b); if (c < 0) break; sum.update(b, 0, c) } }
+        client.newCall(Request.Builder().url(n.apk).header("User-Agent", "Tara").apply { if (got > 0) header("Range", "bytes=$got-") }.build()).execute().use { r ->
+            if (!r.isSuccessful) { if (r.code == 416) part.delete(); throw IOException("The page answered ${r.code}") }
             val body = r.body ?: throw IOException("Nothing came")
-            val all = (if (n.size > 0) n.size else body.contentLength()).coerceAtLeast(1)
-            var got = 0L; val b = ByteArray(64 * 1024); var shown = 0f
-            body.byteStream().use { i -> part.outputStream().use { o ->
+            // Not every server can go on in the middle. Then it begins again.
+            if (got > 0 && r.code != 206) { got = 0; sum = sha() }
+            val all = (if (n.size > 0) n.size else got + body.contentLength()).coerceAtLeast(1); var shown = 0f
+            body.byteStream().use { i -> java.io.FileOutputStream(part, got > 0).use { o ->
                 while (true) {
                     ensureActive()
                     val c = i.read(b); if (c < 0) break
@@ -236,7 +240,7 @@ class Updater(private val context: Context, private val store: Store, private va
     companion object {
         private const val DAILY = 77
         /** No version of Tara is anywhere near this big, so something else is being sent. */
-        private const val MOST = 120L * 1024 * 1024
+        private const val MOST = 400L * 1024 * 1024
         val HALF_DAY = TimeUnit.HOURS.toMillis(12)
         /** Whoever opens her wants to know now, so what she heard may only be this old. */
         val SOON = TimeUnit.MINUTES.toMillis(10)
