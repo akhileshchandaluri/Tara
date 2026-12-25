@@ -2,6 +2,13 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.4 (25 December 2026)
+
+- Twice as fast inside apps since 0.10.3, and she knows whole apps: say “get to know Settings”, then “open battery usage in Settings”
+- “Compare headphones on Amazon and Flipkart” puts the prices side by side, and “learn how I check my attendance” lets you show her something once
+- A switch that is slow to answer is no longer flipped back by a second press. “Turn on” counts as done when the switch is on, and she tells you if it was on already
+- “Turn off the animations” switches “Remove animations” on, as it should
+
 ## 0.10.3 (25 December 2026)
 
 - Twice as fast inside apps. She presses a button the moment it exists and no longer waits for the page to stand still. On our test phone the same booking took 12 seconds before and 6 now
