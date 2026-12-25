@@ -155,10 +155,10 @@ class Ears(private val context: Context, private val store: Store, private val s
     private val asking = MutableStateFlow(false)
     /** Somebody has pressed the microphone in the app and is expected to speak. */
     val asked: StateFlow<Boolean> get() = asking
-    fun once(heard: (String, Boolean) -> Unit, failed: (String) -> Unit) {
+    fun once(heard: (String, Boolean) -> Unit, failed: (String) -> Unit, /** Waits for as long as it takes. */ patient: Boolean = false) {
         guest = !open || guest; once = null; if (!open() ) { val w = wrong.value; guest = false; failed(w ?: "Tara can't hear on this phone."); return }
         val o = Once(heard, failed); once = o; asking.value = true
-        scope.launch { delay(9000); if (once === o && line == null && queue.isEmpty()) { failed("Tara didn't hear anything."); forget() } }
+        if (!patient) scope.launch { delay(9000); if (once === o && line == null && queue.isEmpty()) { failed("Tara didn't hear anything."); forget() } }
     }
     /** The person says that this was all. */
     fun done() { if (once == null) return; val l = line; if (l == null) forget() else cut = true }
@@ -254,16 +254,23 @@ class Ears(private val context: Context, private val store: Store, private val s
         }
 
     private var packed = 0L
-    /** Asks Android for the pack of her owner's English, if the phone doesn't have it yet, and takes another one until it is there. */
-    private fun pack() {
-        if (Build.VERSION.SDK_INT < 33 || !near || SystemClock.elapsedRealtime() - packed < 6 * 3600_000 && packed > 0) return; packed = SystemClock.elapsedRealtime()
+    private val offer = MutableStateFlow(false)
+    /** Android could listen along on this phone, but its pack for the owner's English was never fetched. */
+    val second: StateFlow<Boolean> get() = offer
+    /**
+     * Looks whether Android has the pack of her owner's English, and takes another English until it is there. With [get] it is
+     * asked for. Android shows a window of its own for that, so it only happens when somebody has just tapped for it.
+     */
+    fun pack(get: Boolean = false) {
+        if (Build.VERSION.SDK_INT < 33 || !near || !get && SystemClock.elapsedRealtime() - packed < 600_000 && packed > 0) return; packed = SystemClock.elapsedRealtime()
         val want = store.prefs.value.tongue; val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE, want); val r = runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }.getOrNull() ?: return
         runCatching {
             r.checkRecognitionSupport(i, context.mainExecutor, object : android.speech.RecognitionSupportCallback {
                 override fun onSupportResult(s: android.speech.RecognitionSupport) {
                     val here = s.installedOnDeviceLanguages.map { it.replace('_', '-') }; tongue = if (here.any { it.equals(want, true) }) null else here.firstOrNull { it.startsWith("en", true) }
                     Log.i("Tara", "Android can hear $here on this phone, she would like $want")
-                    if (here.none { it.equals(want, true) } && s.supportedOnDeviceLanguages.any { it.replace('_', '-').equals(want, true) }) runCatching { r.triggerModelDownload(i) }
+                    offer.value = here.none { it.equals(want, true) } && s.supportedOnDeviceLanguages.any { it.replace('_', '-').equals(want, true) }
+                    if (offer.value && get) { runCatching { r.triggerModelDownload(i) }; packed = 0 }
                     r.destroy()
                 }
                 override fun onError(e: Int) { r.destroy() }
@@ -495,7 +502,7 @@ class Ears(private val context: Context, private val store: Store, private val s
 
     /** What was heard last and when, and whether nothing came of it. */
     private var prior: Pair<String, Long>? = null; private var missed = false
-    private fun learn(s: Slip?) {
+    fun learn(s: Slip?) {
         if (s == null || s.heard.isBlank() || s.meant.isBlank()) return
         store.heard.change { l -> val o = l.firstOrNull { Names.plain(it.heard) == Names.plain(s.heard) && Names.plain(it.meant) == Names.plain(s.meant) }; l.filter { it !== o && !(Names.plain(it.heard) == Names.plain(s.meant)) } + Slip(s.heard, s.meant, (o?.times ?: 0) + 1, System.currentTimeMillis()) }
         known = null; Log.i("Tara", "Learned that “${s.heard}” means “${s.meant}”")
