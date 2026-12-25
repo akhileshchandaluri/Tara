@@ -6,6 +6,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PaintedTest {
+    /** A line of writing as a picture, and where on it each letter stands. */
+    private fun drawn(s: String, font: java.awt.Font, dark: Boolean): Triple<FloatArray, Int, IntArray> {
+        val m = java.awt.image.BufferedImage(1, 1, java.awt.image.BufferedImage.TYPE_INT_RGB).createGraphics().apply { this.font = font }.fontMetrics; val w = m.stringWidth(s) + 24; val b = java.awt.image.BufferedImage(w, 48, java.awt.image.BufferedImage.TYPE_INT_RGB)
+        b.createGraphics().apply { setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING, java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON); color = if (dark) java.awt.Color(250, 250, 250) else java.awt.Color(20, 30, 40); fillRect(0, 0, w, 48); color = if (dark) java.awt.Color(30, 30, 30) else java.awt.Color(240, 240, 240); this.font = font; drawString(s, 12, 36) }
+        val n = w * 48; val v = FloatArray(n * 3); for (y in 0 until 48) for (x in 0 until w) { val c = b.getRGB(x, y); for (z in 0..2) v[z * n + y * w + x] = (c shr 8 * z and 255) / 127.5f - 1 }
+        return Triple(v, w, IntArray(s.length) { 12 + m.stringWidth(s.substring(0, it)) + m.charWidth(s[it]) / 2 })
+    }
+    @Test fun knowsTheRupeeSign() {
+        val font = java.awt.Font("SansSerif", java.awt.Font.PLAIN, 34); if (!font.canDisplay('₹')) return
+        for (dark in listOf(true, false)) for (style in listOf(java.awt.Font.PLAIN, java.awt.Font.BOLD)) {
+            // The model reads a 7, a 2, a letter or nothing at all where the sign stands.
+            for ((real, read) in listOf("₹95" to "795", "₹1,447" to "21,447", "₹240" to "F240", "Total ₹86" to "Total 786")) { val (v, w, at) = drawn(real, font.deriveFont(style), dark); assertEquals("$real $style $dark", real, Rupee.mend(read, at, v, w, 48)) }
+            val (v, w, at) = drawn("₹95", font.deriveFont(style), dark); assertEquals("₹95", Rupee.mend("95", at.copyOfRange(1, 3), v, w, 48))
+            // Real numbers stay what they are.
+            for (s in listOf("795", "2795", "3,450", "7:30 pm", "5 items", "F9, F8", "10% off", "Block 27", "2 x Idli", "98765 43210")) { val (a, b, c) = drawn(s, font.deriveFont(style), dark); assertEquals(s, s, Rupee.mend(s, c, a, b, 48)) }
+        }
+    }
     private fun spots(w: Int, h: Int, vararg at: Box) = FloatArray(w * h) { i -> if (at.any { i % w in it.left until it.right && i / w in it.top until it.bottom }) .9f else .02f }
 
     @Test fun findsLinesOfWriting() {
