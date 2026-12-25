@@ -77,7 +77,7 @@ private fun later(at: Long, here: LocalDateTime): String = Clockwork.local(at).l
 
 /** What Tara did and what she will do. The dial is the same one she lives in on the home screen, seen up close. */
 @Composable
-fun Diary(desk: Desk, go: () -> Unit, foot: @Composable (ink: Color) -> Unit) {
+fun Diary(desk: Desk, go: () -> Unit, numbers: () -> Unit, foot: @Composable (ink: Color) -> Unit) {
     val p = LocalPaints.current
     val diary by Tara.store.diary.flow.collectAsStateWithLifecycle()
     val clocks by Tara.clock.state.collectAsStateWithLifecycle()
@@ -98,7 +98,7 @@ fun Diary(desk: Desk, go: () -> Unit, foot: @Composable (ink: Color) -> Unit) {
                 Box(Modifier.size(340.dp).drawBehind { orbits(Offset(size.width / 2, size.height / 2), 62.dp.toPx(), 150.dp.toPx(), arcs, p, dayPart(now), pen = 1.25f) }, Alignment.Center) { Star(star, 92.dp) }
             }
         }
-        item(key = "sum") { Words(summary(diary, now), Modifier.lane().padding(bottom = 8.dp), Type.line) }
+        item(key = "sum") { Column(Modifier.lane().padding(bottom = 8.dp)) { Words(summary(diary, now), style = Type.line); if (diary.isNotEmpty()) Press("How well she does", Modifier.padding(top = 12.dp)) { numbers() } } }
         if (chats.isNotEmpty()) item(key = "chats") {
             Column(Modifier.fillMaxWidth().padding(top = 14.dp)) {
                 Head("Conversations", Modifier.lane())
@@ -133,10 +133,9 @@ private fun Talk(c: dev.tara.app.data.Chat, today: LocalDate, open: () -> Unit, 
 private fun summary(diary: List<Entry>, now: Long): String {
     val week = diary.filter { now - it.at < 7 * 86_400_000L && (it.status == Status.DONE || it.status == Status.SENT) }
     if (week.isEmpty()) return "Everything Tara does shows up here, with a way to take it back."
-    fun out(e: Entry) = e.away ?: (e.by == By.MODEL || e.acts.any { it is Act.Ask || it is Act.Rewrite || it is Act.Draft || it is Act.Job || it is Act.Draw || it is Act.Game || it is Act.Compose || it is Act.Watch })
-    val away = week.count(::out)
+    val away = week.count { it.out() }
     // How quick the phone itself is, without what waits for a person, another app or a whole game.
-    val quick = week.filter { !out(it) && it.acts.none { a -> a is Act.Wait || a is Act.Game || a is Act.Job || a is Act.Reply || a is Act.Message || a is Act.Call } && it.ms > 0 }.map { it.ms }.sorted()
+    val quick = week.filter { !it.out() && it.acts.none { a -> a is Act.Wait || a is Act.Game || a is Act.Job || a is Act.Reply || a is Act.Message || a is Act.Call } && it.ms > 0 }.map { it.ms }.sorted()
     val typical = quick.getOrNull(quick.size / 2)
     val first = "${Say.count(week.size.toLong(), "thing")} done this week" + when { away == 0 -> ", all on this phone"; away == week.size -> ", with ${Tara.talk.name}"; else -> ", ${week.size - away} of them on this phone alone" }
     return "$first." + if (typical != null && quick.size >= 3) " On the phone it usually takes ${if (typical < 1000) "$typical\u00a0ms" else "${Say.number(typical / 1000.0, 1)}\u00a0s"}." else ""

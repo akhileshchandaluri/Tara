@@ -124,7 +124,7 @@ val Act.glyph: Glyph
         is Act.Job -> Glyph.WAND
         is Act.Compose, is Act.Draft, is Act.Rewrite -> Glyph.PENCIL
         is Act.Learn -> Glyph.NOTE
-        is Act.Yours -> Glyph.SHIELD
+        is Act.Yours, Act.Trust -> Glyph.SHIELD
         is Act.Ask -> Glyph.HELP
         is Act.TimerControl -> if (op == ClockOp.PAUSE) Glyph.PAUSE else Glyph.TIMER
         else -> domain.glyph

@@ -138,15 +138,16 @@ private fun App(desk: Desk, said: String?, link: Boolean, linked: () -> Unit, ta
         editing != null -> Editor(editing) { draft = null; runner.made.value = null }
         page == Page.CONNECT -> ConnectView({ page = null }) { home(); if (runner.live.value?.need == Need.MODEL) runner.resume() }
         page == Page.LEDGER -> Ledger { page = null }
+        page == Page.NUMBERS -> dev.tara.app.ui.NumbersView { page = null }
         page == Page.HELP -> HelpView({ page = null }) { s -> home(); desk.put(s) }
         page == Page.ABOUT -> AboutView({ page = null }, { page = Page.FRESH }) { page = null; tab = Tab.FEEDBACK }
         page == Page.FRESH -> FreshView { page = null }
         tab == Tab.ROUTINES -> Routines({ draft = it }, home, foot)
-        tab == Tab.ACTIVITY -> Diary(desk, home, foot)
+        tab == Tab.ACTIVITY -> Diary(desk, home, { page = Page.NUMBERS }, foot)
         tab == Tab.FEEDBACK -> Feedback(foot)
         tab == Tab.SETTINGS -> SettingsRoom({ page = Page.CONNECT }, { page = Page.LEDGER }, { page = Page.ABOUT }, foot)
         else -> DeskView(desk, false, { page = Page.CONNECT }, { tab = Tab.ACTIVITY }, foot)
     }
 }
 
-private enum class Page { CONNECT, LEDGER, HELP, ABOUT, FRESH }
+private enum class Page { CONNECT, LEDGER, HELP, ABOUT, FRESH, NUMBERS }
