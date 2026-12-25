@@ -80,7 +80,10 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         // "What's my battery at, look it up in settings" is one question, and where the answer comes from is Tara's business.
         ASIDE.find(text)?.let { m -> val r = read(text.substring(0, m.range.first), last); if (r.gap == null && r.acts.singleOrNull() is Act.Tell) return r.copy(text = text) }
         if (text.length > 1200) return Reading(text, listOf(Act.Ask(text)))
+        // What somebody has shown her or named themself comes before anything she makes of the words.
+        routine(text)?.let { return it }
         roam(text)?.let { return it }
+        Usually.told(text)?.let { (name, what) -> return Reading(text, listOf(Act.Learn("${name.replaceFirstChar(Char::uppercase)} is $what"))) }
         if (Shoebox.asked(text, clock()) != null) return Reading(text, listOf(Act.Shots(text)))
         if (Leaflet.asked(text, clock()) != null) return Reading(text, listOf(Act.Leaflet(text)))
         if (OPENS.containsMatchIn(text)) within(text)?.let { r -> if (settle(text, last).acts.singleOrNull().let { it is Act.Open && it.id == null || it is Act.Ask }) return r }
@@ -448,12 +451,19 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         var said = Names.plain(text)
         for (lead in listOf("run ", "start ", "do ", "begin ", "play ", "launch ", "tara ", "hey tara ")) if (said.startsWith(lead)) said = said.removePrefix(lead)
         for (tail in listOf(" routine", " mode", " karo", " chalao", " shuru karo")) if (said.endsWith(tail)) said = said.removeSuffix(tail)
+        // "Check the attendance of chemistry", after she was shown how it goes for physics.
+        for (r in lexicon.routines) r.say?.let { s ->
+            val p = Names.plain(s.replace(ITEM, " qqq ")).split(' ').joinToString(" ") { if (it == "qqq") "(.{2,60}?)" else Regex.escape(it) }; val m = Regex("^$p$").find(said) ?: return@let; val low = m.groupValues[1].split(' ')
+            val t = Words.split(text); val i = (0..t.size - low.size).firstOrNull { k -> low.indices.all { t[k + it].low == low[it] } }; return Reading(text, listOf(Act.Run(r.id, if (i == null) m.groupValues[1] else text.substring(t[i].start, t[i + low.size - 1].end))))
+        }
         val hit = lexicon.routines.filter { r ->
             val n = Names.plain(r.name)
             n.isNotEmpty() && (said == n || n == Names.plain(text) || (r.takesItem && said.startsWith("$n ")))
         }.maxByOrNull { it.name.length } ?: return null
         val name = Names.plain(hit.name)
         if (!hit.takesItem) return Reading(text, listOf(Act.Run(hit.id)))
+        // Word for word what she was shown.
+        if (hit.say != null) return Reading(text, listOf(Act.Run(hit.id, hit.sample)))
         // Take the item from the text as typed, so its capitals survive.
         val t = Words.split(text)
         val words = name.split(' ')

@@ -357,7 +357,7 @@ class Buddy(private val h: Hands) : LifecycleOwner, SavedStateRegistryOwner {
         val steps = h.recorder.finished()
         h.recorder.stop(); teaching = false
         if (keep && steps.isNotEmpty()) {
-            Tara.runner.made.value = Routine("r" + System.currentTimeMillis().toString(36), name.orEmpty(), steps.map { Act.Touch(it) }, made = System.currentTimeMillis())
+            Tara.runner.made.value = Routine.taught(Routine("r" + System.currentTimeMillis().toString(36), name.orEmpty(), steps.map { Act.Touch(it) }, made = System.currentTimeMillis()))
             h.startActivity(Intent(h, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         Tara.runner.dismiss(); refresh()

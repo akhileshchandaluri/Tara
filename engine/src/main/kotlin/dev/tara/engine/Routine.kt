@@ -31,6 +31,8 @@ data class Routine(
     val last: Long = 0,
     /** The example the routine was made from, offered as the first suggestion when it needs an item. */
     val sample: String? = null,
+    /** What may be said for it, with the blank where it belongs: "check the attendance of {item}". */
+    val say: String? = null,
 ) {
     val takesItem: Boolean get() = acts.any { it.hasGap() }
 
@@ -48,6 +50,22 @@ data class Routine(
 
         /** Steps that may not run unattended. A trigger must never call, reply or remove something by itself. */
         fun safeAlone(acts: List<Act>) = acts.none { it.care == Care.ASK } && acts.none { it.hasGap() }
+
+        /**
+         * What was typed or chosen while somebody showed her "check the attendance of physics" is what changes the next time, if it is in the
+         * name as well. Returns the routine with a blank there, or as it was.
+         */
+        fun taught(r: Routine): Routine {
+            val name = Words.split(r.name); val used = r.acts.mapNotNull { a -> (a as? Act.Touch)?.step }.flatMap { s -> listOfNotNull(if (s.does == Does.TYPE) s.text else null, if (s.does == Does.TAP) s.label else null) }.map { it.trim() }.filter { it.length in 3..40 }
+            // The longest thing that is in both. A button called "Attendance" is part of the way and not of what is asked for, unless it was typed.
+            val typed = r.acts.mapNotNull { (it as? Act.Touch)?.step?.takeIf { s -> s.does == Does.TYPE }?.text?.let(Names::plain) }.toSet(); val plain = name.map { it.low }
+            val hit = used.map(Names::plain).distinct().mapNotNull { u -> val w = u.split(' '); val i = (0..plain.size - w.size).lastOrNull { k -> plain.subList(k, k + w.size) == w } ?: return@mapNotNull null; if (u !in typed && (i == 0 || plain.getOrNull(i - 1) !in BEFORE)) null else Triple(i, w.size, u in typed) }.maxWithOrNull(compareBy({ it.third }, { it.first + it.second })) ?: return r
+            val from = name[hit.first].start; val to = name[hit.first + hit.second - 1].end; val item = r.name.substring(from, to); val acts = r.acts.map { a -> if (a is Act.Touch) a.copy(step = gap(a.step, item)) else a }
+            return if (acts.none { it.hasGap() }) r else r.copy(acts = acts, sample = item, say = r.name.substring(0, from) + ITEM + r.name.substring(to))
+        }
+        private val BEFORE = setOf("of", "for", "in", "from", "to", "about", "on", "with", "called", "named")
+        private fun gap(s: SkillStep, item: String): SkillStep { val find = Regex("\\b${Regex.escape(item)}\\b", RegexOption.IGNORE_CASE); fun g(x: String) = find.replace(x, Regex.escapeReplacement(ITEM))
+            return s.copy(label = g(s.label), text = s.text?.let(::g), target = s.target?.let { t -> t.copy(text = t.text?.let(::g), hint = t.hint?.let(::g)) }) }
 
         /** Turns an example into a routine by replacing every use of [example] with a gap. */
         fun generalize(acts: List<Act>, example: String): List<Act> {
