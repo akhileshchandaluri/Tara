@@ -4,16 +4,19 @@ Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she h
 
 ## 0.10.5 (25 December 2026)
 
-- Share a bill, a timetable or an invitation with Tara, as a picture or a PDF. She reads it on the phone, says what it costs and when it's due, and puts the dates in your calendar once you've said yes. “Remind me two days before” works right after it
+- Share a bill, a timetable or an invitation with her, as a picture or a PDF: she says what it costs and when it's due, and puts the dates in your calendar once you've said yes
 - “Show me the screenshot with the Wi-Fi password” finds it by what is written on it
 - Routines work again, and one sentence makes one: “every morning, if it rains, remind me to take an umbrella”. There are ready-made ones to begin with, each has a button to try it, and you can share one with a friend
 - “No, I meant the torch”: she takes the wrong thing back, does the right one, and knows it the next time
 - “Go back to where we chose the theatre”, in the middle of a booking, and she goes on from there
 - “My usual breakfast is masala dosa from Udupi Garden on Swiggy”, and from then on “order my usual breakfast”
-- “Tell me when headphones cost less than 1500 on Amazon”: she looks once a day
+- “Tell me when headphones cost less than 1500 on Amazon”: she looks once a day. Tried in a pretend shop so far, so tell us how it goes in the real ones
 - Warns you when a message looks like one of the usual tricks: a blocked account, a stuck parcel, a false policeman, a PIN to receive money. She checks that on the phone, and “is this message a scam” asks her about the one that's open. Android 15 and newer hide some messages from her, and she can't warn you about those
 - A new wish no longer waits behind a question of hers. It happens at once, and “go on” brings the question back
-- Finds things behind the menus of apps she doesn't know yet
+- Finds things behind the menus of apps she doesn't know yet. “Change the snooze length” in a clock app she had never seen took 2.6 seconds on our test phone, without FreeAI
+- “How's the weather” works while another app is open. Until now Android told her where the phone is only while Tara herself was open
+- Knows the rupee sign when she reads it in a picture. ₹95 could turn into 795 before
+- Notices when Android has cut her view off, and says what helps
 - Remembers which of the free models was quick and right, and asks that one first
 - “How well she does”, in Activity: what worked, what didn't and how long it took, counted on your phone from the last 30 days
 - Her first face is back, only drawn better
