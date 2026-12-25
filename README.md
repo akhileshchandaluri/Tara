@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="340" alt="Download for Android"></a><br>
-  <sub>Free and open source. 30 MB, for Android 9 and newer, no account needed.</sub>
+  <sub>Free and open source, no account needed. 130 MB, because her ears and eyes live inside the app. For Android 9 and newer.</sub>
 </p>
 
 <p align="center">
@@ -67,6 +67,8 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **Time** | “timer for ten minutes called pasta”, “wake me at 6:30”, “remind me tomorrow at nine to pay rent” |
 | **Games** | “play this for me”, “what's the best move”, “solve this sudoku” |
 | **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done” |
+| **Show me how** | “show me how to turn on dark mode”, “teach me to post a story”. She points, you press |
+| **Words in a picture** | “copy the text from this picture”, “what does this poster say” |
 | **Questions and writing** | “why is the sky blue”, “make this email friendlier”, “draft a reply” |
 | **Herself** | “undo that”, “what did you do”, “from now on use Blinkit for groceries”, “private chat” |
 
@@ -79,11 +81,20 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | You say | What happens |
 |---|---|
 | “no, the evening one” | She takes that on board and goes on from there |
+| “no, I said Kiran” | She puts the name right, goes on, and remembers how you say it |
 | “open Maps now” | It happens at once, whatever else is waiting |
 | “wait, first call Mom” | She does that, then goes on by herself |
 | “add some drawing to the picture” | It's on the picture within a second, and everything done so far stays done |
 | “stop”, or a touch on the screen | She lets go at once |
 | “go on” | She goes on exactly where she stopped |
+
+## Show me how
+
+<p align="center">
+  <img src="docs/images/guide.webp" width="100%" alt="Three phones. Tara puts a golden ring around Display and touch in the settings, then around the switch beside Dark theme, and then the phone is dark">
+</p>
+
+**Sometimes you don't want it done, you want to learn it.** Say *“show me how to turn on dark mode”*. She opens the right app, puts a ring around what comes next and waits for *your* finger, one step after the other. It's made for parents and grandparents, and for every app you've just installed.
 
 ## Get her on your phone
 
@@ -140,11 +151,27 @@ Android is stricter with apps that don't come from a store. This is needed once:
 What makes this work in other apps, too:
 
 - **She doesn't have to know an app.** Tara reads whatever is on the screen and works out what it's for, so she can use an app that came out yesterday. A few everyday apps have shortcuts that save time, and nothing depends on them.
-- **She has two small models of her own.** Both live in the app, take 30 MB together and need no internet. One finds the wishes in a sentence, whatever the wording. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
+- **She has an ear of her own.** She understands speech inside the app, in the same way on nearly every phone and without internet, so your voice never leaves it. Names count by their sound: *Karthik*, *Kartik* and *Carthick* are one person, and she knows some 600 places, dishes, films and brands in India. [How it works, and what was measured](tools/ear)
+- **She waits for your words, not for a clock.** *“Turn on the torch”* is done at once. After *“remind me to…”* you may think for a while.
+- **She reads what apps keep to themselves.** Some apps tell helpers like her nothing about their page, and games never do. Then she reads the picture of the screen, on the phone, and presses what stands there. Never in banking, payment or password apps.
+- **She has two small models of her own for thinking.** One finds the wishes in a sentence, whatever the wording. The other looks at what's on the screen and finds the button you mean. When neither is sure, she asks you or FreeAI. [How they're made, and how good they are](tools/mind)
 - **She begins before you've finished.** “Open BookMyShow and…” is enough for the app to open.
 - **She knows your voice from a video's.** While something plays, Android tells Tara how loud the speaker is in twenty ranges of pitch. She learns how that sounds from where the microphone is and takes exactly that out. This adjusts itself to every phone.
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
+
+## How she compares
+
+There are other helpers that press buttons for you. This is what their own pages say, read on 25 December 2026.
+
+| | Tara | [Joyride](https://github.com/fundotinc/joyride) | [Freedive](https://github.com/LarryWg/freedive) beta |
+|---|---|---|---|
+| **What you need** | Nothing. A free FreeAI key adds questions, drawing and long errands | ChatGPT Pro | A model of your choice, whose provider may charge |
+| **What leaves the phone while she works** | Nothing for everyday things. For the rest, the words of a request and of the screen, without codes and numbers | The screen and the microphone's sound, to OpenAI | The words and controls on the screen, to your model |
+| **How long at a time** | Until you pause her | 10 minutes | Not said |
+| **Android** | 9 and newer | 13 and newer | 12 and newer |
+
+Joyride and Freedive are good projects, and each can do things that Tara can't. Joyride watches the screen as moving pictures, and Freedive can work on a second screen in the background.
 
 ## What she never does
 
@@ -193,7 +220,7 @@ Measured on a Galaxy S22+ with Android 16 on 23 and 24 December 2026, in the rea
 
 Everything down to the chess game went without FreeAI, except the shirt and the bus, which were measured with an older version. When she does need FreeAI, one answer takes 2 to 7 seconds, and at busy hours up to 30. Listening costs about 1 percent of the battery an hour.
 
-**What isn't proven yet:** posting pictures in the real LinkedIn, Instagram and WhatsApp, which so far is only tried with pretend ones, phones by other makers, the last steps of a few shops, and reading pictures through Google Lens on a real phone. Swiggy currently hides its pages from every helper app, so Tara can open a search there and nothing more. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
+**What isn't proven yet:** her new ear with many real voices. So far it's tested with 359 recordings made by a computer, on a pretend phone, where the words were there within 0.2 seconds of the last one. The same goes for reading hidden pages and *“show me how”*, which were tried with a pretend food app and in Android's settings. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
 ## Build her yourself
 
@@ -202,7 +229,7 @@ You need JDK 21 and the Android SDK 35. Android Studio brings both.
 ```bash
 git clone https://github.com/akhileshchandaluri/Tara.git
 cd Tara
-./gradlew :engine:test          # over 240 tests, no phone and no key needed
+./gradlew :engine:test          # over 260 tests, no phone and no key needed
 ./gradlew :app:installDebug     # onto the phone that's connected
 ```
 
@@ -210,8 +237,8 @@ cd Tara
 |---|---|
 | [`engine/`](engine) | Plain Kotlin without Android: understanding, reading screens, the safety rules, games, drawings |
 | [`app/`](app) | The phone: microphone, hands, eyes, FreeAI, updates, and everything you see |
-| [`playground/`](playground) | Pretend apps to test with: a cinema, a shop with a checkout, networks to post on, games, a chat with a trap in it |
-| [`tools/`](tools) | The training of her two small models, and a relay that adds your FreeAI key while you test, so it stays off the test phone |
+| [`playground/`](playground) | Pretend apps to test with: a cinema, a food app that hides its page, a shop with a checkout, networks to post on, games, a chat with a trap in it |
+| [`tools/`](tools) | The training of her two small models, how her ear was made, and a relay that adds your FreeAI key while you test, so it stays off the test phone |
 | [`news.json`](news.json) | The small file every Tara reads to learn about new versions |
 | [`release.ps1`](release.ps1) | Builds, signs and publishes a new version |
 
