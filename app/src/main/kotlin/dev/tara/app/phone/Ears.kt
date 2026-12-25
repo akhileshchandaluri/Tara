@@ -398,7 +398,7 @@ class Ears(private val context: Context, private val store: Store, private val s
         /** A breath. If what was said is already a complete, certain request, there is nothing to wait for. */
         fun pause() { if (gone) return; paused = true; if (own != null) { if (!busy && seen >= voice + RATE / 24) breath() else if (!soon) look() } else if (SystemClock.elapsedRealtime() - since > 180) breath() }
         private fun breath() {
-            paused = false; if (gone || used != null || heard.isEmpty() || once != null || length - voice < RATE / 6) return
+            paused = false; if (gone || used != null || heard.isEmpty() || once != null || length - voice < RATE / 7) return
             early(false); if (used != null || !open) return
             val l = Tara.runner.live.value; if (l?.check != null || l?.pick != null || l?.asks != null || l?.gap != null && !l.busy) return
             when (val f = Overheard.judge(heard, Tara.mind.value.reader, Tara.runner.lastAct(), scene())) { is Overheard.For.Her -> if (f.text.isNotBlank()) Tara.runner.ahead(f.text, false); is Overheard.For.Perhaps -> Tara.runner.ahead(f.text, true); else -> {} }

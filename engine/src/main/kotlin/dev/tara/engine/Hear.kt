@@ -59,8 +59,8 @@ class SpeechGate(private val rate: Int = 16_000) {
     fun reset() { talking = false; loud = 0; still = 0; past.clear() }
 
     companion object {
-        /** 260 and 640 milliseconds. */
-        const val PAUSE = 13; const val END = 32
+        /** 160 and 640 milliseconds. Between two words of one sentence hardly anybody is quiet for as long as the first. */
+        const val PAUSE = 8; const val END = 32
     }
 }
 
