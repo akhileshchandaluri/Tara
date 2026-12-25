@@ -6,8 +6,8 @@ package dev.tara.engine
  */
 object Turn {
     enum class End(/** How much silence ends the sentence, in milliseconds. */ val wait: Int) {
-        /** Nothing is missing, and nothing that follows would change it. */ DONE(440),
-        /** Could be all of it. */ MAYBE(640),
+        /** Nothing is missing, and nothing that follows would change it. */ DONE(320),
+        /** Could be all of it. */ MAYBE(600),
         /** Words of their own, such as a message. People stop to think in the middle of those. */ WORDS(960),
         /** Something is missing that she would have to ask for. */ GAP(1500),
         /** Nobody ends a sentence like this. */ OPEN(2000)
