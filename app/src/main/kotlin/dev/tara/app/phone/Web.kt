@@ -9,6 +9,7 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.CancellationSignal
 import android.util.Log
+import dev.tara.app.PickActivity
 import dev.tara.app.data.Need
 import dev.tara.app.data.Outcome
 import dev.tara.app.data.Row
@@ -74,9 +75,9 @@ class Web(private val context: Context, private val store: Store) {
             name = r["name"]!!.jsonPrimitive.content; lat = r["latitude"]!!.jsonPrimitive.double; lon = r["longitude"]!!.jsonPrimitive.double
         } else {
             if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PERMISSION_GRANTED) return a.needs(Need.PLACE, "Tara uses your rough area. You can also name a city, like “weather in Mysuru”.")
-            val here = here() ?: return a.no("Your location isn't available. Try “weather in Mysuru”.")
+            val at = here()?.let { it.latitude to it.longitude } ?: store.prefs.value.area?.split(',')?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 2 }?.let { it[0] to it[1] } ?: return a.no("Your location isn't available. Try “weather in Mysuru”.")
             // One decimal is about 10 km: enough for a forecast, too vague to find anyone.
-            name = null; lat = (here.latitude * 10).roundToInt() / 10.0; lon = (here.longitude * 10).roundToInt() / 10.0
+            name = null; lat = (at.first * 10).roundToInt() / 10.0; lon = (at.second * 10).roundToInt() / 10.0
         }
         val f = get("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=${(a.inDays + 3).coerceIn(3, 16)}", "Weather", if (name == null) "Your area, rounded to 10 km" else "Where $name is")
             ?: return a.no("Open-Meteo didn't answer. Check your internet connection.")
@@ -95,10 +96,10 @@ class Web(private val context: Context, private val store: Store) {
         }.getOrElse { a.no("The forecast came back in a shape Tara didn't expect.") }
     }
 
-    /** The highest temperature and the chance of rain in percent, today or [day] days from now, for a routine that depends on them. Null when nobody can tell. */
-    suspend fun outlook(day: Int = 0): Pair<Int, Int>? {
+    /** The highest temperature and the chance of rain in percent, today or [day] days from now, for a routine that depends on them. Null when nobody can tell. [alone] when nobody is at the phone. */
+    suspend fun outlook(day: Int = 0, alone: Boolean = false): Pair<Int, Int>? {
         if (!store.prefs.value.online) return null
-        val spot = (if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PERMISSION_GRANTED) here()?.let { "${(it.latitude * 10).roundToInt() / 10.0},${(it.longitude * 10).roundToInt() / 10.0}" } else null)?.also { x -> if (store.prefs.value.area != x) store.prefs.change { it.copy(area = x) } } ?: store.prefs.value.area ?: return null
+        val spot = (if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PERMISSION_GRANTED) here(alone = alone)?.let { "${(it.latitude * 10).roundToInt() / 10.0},${(it.longitude * 10).roundToInt() / 10.0}" } else null)?.also { x -> if (store.prefs.value.area != x) store.prefs.change { it.copy(area = x) } } ?: store.prefs.value.area ?: return null
         val f = get("https://api.open-meteo.com/v1/forecast?latitude=${spot.substringBefore(',')}&longitude=${spot.substringAfter(',')}&daily=temperature_2m_max,precipitation_probability_max&timezone=auto&forecast_days=${day + 1}", "Weather", "Your rough area, for a routine") ?: return null
         return runCatching { val d = f["daily"]!!.jsonObject; val n = { k: String -> d[k]!!.jsonArray[day].jsonPrimitive.double.roundToInt() }; n("temperature_2m_max") to n("precipitation_probability_max") }.getOrNull()
     }
@@ -106,8 +107,10 @@ class Web(private val context: Context, private val store: Store) {
     /** Where the phone is, as a link to the map that anyone can open. Null when it can't tell. */
     suspend fun spot(): String? = here(10)?.let { l -> "https://maps.google.com/?q=${"%.5f".format(java.util.Locale.ROOT, l.latitude)},${"%.5f".format(java.util.Locale.ROOT, l.longitude)}" }
 
+    private suspend fun here(minutes: Int = 360, alone: Boolean = false): Location? = if (alone || Door.showing.value) place(minutes) else PickActivity.during(Hands.live ?: context) { place(minutes) }
+
     @SuppressLint("MissingPermission")
-    private suspend fun here(minutes: Int = 360): Location? {
+    private suspend fun place(minutes: Int): Location? {
         val m = context.getSystemService(LocationManager::class.java)
         val p = m.getProviders(true)
         p.mapNotNull { runCatching { m.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }?.takeIf { System.currentTimeMillis() - it.time < minutes * 60_000L }?.let { return it }
