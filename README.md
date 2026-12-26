@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="340" alt="Download for Android"></a>
-  <a href="https://youtu.be/hHLtC_eJZXw"><img src="docs/images/film.webp" width="340" alt="Watch the film: two minutes on YouTube"></a><br>
+  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="280" alt="Download for Android"></a>
+  <a href="https://youtu.be/hHLtC_eJZXw"><img src="docs/images/film.webp" width="280" alt="Watch the film: two minutes on YouTube"></a><br>
   <sub>Free and open source, no account needed. 113 MB, because her ears and eyes live inside the app. For Android 9 and newer.</sub>
 </p>
 
