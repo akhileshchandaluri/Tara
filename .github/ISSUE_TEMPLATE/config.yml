@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: A question, or how she does on your phone
+    url: https://github.com/akhileshchandaluri/Tara/discussions
+    about: Ask it in the discussions, somebody else may know the answer.
   - name: A security problem
     url: https://github.com/akhileshchandaluri/Tara/security
     about: Please report it there and not in public.
