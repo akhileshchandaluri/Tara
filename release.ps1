@@ -62,7 +62,10 @@ $in = [IO.File]::OpenRead((Resolve-Path $file)); $piece = New-Object byte[] (45M
 try { while (($read = $in.Read($piece, 0, $piece.Length)) -gt 0) { $k++; $to = [IO.File]::Create(("$out/Tara-$name.apk.part{0:d2}" -f $k)); try { $to.Write($piece, 0, $read) } finally { $to.Close() } } } finally { $in.Close() }
 $plain = New-Object Text.UTF8Encoding $false
 [IO.File]::WriteAllText("$out/news.json", "$text`n", $plain)
-[IO.File]::WriteAllText("$out/notes.md", "$part`n`n**Install:** open ``Tara-$name.apk`` on your phone. Tara tells everyone who already has her about this version by herself.`n`nSHA-256: ``$sha```n", $plain)
+# The page where people download her. Most of them see her for the first time there, so it says first what she is and how to install her.
+$hello = "**New here?** Tara is a free, open-source voice assistant for Android. Say what you want, and she does it in your apps. [See her work](https://github.com/$repo#see-her-work) or [watch the film, 2 minutes](https://youtu.be/hHLtC_eJZXw).`n`n**To install her,** tap ``Tara-$name.apk`` below under **Assets**, on a phone with Android 9 or newer, and open the file. Android asks once whether your browser may install apps. [Help if something gets in the way](https://github.com/$repo#get-her-on-your-phone). Whoever has Tara already gets this version from her by itself."
+$bye = "**Do you like her?** Give her a star at the top of this page. It takes a second, and it helps others find her."
+[IO.File]::WriteAllText("$out/notes.md", "$hello`n`n## What's new`n`n$part`n`n$bye`n`nSHA-256: ``$sha```n", $plain)
 Write-Host "Ready: $file, $([math]::Round((Get-Item $file).Length / 1MB, 1)) MB, signed by $($signer.Substring(0, 12))"
 if ($Dry) { Write-Host "Nothing was sent. What would go out is in build/release."; exit 0 }
 
