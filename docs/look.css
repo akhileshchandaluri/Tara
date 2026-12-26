@@ -19,7 +19,7 @@ p { max-width: 62ch; text-wrap: pretty } a { color: inherit; text-underline-offs
 .button { display: inline-flex; align-items: center; gap: .6em; background: var(--turmeric); color: #1d1402; text-decoration: none; font-weight: 680; font-size: 1.15rem; padding: .95em 1.6em; border-radius: 999px; transition: transform .18s ease, background-color .18s ease }
 .button:hover { background: #ffc24d; transform: translateY(-2px) } .button:active { transform: translateY(1px) }
 :focus-visible { outline: 3px solid var(--turmeric); outline-offset: 4px; border-radius: 8px } .button:focus-visible { border-radius: 999px; outline-color: currentColor }
-.small { color: var(--faint); font-size: 1rem }
+.small { color: var(--faint); font-size: 1rem } .like { margin-top: 18px }
 section { padding: clamp(56px, 10vw, 130px) 0 }
 .hour { display: grid; gap: clamp(22px, 4vw, 48px) } .hour > div:first-child { display: grid; gap: 14px }
 .clock { font-weight: 640; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--faint) }
