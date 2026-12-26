@@ -5,12 +5,14 @@
 <h1 align="center">Say it. She does it on your phone.</h1>
 
 <p align="center">
-  Tara is an assistant for Android that uses your apps for you.<br>
-  She opens, taps, types, scrolls, plays and books. She never types a password, and she stops at Pay.
+  Tara is a free, open-source voice assistant for Android that uses your apps for you.<br>
+  She opens, taps, types, scrolls, plays and books. She never types a password, and she stops at Pay.<br>
+  Inspired by ChatGPT's Skydive, built for Android phones, made in India.
 </p>
 
 <p align="center">
-  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="340" alt="Download for Android"></a><br>
+  <a href="https://github.com/akhileshchandaluri/Tara/releases/latest"><img src="docs/images/download.webp" width="340" alt="Download for Android"></a>
+  <a href="https://youtu.be/hHLtC_eJZXw"><img src="docs/images/film.webp" width="340" alt="Watch the film: two minutes on YouTube"></a><br>
   <sub>Free and open source, no account needed. 113 MB, because her ears and eyes live inside the app. For Android 9 and newer.</sub>
 </p>
 
