@@ -30,7 +30,22 @@
   <a href="#how-she-does-it"><b>How she does it</b></a> &nbsp;&nbsp;
   <a href="#is-there-a-skydive-for-android"><b>Skydive for Android?</b></a> &nbsp;&nbsp;
   <a href="#your-data-and-freeai"><b>Your data</b></a> &nbsp;&nbsp;
+  <a href="#questions-and-answers"><b>Questions</b></a> &nbsp;&nbsp;
   <a href="#build-her-yourself"><b>Build her</b></a>
+</p>
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><b>Really free</b><br>No account, no subscription, no adverts. All of the code is here.</td>
+    <td width="25%" valign="top"><b>Your voice stays with you</b><br>She understands speech inside the app, without internet.</td>
+    <td width="25%" valign="top"><b>Any wording</b><br>There are no commands to learn, and you can change your mind while she works.</td>
+    <td width="25%" valign="top"><b>The last tap is yours</b><br>She never types a password, stays out of banking apps and stops at Pay.</td>
+  </tr>
+</table>
+
+<p align="center">
+  <b>Do you like the idea? Give Tara a ⭐ at the top of this page.</b><br>
+  <sub>It takes a second and costs nothing. Projects with more stars are shown to more people, and that's how others find her.</sub>
 </p>
 
 ## See her work
