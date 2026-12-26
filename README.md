@@ -256,6 +256,66 @@ Everything down to the chess game went without FreeAI, except the shirt and the 
 
 **What isn't proven yet:** her new ear with many real voices. So far it's measured on a laptop with 359 recordings made by computer voices, and only some of them went through the app, on a pretend phone. There the words were ready within 0.2 seconds once a sentence was over. No version from 0.10 on has been tested on a real phone yet. On the pretend phone, reading hidden pages was tried with a pretend food app, *“show me how”* in the settings, Chrome, Contacts, Phone and Clock, her maps in the settings and the clock (her walk through the settings changed none of 351 settings), and comparing prices only in two pretend shops, not in the real Amazon or Flipkart. The papers, screenshots and trick messages of 0.10.5 were made up as well: her check for tricks caught all 24 invented ones and left 35 honest messages alone, but it was tuned on them, so real ones may slip through. Posting pictures in the real LinkedIn, Instagram and WhatsApp, phones by other makers and the last steps of a few shops are still open, too. If something doesn't work on yours, [tell us](https://github.com/akhileshchandaluri/Tara/issues/new/choose).
 
+## Questions and answers
+
+<details>
+<summary><b>Is she on the Play Store?</b></summary>
+<br>
+
+No. You download her [here](https://github.com/akhileshchandaluri/Tara/releases/latest), and after that she looks for new versions by herself. Because she doesn't come from a store, Android asks once whether your browser may install apps. [What to do when Android blocks her](https://github.com/akhileshchandaluri/Tara/discussions/3)
+
+</details>
+
+<details>
+<summary><b>What works without internet, and what doesn't?</b></summary>
+<br>
+
+Understanding you, opening apps, tapping, scrolling, alarms, the torch, volume and settings all work without it. Questions, drawings and long errands need FreeAI or another service. And an app like BookMyShow needs the internet itself, with or without Tara.
+
+</details>
+
+<details>
+<summary><b>Does she listen all the time?</b></summary>
+<br>
+
+While she's awake, until you pause her. No sound is recorded, and on nearly every phone none of it leaves the phone. [Everything in detail](PRIVACY.md)
+
+</details>
+
+<details>
+<summary><b>Can she do something I don't want?</b></summary>
+<br>
+
+She can misunderstand you, like everybody. That's why you see what goes out before it's sent, why she stops at Pay, and why she lets go the moment you say “stop” or touch the screen. “Undo that” takes back what can be taken back.
+
+</details>
+
+<details>
+<summary><b>Which languages does she understand?</b></summary>
+<br>
+
+English. She also knows some 600 places, dishes, films and brands in India, and compares names by their sound, so Karthik, Kartik and Carthick are one person to her.
+
+</details>
+
+<details>
+<summary><b>How much battery does she use?</b></summary>
+<br>
+
+Listening costs about 1 percent an hour, measured on a Galaxy S22+.
+
+</details>
+
+<details>
+<summary><b>Is there a Tara for the iPhone?</b></summary>
+<br>
+
+No. An iPhone doesn't normally let one app press buttons in another, and that's what Tara does.
+
+</details>
+
+Something else? [Ask in the discussions](https://github.com/akhileshchandaluri/Tara/discussions).
+
 ## Build her yourself
 
 You need JDK 21 and the Android SDK 35. Android Studio brings both.
@@ -292,6 +352,6 @@ If you give your own version to people, please give it its own name, and change 
 
 **Made in India by Akhilesh Chandaluri** &nbsp; [GitHub](https://github.com/akhileshchandaluri)
 
-If Tara is useful to you, a star on this page helps others find her.
+**Is Tara useful to you?** Then give her a ⭐ at the top of this page and tell one friend about her. That's the best thank-you there is.
 
 <sub>The letters are a subset of [Roboto Flex](https://github.com/TypeNetwork/Roboto-Flex) (SIL Open Font License). Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), exchange rates from [Frankfurter](https://frankfurter.dev). Her ear is the community model of [Kroko ASR](https://huggingface.co/Banafo/Kroko-ASR) by Banafo (CC BY-SA 4.0). Names of apps belong to their owners, and Tara isn't connected to any of them.</sub>
