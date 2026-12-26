@@ -1,0 +1,50 @@
+/* What both pages look like. The sky follows the hour that is being read. */
+@font-face { font-family: Tara; src: url(fonts/tara.woff2) format("woff2"); font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap }
+:root { --paper: #f4f7f0; --ink: #12241b; --turmeric: #ffb020; --geru: #b8431d; --sky: #0b2236; --words: var(--paper); --faint: #b9cbd2 }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { font: 430 18px/1.55 Tara, Roboto, system-ui, sans-serif; color: var(--words); background: var(--sky); transition: background-color .9s ease, color .5s ease }
+body[data-sky=dawn] { --sky: #f7d9b4; --words: #2b1a10; --faint: #6d4a33 }
+body[data-sky=noon] { --sky: #d5ebe9; --words: #0f2a2c; --faint: #35595c }
+body[data-sky=evening] { --sky: #7a2f4a; --words: #fff1e6; --faint: #f0c4c0 }
+body[data-sky=night] { --sky: #0b2236; --words: #f4f7f0; --faint: #b9cbd2 }
+h1, h2, .said { font-weight: 860; font-stretch: 130%; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance }
+h1 { font-size: clamp(2.6rem, 8.4vw, 6.4rem) } h2 { font-size: clamp(1.9rem, 5vw, 3.6rem) }
+p { max-width: 62ch; text-wrap: pretty } a { color: inherit; text-underline-offset: .18em }
+.wide { width: min(1160px, 100% - 40px); margin-inline: auto }
+.top { background: #061722; color: var(--paper); --faint: #b9cbd2 } .top img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; max-height: 54vh }
+.intro { padding: clamp(28px, 6vw, 72px) 0 clamp(60px, 9vw, 120px); display: grid; gap: 24px }
+.intro p { font-size: clamp(1.1rem, 2.1vw, 1.45rem); line-height: 1.45 }
+.get { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center }
+.button { display: inline-flex; align-items: center; gap: .6em; background: var(--turmeric); color: #1d1402; text-decoration: none; font-weight: 680; font-size: 1.15rem; padding: .95em 1.6em; border-radius: 999px; transition: transform .18s ease, background-color .18s ease }
+.button:hover { background: #ffc24d; transform: translateY(-2px) } .button:active { transform: translateY(1px) }
+:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 4px; border-radius: 8px } .button:focus-visible { border-radius: 999px; outline-color: currentColor }
+.small { color: var(--faint); font-size: 1rem }
+section { padding: clamp(56px, 10vw, 130px) 0 }
+.hour { display: grid; gap: clamp(22px, 4vw, 48px) } .hour > div:first-child { display: grid; gap: 14px }
+.clock { font-weight: 640; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--faint) }
+.said { font-size: clamp(1.8rem, 5.4vw, 4rem) }
+.film { width: 100%; height: auto; border-radius: 22px; display: block; background: #061722 }
+.tall .film { max-width: 400px; justify-self: center; border-radius: 30px }
+@media (min-width: 860px) { .hour.tall { grid-template-columns: 1.15fr .85fr; align-items: center } .hour.tall.turn > div { order: 2 } }
+.rules { list-style: none; padding: 0; display: grid; gap: 0; margin-top: 26px } .rules li { display: grid; grid-template-columns: minmax(8.5em, 1fr) 2.4fr; gap: 8px 28px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent) } .rules b { font-weight: 700 }
+@media (max-width: 640px) { .rules li { grid-template-columns: 1fr } }
+ol.steps { padding-left: 1.25em; display: grid; gap: 14px; margin-top: 22px; max-width: 62ch } ol.steps li::marker { font-weight: 800 }
+details { border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding: 18px 0; max-width: 74ch } summary { cursor: pointer; font-weight: 640; font-size: 1.12rem } details p { margin-top: 10px }
+footer { padding: 46px 0 70px; color: var(--faint) } footer p + p { margin-top: 10px }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } html { scroll-behavior: auto } }
+
+/* The second button, for the film */
+.button.film-link { background: #2380c6; color: #fff } .button.film-link:hover { background: #3193da }
+.watch { position: relative; display: block; text-decoration: none; border-radius: 22px; overflow: hidden; background: #061722 } .watch img { display: block; width: 100%; height: auto; transition: transform .5s ease } .watch:hover img { transform: scale(1.015) }
+.watch span { position: absolute; left: clamp(16px, 3vw, 30px); bottom: clamp(16px, 3vw, 30px); display: inline-flex; align-items: center; gap: .6em; background: var(--turmeric); color: #1d1402; font-weight: 680; padding: .7em 1.2em; border-radius: 999px }
+.watch:focus-visible { border-radius: 24px }
+@media (max-width: 640px) { .watch span { position: static; display: flex; justify-content: center; border-radius: 0 } }
+/* The page about Skydive */
+.home { display: inline-flex; align-items: center; gap: .55em; padding: 22px 0 0; font-weight: 760; font-size: 1.2rem; text-decoration: none } .home img { width: 40px; height: 40px }
+.plain { background: #061722; color: var(--paper); --faint: #b9cbd2 } @media (min-width: 1200px) { .plain { background: #061722 url(images/peek.webp) right center / auto 100% no-repeat } } .plain h1 { font-size: clamp(2.4rem, 7.4vw, 5.6rem); max-width: 14ch }
+.asked { list-style: none; padding: 0; margin-top: clamp(26px, 4vw, 44px) } .asked li { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px clamp(24px, 5vw, 70px); padding: clamp(22px, 3.4vw, 40px) 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent) }
+.asked q { font-weight: 820; font-stretch: 122%; font-size: clamp(1.45rem, 3.1vw, 2.3rem); line-height: 1.12; quotes: "\201C" "\201D"; text-wrap: balance } .asked p + p { margin-top: 8px }
+.side { width: 100%; border-collapse: collapse; margin-top: clamp(24px, 4vw, 40px); font-size: 1.02rem; line-height: 1.45 } .side th, .side td { text-align: left; vertical-align: top; padding: 18px 22px 18px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent) } .side thead th { border-top: 0; padding-bottom: 12px; font-weight: 640; color: var(--faint) } .side tbody th { font-weight: 800; font-size: 1.14rem }
+.side .her th, .side .her td { background: color-mix(in srgb, var(--turmeric) 34%, transparent); border-top-color: transparent } .side .her th { border-radius: 16px 0 0 16px; padding-left: 18px } .side .her td:last-child { border-radius: 0 16px 16px 0 } .side .her + tr > * { border-top-color: transparent }
+@media (max-width: 860px) { .asked li { grid-template-columns: 1fr } .side, .side tbody { display: block } .side thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } .side tr { display: grid; gap: 10px; padding: 24px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent) } .side th, .side td { border: 0; padding: 0; display: block } .side tbody th { font-size: 1.4rem } .side td::before { content: attr(data-of); display: block; font-size: .94rem; font-weight: 640; color: var(--faint) } .side .her { background: color-mix(in srgb, var(--turmeric) 34%, transparent); border-radius: 18px; padding: 22px 20px; border: 0 } .side .her th, .side .her td { background: none; padding: 0; border-radius: 0 } .side .her + tr { border-top: 0 } }
