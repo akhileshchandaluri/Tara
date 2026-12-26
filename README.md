@@ -188,7 +188,7 @@ Not from OpenAI so far. [Skydive](https://openai.com/index/meet-skydive/) is the
 | [Joyride](https://github.com/fundotinc/joyride) | Android 13 and newer, 10 minutes at a time | ChatGPT Pro | The screen and the microphone's sound, to OpenAI |
 | [Freedive](https://github.com/LarryWg/freedive) beta | Android 12 and newer | A model of your choice, whose provider may charge | The words and controls on the screen, to your model |
 
-Each of them can do things that Tara can't. Skydive and Joyride have one of the strongest models there is and watch the screen as moving pictures, and Freedive can work on a second screen in the background.
+Each of them can do things that Tara can't. Skydive and Joyride have one of the strongest models there is and watch the screen as moving pictures, and Freedive can work on a second screen in the background. [Seven apps for Android, side by side](https://akhileshchandaluri.github.io/Tara/skydive-for-android)
 
 ## What she never does
 
@@ -263,7 +263,7 @@ cd Tara
 
 ## Take part
 
-Ideas, bug reports, translations and code are welcome, and most of it needs no Android knowledge. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to start, and [these are the open ideas](https://github.com/akhileshchandaluri/Tara/issues). If you found a security hole, please read [SECURITY.md](SECURITY.md) first.
+Ideas, bug reports, translations and code are welcome, and most of it needs no Android knowledge. [Ask a question, tell which phone you have, or say what she should learn](https://github.com/akhileshchandaluri/Tara/discussions) in the discussions. [These are the open tasks](https://github.com/akhileshchandaluri/Tara/issues), some of them need no code at all, and [CONTRIBUTING.md](CONTRIBUTING.md) shows how to start. If you found a security hole, please read [SECURITY.md](SECURITY.md) first.
 
 ## Use her in your own project
 
