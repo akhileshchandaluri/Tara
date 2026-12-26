@@ -28,6 +28,7 @@
   <a href="#what-you-can-say"><b>What you can say</b></a> &nbsp;&nbsp;
   <a href="#get-her-on-your-phone"><b>Get her</b></a> &nbsp;&nbsp;
   <a href="#how-she-does-it"><b>How she does it</b></a> &nbsp;&nbsp;
+  <a href="#is-there-a-skydive-for-android"><b>Skydive for Android?</b></a> &nbsp;&nbsp;
   <a href="#your-data-and-freeai"><b>Your data</b></a> &nbsp;&nbsp;
   <a href="#build-her-yourself"><b>Build her</b></a>
 </p>
@@ -174,18 +175,20 @@ What makes this work in other apps, too:
 - **She learns by heart.** When the same words led to the same button twice, she presses it without asking a model again. It stays on your phone, and **Settings** forgets it.
 - **A model never has the last word.** What it suggests has to pass Tara's own rules first, and they're plain code.
 
-## How she compares
+## Is there a Skydive for Android?
 
-There are other helpers that press buttons for you. This is what their own pages say, read on 25 December 2026.
+Not from OpenAI so far. [Skydive](https://openai.com/index/meet-skydive/) is the part of ChatGPT that uses your computer while you talk to it. It came out on 14 December 2026 for the Mac and four days later for Windows, and OpenAI's announcement doesn't mention phones.
 
-| | Tara | [Joyride](https://github.com/fundotinc/joyride) | [Freedive](https://github.com/LarryWg/freedive) beta |
+**Tara is inspired by it and made for Android from the start.** She isn't connected to OpenAI, and she needs no ChatGPT account. Others have built something for Android, too. This is what everybody's own pages say, read on 26 December 2026:
+
+| | Where it runs | What you need | What leaves the device while it works |
 |---|---|---|---|
-| **What you need** | Nothing. A free FreeAI key adds questions, drawing and long errands | ChatGPT Pro | A model of your choice, whose provider may charge |
-| **What leaves the phone while she works** | Nothing for everyday things. For the rest, the words of a request and of the screen, without codes and numbers | The screen and the microphone's sound, to OpenAI | The words and controls on the screen, to your model |
-| **How long at a time** | Until you pause her | 10 minutes | Not said |
-| **Android** | 9 and newer | 13 and newer | 12 and newer |
+| **Tara** | Android 9 and newer, until you pause her | Nothing. A free FreeAI key adds questions, drawing and long errands | Nothing for everyday things. For the rest, the words of a request and of the screen, without codes and numbers |
+| [Skydive](https://openai.com/index/meet-skydive/) | macOS 26 and newer, Windows | ChatGPT Pro, or a Premium seat in ChatGPT Business | A live picture of the screen and your voice, to OpenAI, which says it keeps neither |
+| [Joyride](https://github.com/fundotinc/joyride) | Android 13 and newer, 10 minutes at a time | ChatGPT Pro | The screen and the microphone's sound, to OpenAI |
+| [Freedive](https://github.com/LarryWg/freedive) beta | Android 12 and newer | A model of your choice, whose provider may charge | The words and controls on the screen, to your model |
 
-Joyride and Freedive are good projects, and each can do things that Tara can't. Joyride watches the screen as moving pictures, and Freedive can work on a second screen in the background.
+Each of them can do things that Tara can't. Skydive and Joyride have one of the strongest models there is and watch the screen as moving pictures, and Freedive can work on a second screen in the background.
 
 ## What she never does
 
