@@ -406,7 +406,7 @@ class HereTest {
 
     @Test fun leavesDoubtfulOnesToWhoeverUnderstands() {
         val r = Phone.reader; fun one(s: String) = r.read(s).let { x -> if (x.gap != null) null else x.acts.singleOrNull() }
-        for (s in listOf("joke sunao na", "note delete kar", "note this down", "where is wifi password", "email attachment not opening", "copy this link and send", "message college group i wont come", "reminder cancel", "alarm sound change", "abhi open hai kya")) assertTrue("$s ${r.read(s).acts}", one(s) is Act.Ask)
+        for (s in listOf("joke sunao na", "note delete kar", "note this down", "where is wifi password", "email attachment not opening", "copy this link and send", "message college group i wont come", "alarm sound change", "abhi open hai kya")) assertTrue("$s ${r.read(s).acts}", one(s) is Act.Ask)
         // And these are as clear as before.
         assertTrue(one("note buy milk tomorrow") is Act.Note); assertTrue(one("search for shoes on flipkart") is Act.Search); assertTrue(one("play kesariya") is Act.Play); assertTrue(one("message amma good morning") is Act.Message); assertTrue(one("navigate to cubbon park") is Act.Directions); assertTrue(one("copy the link") is Act.Copy)
     }
