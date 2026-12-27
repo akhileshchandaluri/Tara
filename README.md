@@ -87,10 +87,11 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done” |
 | **Show me how** | “show me how to make the text bigger”, “how do I block a number”. She points, you press |
 | **Whole apps** | “get to know Settings”: she walks through an app by herself and draws a map. Then “open battery usage in Settings” takes her straight there |
+| **Websites** | “go to openlibrary.org and search for the alchemist”, “open Chrome and play chess” |
 | **Prices** | “compare headphones on Amazon and Flipkart”: all of them searched at once, side by side. “Tell me when headphones cost less than 1500 on Amazon”: she looks once a day |
 | **Bills and timetables** | Share a picture or a PDF with her: what it costs, when it's due, and “put these exams in my calendar” |
 | **Old screenshots** | “show me the screenshot with the Wi-Fi password” |
-| **Routines** | “every morning, if it rains, remind me to take an umbrella”, “when I plug in my headphones, play music”. You can share them with friends |
+| **Routines** | “every morning, if it rains, remind me to take an umbrella”, “when I plug in my headphones, play music”. And when you've had enough of one: “stop reminding me about the umbrella”, “move my college routine to nine”, “delete all my reminders”. You can share them with friends |
 | **Your usual** | “my usual breakfast is masala dosa from Udupi Garden on Swiggy”, and then just “order my usual breakfast” |
 | **Tricks** | She warns you the moment you open a message that looks like one. Or ask: “is this message a scam” |
 | **What you show her** | “learn how I check my attendance”: do it once, and she does it the next time |
@@ -109,6 +110,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | “no, the evening one” | She takes that on board and goes on from there |
 | “no, I said Kiran” | She puts the name right, goes on, and remembers how you say it |
 | “no, I meant the torch” | She takes the wrong thing back, does the right one, and knows it the next time |
+| “chess”, right after she got “open Chrome and play chess” wrong | She notices that it was her mistake, stops, takes back what she did and tries what else you could have meant. When she can't tell, she asks |
 | “go back to where we chose the theatre” | She goes back to that page, and on from there with what you say instead |
 | “open Maps now” | It happens at once, whatever else is waiting |
 | “wait, first call Mom” | She does that, then goes on by herself |
