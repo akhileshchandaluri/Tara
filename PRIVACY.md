@@ -4,7 +4,7 @@
 
 ## What stays on your phone
 
-What was on the screen (for 15 minutes, in memory only), what you asked, routines, notes, reminders, what you told her about yourself, answers you gave and shortcuts she learned. **Settings › Erase everything** deletes all of it. No sound is recorded. Words she once heard wrong are kept with what you meant, so she gets used to your voice, and **Settings** forgets them one by one. When an app hides its page, she reads the picture of the screen on the phone and throws it away at once.
+What was on the screen (for 15 minutes, in memory only), what you asked, routines, notes, reminders, what you told her about yourself, answers you gave and shortcuts she learned. **Settings › Erase everything** deletes all of it. No sound is recorded. That of your last sentence stays in memory for half a minute, so she can find out what she misheard when you say it again, and is never written down. Words she once heard wrong are kept with what you meant, so she gets used to your voice, and **Settings** forgets them one by one. When an app hides its page, she reads the picture of the screen on the phone and throws it away at once.
 
 She draws maps of apps, while she works in them and while you use them with her awake: what is written on a button, and which page is behind it. When you use an app yourself, only words that its makers have written on it are kept. She looks those up in the app, so a name, a message or a price is never among them. When she works in an app that keeps its words elsewhere, she leaves out lists and the names of your contacts. The maps stay on the phone. **Settings › Her maps** forgets them, and **Get to know my apps** switches it off.
 
