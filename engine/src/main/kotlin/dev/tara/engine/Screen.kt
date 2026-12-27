@@ -331,7 +331,12 @@ class Scene(val app: String, val nodes: List<Node>, val width: Int = 1080, val h
     }
 
     /** Why Tara should keep her hands off this screen, or null. */
-    fun offLimits(): String? = Guard.app(app) ?: Guard.words(nodes.asSequence().filter { visible(it) }.map { if (it.password) "" else it.text })
+    fun offLimits(): String? = Guard.app(app) ?: Guard.words(nodes.asSequence().filter { visible(it) && !written(it) }.map { if (it.password) "" else it.text })
+    /** A long text in one of several rows that look alike, such as a message in the inbox. Somebody wrote it, and it says nothing about what the page itself wants. */
+    private fun written(n: Node): Boolean {
+        if (n.text.length <= 45 || n.editable) return false; val t = touchable(n); if (!t.clickable || t.editable) return false
+        return nodes.count { it.at != t.at && it.clickable && visible(it) && it.box.left == t.box.left && it.box.width == t.box.width && name(it).length > 20 } >= 2
+    }
 
     /** A large part of the screen Android knows nothing about: a game, a drawing, a map, a video. */
     val canvas: Node? by lazy { nodes.filter { visible(it) && children[it.at].isNullOrEmpty() && it.box.area > width.toLong() * height / 4 && name(it).isBlank() && !it.password }.maxByOrNull { it.box.area } }
@@ -532,6 +537,10 @@ object Guard {
         return Names.plain(text).split(' ').filter { it.length > 1 }.all { w -> " $w " in have || w.length > 3 && w in run }
     }
 
+    private val refusal = Regex("(?i)\\b(?:not|isn['’]t|aren['’]t|wasn['’]t|can['’]?t|cannot|couldn['’]t|doesn['’]t|didn['’]t|don['’]t|won['’]t|unable|unavailable|failed|failure|error|invalid|denied|no (?:internet|connection|network|results?|such)|offline|try again|went wrong|required|must|first)\\b")
+    /** Whether an app says no in [words], rather than that something is done. */
+    fun refuses(words: String) = refusal.containsMatchIn(words)
+
     /** Pressing this spends money. Only the person does that. */
     fun spends(label: String, app: String = "") = money.matches(label.trim()) && !(app == "com.google.android.youtube" && label.trim().equals("subscribe", true))
 
@@ -552,6 +561,7 @@ object Guard {
                 else -> false
             }
             is Act.Quiet -> a.to != Switch.OFF && !about(hush)
+            is Act.Plans -> a.op != PlanOp.SHOW && !about("routine|rule|remind|delete|remove|cancel|stop|quit|off\\b|on\\b|again|don'?t|do not|no more|no longer|any ?more|enough")
             is Act.Ringer -> a.mode == RingMode.SILENT && !about(hush)
             is Act.Press -> (a.key == Key.LOCK || a.key == Key.POWER) && !about("lock|screen|power|restart|reboot|shut|switch off|turn off|sleep|off\\b|bandh|band")
             is Act.Forget -> !about("forget|delet|remov|clear|eras|cross|done|bought|got|tick|check|finish|complet|scrap|drop|hata|mita")

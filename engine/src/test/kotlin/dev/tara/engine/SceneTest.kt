@@ -76,12 +76,30 @@ class SceneTest {
         assertNull(s.offLimits())
     }
 
+    @Test fun findsWhereToSearch() {
+        assertEquals("wings of fire", Here.query("Search for wings of fire")); assertEquals("red shoes", Here.query("please search red shoes here")); assertEquals("salt and pepper", Here.query("search for salt and pepper"))
+        assertNull(Here.query("search for lofi and play the first one")); assertNull(Here.query("find my orders")); assertNull(Here.query("search it")); assertNull(Here.query("search my mail for the flight"))
+        val page = scene("com.android.chrome", "field|openlibrary.org|url_bar|200,100,800,200", ">button|Search|x|500,700,600,780", "text|Search tips and a very long explanation of how this works|t|0,900,1000,980")
+        assertEquals("Search", Here.seeker(page, false).second?.text); assertNull(Here.seeker(page, false).first)
+        val open = scene("com.any", "button|Back|b|0,100,100,200", "field|Search songs, artists|q|100,100,1000,200"); assertEquals("q", Here.seeker(open, false).first?.id)
+        assertNull(Here.seeker(scene("com.any", "field|Your name|n|100,100,1000,200"), false).first)
+    }
+
+    @Test fun knowsWhenAnAppSaysNo() {
+        for (s in listOf("Traffic view isn't available at this zoom or in this region", "Couldn’t save", "No internet connection", "Please sign in first", "Something went wrong")) assertTrue(s, Guard.refuses(s))
+        for (s in listOf("Added to cart", "Link copied", "Saved to Watch later", "Alarm set for 7 hours from now", "Message sent")) assertTrue(s, !Guard.refuses(s))
+    }
+
     @Test fun staysOutOfMoneyAndSecrets() {
         for (id in listOf("com.phonepe.app", "net.one97.paytm", "com.google.android.apps.nbu.paisa.user", "com.sbi.mobile", "com.hdfcbank.android.now", "com.x8bit.bitwarden", "com.mybank.mobile", "org.keepass.app")) assertNotNull(id, Scene(id, emptyList()).offLimits())
         for (id in listOf("com.whatsapp", "com.google.android.youtube", "com.android.settings", "in.swiggy.android", "com.bankersalgorithm.game")) assertNull(id, Scene(id, emptyList()).offLimits().takeIf { id != "com.bankersalgorithm.game" })
         assertNotNull(scene("com.any", "text|Enter UPI PIN|x|0,0,500,100").offLimits())
         assertNotNull(scene("com.any", "field|Card number|x|0,0,500,100").offLimits())
         assertNull(scene("com.any", "text|Your order is on the way|x|0,0,500,100").offLimits())
+        // Somebody wrote about a one-time password. The inbox doesn't ask for one, but a page that does is still hers to leave alone.
+        val spam = listOf("Dear customer, enter your OTP at once or your net banking will be blocked today", "Hi, it is Meera from the lab group. We meet at five near the gate", "Your order from Green Leaf Store has been packed and will be there tomorrow")
+        fun rows(n: Int) = Scene("com.any", (0 until n).flatMap { i -> listOf(Node(i * 2, -1, Role.ITEM, "", box = Box(0, i * 200, 1000, i * 200 + 190), clickable = true), Node(i * 2 + 1, i * 2, Role.TEXT, spam[i], box = Box(100, i * 200 + 20, 900, i * 200 + 90))) })
+        assertNull(rows(3).offLimits()); assertNotNull(rows(1).offLimits())
         for (l in listOf("Pay", "Pay now", "Pay ₹240", "Place order", "Proceed to pay", "Buy now", "Subscribe")) assertTrue(l, Guard.spends(l))
         for (l in listOf("Payment history", "Payments", "Order history", "Playlist")) assertTrue(l, !Guard.spends(l))
         for (l in listOf("Send", "Delete", "Post", "Log out", "Uninstall", "Allow")) assertTrue(l, Guard.isFinal(l))
