@@ -1,16 +1,17 @@
 # Teaches the second model: what to press on a screen for a request. The screens are made up out of things.txt.
 # python finger.py OUT.pt STEPS SENSE.pt [from.pt]      python finger.py show SEED HOW_MANY
 # It reads with the table of words of the first model, so that one has to be finished before.
+# Two thirds of the screens are from apps, one third are pages of settings out of pages.txt.
 import os,sys,re,math,time,random,json,numpy as np,torch,torch.nn as nn,torch.nn.functional as F
 import sense as T, sentences as S, words as W
-R=random; c=R.choice; w=W.w
+R=random; c=R.choice; w=W.w; SETS=float(os.environ.get('SETS','.33'))
 ROLES=['button','field','switch','check','tab','item','slider','image','text','list','other','option','dropdown']; NF=len(ROLES)+7
 THINGS={}
 for l in open('things.txt',encoding='utf8'):
     if l[0]=='#' or l.count(' | ')<4: continue
     p=l.rstrip('\n').split(' | '); n,where,lab,ask,via=p[0].strip(),p[1].strip(),p[2],' | '.join(p[3:-1]),p[-1]
     THINGS[n]=(where,[x.strip() for x in lab.split(';') if x.strip()],[x.strip().replace('|)?','|)').replace(')?',')') for x in ask.split(';') if x.strip()],[x.strip() for x in via.split(',') if x.strip() not in('-','')])
-APPS={'v':1.5,'s':1.7,'c':1.2,'m':1.,'o':1.5,'f':1.1,'r':.8,'t':1.,'g':.8,'p':.7,'n':.5,'b':.9,'y':.6,'k':.9,'h':.6,'a':.5,'x':.4,'w':.3}
+APPS={'v':1.5,'s':1.7,'c':1.2,'m':1.,'o':1.5,'f':1.1,'r':.8,'t':1.,'g':.8,'p':.7,'n':.5,'b':.9,'y':.15,'k':.9,'h':.6,'a':.5,'x':.4,'w':.3}
 TABS={'alarmtab','timertab','watchtab','worldclock','bedtime','contactstab','recentcalls','dialpad','favcontacts','savedplaces','contribute','movies','events','albums','videomode','portrait','home_tab','search','reels','profile','cart','orders','calls','status','network','jobs','library','activity','dms','newpost','trending'}; FIELDS={'search','address_bar','comments','message'}
 ADJ=w('best|new|old|funny|easy|quick|amazing|official|full|latest|top 10|how to make|why|the truth about|inside|learn|my first|relaxing|epic|simple|beginner|cheap|expensive|secret|real|5 minute|24 hours in|a day in|review of|making of|story of|unboxing|the last|homemade|crazy|beautiful|tiny|giant|hidden|perfect|spicy|classic|modern')
 NOUN=w('chicken biryani|guitar lesson|python tutorial|iphone 17|street food|goa trip|morning yoga|cricket match|wedding dance|home workout|budget laptop|paneer tikka|train journey|wildlife|space station|chess opening|cake recipe|college vlog|bike ride|car review|ghost story|stock market|exam tips|cat compilation|dog training|makeup look|hair style|room tour|gaming setup|drone shots|old temple|village life|pottery|painting|magic trick|science experiment|history of india|ramayana|rain sounds|piano music|lofi beats|movie trailer|interview questions|resume tips|english speaking|solar panel|electric scooter|water bottle|running shoes|black t shirt|cotton kurta|wireless earbuds|phone cover|steel lunch box|study lamp|office chair|yoga mat|leather wallet|smart watch|face wash|mango pickle|masala dosa|veg burger|cold coffee|chocolate cake|butter naan|fried rice|margherita pizza|momos|ice cream|fruit salad|filter coffee|idli sambar')
@@ -48,9 +49,84 @@ def words(k,full=False):
     n=len(x) if full or R.random()<.35 else R.randint(1,min(4,len(x))); i=R.randint(0,len(x)-n); y=x[i:i+n]
     return y if any(len(z)>2 and z not in('the','for','with','and') for z in y) else x
 SPARE=[k for k in S.ONE if k not in('inside','tap','scroll','back','close','give','reply','type','open','find','play','screenshot','wide','narrow','next','previous','media_play','media_pause','settings','edit','post','call','message','get','answer','hangup','photo','selfie','camera','zoom','keep','update_apps','install','inbox','notes','stop','pause','resume','change','undo','again','home','shade','quick','video','fetch','login','mute','unmute')]
+# ---- Pages of settings ----
+PAGES={}
+for l in open('pages.txt',encoding='utf8'):
+    if l[0]=='#' or l.count(' | ')<4: continue
+    p=l.rstrip('\n').split(' | '); PAGES[p[0].strip()]=(p[1].strip(),[x.strip() for x in p[2].split(';') if x.strip()],[x.strip() for x in p[3].split(';') if x.strip()],[x.strip() for x in p[4].split(',') if x.strip()])
+KIDS={}
+for n,t in PAGES.items():
+    for f in t[3]: KIDS.setdefault(f,[]).append(n)
+TITLES={'main':'Settings','clockset':'Clock','calset':'Settings','appset':'Settings','browserset':'Settings','p_clock':'Clock'}
+for f in KIDS: assert f in PAGES or f in TITLES,f'nothing is called {f} in pages.txt'
+# Things that could be meant by the same words. When one of them is in sight, nobody can say that the other is missing.
+NEAR=[set(x.split()) for x in 'd_bright d_adapt|d_dark q_theme|s_dnd h_bed h_focus|s_ring s_notvol|s_ringtone s_nottone|n_lock d_lockshow p_lock n_conv|w_saver w_usage q_store|b_use b_pair p_dev b_saved|g_free g_trash g_smart q_store|g_apps a_all p_apps a_unused g_games|a_time p_well h_time|c_perm c_cam a_special n_read l_app|c_update y_update u_android|l_app l_serv p_loc|o_fill f_pass p_pass o_add q_acc|y_lang y_addlang y_applang q_lang f_lang|y_date y_auto y_zone k_home|u_num u_simst q_acc m_owner|u_imei u_simst|v_talk v_sel|v_mag d_size f_text|s_capt v_trans|v_dwn a_special p_access|q_notif p_notif n_app j_not n_cool|q_priv p_sec f_site f_data|q_quality s_quality|q_about p_about u_model u_name|f_data q_hist|f_site n_app c_perm|s_alarmvol k_fade k_vol|s_out b_cast p_dev|w_internet p_net w_adapt|c_more c_encrypt c_showpw p_sec|s_emerg x_sos p_safe|e_pct e_widget e_usage|h_kids q_kids|m_fix m_layout p_home|c_lock c_finger c_theft|w_hot b_share|g_img g_vid|e_saver e_adapt e_usage p_battery|q_two c_lock|y_gest d_nav y_quicktap|c_applock c_lock|s_media s_call|k_timersnd k_timervib|u_build u_android|x_med x_cont p_safe|y_perf g_free|q_help q_about|q_block n_app|p_wall q_chat'.split('|')]
+def near(n): return set().union(*[g for g in NEAR if n in g]) if any(n in g for g in NEAR) else {n}
+def above(n,seen=()): return [x for f in PAGES[n][3] if f in PAGES and f not in seen for x in above(f,(*seen,n))+[f]]
+TOG=set('d_adapt d_dark d_rotate d_smooth d_aod s_capt s_keys n_dot n_snooze n_hist n_bub n_flash w_plane w_saver w_adapt w_call b_use b_nfc e_saver e_pct e_adapt e_fast y_auto y_24 y_onehand y_quicktap k_sec k_home k_timervib j_dec j_num q_read q_seen q_autoplay q_disap f_home c_showpw c_cam o_sync m_fix v_talk v_sel v_mag l_serv q_kids'.split())
+def ask2(n): return ask(c(PAGES[n][2]),{})
+def page():
+    """A page of settings: a title, rows with small letters below their names, and switches beside some of them."""
+    f=R.choices(list(KIDS),[len(k)**.7*(1.6 if f=='main' else 1) for f,k in KIDS.items()])[0]; kids=KIDS[f]; k=min(len(kids),R.choice([3,5,6,8,9,11,13])); rows=R.sample(kids,k)
+    if R.random()<.35: rows+=R.sample([n for n in PAGES if n not in rows],R.randint(1,3)); R.shuffle(rows)
+    # Two names for the same thing don't stand on one page.
+    some=[]
+    for n in rows:
+        if not any(m in near(n) for m in some) or R.random()<.25: some.append(n)
+    rows=some; N=[]; at={}; pair={}
+    if R.random()<.85: N.append(node(c(['Navigate up','Navigate up','Back']),'button',.07,.067))
+    if R.random()<.45: N.append(node(c(['Search settings','More options','Search','Help & feedback']),c(['button','item']),c([.95,.95,.5]),.066))
+    y=R.uniform(.12,.28)
+    if R.random()<.75: N.append(node(TITLES.get(f) or PAGES[f][1][0].split(',')[0],'text',R.uniform(.2,.5),y,click=False)); y+=.06
+    step=min(R.uniform(.055,.1),(.985-y)/max(1,len(rows)))
+    for n in rows:
+        if R.random()<.12: N.append(node(cap(c(['general','other','alarms','more','display','privacy','sound','basic info','device details','conversation','manage','lock display','appearance','timers','advanced','you might also be looking for'])),'text',.3,y-step*.45,click=False))
+        l=fill(c(PAGES[n][1]),{}); at[n]=len(N); N.append(node(l,c(['item','item','item','item','button','other','text']),.5,y,click=R.random()<.97))
+        if (n in TOG and R.random()<.8) or R.random()<.04: pair[n]=len(N); N.append(node(c(['switchWidget','switchWidget',l.split(',')[0],l,'switch']),c(['switch','switch','check']),.865,y+.001,on=R.random()<.5))
+        y+=step
+    def spot(n): return {at[n]}|({pair[n]} if n in pair else set())
+    r=R.random(); right=set(); way=set(); goal=None; pool=[n for n in rows if not (near(n)-{n})&set(rows)]
+    if r<.44 and pool: n=c(pool); goal=ask2(n); right=spot(n)
+    elif r<.60:
+        far=[n for n in PAGES if n not in at and not near(n)&set(rows) and any(z in at for z in above(n))]
+        if far:
+            n=c(far); goal=ask2(n); z=next((z for z in PAGES[n][3] if z in at),None)
+            if z is None: z=next(z for z in above(n) if z in at)
+            way={at[z]}
+    if goal is None:
+        def gone(n): return n not in at and not near(n)&set(rows) and not any(z in at for z in above(n))
+        q=R.random(); kin=[n for n in {m for x in rows for z in PAGES[x][3] for m in KIDS[z]} if gone(n)]
+        if q<.55 and kin: goal=ask2(c(kin))
+        elif q<.82: goal=ask2(c([n for n in PAGES if gone(n)]))
+        elif q<.92: goal=ask(c(THINGS[c([n for n in THINGS if THINGS[n][0]!='*' and 'y' not in THINGS[n][0] and n not in('wallpaper','help','language','dark','notes','logout','history','download','downloads','bedtime','network','settings','voicesearch','search','account','location')])][2]),{})
+        else: goal=[x for x,_ in S.vary(S.part(c([k for k in SPARE if k not in('switch_on','switch_off','settings','brighter','dimmer','bright_set','louder','quieter','volume_set','silent','vibrate','ring','dnd_on','dnd_off','status','alarm_off')])))]
+    return finish(goal,N,right,way)
 def node(label,role,x,y,click=True,on=False,sel=False): return {'l':label,'r':role,'x':x,'y':y,'c':click,'on':on,'s':sel}
+def finish(goal,N,right,way):
+    if R.random()<.16: goal=c(S.LEAD).split()+goal
+    if R.random()<.08: goal=goal+c(S.TAIL).split()
+    goal=[S.slip(x) for x in goal][:26]
+    o=sorted(range(len(N)),key=lambda i:(round(N[i]['y'],2),N[i]['x'])); back={j:i for i,j in enumerate(o)}; N=[N[i] for i in o]
+    return goal,N,{back[i] for i in right},{back[i] for i in way}
+def plain(s): return re.sub(r'[^a-z0-9₹ ]',' ',s.lower()).split()
+def absent(items,N):
+    """Asks for a thing or a person that isn't here, though something very like it may be."""
+    all_=[set(plain(x['l'])) for x in N]; near_=[t for _,t,_ in items if t]; said=[w for x in items for w in plain(x[2] or '')]
+    for _ in range(12):
+        if near_ and R.random()<.6:
+            # "Mutton biryani" where there is only chicken.
+            w_=plain(c(near_)); i=R.randrange(len(w_)); new=c(plain(c(NOUN)) if R.random()<.7 else plain(c(ADJ))); k=[x for x in w_[max(0,i-2):i]+[new]+w_[i+1:i+3]]
+        elif R.random()<.5: new=c(W.NAMES).lower(); k=plain(new)
+        else: k=words(title(),True)[:4]; new=None
+        k=[x for x in k if x]; tell=[x for x in k if len(x)>2 and x not in('the','for','with','and','how','from')]
+        if not tell or any(set(tell)<=a for a in all_) or (new and any(set(plain(new))<=a for a in all_)): continue
+        # One telling word has to be nowhere on the page.
+        if not any(all(x not in a for a in all_) for x in tell): continue
+        o=[]; S.walk(S.parse(c(ITEMASK+WHOASK[:2]).replace('?','').replace('{k}',' '.join(k))),o); return [x for x,_ in o]
+    return None
 def screen():
     """(goal words, nodes, right ones, on the way, nothing)"""
+    if R.random()<SETS: return page()
     a=R.choices(list(APPS),list(APPS.values()))[0]; here=[n for n,t in THINGS.items() if a in t[0]]; any_=[n for n,t in THINGS.items() if t[0]=='*']
     k=min(len(here),R.choices([R.randint(2,6),R.randint(5,12),R.randint(10,20)],[25,50,25])[0]); on=R.sample(here,k)+R.sample(any_,R.choices([0,1,2,3],[30,40,20,10])[0]); N=[]; env={n:{} for n in on}; at={}
     who=c(W.NAMES).title()
@@ -74,6 +150,8 @@ def screen():
             if n not in at: at[n]=len(N)-6+q; on.append(n); env[n]={}
     if a in 'bw' or R.random()<.12:
         for x in re.split(r' (?=\S+ \S+)',S.text()+' '+title())[:R.randint(2,14)]: N.append(node(x,c(['text','text','item']),R.random(),R.uniform(.3,.95),click=R.random()<.3))
+    if a=='k' and R.random()<.6: N.append(node(c(['January','March','June','August','October','December','December 2026','Tuesday 22 December, 2 events','Week 52']),c(['button','item','other']),.35,.06))
+    if a in 'mk' and R.random()<.3: N.append(node(c(['Go','Results','Show more','See all','Edit']),'button',R.random(),R.uniform(.1,.6)))
     for _ in range(R.randint(0,7)): N.append(node(cap(c(FILLER)) if R.random()<.7 else S.text(),'text',R.random(),R.random(),click=R.random()<.12))
     for _ in range(R.choice([0,0,0,1,2,4])): N.append(node(long(),c(['item','button','text','image']),R.random(),R.uniform(.2,.95),click=R.random()<.8))
     if a=='y' or R.random()<.05:
@@ -101,21 +179,24 @@ def screen():
             hits=[j for j,x in enumerate(N) if x['c'] and all(q in re.sub(r'[^a-z0-9₹ ]',' ',x['l'].lower()).split() for q in k)]
             right=set(hits) if 0<len(hits)<=2 else {i}
             if len(hits)>2: goal=None; right=set()
+    if goal is None and R.random()<.22:
+        # How the app is set, asked on one of its ordinary pages: that begins with "Settings", or with nothing that is here.
+        kind_={'k':'kn','b':'b','w':'b'}.get(a,'z'); same_={'q_theme':'dark','q_lang':'language','q_out':'logout','q_help':'help','q_hist':'history','q_quality':'quality','q_notif':'activity','q_acc':'profile','q_addr':'address','f_dl':'downloads','f_lang':'translatepage','j_dur':'newevent','k_timersnd':'timertab','k_timervib':'timertab','k_silence':'alarmtab','k_snooze':'alarmtab','q_seen':'status','q_photo':'profile','f_home':'homepage','q_autoplay':'nexttrack','q_kids':'x','q_sub':'premium'}
+        n=c([n for n in PAGES if PAGES[n][0] in kind_ or n in('y_week','y_date') and kind_=='kn']); z=next((z for z in('settings','gear') if z in at),None); m=next((z for z in('menu','more') if z in at),None)
+        if same_.get(n) not in at:
+            if z: goal=ask2(n); way=same(z)
+            elif not m and 'profile' not in at: goal=ask2(n)
     if goal is None:
         # Asked for what isn't here, or for something that has nothing to do with the screen.
         q=R.random()
-        if q<.55:
-            far=[n for n in THINGS if n not in on and THINGS[n][0]!='*' and not any(z in at for z in THINGS[n][3])]; n=c(far); goal=ask(c(THINGS[n][2]),{})
+        if items and R.random()<.34: goal=absent(items,N)
+        if goal is None and q<.55:
+            far=[n for n in THINGS if n not in on and THINGS[n][0]!='*' and not any(z in at for z in THINGS[n][3])]; kin=[n for n in far if a in THINGS[n][0]]; n=c(kin if kin and R.random()<.4 else far); goal=ask(c(THINGS[n][2]),{})
             near={'saved':['save'],'save':['saved'],'dms':['message','newchat'],'message':['dms'],'my_story':['stories'],'stories':['my_story'],'settings':['gear'],'gear':['settings'],'more':['menu'],'menu':['more'],'follow':['followers','unfollow'],'unfollow':['follow'],'voicecall':['calls','calldriver','videocall'],'send':['share','forward'],'share':['send','forward'],'forward':['share','send'],'delete':['remove'],'remove':['delete'],'ok':['nextstep'],'comments':['chatcall'],'search':['address_bar'],'address_bar':['search'],'subscribe':['unsubscribe'],'unsubscribe':['subscribe'],'profile':['editprofile','contact'],'channel':['profile','contact'],'contact':['profile','channel'],'speed':[],'gallery':['attach'],'camera':['gallery'],'wifi':['settings'],'downloads':['download'],'download':['downloads'],'watchlater':['save','library'],'playlistadd':['save','library'],'mute':['micoff'],'play':['live'],'cancelride':['no','close'],'address':['city'],'city':['address'],'checkout':['buynow'],'buynow':['checkout','addcart'],'addcart':['buynow','plus'],'plus':['addcart'],'dark':['display'],'update':[],'addalarm':['alarmtab','plusfab'],'newnote':['plusfab','newevent'],'newevent':['plusfab','newnote'],'plusfab':['newnote','newevent','newfolder','addalarm','newpost'],'shutter':['videomode'],'startbtn':['play','startnav'],'stopbtn':['pause'],'hold':['mute','micoff'],'callbtn':['voicecall'],'homepage':['home_tab'],'home_tab':['homepage'],'installhere':[],'getapp':['install','addhome'],'install':['getapp'],'translatepage':['readlang','language'],'readlang':['language'],'language':['readlang'],'allmail':['dms'],'recentcalls':['calls'],'calls':['recentcalls'],'contactstab':['people'],'brand':['filter'],'today':['datepick'],'schedule':['datepick'],'nearplaces':['search'],'savedplaces':['saved'],'saved':['savedplaces'],'selectpics':['selectall'],'selectall':['selectpics']}.get(n,[])
             if any(z in at for z in near): goal=None
         if goal is None:
             goal=[x for x,_ in S.vary(S.part(c(SPARE)))] if q<.9 else ' '.join(W.w(c(S.CHAT))).split()
-    if not right and not way and R.random()<.0: pass
-    if R.random()<.16: goal=c(S.LEAD).split()+goal
-    if R.random()<.08: goal=goal+c(S.TAIL).split()
-    goal=[S.slip(x) for x in goal][:26]
-    o=sorted(range(len(N)),key=lambda i:(round(N[i]['y'],2),N[i]['x'])); back={j:i for i,j in enumerate(o)}; N=[N[i] for i in o]
-    return goal,N,{back[i] for i in right},{back[i] for i in way}
+    return finish(goal,N,right,way)
 MOST=360; EACH=9
 def lab(s): return re.sub(r'\s+',' ',re.sub(r'[^a-z0-9₹+/%.&\' ]',' ',s.lower())).strip().split()
 def enc(goal,N):

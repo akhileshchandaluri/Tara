@@ -15,9 +15,10 @@ Both live in the app, need no internet, and run in plain Kotlin on any phone fro
 | | the other 1,428, which were looked at to find gaps | 96.8% |
 | | 152 sentences written by hand before the training began | 141 |
 | | how often it is wrong when it says it's sure | 1.0% |
-| **Finger** | 768 made-up screens it never saw | 93.5% |
+| **Finger** | made-up screens it never saw, of apps and of settings | 92.7% and 90.8% |
 | | 102 requests on real screens of Settings, Maps, YouTube, Amazon, Wikipedia, Clock and Calendar, at the first try | 90 |
-| | the same after more practice with what went wrong there | 92 |
+| | 187 requests on 21 real pages, written down before the last training began: things that are on the page | 56 of 69, one wrong press |
+| | things that aren't there, where nothing should be pressed | 89 of 118, 10 wrong presses |
 
 A sentence takes about 18 ms on the laptop it was trained on. When Sense isn't sure, Tara asks what was meant or leaves it to FreeAI, and when Finger isn't, nothing is pressed.
 
@@ -34,7 +35,7 @@ Every weight is rounded to one byte, which changed none of the results. The code
 
 ## Teach her something new
 
-**A new way of saying something** is one more line in [`wishes.txt`](wishes.txt), under its wish. **A button she doesn't know** is one more line in [`things.txt`](things.txt): what it's called in apps, how people ask for it, and what leads there. Then:
+**A new way of saying something** is one more line in [`wishes.txt`](wishes.txt), under its wish. **A button she doesn't know** is one more line in [`things.txt`](things.txt): what it's called in apps, how people ask for it, and what leads there. [`pages.txt`](pages.txt) has whole pages of settings the way phones show them, so she also learns what a page doesn't have. Then:
 
 ```bash
 cd tools/mind

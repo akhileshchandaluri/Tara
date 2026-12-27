@@ -1,0 +1,219 @@
+# What stands on pages of settings: name | group | what it is called there | how people ask for it | the pages it lies on, nearest first
+# group: y the phone, k the clock app, n the calendar, z any app, b the browser. A name that others lie on is a page of its own.
+p_net | y | Network & internet;Network & internet, Mobile, Wi-Fi, hotspot;Connections;Connections, Wi-Fi, Bluetooth, Flight mode;Connection & sharing | (open|go to|show me) [the] (network|connection|connections) [settings|page];(network|connection) settings | main
+p_dev | y | Connected devices;Connected devices, Bluetooth, pairing;Device connection;Bluetooth & device connection | (open|go to|show me) [the] connected devices;what is connected to my phone | main
+p_notif | y | Notifications;Notifications, Notification history, conversations;Notifications & status bar;Notifications & Control Centre | (open|go to|show me) [the] notification settings;notifications (page|settings) [kholo] | main
+p_battery | y | Battery;Battery, 82% - 14 hr left;Battery and device care;Battery, 100%;Device care | (open|go to|show me) [the] battery (settings|page) | main
+p_storage | y | Storage;Storage, 40% used - 4.84 GB free;Storage space;Files and storage | (open|go to|show me) [the] storage [settings|page];how full is (my|the) phone | main
+p_sound | y | Sound & vibration;Sound & vibration, Volume, haptics, Do Not Disturb;Sounds and vibration;Sounds and vibration, Sound mode, Ringtone;Sound | (open|go to|show me) [the] sound (settings|page);sound settings | main
+p_display | y | Display;Display, Dark theme, font size, touch;Display & touch;Display, Brightness, Eye comfort shield, Navigation bar;Display & brightness | (open|go to|show me) [the] (display|screen) (settings|page) | main
+p_apps | y | Apps;Apps, Assistant, recent apps, default apps;Apps, Default apps, App settings;Apps & notifications | (open|go to|show me) [the] app settings;the apps page | main
+p_wall | y | Wallpaper & style;Wallpaper & style, Home, lock screen;Wallpapers and style;Wallpaper;Wallpaper & themes;Themes, Wallpapers, icons | (change|set) (the|my) (wallpaper|background|background picture|theme);[put|set] a [new] (photo|picture) (as|for) (my|the) (background|home screen|wallpaper);wallpaper (badlo|change karo|marchu) | main,p_display
+p_access | y | Accessibility;Accessibility, Display, interaction, audio;Accessibility, Vision, hearing, dexterity | (open|go to|show me) [the] accessibility [settings|page];help for people who (can't see|can't hear) well | main,p_sys
+p_sec | y | Security & privacy;Security & privacy, App security, device lock, permissions;Security and privacy, Biometrics, Permission manager;Password & security;Security;Privacy | (open|go to|show me) [the] (security|privacy) [settings|page];how safe is my phone | main
+p_loc | y | Location;Location, On / 12 apps have access to location;Location, On;Location services | (open|go to|turn on|turn off|switch off|enable) [the|my] (location|gps) [settings];(gps|location) (chalu karo|band karo|on karo) | main,p_sec
+p_safe | y | Safety & emergency;Safety & emergency, Emergency SOS, medical info, alerts;Safety and emergency, Medical info, Wireless emergency alerts | safety [settings];what happens in an emergency | main
+p_pass | y | Passwords, passkeys & accounts;Passwords & accounts;Passwords, passkeys & accounts, Suggested passwords, sign-in, accounts;Accounts;Accounts and backup | (open|go to|show me) [my|the] accounts;[my] saved (passwords|passkeys) [on the phone];which accounts are on (the|this) phone | main
+p_well | y | Digital Wellbeing & parental controls;Digital Wellbeing & parental controls, Screen time, app timers, bedtime schedules;Digital Wellbeing and parental controls;Screen time | digital wellbeing;how long (was|am) i on (my|the) phone [today];how much time do i spend on [my] apps | main
+p_google | y | Google;Google, Services & preferences;Google services;Google, All services | google settings;manage [my] google (account|services) | main
+p_sys | y | System;System, Languages, gestures, time, backup;General management;General management, Language and keyboard, Date and time;System & updates;Additional settings | (open|go to) [the] system [settings|page];general management | main
+p_about | y | About phone;About phone, Pixel 9;About device;About phone, Status, Legal information, Phone name | (open|go to|show me) [the] about phone [page];(info|information|details) about (this|my) phone | main
+p_lock | y | Lock screen;Lock screen and AOD;Lock screen, Screen lock type, Always On Display;Home screen & lock screen | lock screen settings;change (how|what) the lock screen (looks|shows) | main,p_display
+p_home | y | Home screen;Home screen, Layout, app icon badges;Home screen settings | home screen settings;change (how|what) the home screen (looks|shows) | main
+p_adv | y | Advanced features;Advanced features, Labs, S Pen, Side button;Special features;Gestures & motions | (advanced|special) features | main
+d_bright | y | Brightness level, 43%;Brightness level;Brightness;Brightness, 60% | make [the|my] screen (brighter|darker|dimmer|less bright);(change|set|lower|increase|raise) [the] [screen] brightness;(the|my) (screen|display) is too (dark|bright|dim);brightness (badhao|kam karo) | p_display
+d_adapt | y | Adaptive brightness;Adaptive brightness, Off;Auto brightness;Automatic brightness, Optimise brightness level for available light | (let the|the) brightness (adjust|change|should adjust) by itself;[turn on|turn off] (automatic|auto|adaptive) brightness;stop the screen from (changing its brightness|getting darker by itself) | p_display,d_bright
+d_dark | y | Dark theme, Will never turn on automatically;Dark theme;Dark mode;Dark mode settings;Dark theme, Off / Turns on at bedtime | (turn on|switch to|use|enable|turn off|activate) [the] (dark mode|dark theme|night theme|black background);make everything (dark|black);dark mode (on karo|chalu karo|laga do) | p_display
+d_night | y | Night Light, Off / Will never turn on automatically;Night Light;Eye comfort shield;Eye comfort shield, Adaptive;Reading mode;Blue light filter;Eye protection | [turn on|turn off|use] [the] (night light|blue light filter|eye comfort|eye comfort shield|reading mode);make the screen (warmer|yellowish|less blue);protect my eyes [at night] | p_display
+d_timeout | y | Screen timeout, After 30 seconds of inactivity;Screen timeout;Screen timeout, Not set;Screen time-out, 1 minute;Auto screen off;Sleep, After 2 minutes of inactivity | keep the screen on [for] longer;(the|my) screen (turns|goes|switches) off too (fast|quickly|soon|early);(change|set) [the] screen (timeout|time out);how long the screen stays on;don't let the screen (sleep|turn off) so quickly | p_display,p_lock
+d_size | y | Display size and text;Display size and text, Bold text, font size;Font size and style;Font size;Text size and weight;Screen zoom | (make|set) [the] (text|font|letters|writing|words) (bigger|larger|smaller|readable);[change|increase] [the] (font|text|display) size;i can't read this it's too small;[make the] text bold;akshar bade karo | p_display,p_access
+d_rotate | y | Auto-rotate screen;Auto-rotate screen, Off;Auto-rotate;Auto rotate, On - Face-based | (stop|turn on|turn off) [the] [screen] (rotating|auto rotate|rotation);lock the screen in portrait;(why does|don't let) (my|the) screen (turn|rotate) [by itself];screen (ghumna|rotate hona) band karo | p_display
+d_smooth | y | Smooth display;Smooth display, Automatically raises the refresh rate;Motion smoothness, Adaptive;Screen refresh rate;Refresh rate, 120 Hz | [set|change|turn on] [the] [screen] refresh rate;(120|90|60) hertz;make scrolling (smoother|look smooth);[turn on] smooth display | p_display
+d_saver | y | Screen saver;Screen saver, On / Clock;Screensaver, Photos | [turn on|change|set] [the] (screen saver|screensaver);show (photos|the clock|something) while (charging|docked) | p_display
+d_colour | y | Colours;Colours, Adaptive;Screen mode, Vivid;Colour mode;Screen colour | [make|change] the colours [of the screen] (more vivid|more natural|stronger);screen (mode|colours) | p_display
+d_lockshow | y | Lock screen, Show all notification content;Lock display;Lock screen, Show sensitive content only when unlocked | what (shows|is shown) on the lock screen;lock screen (options|settings) | p_display,p_notif
+d_aod | y | Always show time and info, Increased battery usage;Always show time and info;Always On Display;Always-on display, Tap to show;Ambient display | [turn on|turn off] [the] always on display;show the (time|clock) (while|when) the (phone|screen) is (locked|off) | p_lock,p_display,d_lockshow
+d_nav | y | Navigation mode, Gesture navigation;Navigation mode;Navigation bar, Manage the Home, Back and Recents buttons;System navigation | [use|change|bring back] [the] (navigation buttons|three buttons|navigation bar|back button);swap the (back and recents button|buttons at the bottom);navigation (mode|gestures) | p_display,y_gest,p_sys
+s_media | y | Media volume;Media volume, 60%;Media, Music, video, games | (music|video|media) volume;make [the] (music|videos|films) (louder|quieter) | p_sound
+s_call | y | Call volume;In-call volume;Call volume, 80% | call volume;make (calls|the other person) louder;i can't hear people on the phone | p_sound
+s_ring | y | Ring volume;Ring & notification volume;Ringtone volume;Ring volume, 100% | ring volume;make the phone ring (louder|quieter);turn (up|down) the (ringing|ringer);i keep missing calls because it is too quiet | p_sound
+s_notvol | y | Notification volume;Notifications volume | notification volume;make [the] notifications (louder|quieter) | p_sound,p_notif
+s_alarmvol | y | Alarm volume;Alarm volume, 70% | alarm volume;make (the|my) alarm (louder|quieter);i don't hear my alarm | p_sound,p_clock
+s_dnd | y | Do Not Disturb, Off / 1 schedule can turn on automatically;Do Not Disturb;Do Not Disturb, Off;Modes, Do Not Disturb, Bedtime;Modes | [turn on|turn off|schedule] [the] do not disturb [mode];(nobody|no one) should (disturb|bother|call) me [at night|now];(keep|make) it (quiet|silent) at night;no calls (while i sleep|at night|in the meeting) | p_sound,p_notif
+s_ringtone | y | Phone ringtone, Your New Adventure;Phone ringtone;Ringtone;Ringtone, Galaxy Bells;Ringtones | (change|set|choose|pick) [the|my|a new|another] ringtone;(set|use) a song (as|for) (the|my) ringtone;a different (sound|tone|music) when (somebody|someone) calls;ringtone (badlo|change karo|marchu) | p_sound
+s_nottone | y | Default notification sound, Chime;Default notification sound;Notification sound;Notification sound, Spaceline;Notification ringtone | (change|set|choose|pick) [the|another] (notification|message|sms) (sound|tone);a different (sound|tone) for (messages|notifications) | p_sound,p_notif
+s_alarmtone | y | Default alarm sound, Fresh Start;Default alarm sound;Alarm sound | (change|choose|set|pick) [the|another] (alarm|default alarm) (sound|tone);wake me with (a song|another sound) | p_sound
+s_vib | y | Vibration & haptics, On;Vibration & haptics;Vibration intensity;Vibrate for calls;Call vibration, Basic call;Vibrate while ringing | [make the phone|let it] vibrate (when it rings|when someone calls|while ringing);vibration [strength|settings];(stronger|weaker|no) vibration;(stop|turn off) the (vibration|vibrating|buzzing);haptic feedback | p_sound,p_access
+s_capt | y | Live Caption, Automatically caption speech;Live Caption;Caption preferences | [turn on|turn off|show] [the] (live captions|live caption|captions);(subtitles|captions) for (everything|calls|any video) | p_sound,p_access
+s_keys | y | Dial pad tones;Touch sounds;Screen locking sound;Keyboard sound;Touch sounds, Play sound on tapping;System sounds | (turn off|stop) the (tapping|touch|click|keyboard|locking) sounds;no (sound|noise) when i (tap|type|touch the screen) | p_sound
+s_quality | y | Spatial audio;Sound quality and effects, Dolby Atmos;Sound quality;Equaliser;Adaptive Sound | (better|improve) [the] sound quality;dolby [atmos];(open|set) [the] equaliser;(more|boost the) bass | p_sound
+s_out | y | Audio will play on, This device;Media, Show player;Media output | where (does|will) the (sound|music) (play|come out);play (audio|sound) on (another device|my speaker) | p_sound,p_dev
+s_emerg | y | Wireless emergency alerts;Emergency alerts;Wireless emergency alerts, On | [turn off|show] [the] (emergency|government|earthquake|flood) alerts | p_notif,p_safe
+n_app | y | App notifications, Control notifications from individual apps;App notifications;Manage notifications;App settings, Control notifications from individual apps | (stop|turn off|block|silence) [the] notifications (from|of) (one app|a shop|some apps|that game);which apps (may|can) send [me] notifications;(too many|no more) notifications from (one app|games|shops) | p_notif
+n_hist | y | Notification history, Show recent and snoozed notifications;Notification history | [show|see|find] [my] (old|past|deleted|missed|dismissed|earlier) notifications;notification history;i swiped a notification away [by mistake] | p_notif
+n_conv | y | Conversations, No priority conversations;Conversations;Priority conversations | (important|priority) (people|chats|conversations) | p_notif
+n_bub | y | Bubbles, On / Conversations can appear as floating icons;Bubbles;Floating notifications;Floating notifications, Bubbles | [turn on|turn off] [the] [chat] bubbles;floating (chats|icons|windows|heads);chats that float over everything | p_notif
+n_read | y | Notification read, reply & control, Control which apps and devices can read notifications;Device & app notifications;Notification access | which (apps|devices) (can|may) read my notifications;notification access;let my watch (see|read) notifications | p_notif,a_special
+n_lock | y | Notifications on lock screen, Hide silent conversations and notifications;Notifications on lock screen;Lock screen notifications;Sensitive notifications, Show sensitive content when locked | (hide|show) [my] (notifications|messages|chats) (on|from) the lock screen;(nobody|others) should [not] (read|see) my messages when the phone is locked | p_notif,p_lock,d_lockshow
+n_dot | y | Notification dot on app icon;App icon badges;Notification dots | (dots|numbers|badges) on [the] [app] icons;[show|remove] [the] (notification dots|badges|red dot) | p_notif,p_home
+n_flash | y | Flash notifications, Off / Flash the camera light or the screen;Flash notifications;Flash notification | (flash|blink) [with] the (light|torch|camera light) (when someone calls|when a message comes|for notifications) | p_notif,p_access
+n_cool | y | Notification cooldown;Notification cooldown, Gradually lower the volume | notification cooldown;(many|a lot of) notifications (at once|in a row) should get quieter | p_notif
+n_snooze | y | Allow notification snoozing;Show snooze button | [let me] snooze notifications;remind me of a notification later | p_notif
+w_internet | y | Internet, JioFiber;Internet;Wi-Fi, Airtel_5G;Wi-Fi;Internet, T-Mobile | connect to (another|a new|my home|the office) (wifi|network|wi fi);[show] [the] wifi (networks|list);the wifi password;join a [wifi] network;turn (on|off) [the] wifi | p_net
+w_sim | y | SIMs, Jio;SIMs;SIM card manager, Jio / Airtel;SIM cards & mobile networks;Mobile networks;Mobile network | [turn on|turn off] roaming;(my|the|second|add a) sim [card];which sim (is used|makes the calls);use (4g|5g|lte);(e sim|esim);preferred network | p_net
+w_hot | y | Hotspot & tethering, Off;Hotspot & tethering;Mobile Hotspot and Tethering;Portable hotspot;Personal hotspot | [turn on|turn off|set up] [my|the] hotspot;(share|give) my (internet|data|network) (to|with) (my laptop|others|someone|a friend);hotspot (on karo|password|name) | p_net
+w_saver | y | Data Saver, Off;Data Saver;Ultra data saving;Data saver | [turn on|turn off] [the] data saver;(save|use less) [mobile] data;apps (use|eat) too much data in the background | p_net
+w_usage | y | App data usage, 4.2 GB used;Data usage;Data usage, 1.2 GB of mobile data used;Mobile data usage | how much [mobile] data (did i use|have i used|is left|is gone);data usage;which app uses the most data;data (limit|warning) | p_net,w_sim,w_internet
+w_vpn | y | VPN, None;VPN;VPN, Not set up | [set up|add|turn on|turn off|use] [a|the] vpn | p_net,w_more
+w_dns | y | Private DNS, Automatic;Private DNS | [change|set] [the] (private dns|dns) | p_net,w_more
+w_plane | y | Airplane mode;Aeroplane mode;Flight mode;Airplane mode, Off | [turn on|turn off] (airplane|aeroplane|flight|plane) mode;i'm (on a plane|about to fly) | p_net
+w_adapt | y | Adaptive connectivity;Adaptive connectivity, Off;Intelligent Wi-Fi | adaptive connectivity;switch between wifi and mobile data by itself | p_net
+w_call | y | Wi-Fi calling;Wi-Fi calling, Off;Wi-Fi Calling | [turn on|turn off] (wifi|wi fi) calling;make calls over [the] wifi | p_net,w_sim
+w_more | y | More connection settings;Connection preferences, Bluetooth, Android Auto, NFC;Connection preferences | (more|other) connection settings;connection preferences | p_net,p_dev
+b_pair | y | Pair new device;Pair new device, Bluetooth will turn on to pair;Add device | (pair|connect|add) (a new device|my new headphones|my earbuds|a speaker|my watch|a bluetooth keyboard|my car);naya device (jodo|connect karo) | p_dev,b_use
+b_use | y | Use Bluetooth;Bluetooth, On;Bluetooth;Bluetooth, Off | (turn on|turn off|switch on|enable) [the] bluetooth;bluetooth (chalu|band|on|off) karo | p_dev,p_net,w_more
+b_nfc | y | NFC;NFC, On;NFC and contactless payments;Contactless payments | [turn on|turn off] nfc;tap to pay;contactless [payments] | p_dev,w_more,p_net
+b_cast | y | Cast;Cast, Not connected;Smart View;Wireless display;Screen mirroring;Screencast | (cast|mirror|show) [my|the] (screen|phone) (on|to) (the|my) (tv|television|projector);screen mirroring | p_dev,w_more
+b_print | y | Printing, On / 1 print service on;Printing;Print | (add|set up) [a|the] printer;print (something|a page) from the phone | p_dev,w_more
+b_share | y | Quick Share;Quick Share, Share files with nearby devices;Nearby Share | (send|share) files (to|with) (nearby phones|the phone next to me|my laptop);(quick|nearby) share | p_dev,w_more,p_google
+b_auto | y | Android Auto;Android Auto, Use apps on your car display | android auto;use (maps|my phone) in (my|the) car | p_dev,w_more
+b_saved | y | Saved devices;See all;Previously connected devices | (show|see) (devices i connected before|old devices|all my devices) | p_dev
+e_usage | y | Battery usage, View usage since last full charge;Battery usage;Battery usage, View details | what is (eating|draining|using) [up] my battery;which app (uses|drains|takes) [the most] battery;battery usage;why is my battery (dying|draining|empty) so fast | p_battery
+e_saver | y | Battery Saver, Off;Battery Saver;Power saving;Power saving, Off;Power saving mode;Extreme Battery Saver | [turn on|turn off] [the] (battery saver|power saving|power saving mode|low power mode);(save|spare) [my|the] battery;make [my|the] battery last longer;battery (bachao|save karo) | p_battery
+e_pct | y | Battery percentage, Show battery percentage in status bar;Battery percentage;Show battery percentage | [show|see] [the] battery (percentage|percent|number) [in the status bar|at the top];how many percent at the top | p_battery,p_notif
+e_adapt | y | Adaptive charging;Charging optimisation;Battery protection;Protect battery, Maximum 80%;Adaptive preferences | (stop|limit) charging at (80|eighty) percent;protect the battery;charge (slower|carefully) [overnight];(adaptive|optimised) charging | p_battery
+e_health | y | Battery health;Battery information;Battery health, Normal | battery health;is my battery (still good|too old|worn out) | p_battery,p_about
+e_fast | y | Fast charging;Fast charging, Charge faster with a compatible charger;Super fast charging | [turn on|turn off] (fast|super fast|quick) charging;charge faster | p_battery
+e_widget | y | Battery widget, Add to home screen to see battery levels;Battery widget | battery widget;(battery levels|the battery) on the home screen | p_battery
+g_free | y | Free up space, Go to Files app to manage and free up space;Free up space;Clean up;Storage manager | (free up|make|get) [some|more] (space|room|storage);(delete|clear|remove) (old|unused|big|unneeded) files;the phone [says it] is full;(jagah|space) (khali karo|banao) | p_storage
+g_img | y | Images, 4.2 GB;Images;Images, 0 B;Photos & videos, 12 GB | how much space do [my] (photos|pictures|images) take;(photos|pictures|images) [in the storage] | p_storage
+g_vid | y | Videos, 8.1 GB;Videos;Videos, 0 B | how much space do [my] videos take;videos [in the storage] | p_storage
+g_apps | y | Apps, 21 GB;Apps, 0 B | how much space do [my] apps take | p_storage
+g_games | y | Games, 3.4 GB;Games;Games, 0 B | (how much space do|which) games take [space] | p_storage
+g_docs | y | Documents, 120 MB;Documents;Documents & other, 0 B | [my] documents [in the storage];how much space do (documents|pdfs) take | p_storage
+g_trash | y | Trash, 300 MB;Recycle bin;Bin, 1.1 GB | (empty|open) the (trash|bin|recycle bin);[see] deleted files | p_storage
+g_smart | y | Smart Storage;Storage manager, Off;Automatic clean-up | (delete|remove) [old] (photos|pictures) that are backed up [already] | p_storage
+a_all | y | See all 84 apps;See all apps;App management;Manage apps;App info | [show|see|list] (all|every) [my|the|installed] apps;(force stop|clear the cache of|clear the data of) an app;which apps (are|do i have) installed | p_apps
+a_def | y | Default apps, Chrome, Phone and Messages;Default apps;Choose default apps | [change|choose|set] [the|my] default (browser|apps|app|phone app|sms app|launcher);which (browser|app) opens links;always open links in (firefox|another browser|chrome) | p_apps
+a_time | y | Screen time, 2 hours, 10 minutes today;Screen time | screen time;how long [was|am] i on [my|the] phone today | p_apps,p_well
+a_unused | y | Unused apps, 5 unused apps;Unused apps | [show] apps [that] i (never|don't) use;unused apps | p_apps
+a_special | y | Special app access;Special app access, 3 apps can use unrestricted data;Special access | [allow an app to] (draw|display|show) over other apps;special [app] access;which apps may change [system] settings | p_apps,p_sec
+a_assist | y | Assistant, Voice, conversations;Digital assistant app;Assistant;Digital assistant app, Google | [change|open] [the] assistant [settings];which assistant (opens|answers) | p_apps,p_google
+c_lock | y | Screen lock, PIN;Screen lock;Device unlock, Screen lock, fingerprint & face;Screen lock type, Pattern;Lock screen password;Device unlock | (set|change|add|remove) [a|the|my] (pin|pattern|screen lock|passcode|phone lock);put a (password|pin|lock) on (my|the) phone;(change|set) how the phone (is locked|unlocks);phone ka (lock|password) (badlo|lagao) | p_sec,p_lock
+c_finger | y | Fingerprint & Face Unlock;Fingerprint;Fingerprints, 2 fingerprints added;Face recognition;Biometrics;Face & Fingerprint Unlock | (add|set up|use) [a|my|another] (fingerprint|finger|face|face unlock|thumb);unlock with my (finger|face|thumb) | p_sec,c_lock
+c_find | y | Find My Device, On;Find Hub;Find My Mobile;Device finders;Find My Device | (find|locate) my (lost|stolen) phone;if (i lose|someone steals) my phone;find my device | p_sec,p_google
+c_perm | y | Permission manager, 12 of 40 apps can use your camera;Permission manager;App permissions;Privacy dashboard, Show which apps recently used permissions;Privacy controls | which apps (use|can use|have access to) my (camera|microphone|contacts|photos);[change|check] [the] [app] permissions;take the (camera|microphone) away from an app;is someone listening to me | p_sec,p_apps
+c_play | y | Google Play Protect, Apps scanned yesterday;Google Play Protect;App security, Play Protect;App protection | (scan|check) [the|my] (phone|apps) for viruses;play protect;is there a virus [on my phone] | p_sec,p_google
+c_applock | y | App lock;Private space;Secure Folder;App lock, Lock individual apps | lock (an app|the gallery|some apps) [with a password];hide (an app|some apps|my photos);secret folder | p_sec,p_apps
+c_theft | y | Theft protection;Theft protection, Protect device and data | theft protection;lock the phone when (it is stolen|someone grabs it) | p_sec,p_google
+c_update | y | Security update, 1 December 2026;Google Play system update, 1 October 2026;Security update | [check|is there a] security update;how (old|new) is the security patch | p_sec,u_android
+c_unknown | y | Install unknown apps;Install unknown apps, 2 apps allowed;Unknown sources | (allow|let me install) (apps from the internet|unknown apps|apk files);install (an apk|from other sources) | a_special,p_sec
+c_encrypt | y | Encryption & credentials;Encryption & credentials, Phone encrypted | (install|add) a certificate;encryption | p_sec,c_more
+c_showpw | y | Make passwords visible;Show passwords | show (passwords|the letters) (as|while) i type | p_sec,c_more
+c_cam | y | Camera access;Microphone access;Mic access, Available to all apps | (turn off|block) the (camera|microphone|mic) for (all apps|everyone) | p_sec
+c_more | y | More security & privacy;More security settings | (more|other) (security|privacy) settings | p_sec
+l_app | y | App location permissions;Location access;See all, Recent location access | which apps know where i am;location permissions | p_loc
+l_serv | y | Location services;Google Location Accuracy;Improve location accuracy | (improve|better) (location|gps) accuracy;location services | p_loc
+x_med | y | Medical info;Medical information;Medical info, Name, blood group, and more | (add|put in) my (blood group|allergies|medical info);medical (info|information) | p_safe
+x_cont | y | Emergency contacts;Emergency contacts, No contacts added | (add|set|choose) [an] emergency (contact|contacts);who should be called in an emergency | p_safe
+x_sos | y | Emergency SOS;Emergency SOS, Off;Car crash detection | [set up|turn on] [the] (emergency sos|sos);press the power button five times;(car crash|accident) detection | p_safe
+o_add | y | Add account;+ Add account | add (another|a new|my) [google|gmail|work] account;sign in with another (account|email) | p_pass
+o_fill | y | Autofill service, Google;Preferred service for passwords;Autofill service | (save|fill in|suggest) [my] passwords;which app (saves|fills in) my passwords;autofill | p_pass
+o_sync | y | Automatically sync app data;Account sync, Sync is on for all items;Auto sync data | [turn on|turn off] [account] sync;sync (my account|now) | p_pass
+y_lang | y | Languages, System languages, app languages, regional preferences;Languages & input;Language;Languages;Language and region;System languages | [change|set] (the|my) [phone|system] language;(phone|everything) in (hindi|english|kannada|telugu|tamil);bhasha badlo | p_sys
+y_addlang | y | Add a language;Add language;+ Add a language | add (another|a|a second) language;add (hindi|kannada|tamil|french|german|spanish) [to the languages] | y_lang
+y_applang | y | App languages, Set the language for each app;App languages | one app in another language;app languages | y_lang,p_apps
+y_key | y | Keyboard, On-screen keyboard, tools;On-screen keyboard;Keyboard;Keyboard list and default;Virtual keyboard, Gboard;Samsung Keyboard settings | (change|choose|add|set up) [the|another|a new] keyboard;keyboard (settings|badlo);use (gboard|swiftkey|another keyboard) | p_sys
+y_region | y | Regional preferences, Set units and number preferences;Regional preferences;Region | (regional preferences|number format|my region);(units|kilometres and miles) | p_sys,y_lang
+y_temp | y | Temperature;Temperature, Use app defaults;Temperature unit;Temperature unit, °C | (use|show|in) (celsius|fahrenheit) [instead];temperature unit | y_region
+y_week | y | First day of week;First day of week, Monday;Start week on, Sunday;Week starts on;Start of the week;Start week on | [change|set] [the] first day of [the] week;(start|begin|have) the week (start on|on) (sunday|monday|saturday);which day the week (starts|begins) [with|on];hafta (monday|sunday) se shuru | y_region,clockset,calset
+y_date | y | Date & time, GMT+05:30 India Standard Time;Date & time;Date and time;Change date & time;Date & time, Set automatically | (set|change|correct|fix) the (date|time|clock|date and time);the (clock|time|date) is wrong;[set] the right (time|date);time (theek|sahi) karo | p_sys,clockset
+y_zone | y | Time zone, GMT+05:30 India Standard Time;Time zone;Select time zone;Home time zone, (GMT+5:30) Kolkata | [change|set] [the|my|my home] time zone;i'm in another country now | y_date,clockset
+y_24 | y | Use 24-hour format, 13:00;Use 24-hour format;24-hour time;24-hour format | [use] [the] (24|twenty four) hour (format|clock|time);show 13 instead of 1 pm;(no|without) am and pm | y_date
+y_auto | y | Set time automatically;Automatic date and time;Set automatically;Set time zone automatically | (set|get) the time (automatically|by itself|from the network) | y_date
+y_gest | y | Gestures;Gestures, System navigation, quick tap;Motions and gestures;Gestures & motions | [show] [the] gestures;(double tap|shake|lift|flip) the phone to (wake it|open the camera|silence it|check it) | p_sys,p_adv,p_display
+y_power | y | Press & hold power button;Press & hold power button, Digital assistant;Side button;Power button menu | what the (power|side) button does;hold the power button for the (menu|assistant) | y_gest,p_adv
+y_quicktap | y | Quick Tap to start actions;Back tap;Quick Tap, Off | tap the back of the phone [twice] | y_gest
+y_onehand | y | One-handed mode;One-handed mode, Off | [turn on|turn off|use] one (handed|hand) mode;(use|hold) the phone with one hand | y_gest,p_adv,p_access
+y_update | y | Software updates;Software update;System update;Software update, Download and install;System update, Updated to Android 15 | (update|upgrade) (the|my) (phone|software|android);(is there|check for|look for) (an|a new|a system|a software) update [for the phone];get the (latest|newest) android;phone update karo | p_sys,p_about
+y_backup | y | Backup;Backup, On;Back up;Backup & restore;Back up data;Backup, Google One | (back up|backup) (my phone|everything|my data|my photos);[turn on] backup;restore my (data|phone) | p_sys,p_google,p_pass
+y_reset | y | Reset options;Reset;Factory data reset;Erase all data (factory reset) | (reset|wipe|erase) (the|my) [whole] phone;factory reset;delete everything from the phone | p_sys
+y_users | y | Multiple users, Signed in as owner;Users;Users, Signed in as Priya | (add|switch to) [a|another] user;guest mode;let someone else use my phone | p_sys
+y_dev | y | Developer options;Developer options, On | [open] [the] developer (options|settings|mode);usb debugging | p_sys
+y_perf | y | Memory;RAM Plus, 4 GB;Memory, 5.2 of 8 GB used;Performance | how much (memory|ram) (is used|is free|do i have|is in use);make the phone faster | p_sys,p_about
+u_name | y | Device name, Galaxy S24;Device name;Phone name;Phone name, Pixel 9;Device name, sdk_phone | (rename|change the name of) (the|my|this) phone;(device|phone|bluetooth) name;what is my phone called | p_about
+u_num | y | Phone number;My phone number;Phone number, Unknown | what is my [own|phone|mobile] number;my [phone|mobile] number;mera number [kya hai|batao] | p_about
+u_model | y | Model, SM-S921B;Model;Model name, Pixel 9 Pro;Model & hardware;Model number | which (phone|model) (is this|do i have);(phone|device) model [number] | p_about
+u_android | y | Android version, 15;Android version;Software information;Android version, 16;OS version, HyperOS 2 | which android (is this|do i have|is on this phone);[the] android version;what version of android [is this|do i have] | p_about
+u_build | y | Build number, AP4A.250205.002;Build number;Kernel version;Baseband version | [tap|show] [the] build number;kernel version | p_about,u_android
+u_imei | y | IMEI;IMEI, 353 120 110 004 021;Status information;IMEI (sim slot 1) | [show|what is] [the|my] (imei|serial number|imei number) | p_about
+u_simst | y | SIM status, Jio;SIM status;SIM status (sim slot 1), Airtel | sim status;is my sim (working|registered) | p_about
+u_mac | y | Wi-Fi MAC address;Device Wi-Fi MAC address;IP address;Bluetooth address | [my|the] (mac|ip) address [of this phone] | p_about,w_internet
+u_up | y | Up time;Up time, 212:04:11 | how long has the phone been (on|running);when was the phone last (restarted|switched off) | p_about
+u_legal | y | Legal information;Regulatory labels;Legal & regulatory | legal (info|information|stuff);(licences|sar value) | p_about
+v_talk | y | TalkBack, Off / Speak items on screen;TalkBack;Screen reader;Voice Assistant, Off | (read|speak) (the screen|everything|what i touch) [aloud] to me;[turn on|turn off] talkback;a screen reader for blind people;the phone (talks|speaks) all the time | p_access
+v_sel | y | Select to Speak, Off / Hear selected text;Select to Speak | read (a|the selected|some) text aloud;select to speak;(hear|listen to) (this|the selected) text | p_access
+v_mag | y | Magnification, Off / Zoom in on the screen;Magnification;Magnifier;Magnification shortcut | (zoom in on|magnify|enlarge) (things|the screen|parts of the screen);(magnifier|magnifying glass) | p_access
+v_color | y | Colour and motion;Color and motion;Colour correction;Color inversion, Off;Visibility enhancements;Remove animations | (turn off|remove|stop|fewer) [the] animations;(invert|correct) [the] colours;i am colour blind;everything in (grey|black and white|greyscale) | p_access
+v_touch | y | Timing controls;Touch & hold delay, Short;System controls;Interaction and dexterity | (long press|touch and hold) (delay|takes too long|time);how long (to|i have to) (hold|press) | p_access
+v_hear | y | Hearing devices;Hearing aids;Hearing enhancements;Hearing devices, No devices connected | (connect|pair|add) [my] hearing (aids|aid);i'm hard of hearing | p_access
+v_amp | y | Sound Amplifier;Audio adjustment;Mono audio;Audio description | (sound|voice) amplifier;(mono audio|the same sound in both ears);left right balance | p_access
+v_switch | y | Switch Access, Off;Voice Access, Off;Accessibility Menu, Off / Control device via large menu | control the phone with (my voice|switches|my face|big buttons);a (big|large) menu on the screen;voice access | p_access
+v_trans | y | Live Transcribe;Live Transcribe, Off;Real-time text (RTT) | (write down|transcribe) what people say;live transcribe | p_access
+v_dwn | y | Downloaded apps;Installed apps;Installed services | (apps|services) with accessibility access;downloaded (apps|services) | p_access
+h_time | y | Dashboard;App timers;App limits | (limit|set a limit for) (instagram|my time on apps|youtube|games);app (timer|timers|limits) | p_well
+h_bed | y | Bedtime mode;Bedtime mode, Off;Sleep mode;Bedtime schedule | [turn on|set up] bedtime mode;a grey screen at (bedtime|night);sleep mode | p_well,s_dnd
+h_focus | y | Focus mode;Focus mode, Off | [turn on] focus mode;pause (distracting apps|apps while i study) | p_well
+h_kids | y | Parental controls;Parental controls, Add content restrictions;Set up parental controls | (parental controls|child lock);(limit|control) what my (son|daughter|child) (sees|does|installs) | p_well,p_sec
+m_layout | y | App grid, 4×5;Home screen layout;Home screen grid;Layout | (more|fewer|bigger) icons on the home screen;(app|home screen) grid | p_home,p_wall
+m_fix | y | Lock Home screen layout;Lock layout | [the] icons keep moving;lock the (icons|home screen) [in place] | p_home
+m_owner | y | Contact information;Add text on lock screen;Owner info | (write|put|show) my (name|number) on the lock screen;owner info | p_lock,d_lockshow
+m_short | y | Shortcuts, Home, Wallet;Lock screen shortcuts;Shortcuts | change the (buttons|shortcuts) on the lock screen | p_lock,p_wall
+k_style | k | Style, Digital;Style, Analog;Clock style | [use] [an|a] (analog|analogue|digital|round) clock;a clock with hands;how the clock looks | clockset
+k_sec | k | Display time with seconds;Show seconds;Display seconds | [show|see] [the] seconds [on the clock|too] | clockset
+k_home | k | Automatic home clock, While traveling in an area where the time is different, add a clock for home;Automatic home clock | (show|add) the time at home (while|when) i travel;home clock | clockset
+k_silence | k | Silence after, 10 minutes;Silence after;Auto silence, 5 minutes | how long (an|the) alarm (rings|goes on|keeps ringing);the alarm should stop [ringing] by itself [after 5 minutes] | clockset
+k_snooze | k | Snooze length, 10 minutes;Snooze length;Snooze duration, 5 minutes;Snooze | [make|set|change] [the] snooze (shorter|longer|time|length|duration|to 5 minutes);how long the snooze (is|lasts) | clockset
+k_fade | k | Gradually increase volume, Never;Gradually increase volume;Ascending volume | the alarm should (get louder|start quiet and get louder) [slowly|bit by bit];[gradually|slowly] increase [the] volume | clockset
+k_vol | k | Volume buttons, Control volume;Volume buttons | what the volume (buttons|keys) do [during an alarm] | clockset
+k_timersnd | k | Timer sound, Timer Expired;Timer sound | (change|choose|another) [the] timer (sound|tone) | clockset
+k_timervib | k | Timer vibrate;Timer vibration | (vibrate|buzz) when the timer (is done|ends);timer vibration | clockset
+j_dur | n | Default event duration, 60 minutes;Default event duration;Default duration | how long a new (event|meeting) is;default (length|duration) [of events] | calset
+j_dec | n | Show declined events;Show rejected invitations | (hide|show) (declined|refused|rejected) (events|meetings|invitations) | calset
+j_num | n | Show week numbers;Week numbers | [show] [the] week numbers;which week of the year is it | calset
+j_alt | n | Alternate calendar, None;Lunar calendar;Alternate calendar | [show] [the|a] (hindu|lunar|islamic|chinese) calendar [too] | calset
+j_not | n | Default notifications;Event notifications;Alert type, Default notifications | remind me earlier (of|about) (events|meetings);(10|30) minutes before every (event|meeting) | calset
+j_hol | n | Holidays;Holidays in India;Regional holidays | [show|hide] [the] (holidays|public holidays|festivals) | calset
+q_acc | z | Account;Account, Security notifications, change number;Account settings;Manage account | account settings;change my (number|email) here | appset
+q_priv | z | Privacy;Privacy, Block contacts, disappearing messages;Privacy & safety;Privacy and security | privacy [settings] [here];who can see (me|my profile|my status) | appset
+q_chat | z | Chats;Chats, Theme, wallpapers, chat history;Chat settings | chat (settings|wallpaper|theme|backup);change the chat (background|wallpaper) | appset
+q_read | z | Read receipts;Read receipts, If turned off, you won't send or receive read receipts | (turn off|hide|remove) [the] (blue ticks|read receipts|seen ticks);nobody should see that i read (it|their messages) | q_priv
+q_seen | z | Last seen and online, Nobody;Last seen and online;Show last seen;Active status;Show when you're active | (hide|turn off) [my] (last seen|online status|active status);nobody should see (when|that) i'm online | q_priv
+q_photo | z | Profile photo, My contacts;Profile photo, Everyone | who (can see|sees) my (photo|picture|profile photo) | q_priv
+q_block | z | Blocked contacts, 3;Blocked contacts;Blocked accounts;Blocked users | (show|see) [the] (people i blocked|blocked contacts|blocked people);unblock (someone|{who}) | q_priv
+q_two | z | Two-step verification;Two-factor authentication;Two-step verification, On | [turn on|set up] (two step|two factor) (verification|authentication);make my account safer | q_acc,q_priv
+q_disap | z | Default message timer, Off;Disappearing messages, Off;Disappearing messages | [turn on] disappearing messages;messages that (delete themselves|disappear) | q_priv
+q_notif | z | Notifications;Notifications, Message, group & call tones;Push notifications;Notification settings | notification settings [of this app];(turn off|stop) [the] notifications (here|from this app) | appset
+q_store | z | Storage and data;Storage and data, Network usage, auto-download;Data usage and media quality | (stop|turn off) (auto download|downloading photos by itself|automatic downloads);(use|save) less data here;how much space does this app take | appset
+q_lang | z | App language;App language, English (device's language);Language;Language, English | (change|set) the language (of this app|here);this app in (hindi|kannada|english) | appset
+q_help | z | Help;Help, Help centre, contact us, privacy policy;Help and feedback;Support;Help centre | (get|i need) help (here|with this app);(contact|write to|talk to) (support|customer care|them);report a problem | appset
+q_inv | z | Invite a friend;Invite friends;Refer a friend | invite (a friend|friends|someone) [to this app] | appset
+q_autoplay | z | Autoplay next video;Autoplay;Autoplay, On | (stop|turn off) (autoplay|the next video from starting);the next video (should not|shouldn't) (start|play) by itself | appset
+q_quality | z | Video quality preferences;Video quality;Streaming quality;Audio quality;Download quality | (better|lower|change the|set the) (video|streaming|audio|music) quality [here];always (hd|720p|high quality) | appset
+q_hist | z | Manage all history;Watch history;Search history;Clear search history;Clear history | (clear|delete) my (watch|search|whole) history | appset,q_priv
+q_kids | z | Restricted mode;Kids profile;Content restrictions | (hide|no) (adult|bad) content;(restricted|kids) mode | appset
+q_theme | z | Theme;Appearance;Theme, System default;Appearance, Light | (dark|light|black) (mode|theme) (here|in this app);change how (it|the app) looks | appset,q_chat
+q_about | z | About;About, Version 24.8.1;App info;Version | which version of the app is this;about (this app|us) | appset
+q_out | z | Log out;Sign out;Log out of all devices | (log out|sign out|logout) [of my account|of this app|please] | appset,q_acc
+q_sub | z | Subscriptions;Purchases and memberships;Manage subscription;Plan and billing | (cancel|see|manage) my (subscription|plan|membership) | appset,q_acc
+q_linked | z | Linked devices;Where you're logged in;Logged-in devices | use it on my (laptop|computer) [too];(other|linked) devices;where am i logged in | appset
+q_addr | z | Saved addresses;Addresses;Address book | (change|edit|add) my [home|delivery] address;[show] my addresses | appset
+q_pay | z | Payment methods;Payments;Saved cards | [show] my [saved] cards;how i pay [here] | appset
+f_eng | b | Search engine, Google;Search engine | (use|change to|set) (duckduckgo|bing|another search engine);[which|the] search engine | browserset
+f_site | b | Site settings;Site settings, Pop-ups, cookies;Permissions | (block|allow) (pop ups|ads|cookies|notifications from websites);site settings | browserset
+f_home | b | Homepage;Homepage, On | (set|change) the home page;which page opens first | browserset
+f_pass | b | Google Password Manager;Password Manager;Passwords | [see|show] [my] saved passwords;password manager | browserset
+f_dl | b | Downloads;Downloads, Save to Downloads | where downloads (go|are saved);ask me where to save | browserset
+f_data | b | Delete browsing data;Clear browsing data;Privacy and security | (delete|clear) [the|my] (browsing data|cookies|cache|browser history);nobody should see what i (searched|visited) | browserset
+f_text | b | Accessibility, Text scaling;Text scaling | (bigger|smaller) text on (websites|pages) | browserset
+f_lang | b | Languages;Languages, Offer to translate pages | (offer|always|never) [to] translate pages;[website|browser] languages | browserset

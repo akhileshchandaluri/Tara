@@ -156,14 +156,6 @@ nextstep | * | Next;Continue;Proceed;Done;Submit;Get started;Save and continue;G
 selectall | gpo | Select all;Select;Select all items;Choose all | select (all|everything|all of them|all of these);(sab|anni) select (karo|cheyyi) | more
 update | y | Update;Update all;Update now;Check for updates;Install update | (update|upgrade) (it|this|all|everything|all of them|now);(sab|anni) update (karo|cheyyi) | -
 install | o | Install;Get;Open;Install app | (install|get) (this|it|this app|the app);(isko|ye app) install (karo|kar do|cheyyi) | -
-wifi | y | Wi-Fi;Internet;Network & internet;Connections;Wi-Fi, JioFiber;WLAN | (open|go to|show me) [the] (wifi|wi fi|internet|network|connection) [settings|page];(connect to|choose) another (wifi|network) | -
-bluetooth | y | Bluetooth;Connected devices;Pair new device;Bluetooth, On | (open|go to) [the] bluetooth [settings|page];(pair|connect) (a new device|my headphones|my earbuds) | -
-display | y | Display;Display & touch;Screen;Brightness | (open|go to) [the] (display|screen) settings;change the (brightness|screen timeout|font size) here | -
-battery | y | Battery;Battery and device care;Battery usage;Device care | (open|go to|show me) [the] battery [settings|page|usage];what is (eating|draining|using) my battery | -
-sound | y | Sounds and vibration;Sound & vibration;Sound;Ringtone;Volume | (open|go to) [the] (sound|volume) settings;change (the|my) (ringtone|notification sound) | -
-storage | y | Storage;Storage, 84% used;Files and storage;Free up space | (open|go to|show me) [the] storage [settings|page];(free up|clear) [some] (space|storage) | battery
-apps | y | Apps;App management;See all apps;Manage apps;Apps & notifications | (open|go to|show me) [the] (apps|app settings|app list|all apps);(manage|see) (all my|the installed) apps | -
-about | y | About phone;Software information;About device;Software update;System | (open|go to|show me) [the] (about phone|software info|phone details|system) [page];which android version is this | -
 layers | r | Layers;Map type;Map details;Satellite;Map layers | (change|open|show) the (map type|map view|map layers|layers|map style);(show|switch to) [the] (satellite|satellite view|terrain|traffic) [view|on the map];satellite (dikhao|view) | -
 nearplaces | r | Restaurants;Petrol;Gas;Hotels;Groceries;Coffee;ATMs;Hospitals;Things to do;Attractions | (show me|find|where are) [the] (places to eat|petrol pumps|hotels|shops|atms|hospitals) [near me|around here|nearby];(khane ki jagah|petrol pump|hotel) dikhao | search
 savedplaces | r | Saved;Your places;Saved places;Lists | (open|show me) [my] (saved places|places|saved list|favourite places) | menu,profile
@@ -179,7 +171,8 @@ startbtn | kv | Start;Begin;Go;Start timer;Start workout | (start|begin) (it|now
 stopbtn | k | Stop;Pause;Reset;Lap | (stop|pause|end) (it|the timer|counting|the stopwatch);(band|stop) karo | -
 newevent | k | Create new event;New event;Add event;Create;+ | (add|create|make) (an|a new) (event|meeting|appointment|entry);(naya|new) event (banao|daalo|add karo) | -
 today | k | Jump to Today;Today;Go to today;Go to current date | (go|jump|take me) (to|back to) (today|today's date);aaj (pe jao|ka dikhao) | -
-monthview | k | Month;Month view;December;Week;Day;Schedule;Change view | (show|open|switch to) [the] (month|month view|week|week view|day view|schedule);(poora|whole) month dikhao | menu
+monthview | k | Month;Month view;Schedule;Change view | (show|open|switch to) [the] (month|month view|schedule|schedule view);(poora|whole) month dikhao | menu
+weekview | k | Week;Week view;3 days;Day | (show|open|switch to) [the] (week|week view|whole week|day view);week (dikhao|kholo) | menu
 newnote | k | New note;Take a note…;Create note;Add note;New text note;+ | (write|create|make|take|start|add) (a|a new) note [here];(naya|new) note (likho|banao|rayi) | -
 newlist | k | New list;Checklist;Add list;Tick boxes;Create a task;New task;Add task | (make|create|start|add) (a|a new) (list|checklist|task|to do) | -
 dialpad | h | Keypad;Dial pad;Key pad;Dialpad | (open|show) [the] (dial pad|keypad|number pad|dialer);let me type a number | -
