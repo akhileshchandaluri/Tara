@@ -73,8 +73,8 @@ class Hands : AccessibilityService() {
     /** From when until when a touch on the screen is Tara's own. Any other touch is the person taking over. */
     private var mine = 0L
     private var since = 0L
-    /** Until when a press she made without touching the glass may still be reported as a touch. */
-    private var poked = 0L
+    /** Until when a press she made without touching the glass may still be reported as a touch. On a slow phone that takes seconds. */
+    private var poked = 0L; private val ECHO = 4000L
     /**
      * Whether a touch made [at] this moment was hers. The news of it can arrive much later, so its own time is what counts.
      * A finger comes from the touch screen, which has a number of its own, so it is never mistaken for hers. Her presses are
@@ -119,14 +119,23 @@ class Hands : AccessibilityService() {
         val watch = gaze.wanted
         serviceInfo = (serviceInfo ?: return).apply {
             eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or (if (closely || watch) AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED or AccessibilityEvent.TYPE_WINDOWS_CHANGED or AccessibilityEvent.TYPE_VIEW_SCROLLED or AccessibilityEvent.TYPE_VIEW_CLICKED else 0) or
-                (if (closely) AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_VIEW_LONG_CLICKED or AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED else 0)
+                (if (closely) AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED or AccessibilityEvent.TYPE_VIEW_CLICKED or AccessibilityEvent.TYPE_VIEW_LONG_CLICKED or AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED else 0)
             notificationTimeout = if (closely) 0 else if (watch) 120 else 60
         }
         if (!watch) gaze.forget()
     }
 
+    /** What an app has just said in one of those little windows that go away by themselves, and when: "Added to cart", "Not available in your region". */
+    @Volatile private var word: Pair<String, Long>? = null
+    fun told(since: Long): String? = word?.takeIf { it.second >= since }?.first
+
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
         val app = e.packageName?.toString()
+        // Notifications come this way too. They are none of her business here, and nothing has changed on the screen.
+        if (e.eventType == AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED) {
+            if (app != packageName && e.className?.contains("Toast") == true) e.text.joinToString(" ").trim().removeSuffix(app?.let(Tara.apps::label).orEmpty()).trim().take(160).takeIf { it.isNotEmpty() }?.let { word = it to SystemClock.uptimeMillis(); Log.i("Tara", "The app says: “$it”") }
+            return
+        }
         // Her own bubble changes with every step. Waiting for that to calm down would only slow her.
         if (app != packageName) changed = SystemClock.uptimeMillis()
         if (e.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && app != null) { arrived = app to changed; if (buddy.inTheWay(app)) buddy.shy(true) }
@@ -299,7 +308,7 @@ class Hands : AccessibilityService() {
                 looked = now; val l = if (painted) glance() else bare(); val p = l?.scene?.print()
                 if (l != null && p != null) { last = l; if (p != before && p == print) return l; print = p }
             } else if (print != before) return last
-            if (SystemClock.uptimeMillis() - since > most) return last
+            if (SystemClock.uptimeMillis() - since > most || (word?.second ?: 0) >= since && now - since > 150) return last
             delay(if (print != before) 48 else 14)
         }
     }
@@ -391,6 +400,8 @@ class Hands : AccessibilityService() {
         fun flipped() = lever?.let { (x, was) -> runCatching { x.refresh() && x.isChecked != was }.getOrDefault(false) } == true
         var after = brings(before, at, if (lever != null) 1700 else 850, painted)
         if (lever != null && flipped()) { calm(60, 500); return a.done("Tapped ${Names.short(name)}", Tara.apps.label(l.scene.app)) }
+        // The app has answered. Pressing it again wouldn't make the answer any better.
+        told(at)?.let { w -> return if (Guard.refuses(w)) a.no("${Tara.apps.label(l.scene.app)} says: “$w”") else a.done("Tapped ${Names.short(name)}", "“$w”") }
         // Some buttons only listen to one of the two ways of pressing. If nothing at all has come of the first, the other one is tried once,
         // but never with something that would be undone or done twice.
         if (after != null && !hold && after.scene.print() == before && !Guard.isFinal(name) && !TWICE.containsMatchIn(name)) {
@@ -428,7 +439,7 @@ class Hands : AccessibilityService() {
     private suspend fun press(l: Look, n: Node, hold: Boolean, other: Boolean = false): Boolean {
         val t = l.scene.touchable(n)
         buddy.fly(n.box.x, n.box.y)
-        if (n.painted) { poked = SystemClock.uptimeMillis() + 1500; read = null; finger(n.box.x, n.box.y, if (hold) 650 else 60); return true }
+        if (n.painted) { poked = SystemClock.uptimeMillis() + ECHO; read = null; finger(n.box.x, n.box.y, if (hold) 650 else 60); return true }
         val real = l.real(t); val own = l.real(n)
         if (!real.refresh() || !own.refresh()) return false
         val r = Rect().also(own::getBoundsInScreen)
@@ -437,7 +448,7 @@ class Hands : AccessibilityService() {
         // On web pages whole sections call themselves clickable. Pressing one of those does nothing, so only a control about the size of its label counts.
         val far = t.at != n.at && (t.box.area > n.box.area * 14 || t.box.height > l.scene.height / 4)
         // Android tells every window about a press made this way as if a finger had touched the screen.
-        poked = SystemClock.uptimeMillis() + 1500
+        poked = SystemClock.uptimeMillis() + ECHO
         // Many web pages only answer to a finger on the glass, because that is all they ever expected.
         val touch = web(real) != other
         val ok = if (far || touch && !hold) false else if (hold) real.performAction(AccessibilityNodeInfo.ACTION_LONG_CLICK) else real.performAction(AccessibilityNodeInfo.ACTION_CLICK)
