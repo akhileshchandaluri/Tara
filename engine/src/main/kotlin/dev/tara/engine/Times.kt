@@ -168,8 +168,9 @@ object Times {
             if (h.value != Math.floor(h.value) || h.value > 59) return null
             hour = h.value.toInt()
             i = h.end
-            if (low(t, i) in setOf("past", "to")) {
-                val real = Numbers.read(t, i + 1) ?: return null
+            // "Ten to seven" is a time. "At seven to call papa" is one as well, and a different one.
+            val real = if (low(t, i) in setOf("past", "to")) Numbers.read(t, i + 1)?.takeIf { it.value in 1.0..12.0 } else null
+            if (real != null) {
                 if (low(t, i) == "past") { minute = hour; hour = real.value.toInt() }
                 else { minute = 60 - hour; hour = if (real.value.toInt() == 1) 12 else real.value.toInt() - 1 }
                 i = real.end

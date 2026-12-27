@@ -59,7 +59,7 @@ internal object Rules {
             }
         }
         val clean = what.removePrefix("to ").removeSuffix(" ki").removeSuffix(" ke liye").trim()
-        if (clean.isBlank() || LOOSE.containsMatchIn(clean)) return null
+        if (clean.isBlank() || LOOSE.containsMatchIn(clean) || clean in setOf("at", "on", "by", "in", "for", "around", "every")) return null
         return act(Act.Remind(clean.replaceFirstChar(Char::uppercase), at))
     }
 
@@ -100,6 +100,7 @@ internal object Rules {
             // "Remind me when I reach home" is about a place, which Tara can't notice yet.
             if (LOOSE.containsMatchIn(it.text("what")!!)) null else needWhen("remind me to ${it.text("what")}")
         }
+        on(90, "remind me {w:when}", "[@make] [a|an] reminder [for|at] {w:when}") { Need(Gap("Remind you of what?", listOf(Choice("Drink water", "drink water"), Choice("Take a break", "take a break")), "${it.whole} to")) }
         on(83, "remind me", "[@make] [a|an|new] reminder") { Need(Gap("Remind you of what?", listOf(Choice("Drink water", "drink water"), Choice("Take a break", "take a break")), "remind me to")) }
 
         on(85, "[@make|schedule|book|new|plan] [a|an|new] event [called|named|titled|for|about|:] {title:text} {w:when} [(at|in) {place:text}]",
@@ -599,6 +600,7 @@ internal object Rules {
         on(94, "stop [it|that|now|tara|everything]", "cancel [it|that|this|everything]", "never mind", "nevermind", "(abort|halt|enough)", "(ruko|ruk jao|bas|rehne|chhodo|chodo)", "forget it", "leave it") { self(SelfOp.STOP) }
         on(95, "(update|upgrade) (yourself|tara)", "(check|look) for [a|an|any] [new|newer] (update|updates|version|versions) (of|for) (yourself|you|tara)", "is there [a|any] (new|newer) (version|update) (of|for) (you|yourself|tara)", "is there [a|an|any] (update|updates) for (you|yourself|tara)", "is there [a|any] (new|newer) version [out|available]", "do you have [a|an|any] [new|newer] (update|updates|version)", "are you up to date") { self(SelfOp.UPDATE) }
         on(95, "[i (want|would like) to] (send|give|leave|write) [some|my] feedback (about|on|for|to) (you|tara|your (maker|developer|creator))", "i have [some|an|a] (feedback|idea|suggestion|complaint) (about|for) (you|tara|your (maker|developer|creator))", "report a (bug|problem) (with|in) (you|tara)") { self(SelfOp.FEEDBACK) }
+        on(95, "[i (want|would like) to] (give|leave) (tara|you|your (maker|repo|repository|project)) a star [on github]", "[i (want|would like) to] star (tara|you|your (repo|repository|project)) [on github]", "how (can|do) i (support|star) (tara|you|your maker|this project)", "[i (want|would like) to] support (tara|your maker|this project)", "open (your|taras) [page on] github [page|repo|repository]") { self(SelfOp.STAR) }
         on(94, "help [me]", "what can (you|i) (do|say|ask)", "[show|list] [me] [all|the|your] commands", "[show] examples", "(kya kya|kya) kar sakte ho", "how does this work", "how do i use (this|you)") { self(SelfOp.HELP) }
         on(86, "teach [you|tara] [to|how to|a skill|a routine|something] [new]", "(watch|learn from) me", "let me (show|teach) you [something|how]", "record a (skill|routine|task|macro)", "learn [a] [new] (skill|routine|task)") { act(Act.Teach()) }
         on(84, "teach (you|tara) [to|how to] {x:text}", "(learn how to|let me show you how to|watch me|i will teach you to|record a skill for|record a routine for) {x:text}", "(learn|watch|remember|see|look|notice|save) how i {x:text}", "(remember|save) how to {x:text}", "(let me|i will|i|now i) (teach|show) you [how] (i|to) {x:text}", "learn [this|a|my|the] [new] way (i|to) {x:text}") { act(Act.Teach(it.text("x")!!.replaceFirstChar(Char::uppercase))) }
