@@ -211,6 +211,11 @@ remind me every day at 8 pm to take medicine => Remind(text=Take medicine, at=Mo
 remind me to take medicine every day at 8 pm => Remind(text=Take medicine, at=Moment(inSeconds=null, date=null, time=20:00, days=[1, 2, 3, 4, 5, 6, 7], every=null), ring=false)
 remind me to call home => ASKS When?
 remind me => ASKS Remind you of what?
+remind me at 7 => ASKS Remind you of what?
+remind me tomorrow => ASKS Remind you of what?
+remind me at seven to call papa => Remind(text=Call papa, at=Moment(inSeconds=null, date=null, time=19:00, days=[], every=null), ring=false)
+remind me tomorrow at eight to call papa => Remind(text=Call papa, at=Moment(inSeconds=null, date=2026-12-23, time=08:00, days=[], every=null), ring=false)
+remind me at ten to seven to leave => Remind(text=Leave, at=Moment(inSeconds=null, date=null, time=18:50, days=[], every=null), ring=false)
 set a reminder to buy milk at 7 pm => Remind(text=Buy milk, at=Moment(inSeconds=null, date=null, time=19:00, days=[], every=null), ring=false)
 set a reminder for 5 pm to water the plants => Remind(text=Water the plants, at=Moment(inSeconds=null, date=null, time=17:00, days=[], every=null), ring=false)
 don't let me forget to lock the door at 10 pm => Remind(text=Lock the door, at=Moment(inSeconds=null, date=null, time=22:00, days=[], every=null), ring=false)
@@ -415,6 +420,11 @@ open github.com => Link(url=https://github.com)
 github.com => Link(url=https://github.com)
 https://example.com/a?b=1 => Link(url=https://example.com/a?b=1)
 open example.com/path => Link(url=https://example.com/path)
+go to openlibrary.org and search for wings of fire => Link(url=https://openlibrary.org) ; Job(goal=Search for wings of fire, app=Chrome, id=com.android.chrome, or=null)
+go to open library dot org and search for wings of fire => Link(url=https://openlibrary.org) ; Job(goal=Search for wings of fire, app=Chrome, id=com.android.chrome, or=null)
+open chrome and go to w three schools dot com => Open(app=Chrome, id=com.android.chrome) ; Link(url=https://w3schools.com)
+open w3schools.com and then open the css tutorial => Link(url=https://w3schools.com) ; Job(goal=Open the css tutorial, app=Chrome, id=com.android.chrome, or=null)
+take me to cricbuzz.com => Link(url=https://cricbuzz.com)
 go to youtube.com => Link(url=https://youtube.com)
 open mail.google.com => Link(url=https://mail.google.com)
 # camera & keys
@@ -864,7 +874,9 @@ on this screen, tick every box => Job(goal=tick every box, app=null, id=null, or
 search cats on youtube => Search(query=cats, site=YOUTUBE)
 find cats on youtube => Search(query=cats, site=YOUTUBE)
 watch cats on youtube => Play(query=cats, site=YOUTUBE)
-star wars on netflix => Ask(text=star wars on netflix, about=null, or=null)
+open photos and show me the screenshots => Job(goal=show me the screenshots, app=Photos, id=com.google.android.apps.photos, or=null)
+open spotify and go to the settings => Job(goal=Go to the settings, app=Spotify, id=com.spotify.music, or=null)
+star wars on netflix => Job(goal=Star wars, app=Netflix, id=com.netflix.mediaclient, or=null)
 like a rolling stone on spotify => Search(query=like a rolling stone, site=SPOTIFY)
 # showing
 circle the search button => Point(label=search button, app=null, id=null)
