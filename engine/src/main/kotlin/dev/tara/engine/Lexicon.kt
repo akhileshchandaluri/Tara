@@ -4,12 +4,14 @@ data class AppName(val label: String, val id: String)
 data class Person(val name: String, val numbers: List<String> = emptyList(), val starred: Boolean = false)
 
 /** What this particular phone knows about: its apps, its people and the routines its owner has made. */
-class Lexicon(val apps: List<AppName>, val people: List<Person>, val routines: List<Routine>, /** The apps things were last done in, newest first. */ val used: List<String> = emptyList()) {
+class Lexicon(val apps: List<AppName>, val people: List<Person>, val routines: List<Routine>, /** The apps things were last done in, newest first. */ val used: List<String> = emptyList(), /** What she does by herself at this moment, reminders included. */ val plans: () -> List<Plan> = { routines.map(Plan::of) }, /** The browser links open in, when somebody has chosen one. */ val browser: String? = null) {
     internal val appFinder = Finder(apps) { it.label }
     internal val peopleFinder = Finder(people) { it.name }
+    /** Whether [name] is somebody she knows, or an app that is here. */
+    fun knows(name: String): Boolean = peopleFinder.only(name) != null || appFinder.only(name) != null
 
     companion object {
-        fun of(apps: List<AppName> = emptyList(), people: List<Person> = emptyList(), routines: List<Routine> = emptyList(), used: List<String> = emptyList()) = Lexicon(apps, people, routines, used)
+        fun of(apps: List<AppName> = emptyList(), people: List<Person> = emptyList(), routines: List<Routine> = emptyList(), used: List<String> = emptyList(), plans: () -> List<Plan> = { routines.map(Plan::of) }, browser: String? = null) = Lexicon(apps, people, routines, used, plans, browser)
     }
 }
 
