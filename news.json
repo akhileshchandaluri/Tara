@@ -1,16 +1,16 @@
 {
-  "code": 24,
-  "name": "0.10.7",
-  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.7/Tara-0.10.7.apk",
-  "size": 113361497,
-  "sha256": "b57ded6c88374bc8f4c5f378a0e30ce0f80bfe2c1d0293648a5257cae90df503",
+  "code": 25,
+  "name": "0.10.8",
+  "apk": "https://github.com/akhileshchandaluri/Tara/releases/download/v0.10.8/Tara-0.10.8.apk",
+  "size": 113485177,
+  "sha256": "7735209d4f0e5453d59403245349ff7c764c4d84ed70c615d495996fc9206dd0",
   "signer": "3c6ca4f7b5b593572999e37b17f304bdc86ca49f2450a7135480fc899857e333",
   "minSdk": 28,
   "notes": [
-    "Warns you the moment you open a message that looks like a trick, in any app with a chat, and the warning now stays for 20 seconds. In 0.10.6 it was gone after three, which is no time to read it",
-    "“Show me the screenshot with…” opens the right picture, also when the photo app still had another one open",
-    "A note below a timetable, such as “Doors close at 9:45”, is no longer taken for one more exam, and a rule you say twice is kept once",
-    "“Is there a new version” asks her for one"
+    "Say it again and she notices her own mistake. If “open Chrome and play chess” went wrong, “chess” is enough, or “no, I said chess”: she stops at once, takes the wrong thing back and tries another meaning, never the same one twice. When she can't tell what you meant, she asks. It isn't made for certain apps or sentences, and it happens on the phone itself",
+    "“Open Chrome and play chess” now ends at a board. She finds the page, starts a game against the computer and plays it",
+    "Better in apps and on websites she has never seen. “Go to openlibrary.org and search for the alchemist” opens the address at once instead of typing it, “search for” works in every app that has a search box, without FreeAI, and when an app says no in one of those little pop-ups, she tells you instead of pressing again",
+    "“Stop reminding me about the umbrella”, “delete my morning routine”, “move the rent reminder to ten”: she finds the right one whatever you call it, and “undo” brings it back. “Show my reminders” lists them all"
   ],
   "form": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScNQAY3HQtMthXq5v5_8Deg7GAzRm0UGNe2oUfdqaXNCHfVmA/formResponse",
