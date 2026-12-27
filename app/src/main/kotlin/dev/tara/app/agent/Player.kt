@@ -44,7 +44,7 @@ import java.io.ByteArrayOutputStream
 
 /** What the way into a game means, whatever its buttons are called. */
 private val WAY = listOf("play against the computer", "start the game")
-private const val SURE = .82f
+private const val SURE = .7f
 private val PEOPLE = Regex("(?i)\\b(?:online|friends?|live|rated|ranked|tournament|arena|multiplayer|world|opponents?|two players|2 players|nearby)\\b")
 
 /**
@@ -98,12 +98,17 @@ class Player(private val runner: Runner, private val store: Store, private val t
 
     /** Past the menu by herself: against the computer, and then start. Never against people, who didn't agree to play against her. */
     private suspend fun through(h: Hands, a: Act): Boolean {
-        val used = HashSet<String>()
+        val used = HashMap<String, Int>()
+        // A window can have a button with the name of the one that opened it. Those are two. And a page that has only just come sleeps through the first touch.
+        fun spot(p: dev.tara.engine.Finger.Pick) = "${p.label} ${p.node.box.x / 40} ${p.node.box.y / 40}"
+        fun next(s: dev.tara.engine.Scene) = WAY.firstNotNullOfOrNull { w -> dev.tara.engine.Finger.own?.pick(w, s)?.takeIf { it.sure > SURE && (used[spot(it)] ?: 0) < 2 && !PEOPLE.containsMatchIn(it.label) && !dev.tara.engine.Guard.spends(it.label, s.app) } }
+        // A page in a browser comes in pieces, and its buttons come last.
+        if ((a as? Act.Game)?.id in dev.tara.engine.BROWSERS) { val end = android.os.SystemClock.elapsedRealtime() + 9000; while (android.os.SystemClock.elapsedRealtime() < end && h.see()?.scene?.let(::next) == null && seen(h) == null) delay(200) }
         for (n in 0..4) {
-            val end = android.os.SystemClock.elapsedRealtime() + (if (n == 0) 0 else 1200); do { if (seen(h) != null) return true } while (android.os.SystemClock.elapsedRealtime() < end && h.see()?.scene?.let { s -> WAY.any { w -> dev.tara.engine.Finger.own?.pick(w, s)?.let { it.sure > SURE && it.label !in used } == true } } != true)
+            val end = android.os.SystemClock.elapsedRealtime() + (if (n == 0) 0 else 1200); do { if (seen(h) != null) return true } while (android.os.SystemClock.elapsedRealtime() < end && h.see()?.scene?.let { s -> WAY.any { w -> dev.tara.engine.Finger.own?.pick(w, s)?.let { it.sure > SURE && (used[spot(it)] ?: 0) < 2 } == true } } != true)
             val l = h.see() ?: return false; val s = l.scene; if (s.offLimits() != null) return false
-            val p = WAY.firstNotNullOfOrNull { w -> dev.tara.engine.Finger.own?.pick(w, s)?.takeIf { it.sure > SURE && it.label !in used && !PEOPLE.containsMatchIn(it.label) && !dev.tara.engine.Guard.spends(it.label, s.app) } } ?: return false
-            used += p.label; Log.i("Tara", "On the way to the board: ${p.label}, ${(p.sure * 100).toInt()}%"); runner.saying("Tapping ${p.label.take(30)}")
+            val p = next(s) ?: return false
+            used.merge(spot(p), 1, Int::plus); Log.i("Tara", "On the way to the board: ${p.label}, ${(p.sure * 100).toInt()}%"); runner.saying("Tapping ${p.label.take(30)}")
             if (h.closely { h.tap(a, l, p.node) }.status == Status.FAILED) return false
             runner.step("Tapped ${p.label.take(30)}", true); h.settle(200, 2000)
         }
@@ -117,9 +122,18 @@ class Player(private val runner: Runner, private val store: Store, private val t
         var t = table(h)?.takeIf { ChessEye.plausible(it.view) }
         val chess = a.name == null || a.id != null && a.id == h.front() && t != null || Names.plain(a.name!!).contains("chess")
         if (t == null || !chess) {
-            val here = h.front(); val said = a.name?.let(Names::plain)
+            val said = a.name?.let(Names::plain)
+            // "Open Chrome and play chess": in a browser a game is a page, and that has to be found first.
+            if (a.id in dev.tara.engine.BROWSERS && said != null && (h.front() != a.id || said !in Names.plain(about(h)))) {
+                runner.saying("Finding ${a.name} in ${Tara.apps.label(a.id!!)}")
+                val o = Tara.errands.link(Act.Link(if (chess) "https://lichess.org/?any#ai" else dev.tara.engine.Site.WEB.link("play ${a.name} online free")), a.id); if (o.status != Status.SENT && o.status != Status.DONE) return Reply.Ends(o.copy(act = a))
+                // The first start of a browser takes some phones ten seconds. Opening it a second time would only lose the page.
+                if (!h.comes(a.id!!, 15_000)) return Reply.Ends(a.no("${Tara.apps.label(a.id!!)} didn't open."))
+                h.settle(400, 7000); t = seen(h)
+            }
+            val here = h.front()
             // Asked for by name, and nothing in front has anything to do with it. A page in a browser counts too.
-            if (said != null && here != a.id && (here == null || h.home(here) || said !in Names.plain(about(h)))) {
+            if (said != null && here != a.id && a.id !in dev.tara.engine.BROWSERS && (here == null || h.home(here) || said !in Names.plain(about(h)))) {
                 if (a.id == null) return missing(a, h)
                 val o = open(h, a); if (o != null) return Reply.Ends(o)
                 h.settle(200, 3000)
@@ -136,6 +150,7 @@ class Player(private val runner: Runner, private val store: Store, private val t
                 if (t == null) { val end = android.os.SystemClock.elapsedRealtime() + 2500; while (t == null && android.os.SystemClock.elapsedRealtime() < end) { delay(250); t = seen(h) } }
                 if (t == null && underWay()) t = around(h, listOf(dev.tara.engine.Way.UP, dev.tara.engine.Way.UP, dev.tara.engine.Way.UP, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN, dev.tara.engine.Way.DOWN))
                 if (t == null) {
+                if (a.id in dev.tara.engine.BROWSERS && !talk.reaches()) return Reply.Ends(a.no("The page doesn't load. Check your internet connection."))
                 if (talk.link == null) return Reply.Ends(a.no("Open the board and ask again. With FreeAI connected, Tara finds her own way there."))
                 val r = worker.reach(a, "Start a new game of chess against the computer on this phone, and get to the board. If a choice has to be made, take the easiest level and the white pieces.", allow) { seen(h) != null || underWay() && looked++ < 3 && around(h, listOf(dev.tara.engine.Way.UP)) != null }
                 if (r != null) return r
@@ -161,9 +176,9 @@ class Player(private val runner: Runner, private val store: Store, private val t
         val options = (if (chess) listOf(Row("On lichess.org", "In the browser, against the computer")) else emptyList()) + Row("Find a ${a.name!!.lowercase()} app", "Opens the Play Store")
         val i = runner.ask(p = Pick("There's no ${a.name!!.lowercase()} app here", options)) as? Int ?: return Reply.Ends(Outcome(a, Status.STOPPED, "Left it there", null))
         if (!chess || i == 1) return Reply.Ends(Tara.errands.search(Act.Search(a.name!!, dev.tara.engine.Site.PLAY_STORE)).copy(act = a))
-        Tara.errands.link(Act.Link("https://lichess.org/setup/ai"))
+        Tara.errands.link(Act.Link("https://lichess.org/?any#ai"))
         h.settle(400, 6000)
-        return Reply.Ends(a.done("Lichess is open", "Press Play there, then ask Tara to play"))
+        return Reply.Ends(a.done("Lichess is open", "Choose your side there, then ask Tara to play"))
     }
 
     // ---- Chess ----

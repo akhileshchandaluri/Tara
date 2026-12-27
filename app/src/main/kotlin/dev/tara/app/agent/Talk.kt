@@ -76,6 +76,9 @@ class Talk(private val context: Context, private val store: Store, private val v
 
     fun online(): Boolean = context.getSystemService(ConnectivityManager::class.java).let { m -> m.getNetworkCapabilities(m.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true }
 
+    /** Whether the internet really answers. A phone can be connected and still get nothing. */
+    fun reaches(): Boolean = context.getSystemService(ConnectivityManager::class.java).let { m -> m.getNetworkCapabilities(m.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true }
+
     /** Gets the connection ready while someone is still typing. Nothing they typed is in it, not even the key. */
     fun warm() {
         val l = link ?: return
