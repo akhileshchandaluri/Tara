@@ -34,7 +34,10 @@ class Weave(private val lexicon: Lexicon, private val reader: Reader, private va
      */
     fun read(text: String, r: Reading, hand: Boolean = false, held: Boolean = hand): Reading? {
         if (r.declined) return null
+        // An address and what is to be done there belong together, and so do an app and what is to be seen in it.
+        if (r.acts.size == 2 && r.acts[0] is Act.Link && r.acts[1] is Act.Job) return null
         val p = joined(parts(text)); if (p.isEmpty()) return null
+        if ((r.acts.singleOrNull() as? Act.Job)?.id != null && p.size == 2 && p[0].kind == Kind.OPEN && p[1].kind == Kind.FETCH) return null
         val w = Names.plain(text)
         if (r.gap != null) return wishes(text, r, p)
         // "Share my latest screenshot with Priya" is two steps in one breath, so the model wavers between them. What it is about is plain all the same.

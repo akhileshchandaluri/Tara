@@ -76,6 +76,8 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         return Reading(text, listOf(Act.Job("Get to know ${app.label}", app.label, app.id, roam = true)))
     }
 
+    private val meanings by lazy { Meanings(lexicon, this) }
+
     internal class Heard(val acts: List<Act>, val gap: Gap?, val score: Int, val sure: Boolean = true)
 
     fun read(raw: String, last: Act? = null): Reading {
@@ -84,11 +86,14 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         // "What's my battery at, look it up in settings" is one question, and where the answer comes from is Tara's business.
         ASIDE.find(text)?.let { m -> val r = read(text.substring(0, m.range.first), last); if (r.gap == null && r.acts.singleOrNull() is Act.Tell) return r.copy(text = text) }
         if (text.length > 1200) return Reading(text, listOf(Act.Ask(text)))
+        // "Study routine off" is no routine with "off" in its blank, so this comes before the routines.
+        standing(text, last)?.let { return it }
         // What somebody has shown her or named themself comes before anything she makes of the words.
         routine(text)?.let { return it.copy(firm = true) }
         roam(text)?.let { return it.copy(firm = true) }
         Usually.told(text)?.let { (name, what) -> return Reading(text, listOf(Act.Learn("${name.replaceFirstChar(Char::uppercase)} is $what")), firm = true) }
-        if (Shoebox.asked(text, clock()) != null) return Reading(text, listOf(Act.Shots(text)), firm = true)
+        // "Open Photos and show me the screenshots" is about a page in that app, and not about what is written on one.
+        if (Shoebox.asked(text, clock()) != null && !Regex("(?i)^\\W*(?:please |ok(?:ay)? |now )*(?:open|launch|start|go to) (?:\\w+ ){1,3}and\\b").containsMatchIn(text.trim().replace(Regex("\\s+"), " "))) return Reading(text, listOf(Act.Shots(text)), firm = true)
         if (Bait.asked(text)) return Reading(text, listOf(Act.Trust), firm = true)
         if (Leaflet.asked(text, clock()) != null) return Reading(text, listOf(Act.Leaflet(text)), firm = true)
         if (OPENS.containsMatchIn(text)) within(text)?.let { r -> if (settle(text, last).acts.singleOrNull().let { it is Act.Open && it.id == null || it is Act.Ask }) return r }
@@ -107,9 +112,11 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         // A question doesn't open an app called "is it", and "find it" is about what can be seen.
         if (mine && a is Act.Message || a is Act.Open && a.id == null && (Brain.asking(text) || plain.endsWith(" kya")) || r.gap != null && (FINDS.matches(plain) || UNDOES.containsMatchIn(plain)) || a != null && doubtful(a, plain)) {
             // "Swiggy se biryani order karo" is no search for all of those words, but something to do in Swiggy.
+            meanings.placed(text, r)?.let { return it }
             return Reading(text, listOf((if (a is Act.Search) Early.mentioned(text, lexicon.apps) else null)?.let { Act.Job(text.trimEnd('.', '!'), it.label, it.id) } ?: Act.Ask(text)))
         }
-        return r
+        // The app that was named is where it is to happen, whatever a rule has made of the rest.
+        return meanings.placed(text, r) ?: r
     }
 
     /** What a pattern caught, but what makes no sense as what it was caught for. Somebody has to understand the whole sentence then. */
@@ -144,6 +151,7 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         if (Here.handles(text)) return Reading(text, listOf(Act.Ask(text)))
         Inside.find(text, { id -> lexicon.apps.any { it.id == id } })?.let { return Reading(text, listOf(Act.Link(it))) }
         link(text)?.let { return Reading(text, listOf(it)) }
+        visit(text)?.let { return Reading(text, it, firm = true) }
         understand(text, t, now)?.let { h -> return Reading(text, tidy(h.acts).map { again(it, text, last) }, h.gap, h.sure) }
         if (last != null) follow(text, t, last, now)?.let { return Reading(text, listOf(it)) }
         Answers.of(text, t, now)?.let { return Reading(text, listOf(it)) }
@@ -529,11 +537,22 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
 
     // ---- Routines, links and follow-ups ----
 
+    /** "Stop reminding me about the umbrella", "delete my morning routine", and "switch it on again" right after that. */
+    private fun standing(text: String, last: Act?): Reading? {
+        (last as? Act.Plans)?.let { Standing.after(text, it) }?.let { return Reading(text, listOf(it), firm = true) }
+        val r = Standing.asked(text, lexicon.plans, clock()) { settle(it, null) } ?: return null; val a = r.acts.firstOrNull() as? Act.Plans ?: return r
+        // "Remove the reminder in Keep" is about that app, unless one of hers has to do with it.
+        val app = Early.mentioned(text, lexicon.apps) ?: return r
+        return r.takeIf { lexicon.plans().any { p -> p.id in a.ids && Names.plain(app.label) in Names.plain(p.name + " " + p.deeds.joinToString(" ") { Say.plan(it).big }) } }
+    }
+
     private fun routine(text: String): Reading? {
         if (lexicon.routines.isEmpty()) return null
         var said = Names.plain(text)
         for (lead in listOf("run ", "start ", "do ", "begin ", "play ", "launch ", "tara ", "hey tara ")) if (said.startsWith(lead)) said = said.removePrefix(lead)
         for (tail in listOf(" routine", " mode", " karo", " chalao", " shuru karo")) if (said.endsWith(tail)) said = said.removeSuffix(tail)
+        // "Start my wind down routine", unless one of them is really called "My evening".
+        if (lexicon.routines.none { Names.plain(it.name).let { n -> n == said || n.startsWith("my ") || n.startsWith("the ") } }) said = said.removePrefix("my ").removePrefix("the ")
         // "Check the attendance of chemistry", after she was shown how it goes for physics.
         for (r in lexicon.routines) r.say?.let { s ->
             val p = Names.plain(s.replace(ITEM, " qqq ")).split(' ').joinToString(" ") { if (it == "qqq") "(.{2,60}?)" else Regex.escape(it) }; val m = Regex("^$p$").find(said) ?: return@let; val low = m.groupValues[1].split(' ')
@@ -554,6 +573,19 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         val item = Words.slice(text, t, at + words.size, t.size)
         if (item.isEmpty() || item.lowercase() in setOf("mode", "routine", "karo", "please", "now")) return Reading(text, gap = Gap("${hit.name} what?", listOfNotNull(hit.sample).map { Choice(it, "${hit.name} $it") }, hit.name))
         return if (Routine.usable(item)) Reading(text, listOf(Act.Run(hit.id, item))) else null
+    }
+
+    /**
+     * "Go to openlibrary.org and search for wings of fire": the address opens at once, in one step and without anybody typing it, and the rest is done there.
+     * Spoken it is "open library dot org".
+     */
+    private fun visit(text: String): List<Act>? {
+        var s = text.trim().trimEnd('.', '!', '?').replace(Regex("\\s+"), " "); val spoken = DOT.containsMatchIn(s); if (spoken) s = DOT.replace(s) { "." + it.groupValues[1].lowercase() }
+        val m = (if (spoken) VISITS_SAID else VISITS).find(s) ?: return null
+        val host = (if (spoken) m.groupValues[2].lowercase().split(' ').joinToString("") { w -> DIGITS.indexOf(w).takeIf { it >= 0 }?.toString() ?: w } else m.groupValues[2].lowercase()); if (host.substringAfterLast('.') !in TLDS || host.count { it == '.' } == 0) return null
+        val url = Act.Link("https://$host${m.groupValues[3]}"); val rest = m.groupValues[4].trim(); val named = m.groupValues[1].trim(); if (rest.isEmpty() && named.isEmpty()) return listOf(url)
+        val web = named.takeIf { it.isNotEmpty() }?.let { lexicon.appFinder.only(it)?.item }?.takeIf { it.id in BROWSERS } ?: lexicon.apps.firstOrNull { it.id == lexicon.browser } ?: lexicon.apps.firstOrNull { it.id in BROWSERS } ?: return null
+        return if (rest.isEmpty()) listOf(url) else listOf(url, Act.Job(rest.replaceFirstChar(Char::uppercase), web.label, web.id))
     }
 
     private fun link(text: String): Act? {
@@ -634,6 +666,10 @@ class Reader(private val lexicon: Lexicon, private val clock: () -> LocalDateTim
         private val FINDS = Regex("^(?:(?:please|can you|could you|let me|just|now|ok|okay) )*(?:find|search|look for|get|see) (?:it|that|this|them|him|her|one)(?: (?:for me|please|now))*$")
         private val LIKES = Regex("^(?:(?:please|can you|could you|now|ok|okay) )*(?:like|love|heart|dislike) (?:this|that|the|it)(?: (?:song|track|video|reel|post|photo|picture|short|one|tweet|please|now|too|also))*$")
         private val WITHIN = Regex("(?i)^((?:(?:please|can you|could you|hey|ok|okay|tara|now)[\\s,]+)*(?:open|go to|show(?: me)?|find|take me to|see|view|check|bring up|pull up)\\s+.{2,60}?)\\s+(?:in|on|from|inside|within|under)\\s+(?:the |my )?(.{2,30}?)(?: app)?[.!?]?$")
+        private val DOT = Regex("(?i)\\s*\\bdot\\s+(com|org|in|net|io|co|gov|edu|info|dev|ai|app|tv|me|ac|nic)\\b"); private val DIGITS = "zero one two three four five six seven eight nine".split(' ')
+        private const val GOES = "(?i)^\\W*(?:please |can you |could you |ok(?:ay)?,? |now |hey |tara,? |just )*(?:(?:open|launch|start|use) (?:the |my )?((?:\\w+ ){0,2}?(?:chrome|browser|firefox|brave|edge|opera|internet))(?:,| and(?: then)?| then)? )?(?:go to|open|visit|browse|load|show me|take me to|navigate to|check|get on)\\s+(?:the |website |site |web ?page |page )*(?:https?://)?"
+        private const val THEN = "(?:\\s*,?\\s*(?:and then|and|then|,)\\s+(.+))?$"
+        private val VISITS = Regex(GOES + "((?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,})(/\\S*)?" + THEN); private val VISITS_SAID = Regex(GOES + "((?:[a-z0-9][a-z0-9-]* ){0,3}(?:[a-z0-9][a-z0-9-]*\\.)+[a-z]{2,})(/\\S*)?" + THEN)
         private val OPENS = Regex("(?i)^(?:(?:please|can you|could you|hey|ok|okay|tara|now)[\\s,]+)*(?:open|go to|show|find|take me to|see|view|check|bring up|pull up)\\b")
         private val ROAMS = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|go and|go)[\\s,]+)*(?:learn|get to know|explore|study|map(?: out)?|look around(?: in)?|walk through|find your way (?:around|in|through)|learn your way (?:around|in|through)) (?:the |my )?(.{2,40}?)[.!]?$")
         private val HOWTO = Regex("(?i)^(?:(?:please|can you|could you|will you|hey|ok|okay|tara|now|just)[\\s,]+)*(?:show me (?:how (?:to|i can|i could|do i|you)|the way to)|teach me (?:how )?to|guide me (?:through (?:how to )?|to |how to |on how to )|walk me through (?:how to )?|help me learn (?:how )?to|i want to learn (?:how )?to|how (?:do|can|could|should|would) (?:i|we|you) |how to |tell me how to )(.+)$")
