@@ -428,15 +428,39 @@ private fun Idle(desk: Desk, small: Boolean, roomy: Boolean, wind: () -> Float, 
         }
         if (roomy) {
             var at by remember { mutableStateOf(Offset.Zero) }
-            Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { at = it.positionInParent().let { q -> Offset(0f, q.y) } }) {
-                Kites(likely.map { it to mind.reader.read(it).acts.firstOrNull() }, { tara() - at }, wind = wind) { s, c -> from(c + at); desk.go(s) }
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { at = it.positionInParent().let { q -> Offset(0f, q.y) } }) {
+                // With little room, the one in the middle would only hide behind her.
+                Kites((if (maxHeight < 270.dp) likely.take(2) else likely).map { it to mind.reader.read(it).acts.firstOrNull() }, { tara() - at }, wind = wind) { s, c -> from(c + at); desk.go(s) }
             }
         } else {
             Box(Modifier.weight(1f)) { Flex(if (small) "What do you need?" else greeting(Clockwork.local(now).hour), Modifier.fillMaxWidth(.70f).padding(start = 22.dp, top = 24.dp), color = h.ink, max = 36.sp, lines = 2, weight = 860f, title = true) }
             Sheet { likely.forEach { Offer(it) { desk.go(it) } } }
         }
-        Box(Modifier.onSizeChanged { slips(it.height.toFloat()) }) { Slips(desk) }
+        Column(Modifier.onSizeChanged { slips(it.height.toFloat()) }) { if (!small) Fond(); Slips(desk) }
         Gap(4.dp)
+    }
+}
+
+/** Asks once whether they like her, after ten things that went well. Both answers close it for good, and so does a week without one. */
+@Composable
+private fun Fond() {
+    val prefs by Tara.store.prefs.flow.collectAsStateWithLifecycle(); val diary by Tara.store.diary.flow.collectAsStateWithLifecycle(); val fresh by Tara.store.fresh.flow.collectAsStateWithLifecycle()
+    // A new version comes first. One card at a time is enough.
+    val due = remember(prefs.fond, prefs.fondSince, diary.size, fresh.news) { Tara.store.fond() && Tara.updater.newer(fresh) == null }; if (!due) return
+    val p = LocalPaints.current; val c = LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (prefs.fondSince == 0L) Tara.store.prefs.change { it.copy(fondSince = System.currentTimeMillis()) } }
+    Sheet(Modifier.widthIn(max = 640.dp)) {
+        Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+            Box(Modifier.size(52.dp).clip(RoundedCornerShape(17.dp)).background(p.star), Alignment.Center) { Icon(Glyph.STAR, color = p.onStar, size = 30.dp, pen = 2.2f) }
+            Column(Modifier.weight(1f)) {
+                Flex("Do you like Tara?", Modifier.fillMaxWidth(), max = 27.sp, lines = 1, weight = 840f)
+                Words("She’s free and open source. A star on GitHub helps other people find her.", Modifier.padding(top = 2.dp), Type.small, p.soft)
+            }
+        }
+        Row(Modifier.padding(top = 10.dp, bottom = 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Press("Star on GitHub", glyph = Glyph.STAR, tone = Tone.MAIN) { Tara.store.prefs.change { it.copy(fond = 1) }; c.visit(dev.tara.app.data.Maker.HOME) }
+            Press("No thanks", tone = Tone.QUIET) { Tara.store.prefs.change { it.copy(fond = 2) } }
+        }
     }
 }
 

@@ -49,6 +49,7 @@ enum class Glyph(private val d: String) {
     TRASH("M5 7h14M9 7V4.5h6V7M7 7l1 13.5h8L17 7"), PENCIL("M5 19l.8 -3.8L16 5l3 3L8.8 18.2zM13.5 7.5l3 3"), SHARE("M12 15V4M8 7.5L12 3.5l4 4M5.5 12.5v7.5h13v-7.5"), HELP("M9 9a3 3 0 1 1 4.5 2.6c-1 .6 -1.5 1.1 -1.5 2.4M12 17.5v.01"),
     KEYBOARD("M3.5 6.5h17v11h-17zM7 10v.01M10.5 10v.01M14 10v.01M17.5 10v.01M8 14h8"), GLOBE("M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0 -17zM3.5 12h17M12 3.5c-5 5 -5 12 0 17c5 -5 5 -12 0 -17z"), SHIELD("M12 3l7.5 3v5.5c0 4.5 -3 7.5 -7.5 9.5c-4.5 -2 -7.5 -5 -7.5 -9.5V6z"),
     KEY("M8 8a4 4 0 1 0 0 8a4 4 0 0 0 0 -8zM12 12h9M17.200 12v3.200M20.600 12v2.600"), PLUG("M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1 -11 0zM12 17v4.5"), ROTATE("M4.5 12a7.5 7.5 0 0 1 13 -5.2L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1 -13 5.2L4 14.5M4 19.5v-5h5"), PAWN("M12 4a3 3 0 1 0 0 6a3 3 0 0 0 0 -6zM8.5 10h7M10.3 10c0 3.5 -1 5 -2.8 7h9c-1.8 -2 -2.800 -3.500 -2.800 -7M6.500 17h11v3.500h-11z"), BRUSH("M20 4c-4 1.500 -8.500 5.500 -10.500 9l2.500 2.500C15.500 13.500 18.500 8.500 20 4zM9.500 13c-2.500 0 -3.800 1.500 -3.900 3.500c-.1 1.700 -.8 2.700 -2.100 3.500c3 .9 8 .4 8.500 -4.500"),
+    STAR("M12 3.4L14.23 9.33L20.56 9.62L15.61 13.57L17.29 19.68L12 16.2L6.71 19.68L8.39 13.57L3.44 9.62L9.77 9.33z"),
     WAND("M4.500 19.500L14 10M15.500 3.500v4M13.500 5.500h4M19 10.500v3M17.500 12h3M9 4v2.500M7.750 5.250h2.500"), WAIT("M7 3.5h10M7 20.5h10M8 3.5c0 5 4 5.5 4 8.5s-4 3.5 -4 8.5M16 3.5c0 5 -4 5.5 -4 8.5s4 3.5 4 8.5");
 
     val path: Path by lazy { PathParser().parsePathString(d).toPath() }
@@ -109,8 +110,9 @@ val Act.glyph: Glyph
         is Act.Tell -> when (fact) { Fact.BATTERY -> Glyph.BATTERY; Fact.TIME, Fact.UPTIME -> Glyph.TIMER; Fact.DATE -> Glyph.CALENDAR; Fact.NEXT_ALARM -> Glyph.ALARM; Fact.VOLUME -> Glyph.VOLUME; Fact.NOW_PLAYING -> Glyph.MUSIC; Fact.NETWORK -> Glyph.WIFI; Fact.RADIO -> radio?.glyph ?: Glyph.WIFI; Fact.DEEDS -> Glyph.LIST; else -> Glyph.HELP }
         is Act.Chance -> Glyph.DICE
         is Act.Run -> Glyph.PLAY
+        is Act.Plans -> if (op == dev.tara.engine.PlanOp.DROP) Glyph.TRASH else if (op == dev.tara.engine.PlanOp.SHOW) Glyph.LIST else Glyph.BELL
         is Act.Automate -> Glyph.BOLT
-        is Act.Self -> when (op) { SelfOp.UNDO -> Glyph.UNDO; SelfOp.AGAIN -> Glyph.ROTATE; SelfOp.STOP -> Glyph.STOP; SelfOp.HELP -> Glyph.HELP; SelfOp.SLEEP -> Glyph.PAUSE; SelfOp.WAKE -> Glyph.MIC; SelfOp.GO_ON -> Glyph.PLAY; SelfOp.FRESH -> Glyph.PLUS; SelfOp.SECRET -> Glyph.LOCK; SelfOp.UPDATE -> Glyph.DOWNLOAD; SelfOp.FEEDBACK -> Glyph.MESSAGE }
+        is Act.Self -> when (op) { SelfOp.UNDO -> Glyph.UNDO; SelfOp.AGAIN -> Glyph.ROTATE; SelfOp.STOP -> Glyph.STOP; SelfOp.HELP -> Glyph.HELP; SelfOp.SLEEP -> Glyph.PAUSE; SelfOp.WAKE -> Glyph.MIC; SelfOp.GO_ON -> Glyph.PLAY; SelfOp.FRESH -> Glyph.PLUS; SelfOp.SECRET -> Glyph.LOCK; SelfOp.UPDATE -> Glyph.DOWNLOAD; SelfOp.FEEDBACK -> Glyph.MESSAGE; SelfOp.STAR -> Glyph.STAR }
         is Act.Game -> Glyph.PAWN
         is Act.Draw, is Act.Edit -> Glyph.BRUSH
         is Act.Snap, is Act.Fetch -> Glyph.CAMERA

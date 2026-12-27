@@ -68,7 +68,8 @@ fun AboutView(close: () -> Unit, fresh: () -> Unit, feedback: () -> Unit) {
                 }
             }
         }
-        Line("Share Tara", "Send a friend the link to download her", Modifier.lane().padding(top = 6.dp), act = { c.share("Tara does things on your phone when you ask her: ${Maker.DOWNLOAD}") }) { Icon(Glyph.SHARE, color = p.soft, size = 20.dp) }
+        Line("Give Tara a star", "On GitHub. It helps other people find her", Modifier.lane().padding(top = 6.dp), act = { Tara.store.prefs.change { it.copy(fond = 1) }; c.visit(Maker.HOME) }) { Icon(Glyph.STAR, color = p.soft, size = 20.dp) }
+        Line("Share Tara", "Send a friend the link to download her", Modifier.lane(), act = { c.share("Tara does things on your phone when you ask her: ${Maker.DOWNLOAD}") }) { Icon(Glyph.SHARE, color = p.soft, size = 20.dp) }
         part("How she works", "Tara reads what you say on the phone itself, faster than the screen can draw it. She does it through Android’s own controls, then looks whether it really happened before she says so. What she can’t do alone goes to FreeAI, and she remembers how it was done.")
         part("What she never does", "Pay, type a password, answer Android’s permission questions, or work inside banking and password apps. Sending waits for your yes, unless you switch that off.")
         part("What happens to your data", "It stays on this phone. Tara has no server, no account, no ads and no tracking, so whoever makes her never sees what you say or do. They only read what you send on the Feedback page.")
