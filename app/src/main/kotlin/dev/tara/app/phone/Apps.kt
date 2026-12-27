@@ -32,6 +32,8 @@ class Apps(private val context: Context, private val scope: CoroutineScope) {
     private val cache = File(context.cacheDir, "apps.txt")
     private val state = MutableStateFlow(remembered())
     val list: StateFlow<List<AppName>> get() = state
+    /** The browser that opens links here. Null when Android would ask which one. */
+    val browser: String? get() = runCatching { pm.resolveActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE), PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName?.takeIf { it != "android" } }.getOrNull()
     private val icons = LruCache<String, ImageBitmap>(160)
     private var job: Job? = null
 

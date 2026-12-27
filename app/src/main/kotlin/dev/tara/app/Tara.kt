@@ -39,6 +39,8 @@ class Mind(val lexicon: Lexicon, store: Store) {
     val reader = Reader(lexicon)
     /** Finds the steps in a sentence, with the model that lives in the app. */
     val weave = dev.tara.engine.Weave(lexicon, reader)
+    /** What else a sentence could mean, for when the first idea was wrong. */
+    val meanings = dev.tara.engine.Meanings(lexicon, reader, weave)
     val suggest = Suggest(lexicon, store.deeds())
 }
 
@@ -85,12 +87,12 @@ object Tara {
         runner = Runner(a, scope, store, phone, errands, people, clock, web, post, talk)
         album = dev.tara.app.phone.Album(a); ears = dev.tara.app.phone.Ears(a, store, scope); ear = Ear(ears)
         dev.tara.app.phone.Turns(scope, runner).start()
-        thinking = MutableStateFlow(Mind(Lexicon.of(apps.list.value, people.list.value, store.routines.value.routines), store))
+        thinking = MutableStateFlow(Mind(Lexicon.of(apps.list.value, people.list.value, store.routines.value.routines, plans = ::plans, browser = apps.browser), store))
         Say.indian = errands.region in setOf("IN", "PK", "BD", "NP", "LK")
         scope.launch {
             // Built away from the screen, then swapped in whole, so typing never waits for it.
             combine(apps.list, people.list, store.routines.flow.map { it.routines }.distinctUntilChanged(), store.diary.flow.map { it.size }.distinctUntilChanged()) { a, p, r, _ -> Triple(a, p, r) }.conflate()
-                .collect { (a, p, r) -> thinking.value = withContext(Dispatchers.Default) { Mind(Lexicon.of(a, p, r, lately()), store).also { val b = SystemClock.elapsedRealtime(); it.reader.read("open settings"); for (s in WARM) it.weave.parts(s); Log.i("Tara", "Ready to understand after ${SystemClock.elapsedRealtime() - b} ms") } } }
+                .collect { (a, p, r) -> thinking.value = withContext(Dispatchers.Default) { Mind(Lexicon.of(a, p, r, lately(), ::plans, apps.browser), store).also { val b = SystemClock.elapsedRealtime(); it.reader.read("open settings"); for (s in WARM) it.weave.parts(s); Log.i("Tara", "Ready to understand after ${SystemClock.elapsedRealtime() - b} ms") } } }
         }
         // The model that finds buttons is needed later than the one that understands sentences, so it is loaded once she is up.
         scope.launch(Dispatchers.Default) { kotlinx.coroutines.delay(2500); val b = SystemClock.elapsedRealtime(); runCatching { dev.tara.engine.Finger.warm() }; Log.i("Tara", "Ready to find buttons after ${SystemClock.elapsedRealtime() - b} ms") }
@@ -127,6 +129,9 @@ object Tara {
 
     /** Opens the microphone if she is meant to be awake. Safe to call whenever something may have changed. */
     fun hear() { if (store.prefs.value.awake && ears.state.value == dev.tara.app.phone.Ears.State.OFF && ears.open()) dev.tara.app.phone.Awake.start(app) }
+
+    /** Everything she does by herself or on a word: the routines, and what the clock holds for later. */
+    fun plans(): List<dev.tara.engine.Plan> = store.routines.value.routines.map(dev.tara.engine.Plan::of) + store.clocks.value.tasks.filter { it.restore.isEmpty() }.map { t -> dev.tara.engine.Plan(Runner.TASK + t.id, t.text, t.acts.ifEmpty { listOf(dev.tara.engine.Act.Remind(t.text, t.moment, t.ring)) }, null, dev.tara.app.phone.Clockwork.local(t.at), t.moment.days, t.moment.every, true, t.made, task = true) }
 
     /** Now and then: is there a newer Tara, and does a letter still wait? */
     fun fresh(every: Long = dev.tara.app.phone.Updater.HALF_DAY) { scope.launch { updater.look(every); letters.post() } }
