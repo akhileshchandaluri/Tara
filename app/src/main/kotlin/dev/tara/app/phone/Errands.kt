@@ -19,6 +19,7 @@ import dev.tara.app.data.Need
 import dev.tara.app.data.Outcome
 import dev.tara.app.data.Row
 import dev.tara.app.data.Status
+import dev.tara.app.data.Undo
 import dev.tara.engine.Act
 import dev.tara.engine.Channel
 import dev.tara.engine.ClockOp
@@ -81,10 +82,11 @@ class Errands(private val context: Context, private val apps: Apps, private val 
         return a.go(i, a.site.label, a.query, "Searching ${a.site.label}", none = "This phone has no browser to search with.")
     }
 
-    suspend fun link(a: Act.Link): Outcome {
+    /** [within] is the browser it is to open in, when somebody has named one. */
+    suspend fun link(a: Act.Link, within: String? = null): Outcome {
         val u = Uri.parse(a.url)
         if (u.scheme !in setOf("http", "https")) return a.no("Tara only opens web links.")
-        return a.go(view(a.url), Say.host(a.url), Say.host(a.url), "Opened in your browser")
+        return a.go(view(a.url).apply { if (within != null && apps.installed(within)) setPackage(within) }, Say.host(a.url), Say.host(a.url), "Opened in your browser")
     }
 
     suspend fun settings(a: Act.Settings): Outcome {
@@ -220,7 +222,10 @@ class Errands(private val context: Context, private val apps: Apps, private val 
 
     // ---- Clock and calendar ----
 
-    suspend fun alarm(a: Act.Alarm): Outcome {
+    /** A wrong alarm that is still on, because it may have been there before. The next one says so. */
+    var stays: Act.Alarm? = null
+    suspend fun alarm(a: Act.Alarm): Outcome = set(a).let { o -> val s = stays; stays = null; if (s == null || s.hour == a.hour && s.minute == a.minute) o else o.copy(small = "Alarm on. The one for ${Say.time(LocalTime.of(s.hour, s.minute))} may still be on too, so have a look in your clock app.") }
+    private suspend fun set(a: Act.Alarm): Outcome {
         val i = Intent(AlarmClock.ACTION_SET_ALARM).putExtra(AlarmClock.EXTRA_HOUR, a.hour).putExtra(AlarmClock.EXTRA_MINUTES, a.minute).putExtra(AlarmClock.EXTRA_SKIP_UI, true).apply {
             a.label?.let { putExtra(AlarmClock.EXTRA_MESSAGE, it) }
             if (a.days.isNotEmpty()) putExtra(AlarmClock.EXTRA_DAYS, ArrayList(a.days.map { if (it == 7) Calendar.SUNDAY else it + 1 }))
@@ -233,7 +238,15 @@ class Errands(private val context: Context, private val apps: Apps, private val 
         try { (Door.activity ?: Hands.live ?: context).startActivity(if (Door.activity == null) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) else i) } catch (e: Exception) { return a.no("There's no clock app that takes alarms.") }
         // Android only tells apps about the next alarm, so that is the one Tara can check.
         val seen = withTimeoutOrNull(2500) { while (phone.nextAlarm() != at) { if (before != null && before.isBefore(at)) return@withTimeoutOrNull false; delay(40) }; true } == true
-        return if (seen || before == at) a.done(big, "Alarm $on" + (a.label?.let { ", $it" } ?: "")) else Outcome(a, Status.SENT, big, if (before != null) "Alarm $on, in your clock app. Your next one is still ${Say.time(before.toLocalTime())}." else "Alarm $on, sent to your clock app")
+        // Only an alarm that certainly wasn't there before may be switched off again. Nobody should miss their own.
+        return if (seen || before == at) a.done(big, "Alarm $on" + (a.label?.let { ", $it" } ?: ""), if (seen && before != at && a.days.isEmpty()) Undo.DropAlarm(a.hour, a.minute) else null) else Outcome(a, Status.SENT, big, if (before != null) "Alarm $on, in your clock app. Your next one is still ${Say.time(before.toLocalTime())}." else "Alarm $on, sent to your clock app")
+    }
+
+    /** Switches off the alarm for this time. Returns whether it is gone. */
+    suspend fun silence(u: Undo.DropAlarm): Boolean {
+        val i = Intent(AlarmClock.ACTION_DISMISS_ALARM).putExtra(AlarmClock.EXTRA_ALARM_SEARCH_MODE, AlarmClock.ALARM_SEARCH_MODE_TIME).putExtra(AlarmClock.EXTRA_HOUR, u.hour).putExtra(AlarmClock.EXTRA_MINUTES, u.minute).putExtra(AlarmClock.EXTRA_IS_PM, u.hour >= 12)
+        try { (Door.activity ?: Hands.live ?: context).startActivity(if (Door.activity == null) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) else i) } catch (e: Exception) { return false }
+        return withTimeoutOrNull(2500) { while (phone.nextAlarm()?.let { it.hour == u.hour && it.minute == u.minute } == true) delay(40); true } == true
     }
 
     suspend fun alarms(a: Act.Alarms): Outcome {
