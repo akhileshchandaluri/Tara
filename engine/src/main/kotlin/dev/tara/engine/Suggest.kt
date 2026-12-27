@@ -115,7 +115,7 @@ class Suggest(private val lexicon: Lexicon, private val log: List<Deed> = emptyL
             Add milk to my shopping list|Show my shopping list|Note|Show my notes|Translate good morning to Kannada|100 USD in INR|15% of 2400|5 km in miles|Time in New York|Days until 1 January
             Dark mode on|Airplane mode on|Turn on hotspot|Turn on battery saver|Auto rotate off|Open settings|Open display settings|Recent apps|Go home|Go back|Scroll down|Read this screen
             Search|Search YouTube for|Take a selfie|Record a video|Scan QR code|Start the stopwatch|Snooze|Stop the alarm|Show timers|Cancel the timer|Add 5 minutes to the timer|Undo
-            When I plug in headphones play music|When battery is below 20% turn on battery saver|Every weekday at 7 am turn off Do Not Disturb|Turn off Wi-Fi in 30 minutes|Flip a coin|Roll a dice
+            When I plug in headphones play music|When battery is below 20% turn on battery saver|Every weekday at 7 am turn off Do Not Disturb|Show my routines|Show my reminders|Turn off Wi-Fi in 30 minutes|Flip a coin|Roll a dice
             Show me how to turn on dark mode|Show me how to change my ringtone|Show me how to change the wallpaper|Copy the text from this picture
             Teach you something|What can you do|Split 1800 between 4|Louder|Quieter|Brighter|Dimmer|Mute notifications|Reply|Call|Text|WhatsApp
         """.trim().split('|', '\n').map { it.trim() }
