@@ -231,6 +231,8 @@ sealed interface Act {
     @Serializable @SerialName("either") data class Either(val whether: Whether, val then: List<Act>, val other: List<Act> = emptyList()) : Act
     @Serializable @SerialName("later") data class Later(val at: Moment, val acts: List<Act>) : Act
     @Serializable @SerialName("run") data class Run(val routine: String, val item: String? = null) : Act
+    /** What she does by herself is shown, switched off, switched on or deleted. [ids] says which, and several without [all] mean that it isn't clear. */
+    @Serializable @SerialName("plans") data class Plans(val op: PlanOp, val ids: List<String> = emptyList(), /** What it is called, or what was said for it when there is nothing like that. */ val name: String? = null, val all: Boolean = false, /** The words only nearly fit, so she asks before she does it. */ val check: Boolean = false, /** The new time, when it is moved. */ val to: Moment? = null) : Act
     @Serializable @SerialName("teach") data class Teach(val name: String? = null) : Act
     @Serializable @SerialName("automate") data class Automate(val trigger: Trigger, val acts: List<Act>, val text: String) : Act
     @Serializable @SerialName("self") data class Self(val op: SelfOp) : Act
@@ -254,7 +256,7 @@ sealed interface Act {
 /** What on the phone a question can be about. */
 @Serializable enum class About(val what: String) { SCREEN("this screen"), INBOX("your notifications"), CLIP("what you copied"), EARLIER("what was on your screen just now"), PICTURE("pictures of your screen"), /** The same picture, shown to Google Lens on this phone. */ LENS("the picture on your screen") }
 
-@Serializable enum class SelfOp { UNDO, AGAIN, STOP, HELP, /** Stops listening and watching until woken. */ SLEEP, WAKE, /** Goes on with what was interrupted. */ GO_ON, /** Leaves the conversation so far behind. */ FRESH, /** A conversation of which nothing is kept. */ SECRET, /** Looks for a newer version of herself. */ UPDATE, /** The page where someone tells her maker something. */ FEEDBACK }
+@Serializable enum class SelfOp { UNDO, AGAIN, STOP, HELP, /** Stops listening and watching until woken. */ SLEEP, WAKE, /** Goes on with what was interrupted. */ GO_ON, /** Leaves the conversation so far behind. */ FRESH, /** A conversation of which nothing is kept. */ SECRET, /** Looks for a newer version of herself. */ UPDATE, /** The page where someone tells her maker something. */ FEEDBACK, /** Her page on GitHub, where people who like her leave a star. */ STAR }
 
 @Serializable enum class ChanceKind { COIN, DICE, NUMBER, PICK }
 
@@ -263,7 +265,7 @@ val Act.domain: Domain
         is Act.Torch, is Act.Brightness, is Act.ScreenTimeout -> Domain.LIGHT
         is Act.Volume, is Act.Mute, is Act.Ringer, is Act.Quiet, is Act.Media, is Act.Play -> Domain.SOUND
         is Act.Timer, is Act.TimerControl, is Act.Stopwatch, is Act.Alarm, is Act.Alarms, is Act.Remind,
-        is Act.Event, is Act.Agenda, is Act.Wait -> Domain.TIME
+        is Act.Event, is Act.Agenda, is Act.Wait, is Act.Plans -> Domain.TIME
         is Act.Call, is Act.Message, is Act.Mail, is Act.Inbox, is Act.Reply, is Act.Draft, is Act.Compose, Act.CopyCode, is Act.Share, is Act.Post, is Act.Give -> Domain.PEOPLE
         is Act.Directions, is Act.Place, is Act.Weather -> Domain.PLACES
         is Act.Open, is Act.AppInfo, is Act.Uninstall, is Act.Search, is Act.Link, is Act.Settings, is Act.Toggle,
@@ -282,6 +284,7 @@ val Act.care: Care
     get() = when (this) {
         is Act.Call, is Act.Reply, is Act.Draft, is Act.Uninstall -> Care.ASK
         is Act.Forget -> if (text == null) Care.ASK else Care.FREE
+        is Act.Plans -> if (all && ids.size > 1 && (op == PlanOp.DROP || op == PlanOp.OFF)) Care.ASK else Care.FREE
         is Act.Inbox -> if (op == InboxOp.CLEAR) Care.ASK else Care.FREE
         is Act.Later -> if (acts.any { it.care == Care.ASK }) Care.ASK else Care.FREE
         is Act.Either -> if ((then + other).any { it.care == Care.ASK }) Care.ASK else Care.FREE
@@ -377,6 +380,7 @@ val Act.freeText: String?
         is Act.Watch -> what
         is Act.Compose -> how
         is Act.Learn -> text
+        is Act.Plans -> if (ids.isEmpty()) name else null
         is Act.Open -> if (id == null) app else null
         is Act.Later -> acts.mapNotNull { it.freeText }.joinToString(" ")
         is Act.Edit -> how

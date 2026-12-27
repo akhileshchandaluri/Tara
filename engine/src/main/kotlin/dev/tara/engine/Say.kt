@@ -243,12 +243,14 @@ object Say {
         is Act.Teach -> Phrase(a.name ?: "Teach Tara", "Show it once. Tara repeats it.")
         is Act.Either -> Phrase(several(a.then, now, name).ifBlank { "Nothing" } + (if (a.other.isEmpty()) "" else ", or ${several(a.other, now, name).replaceFirstChar(Char::lowercaseChar)}"), (if (a.other.isEmpty()) "If " else "Depending on whether ") + Whether.say(a.whether))
         is Act.Automate -> Phrase(several(a.acts, now, name), trigger(a.trigger))
-        is Act.Self -> Phrase(when (a.op) { SelfOp.UNDO -> "Undo"; SelfOp.AGAIN -> "Do it again"; SelfOp.STOP -> "Stop"; SelfOp.HELP -> "What Tara can do"; SelfOp.SLEEP -> "Stop listening"; SelfOp.WAKE -> "Start listening"; SelfOp.GO_ON -> "Go on"; SelfOp.FRESH -> "Start a new conversation"; SelfOp.SECRET -> "Talk without keeping anything"; SelfOp.UPDATE -> "Look for a new version"; SelfOp.FEEDBACK -> "Send feedback" })
+        is Act.Self -> Phrase(when (a.op) { SelfOp.UNDO -> "Undo"; SelfOp.AGAIN -> "Do it again"; SelfOp.STOP -> "Stop"; SelfOp.HELP -> "What Tara can do"; SelfOp.SLEEP -> "Stop listening"; SelfOp.WAKE -> "Start listening"; SelfOp.GO_ON -> "Go on"; SelfOp.FRESH -> "Start a new conversation"; SelfOp.SECRET -> "Talk without keeping anything"; SelfOp.UPDATE -> "Look for a new version"; SelfOp.FEEDBACK -> "Send feedback"; SelfOp.STAR -> "Give Tara a star" })
         is Act.Ask -> Phrase(a.text, a.about?.let { "About ${it.what}" })
         is Act.Rewrite -> Phrase(up(a.how), "The text you're writing")
         is Act.Draft -> Phrase(if (a.who != null) "Draft a reply to ${a.who}" else "Draft a reply", a.how?.let(::quote) ?: "You read it before it's sent")
         is Act.Compose -> Phrase(if (a.who != null) "Write to ${a.who}" else "Write an email", up(a.how))
         is Act.Learn -> Phrase(up(a.text), "Keep in mind")
+        is Act.Plans -> { val what = if (a.ids.isEmpty()) a.name?.let(::quote) ?: "your routines" else if (a.ids.size == 1) quote(a.name ?: name(a.ids[0])) else if (a.all) "all ${a.ids.size}" else "one of ${a.ids.size}"
+            when (a.op) { PlanOp.SHOW -> Phrase(if (a.ids.size == 1) what else "What she does by herself", "Routines and reminders"); PlanOp.OFF -> Phrase("Switch off $what", "You can undo it"); PlanOp.ON -> Phrase("Switch on $what", "Again"); PlanOp.DROP -> Phrase("Delete $what", "You can undo it"); PlanOp.MOVE -> Phrase("Move $what", a.to?.let { "To ${moment(it, now)}" }) } }
         is Act.Yours -> Phrase("That part is yours", a.why)
     }
 
@@ -362,12 +364,13 @@ object Say {
         is Act.Teach -> "teach you to ${a.name.orEmpty()}"
         is Act.Automate -> a.text
         is Act.Either -> "if ${Whether.say(a.whether).replace("’", "'")} ${a.then.joinToString(" and ") { line(it) }}" + if (a.other.isEmpty()) "" else " otherwise ${a.other.joinToString(" and ") { line(it) }}"
-        is Act.Self -> when (a.op) { SelfOp.UNDO -> "undo"; SelfOp.AGAIN -> "again"; SelfOp.STOP -> "stop"; SelfOp.HELP -> "help"; SelfOp.SLEEP -> "stop listening"; SelfOp.WAKE -> "start listening"; SelfOp.GO_ON -> "go on"; SelfOp.FRESH -> "new conversation"; SelfOp.SECRET -> "private conversation"; SelfOp.UPDATE -> "update yourself"; SelfOp.FEEDBACK -> "send feedback about you" }
+        is Act.Self -> when (a.op) { SelfOp.UNDO -> "undo"; SelfOp.AGAIN -> "again"; SelfOp.STOP -> "stop"; SelfOp.HELP -> "help"; SelfOp.SLEEP -> "stop listening"; SelfOp.WAKE -> "start listening"; SelfOp.GO_ON -> "go on"; SelfOp.FRESH -> "new conversation"; SelfOp.SECRET -> "private conversation"; SelfOp.UPDATE -> "update yourself"; SelfOp.FEEDBACK -> "send feedback about you"; SelfOp.STAR -> "give tara a star" }
         is Act.Ask -> a.text
         is Act.Rewrite -> a.how
         is Act.Draft -> "draft a reply" + (a.who?.let { " to $it" } ?: "") + (a.how?.let { " saying $it" } ?: "")
         is Act.Compose -> a.how
         is Act.Learn -> "from now on, ${a.text}"
+        is Act.Plans -> when (a.op) { PlanOp.SHOW -> "show my routines and reminders"; PlanOp.OFF -> "switch off the routine ${a.name ?: ""}"; PlanOp.ON -> "switch on the routine ${a.name ?: ""}"; PlanOp.DROP -> "delete the routine ${a.name ?: ""}"; PlanOp.MOVE -> "move the routine ${a.name ?: ""} to ${a.to?.time?.let { time(LocalTime.parse(it)) } ?: ""}" }.trim()
         is Act.Yours -> a.why
     }
 
