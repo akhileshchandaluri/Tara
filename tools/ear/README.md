@@ -20,6 +20,7 @@ It knows nothing of what is on the screen, it often misses names from India, and
 3. [`Spell.kt`](../../engine/src/main/kotlin/dev/tara/engine/Spell.kt) follows eight readings at once. Names on the screen, of apps and of people count for more, and they count by their firm sounds: *Karthik*, *Kartik* and *Carthick* are the same name, and it is written the way it is written on the phone.
 4. [`Turn.kt`](../../engine/src/main/kotlin/dev/tara/engine/Turn.kt) decides from the words whether somebody is done. *"Turn on the torch"* is over at once, *"remind me to"* gets time.
 5. [`Slips.kt`](../../engine/src/main/kotlin/dev/tara/engine/Slips.kt) learns from *"no, I said Bhavana"*.
+6. [`Mend.kt`](../../engine/src/main/kotlin/dev/tara/engine/Mend.kt) notices when a wish is said again. The sound of the last sentence stays in memory for half a minute, so she can find out where the new word belongs.
 
 ## Measured
 
@@ -33,6 +34,20 @@ It knows nothing of what is on the screen, it often misses names from India, and
 On a second set of 127 sentences with a milder accent it is 7.4% and 10.4%. The settings were chosen with the help of both sets, so these numbers flatter her a little.
 
 These voices are made by a computer, and their accent is laid on thick. They show what helps, not how well she hears you.
+
+## When she got it wrong
+
+Whoever says a word a second time wasn't understood. She takes the last sentence and tries the word in every place. The better it sounds, the more usual the sentence becomes and the more sense it makes, the likelier it is that this is what was meant. How much each of these counts was learned from sentences her ear had really heard ([`mend.py`](mend.py)), each with one word of it spoken again in the same voice. If she isn't at least half certain, she asks.
+
+| One word of the sentence said again | Cases | Put right | Something wrong | Taken for something new |
+|---|---|---|---|---|
+| She had heard it well, but what she did was a guess | 270 | 219 | 4 | 47 |
+| She had misheard that very word | 231 | 34 | 82 | 115 |
+| A word that has nothing to do with it | 663 | | 36 | 627 |
+
+The voices have a very strong accent, and a single word is the hardest thing to hear: in two out of three cases she misheard it the second time as well. "No, I said chess" or half of the sentence says more than the word alone. We also tried to let her hear the word in its place in the sentence, and to look for a known word that fits both hearings. Neither helped enough to be worth the time it takes.
+
+If she had heard every word and still did the wrong thing, [`Meanings.kt`](../../engine/src/main/kotlin/dev/tara/engine/Meanings.kt) looks for what else the sentence could mean, and never tries the same thing twice.
 
 ## Making the files again
 
