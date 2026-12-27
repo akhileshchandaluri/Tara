@@ -134,7 +134,7 @@ class Ears(private val context: Context, private val store: Store, private val s
     private var resting: Job? = null
     fun close() {
         open = false; thread = null; simple?.cancel(); simple = null; guest = false; once = null; asking.value = false
-        queue.toList().forEach { it.drop() }; queue.clear(); line?.drop(); line = null; stub = null
+        queue.toList().forEach { it.drop() }; queue.clear(); line?.drop(); line = null; stub = null; held?.let { o -> held = null; scope.launch(crew) { o.close() } }
         mic?.let { it.cancel(); it.destroy() }; mic = null
         mode.value = State.OFF; said.value = ""; loud.value = 0f
         // Paused for longer, she gives the memory back.
@@ -445,7 +445,7 @@ class Ears(private val context: Context, private val store: Store, private val s
 
         private fun finish(text: String) {
             if (final) return
-            final = true; synchronized(lately) { go?.drop(); go = null }; own?.let { o -> scope.launch(crew) { o.close() } }
+            final = true; synchronized(lately) { go?.drop(); go = null }; if (dead || used != null || text.isBlank() || once != null) own?.let { o -> scope.launch(crew) { o.close() } }
             if (!dead) {
                 val ms = if (stopped > 0) SystemClock.elapsedRealtime() - stopped else 0
                 if (text.isNotBlank()) Log.i("Tara", "Heard “$text”, $ms ms after the sentence" + (if (own != null) ", listening took $took ms" else "") + (if (film.on) ", %.0f dB above what is playing".format(peak) else "") + if (used != null) ", already acted on “$used”" else "")
@@ -461,18 +461,38 @@ class Ears(private val context: Context, private val store: Store, private val s
         private fun act(text: String) {
             val done = used; Hands.live?.rehearse = null
             if (done != null) { Overheard.more(done, text, Tara.mind.value.reader)?.let { take(it, clear = alone && peak > 9) }; return }
+            // The last wish once more, or a word of it: then she got it wrong. The sound of it is still there, and says where the word belongs.
+            // While a film is talking, or when she only answers to her name, one word alone says nothing.
+            val hers = stub == null && (!noisy || clean || alone && peak > 9) && (!store.prefs.value.byName || CALLED.containsMatchIn(text))
+            scope.launch {
+                val again = if (!hers) null else withContext(crew) { val h = held; val n = own; runCatching { Tara.runner.mended((listOf(text) + guesses.map { it.text }).distinctBy { Names.plain(it) }.take(4), if (h == null || n == null) null else dev.tara.engine.Mend.Sound({ fit(h, it) }, { fit(n, it) })) }.onFailure { Log.w("Tara", "Couldn’t hold it against the last sentence: $it") }.getOrNull() }
+                if (again != null && open) { stub = null; prior = ((again as? dev.tara.engine.Mend.Said.Again)?.text ?: prior?.first ?: text) to SystemClock.elapsedRealtime(); attend(); own?.let { o -> withContext(crew) { o.close() } }; said.value = (again as? dev.tara.engine.Mend.Said.Again)?.text ?: text; Tara.runner.again(again, By.VOICE) }
+                else { Tara.runner.others = (guesses.map { it.text } + theirs).filter { it.isNotBlank() && Names.plain(it) != Names.plain(text) }.distinctBy { Names.plain(it) }.take(8); val used = onward(text); keep(if (used) own else null); if (!used) own?.let { o -> withContext(crew) { o.close() } } }
+            }
+        }
+        /** What is done with a sentence of its own. Returns whether it was for her. */
+        private fun onward(text: String): Boolean {
             val s = stub; stub = null; val t = Slips.mend(s?.takeIf { SystemClock.elapsedRealtime() - it.second < 7000 }?.let { Turn.joined(it.first, text) }?.also { Log.i("Tara", "Together with what came before: “$it”") } ?: text, store.heard.value)
             // "Send a message to" and then nothing. She keeps it for a few seconds, because the rest is most likely on its way.
             val l = Tara.runner.live.value
             // "In Hyderabad", a moment after "what's the weather".
-            prior?.takeIf { SystemClock.elapsedRealtime() - it.second < 6000 + stopped - began && l?.asks == null && l?.check == null && l?.pick == null }?.let { Turn.goesOn(it.first, t, Tara.mind.value.reader) }?.let { Log.i("Tara", "That goes on: “$it”"); take(it, clear = alone && peak > 9); return }
+            prior?.takeIf { SystemClock.elapsedRealtime() - it.second < 6000 + stopped - began && l?.asks == null && l?.check == null && l?.pick == null }?.let { Turn.goesOn(it.first, t, Tara.mind.value.reader) }?.let { Log.i("Tara", "That goes on: “$it”"); return take(it, clear = alone && peak > 9) }
             if (Turn.open(t) && t.contains(' ') && l?.asks == null && l?.check == null && l?.pick == null) {
                 val x = t to SystemClock.elapsedRealtime(); stub = x; said.value = "$t …"
                 scope.launch { delay(4500); while (stub === x && line != null) delay(200); if (stub === x) { stub = null; said.value = ""; if (open) take(t, clear = alone && peak > 9) } }
-            } else take(t, clear = alone && peak > 9)
+                return true
+            }
+            return take(t, clear = alone && peak > 9)
         }
     }
     private fun asking_() { asking.value = false }
+
+    /** How well each of these fits a sound that is still there. Null where it can't have been that. */
+    private fun fit(o: Inner.Line, l: List<String>): List<Float?> { val g = o.check(l).associate { Names.plain(it.text) to it.score }; return l.map { g[Names.plain(it)] } }
+
+    /** The sound of the last thing somebody wanted, for half a minute. It stays on the phone, in memory, and is never written down. */
+    @Volatile private var held: Inner.Line? = null
+    private fun keep(o: Inner.Line?) { if (o == null) return; val old = held; held = o; scope.launch(crew) { old?.close(); o.rest() }; scope.launch { delay(32_000); if (held === o) { held = null; withContext(crew) { o.close() } } } }
 
     /** Starts on the next sentence. One that has been open for longer than anyone talks is given up. */
     private fun next() {
@@ -514,7 +534,7 @@ class Ears(private val context: Context, private val store: Store, private val s
     private var prior: Pair<String, Long>? = null; private var missed = false
     fun learn(s: Slip?) {
         if (s == null || s.heard.isBlank() || s.meant.isBlank()) return
-        store.heard.change { l -> val o = l.firstOrNull { Names.plain(it.heard) == Names.plain(s.heard) && Names.plain(it.meant) == Names.plain(s.meant) }; l.filter { it !== o && !(Names.plain(it.heard) == Names.plain(s.meant)) } + Slip(s.heard, s.meant, (o?.times ?: 0) + 1, System.currentTimeMillis()) }
+        store.heard.change { l -> val o = l.firstOrNull { Names.plain(it.heard) == Names.plain(s.heard) && Names.plain(it.meant) == Names.plain(s.meant) && it.after == s.after }; l.filter { it !== o && !(Names.plain(it.heard) == Names.plain(s.meant)) } + Slip(s.heard, s.meant, (o?.times ?: 0) + 1, System.currentTimeMillis(), s.after) }
         known = null; Log.i("Tara", "Learned that “${s.heard}” means “${s.meant}”")
     }
 
@@ -560,5 +580,5 @@ class Ears(private val context: Context, private val store: Store, private val s
         }
     }
 
-    private companion object { const val RATE = 16_000 }
+    private companion object { const val RATE = 16_000; val CALLED = Regex("(?i)\\b(?:tara|taara|thara|tarah|terra|tera|tala)\\b") }
 }

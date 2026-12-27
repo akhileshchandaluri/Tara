@@ -61,6 +61,8 @@ class Inner private constructor(private val env: OrtEnvironment, private val net
         private var tail = FloatArray(0); private var last: Spell? = null
         /** Holds what the phone's own recogniser heard against the sound. */
         fun check(texts: List<String>): List<Guess> { if (gone) return emptyList(); val all = rows + tail; return last?.check(all, all.size / joint.wide, texts).orEmpty() }
+        /** The sentence is over, but its sound may still be asked about. What only a sentence that goes on needs is let go. */
+        fun rest() { if (!gone) { memory.close(); memory = NOTHING } }
         override fun close() { if (!gone) { gone = true; memory.close() } }
     }
 
