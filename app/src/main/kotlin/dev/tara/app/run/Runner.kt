@@ -44,8 +44,12 @@ import dev.tara.engine.Gap
 import dev.tara.engine.Guard
 import dev.tara.engine.InboxOp
 import dev.tara.engine.Key
+import dev.tara.engine.Mend
+import dev.tara.engine.Moment
 import dev.tara.engine.Names
 import dev.tara.engine.Overheard
+import dev.tara.engine.Plan
+import dev.tara.engine.PlanOp
 import dev.tara.engine.Radio
 import dev.tara.engine.Reading
 import dev.tara.engine.Routine
@@ -53,11 +57,14 @@ import dev.tara.engine.Here
 import dev.tara.engine.Leaflet
 import dev.tara.engine.Say
 import dev.tara.engine.SelfOp
+import dev.tara.engine.Standing
 import dev.tara.engine.Trigger
 import dev.tara.engine.Whether
 import dev.tara.engine.care
 import dev.tara.engine.leansOn
 import dev.tara.engine.needsScreen
+import dev.tara.engine.next
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -146,6 +153,8 @@ class Runner(
     /** [faint] marks words that were only overheard. If they turn out not to be for her, nothing is shown. */
     fun run(said: Reading, by: By = By.YOU, faint: Boolean = false) {
         if (by == By.YOU && !bare && answered(said.text)) return
+        // The same wish once more: the first time went wrong. What is said aloud has been held against that already, together with its sound.
+        if (by == By.YOU && !faint && !bare) mended(listOf(said.text), typed = true)?.let { again(it, by); return }
         if (dev.tara.engine.Parcel.holds(said.text)) { if (!gift(said.text)) begin("Take a routine from a friend", listOf(Act.Answer("This routine is broken", "Ask for it again, and take over the whole message."))); return }
         if (!faint && (by == By.YOU || by == By.VOICE)) {
             // "Remind me two days before", right after she has read a bill: that is about the bill.
@@ -160,7 +169,7 @@ class Runner(
             // "No, I meant the college portal": that is done instead, and the next time she knows it.
             val lately = meantFor?.takeIf { SystemClock.elapsedRealtime() - it.second < 90_000 }?.first
             if (lately != null) dev.tara.engine.Slips.meant(said.text, lately) { x -> Tara.read(x, deep = false).let { r -> r.known && r.gap == null && r.acts.none { a -> a is Act.Search } } }?.let { t ->
-                val r = Tara.read(t); if (r.acts.isNotEmpty() && r.gap == null && r.acts.none { it is Act.Ask }) { android.util.Log.i("Tara", "“$lately” means “$t” from now on"); if (state.value?.busy == true) stop(); meantFor = null; scope.launch { takeBack(lately); store.learn(lately, r.acts, mine = true); run(r, by) }; return }
+                val r = Tara.read(t); if (r.acts.isNotEmpty() && r.gap == null && r.acts.none { it is Act.Ask }) { android.util.Log.i("Tara", "“$lately” means “$t” from now on"); if (state.value?.busy == true) stop(); meantFor = null; scope.launch { takeBack(lately); if (Mend.about(lately, t)) store.learn(lately, r.acts, mine = true); run(r, by) }; return }
             }
             // "Go back to where we chose the theatre", in the middle of a booking or right after it.
             dev.tara.engine.Trail.asked(said.text)?.let { x -> if (Names.only(x, Tara.apps.list.value) { it.label }?.let { it.score > .84 } != true) agent.worker.canGoBack(x)?.let { (label, id) ->
@@ -199,7 +208,7 @@ class Runner(
         // She is still at something. What can go alongside does, and the rest comes right after, unless it is meant to take its place.
         if (!once && l?.busy == true && l.seems == null && !l.faint && self == null && r.gap == null && r.acts.isNotEmpty() && (by == By.VOICE || by == By.YOU)) when (Here.turn(l.text, l.acts, r)) {
             Here.When.BESIDE -> { beside(r, by); return }
-            Here.When.AFTER -> { android.util.Log.i("Tara", "Comes after this: ${r.text}"); val x = Here.later(r.text); later += (if (x == r.text) r else Tara.read(x)) to by; phone.tick(); state.update { it?.copy(next = later.map { n -> n.first.text }) }; return }
+            Here.When.AFTER -> { android.util.Log.i("Tara", "Comes after this: ${r.text}"); val x = Here.later(r.text); val late = if (x == r.text) r else Tara.read(x); later += late to by; aside(now(), late); phone.tick(); state.update { it?.copy(next = later.map { n -> n.first.text }) }; return }
             Here.When.NOW -> later.clear()
         }
         if (r.acts.none { it is Act.Snap }) dev.tara.app.SnapActivity.leave()
@@ -221,6 +230,11 @@ class Runner(
             SelfOp.SECRET -> { agent.fresh(); agent.secret.value = true; halt(); state.value = Live(now(), r.text, r.acts, by, outcomes = listOf(r.acts[0].done("Nothing is kept", "Nothing you say or ask is written down now, until you say “end private chat”")), busy = false); return }
             SelfOp.UNDO -> { undo(); return }
             SelfOp.HELP -> { help.update { it + 1 }; return }
+            SelfOp.STAR -> {
+                store.prefs.change { it.copy(fond = 1) }
+                scope.launch { dev.tara.app.phone.Door.open(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(dev.tara.app.data.Maker.HOME)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), "GitHub") }
+                state.value = Live(now(), r.text, r.acts, by, outcomes = listOf(r.acts[0].done("Thank you", "Her page on GitHub is open. The star is at the top.")), busy = false); return
+            }
             SelfOp.UPDATE, SelfOp.FEEDBACK -> {
                 Tara.wanted.value = if (self == SelfOp.UPDATE) dev.tara.app.Wanted.FRESH else dev.tara.app.Wanted.FEEDBACK
                 scope.launch { dev.tara.app.phone.Door.open(android.content.Intent(Tara.app, dev.tara.app.MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP), "Tara") }
@@ -233,6 +247,91 @@ class Runner(
         if (r.acts.isEmpty()) return
         begin(r.text, r.acts, by, known = r.learned, faint = faint)
     }
+
+    // ---- When something is said a second time ----
+
+    /** The last wish, and which job it became. */
+    private class Last(val id: Long, val wish: Mend.Wish, /** She has heard already that this was wrong, and asks what was meant. */ val asked: Boolean = false, /** It was done next to something bigger, or waits behind it. */ val side: Boolean = false)
+    @Volatile private var last: Last? = null
+    /** What she is really at, while [last] is something small on the side. */
+    @Volatile private var under: Last? = null
+    private fun aside(id: Long, r: Reading) { if (last?.side != true) under = last; last = Last(id, Mend.Wish(r.text, others, listOf(r.acts)), side = true); others = emptyList() }
+    /** The other ways her ear could have understood the sentence that comes next. */
+    var others: List<String> = emptyList()
+    /** How long ago the last wish was done with. 0 while she is still at it, and null when there is none. */
+    private fun since(): Long? { val l = last ?: return null; val s = state.value; if (s?.id == l.id) return if (s.busy) 0 else maxOf(1, now() - (s.id + s.ms)); val e = store.diary.value.lastOrNull { it.id == l.id } ?: hushed.lastOrNull { it.id == l.id }; return maxOf(1, now() - (e?.let { it.at + it.ms } ?: l.id)) }
+
+    /** Whether [now1] is about the last wish: the same once more, a word of it put right, or that it was wrong. [sound] is what is left of both recordings. */
+    fun mended(now1: List<String>, sound: Mend.Sound? = null, typed: Boolean = false): Mend.Said? {
+        about(now1, sound, typed)?.let { return it }; if (last?.side != true) return null
+        // It has nothing to do with the small thing on the side, so it may be about what she is really at.
+        val s = last; last = under; return about(now1, null, typed) ?: null.also { last = s }
+    }
+    private fun about(now1: List<String>, sound: Mend.Sound?, typed: Boolean): Mend.Said? {
+        val l = last ?: return null; val ms = since() ?: return null; if (ms > 90_000) return null; val s = state.value
+        // What answers a question of hers is an answer. "Seven", after she has asked when, has nothing to do with the alarm from before.
+        if (s?.gap != null && s.id != l.id) return null
+        val waits = s != null && s.id == l.id && (s.asks != null || s.pick != null || s.check != null); if (waits && (s!!.asks != null || Overheard.yes(now1[0]) != null || s.pick?.options?.let { o -> Overheard.choice(now1[0], o.map { it.title + " " + it.sub.orEmpty() }) } != null)) return null
+        // "The second one" picks what she has offered.
+        if (l.asked && s?.gap?.choices?.let { Overheard.choice(now1[0], it.map { c -> c.label }) } != null) return null
+        val m = Mend.of(now1, l.wish, if (l.asked) 1 else ms, { Tara.read(it, deep = false) }, sound, l.asked, Tara.mind.value.lexicon::knows, typed, (s?.takeIf { it.id == l.id }?.outcomes ?: store.diary.value.lastOrNull { it.id == l.id }?.outcomes)?.lastOrNull()?.status == Status.FAILED) ?: return null
+        // "Call Rahul?" and then "Rohit": she had the name wrong. The same name again changes nothing.
+        if (waits && (m as? Mend.Said.Again)?.heard != false) return null
+        // She is at work in the right app and has the words right. Then what is said again is a hint for that work, and no reason to begin anew.
+        val hint = m is Mend.Said.Again && m.heard && ms == 0L && handsOn && !Mend.firm(now1[0]); if (hint && l.wish.tried.lastOrNull()?.lastOrNull() is Act.Game) return null
+        if (hint && (l.wish.tried.lastOrNull()?.lastOrNull() as? Act.Job)?.let { j -> dev.tara.engine.Early.mentioned(now1[0], Tara.apps.list.value)?.id.let { it == null || it == j.id } } == true) return null
+        return m
+    }
+
+    /** She has made a mistake. The wrong thing ends at once and is taken back as far as that goes, and then she does what was meant. What she has tried already she doesn't try again. */
+    fun again(m: Mend.Said, by: By) {
+        val l = last ?: return
+        if (l.side) {
+            // What she is at has nothing to do with it and goes on.
+            val i = later.indexOfLast { it.first.text == l.wish.text }; if (i >= 0) { later.removeAt(i); state.update { it?.copy(next = later.map { n -> n.first.text }) } }
+            android.util.Log.i("Tara", "On the side, “${l.wish.text}” was ${(m as? Mend.Said.Again)?.text?.let { "“$it”" } ?: "wrong"}")
+            scope.launch {
+                takeBack(l.wish.text); last = under; val x = m as? Mend.Said.Again; x?.slip?.let(Tara.ears::learn)
+                val r = if (x == null) null else if (x.heard) withContext(Dispatchers.Default) { Tara.mind.value.meanings.of(x.text, l.wish.tried, front()) }.firstOrNull { it.sure } else Tara.read(x.text)
+                if (r == null) { saying("Took that back. Say it once more?"); Tara.ears.attend() } else run(r, By.VOICE)
+            }
+            return
+        }
+        val was = state.value; val acts = l.wish.tried.lastOrNull().orEmpty(); later.clear(); halt(); wrong += l.id; dev.tara.app.SnapActivity.leave()
+        android.util.Log.i("Tara", if (m is Mend.Said.Again) "Said again: “${l.wish.text}” was “${m.text}”${if (m.heard) ", and she had taken it for something else" else ""}" else "“${l.wish.text}” was wrong")
+        scope.launch {
+            takeBack(l.wish.text); val button = (m !is Mend.Said.Again || m.heard) && agent.worker.avoid()
+            if (acts.any { it is Act.Play || it is Act.Media && it.op == dev.tara.engine.MediaOp.PLAY } && Tara.phone.sounding) runCatching { does(Act.Media(dev.tara.engine.MediaOp.PAUSE), By.MODEL) }
+            store.unlearn(l.wish.text); val text = (m as? Mend.Said.Again)?.text ?: l.wish.text; val heard = m !is Mend.Said.Again || m.heard; val tried = if (heard) l.wish.tried else emptyList()
+            val all = withContext(Dispatchers.Default) { Tara.mind.value.meanings.of(text, tried, front()) }
+            if (m is Mend.Said.Again) {
+                m.slip?.let(Tara.ears::learn)
+                val r = if (!heard) Tara.read(text).takeIf { r -> r.gap != null || r.acts.isNotEmpty() && r.acts.none { it is Act.Open && it.id == null } } ?: all.firstOrNull()
+                    // The app was right and the button wasn't. Then it is the same work once more, without that button.
+                    else if (button && acts.lastOrNull() is Act.Job && tried.size < 4) Reading(text, acts) else (all.firstOrNull { it.sure } ?: all.firstOrNull().takeIf { store.prefs.value.link == null || tried.any { t -> t.any { it is Act.Ask } } }).takeIf { tried.size < 3 }
+                // Nothing the phone knows is left. FreeAI hears what was tried and that it was wrong.
+                val go = r ?: Reading(text, listOf(Act.Ask(text))).takeIf { store.prefs.value.link != null && tried.none { t -> t.any { it is Act.Ask } } }
+                if (go != null) {
+                    if (go.gap != null) { state.value = Live(now(), text, go.acts, by, busy = false, gap = go.gap, voice = by == By.VOICE); return@launch }
+                    trial = if (heard && go.acts.none { it is Act.Ask }) text to go.acts else null
+                    before = tried; begin(text, go.acts, by); return@launch
+                }
+            }
+            // She can't tell, so she asks, and says what it could be.
+            last = Last(now(), Mend.Wish(text, l.wish.others, tried), asked = true); Tara.ears.attend()
+            val gap = if (m is Mend.Said.Unsure) Gap("Sorry. What did you say?", m.texts.map { dev.tara.engine.Choice(it, it) }) else Gap(if (all.isEmpty()) "Sorry. How would you say it differently?" else "Sorry. What did you mean?", all.take(4).map { r -> r.acts.joinToString(" and ") { Say.line(it) }.let { dev.tara.engine.Choice(it.replaceFirstChar(Char::uppercase), it) } })
+            teach = Triple(text, now(), gap.choices.map { Names.plain(it.say) }.toSet())
+            state.value = Live(last!!.id, text, was?.acts ?: listOf(Act.Ask(text)), by, busy = false, voice = by == By.VOICE, gap = gap)
+        }
+    }
+    /** Another meaning she is trying. It only becomes what the words mean from now on if it works, and if nobody objects to it either. */
+    private var trial: Pair<String, List<Act>>? = null
+    /** What was tried for the wish that begins now, when it isn't the first time. */
+    private var before: List<List<Act>> = emptyList()
+    /** The words she has asked about. What is chosen now is what they mean from now on. */
+    private var teach: Triple<String, Long, Set<String>>? = null
+    /** Jobs that weren't what somebody wanted. FreeAI is told, so it doesn't suggest the same again. */
+    private val wrong = LinkedHashSet<Long>()
 
     /** The last thing she was at in an app, a moment ago, has come to no end. */
     private fun unfinished(): Boolean = parked.isNotEmpty() || store.diary.value.lastOrNull { it.acts.any { a -> a is Act.Job || a is Act.Ask } }?.let { e -> now() - (e.at + e.ms) < 20 * 60_000 && e.outcomes.lastOrNull()?.status.let { it != Status.DONE && it != Status.SENT } } == true
@@ -361,11 +460,11 @@ class Runner(
 
     /** Small things such as the torch or the time, without letting go of the work at hand. */
     private fun beside(r: Reading, by: By) {
-        android.util.Log.i("Tara", "Alongside: ${r.text}")
+        android.util.Log.i("Tara", "Alongside: ${r.text}"); val id = now(); aside(id, r)
         scope.launch {
             val outs = r.acts.map { a -> try { does(a, by) } catch (e: CancellationException) { throw e } catch (e: Exception) { a.no("That didn't work.") } }
             val o = outs.last(); step(o.big.replace('\n', ' ').take(60), o.status == Status.DONE || o.status == Status.SENT); phone.tick()
-            finish(Live(now(), r.text, r.acts, by, outcomes = outs, busy = false))
+            finish(Live(id, r.text, r.acts, by, outcomes = outs, busy = false))
         }
     }
 
@@ -390,6 +489,10 @@ class Runner(
         val start = SystemClock.elapsedRealtimeNanos()
         val (steps, need) = expand(acts)
         val id = now()
+        if (before.isEmpty()) agent.worker.forgive()
+        if ((by == By.YOU || by == By.VOICE) && why == null && !faint && acts.none { it is Act.Self }) last = Last(id, Mend.Wish(text, others, before + listOf(steps))); before = emptyList(); others = emptyList()
+        // Only what she had offered, or what is about the same thing. Anything else is something new, and says nothing about those words.
+        teach?.let { (t, at, offers) -> teach = null; if (now() - at < 90_000 && (Names.plain(text) in offers || Mend.about(t, text)) && (by == By.YOU || by == By.VOICE) && steps.none { it is Act.Ask || it is Act.Self } && need == null) store.learn(t, steps, mine = true) }
         if (need != null) { state.value = Live(id, text, acts, by, busy = false, gap = need, voice = by == By.VOICE); return }
         state.value = Live(id, text, steps, by, why ?: routineOf(acts), known = known, voice = by == By.VOICE, faint = faint)
         job = scope.launch { work(id, start) }
@@ -432,6 +535,8 @@ class Runner(
     }
 
     fun stop() {
+        // Her question "What did you mean?" is over with it, and what comes next is no answer to that.
+        if (last?.asked == true) { last = null; teach = null }
         later.clear()
         if (state.value?.busy == true) { halt(); return }
         val ringing = clock.state.value.timers.firstOrNull { it.rang }
@@ -488,7 +593,7 @@ class Runner(
     }
 
     /** The last few things that were asked and what came of them, for words like "again", "the other one" or "bigger". */
-    fun lately(now: Long): List<String> = (store.diary.value + hushed).filter { it.id != now && System.currentTimeMillis() - it.at < 3 * 60_000 }.sortedBy { it.at }.takeLast(3).map { e -> "they said \"${e.text.take(80)}\" and you did: ${e.outcomes.lastOrNull()?.big?.replace('\n', ' ')?.take(80) ?: "nothing"}" }
+    fun lately(now: Long): List<String> = (store.diary.value + hushed).filter { it.id != now && System.currentTimeMillis() - it.at < 3 * 60_000 }.sortedBy { it.at }.takeLast(3).map { e -> "they said \"${e.text.take(80)}\" and you did: ${e.outcomes.lastOrNull()?.big?.replace('\n', ' ')?.take(80) ?: "nothing"}${if (e.id in wrong) ", which was wrong" else ""}" }
 
     private suspend fun work(id: Long, start: Long) {
         var asked = false
@@ -592,6 +697,7 @@ class Runner(
         if (l.outcomes.isEmpty() || l.acts.all { it is Act.Self || it is Act.Tell && it.fact == dev.tara.engine.Fact.DEEDS }) return
         // A step that only waits for permission isn't something that happened.
         if (l.outcomes.size == 1 && l.last?.status == Status.NEEDS) return
+        trial?.let { (t, a) -> if (l.text == t && l.acts == a) { trial = null; if (l.outcomes.size == a.size && l.outcomes.all { it.status == Status.DONE || it.status == Status.SENT }) scope.launch { delay(25_000); if (l.id !in wrong) store.learn(t, a, mine = true) } } }
         val e = Entry(l.id, l.id, l.text, l.acts, l.outcomes.map(::discreet), l.by, l.ms, l.why, l.away, l.steps.map { (if (it.ok) "" else "!") + it.text })
         // In a private conversation nothing is written down. It can still be undone while Tara is open.
         if (agent.secret.value) { hushed += e; while (hushed.size > 30) hushed.removeFirst(); return }
@@ -771,7 +877,8 @@ class Runner(
         is Act.AppInfo -> errands.info(a)
         is Act.Uninstall -> errands.uninstall(a)
         is Act.Search -> searched(a, errands.search(a))
-        is Act.Link -> errands.link(a)
+        // What comes after it is done in the same browser.
+        is Act.Link -> (state.value?.acts?.let { l -> l.getOrNull(l.indexOf(a) + 1) } as? Act.Job)?.id?.takeIf { it in dev.tara.engine.BROWSERS }.let { web -> errands.link(a, web).also { o -> if (web != null && o.status != Status.FAILED) lands(web, a.url) } }
         is Act.Settings -> errands.settings(a)
         is Act.Camera -> errands.camera(a)
         is Act.Snap -> snap(a)
@@ -815,6 +922,7 @@ class Runner(
         is Act.Run -> a.no("That routine isn't here any more.")
         is Act.Teach -> hands(a) { h -> h.recorder.start(a.name); h.buddy.teach(); a.done("Show Tara", "Do it once, then press Done on the star") }
         is Act.Automate -> automate(a)
+        is Act.Plans -> plans(a)
         is Act.Either -> either(a, by)
         is Act.Self -> { if (a.op == SelfOp.UNDO) undo(); a.done("Done", null) }
         is Act.Ask -> when (val r = agent.answer(a)) {
@@ -1102,6 +1210,53 @@ class Runner(
         return a.done(what, Say.trigger(a.trigger) + provided(a.acts), Undo.DropRoutine(r.id))
     }
 
+    /** Shows, switches off, switches on or deletes what she does by herself. Whatever goes can be put back with one word. */
+    private suspend fun plans(a: Act.Plans): Outcome {
+        val now = LocalDateTime.now(); val all = Tara.plans()
+        fun row(x: Plan) = Row(x.name.replaceFirstChar(Char::uppercase), Standing.line(x, now))
+        fun named(x: Plan) = "“${Names.short(x.name, 40)}”"
+        fun count(l: List<Plan>): String { val r = l.count { it.reminds }; val o = l.size - r; return listOfNotNull(if (o > 0) Say.count(o.toLong(), "routine") else null, if (r > 0) Say.count(r.toLong(), "reminder") else null).joinToString(" and ") }
+        var some = a.ids.mapNotNull { id -> all.firstOrNull { it.id == id } }
+        if (a.op == PlanOp.SHOW) return if (some.isEmpty() && a.name != null) a.done("No, nothing like “${a.name}”", if (all.isEmpty()) null else "This is what there is").copy(rows = all.map(::row)) else if (some.isEmpty()) a.done(if (all.isEmpty()) "Nothing yet" else "Nothing for that", "Say it once, like this: every morning at 8 remind me to drink water") else some.singleOrNull()?.let { x -> a.done(x.name.replaceFirstChar(Char::uppercase), Standing.line(x, now)).copy(rows = x.acts.map { s -> Say.plan(s, now, ::name).let { Row(it.big, it.small) } }) } ?: a.done(count(some), null).copy(rows = some.map(::row))
+        // A reminder that was switched off is gone from the clock, but not from the diary.
+        if (some.isEmpty() && a.op == PlanOp.ON) store.diary.value.takeLast(40).reversed().flatMap { e -> e.outcomes.mapNotNull { it.undo } }.flatMap { u -> if (u is Undo.All) u.each else listOf(u) }.filterIsInstance<Undo.PutTask>().firstOrNull { TASK + it.was.id in a.ids }?.let { u -> return if (clock.put(u.was)) a.done("${u.was.text.replaceFirstChar(Char::uppercase)} is on again", Say.moment(u.was.moment, now).replaceFirstChar(Char::uppercase), Undo.DropTask(u.was.id)) else a.no("Its time has passed.") }
+        if (some.isEmpty()) return a.no(if (all.isEmpty()) "There’s no routine and no reminder yet." else if (a.name != null) "She has nothing like “${a.name}”. This is what there is." else "That one isn’t there any more.").copy(rows = all.map(::row))
+        val verb = when (a.op) { PlanOp.DROP -> "Delete"; PlanOp.ON -> "Switch on"; PlanOp.MOVE -> "Move"; else -> "Switch off" }
+        if (some.size > 1 && !a.all) { val i = ask(p = Pick("$verb which one?", some.map(::row))) as? Int ?: return stopped(a); some = listOf(some[i]) }
+        else if (some.size > 1 && a.op != PlanOp.ON && !confirm(Check(a, "$verb ${count(some)}?", some.joinToString("\n") { it.name.replaceFirstChar(Char::uppercase) }, verb))) return stopped(a)
+        else if (a.check && !confirm(Check(a, "$verb ${named(some[0])}?", Standing.line(some[0], now), verb))) return stopped(a)
+        val one = some.singleOrNull()
+        if (one != null && a.op == PlanOp.OFF && one.trigger == null && !one.task) return a.done("${one.name} is no bother", "It only runs when you ask for it. Say “delete the ${one.name} routine” if you don’t need it.")
+        if (one != null && a.op == PlanOp.OFF && !one.on) return a.done("It’s off already", one.name)
+        if (one != null && a.op == PlanOp.ON && one.on) return a.done("It’s on already", Standing.line(one, now))
+        if (one != null && a.op == PlanOp.MOVE) return moved(a, one, now)
+        val back = some.mapNotNull { x ->
+            if (x.task) clock.task(x.id.removePrefix(TASK).toLong())?.let { t -> if (a.op == PlanOp.ON) null else { clock.drop(t.id); Undo.PutTask(t) } }
+            else store.routine(x.id)?.let { r -> if (a.op == PlanOp.DROP) store.drop(r.id) else if (r.on != (a.op == PlanOp.ON)) store.put(r.copy(on = a.op == PlanOp.ON)) else return@mapNotNull null; Undo.PutRoutine(r) }
+        }
+        clock.schedule(); Tara.sentry.attach()
+        val undo = if (back.isEmpty()) null else back.singleOrNull() ?: Undo.All(back)
+        if (one == null) return a.done(when (a.op) { PlanOp.ON -> "${count(some)} on again"; PlanOp.DROP -> "Deleted ${count(some)}"; else -> "${count(some)} off" }, some.joinToString(", ") { it.name }.take(160), undo)
+        // A reminder can't be kept switched off, so it goes. One word brings it back all the same.
+        return a.done(if (a.op == PlanOp.ON) "${named(one)} is on again" else if (a.op == PlanOp.DROP || one.task) "Deleted ${named(one)}" else "${named(one)} is off", Standing.line(one, now).removeSuffix(". Switched off") + if (a.op == PlanOp.OFF && !one.task) ". Say “switch it on again” when you want it back" else "", undo)
+    }
+
+    /** The same thing at another time. The days stay as they are unless new ones were named. */
+    private fun moved(a: Act.Plans, x: Plan, now: LocalDateTime): Outcome {
+        val to = a.to?.takeIf { it.time != null } ?: return a.no("To what time?"); val undo: Undo; val said: String
+        if (x.at == null && x.trigger !is Trigger.At || x.every != null) return a.no("It has no time of its own that could be moved: ${Standing.line(x, now).replaceFirstChar(Char::lowercase)}.")
+        if (x.task) {
+            val t = clock.task(x.id.removePrefix(TASK).toLong()) ?: return a.no("That one isn’t there any more.")
+            // "To five" without a day means the day it was on.
+            val m = if (to.days.isNotEmpty() || to.date != null) to else if (t.moment.days.isNotEmpty()) t.moment.copy(time = to.time, inSeconds = null) else Moment(date = Clockwork.local(t.at).toLocalDate().toString(), time = to.time).let { if (it.next(now).isAfter(now)) it else to }
+            clock.drop(t.id); val new = clock.later(t.text, m, t.acts, ring = t.ring); undo = Undo.All(listOf(Undo.DropTask(new.id), Undo.PutTask(t))); said = Say.moment(m, now)
+        } else {
+            val r = store.routine(x.id) ?: return a.no("That one isn’t there any more."); val at = r.trigger as? Trigger.At ?: return a.no("${r.name} has no time.")
+            val new = at.copy(time = to.time!!, days = to.days.ifEmpty { at.days }); store.put(r.copy(trigger = new)); clock.schedule(); undo = Undo.PutRoutine(r); said = Say.trigger(new)
+        }
+        return a.done("Moved “${Names.short(x.name, 40)}”", said.replaceFirstChar(Char::uppercase), undo)
+    }
+
     /** A trigger or the clock started this. It runs quietly, and never anything that needs a yes. */
     suspend fun triggered(id: String) {
         val r = store.routine(id)?.takeIf { it.on } ?: return
@@ -1171,9 +1326,21 @@ class Runner(
     }
 
     /** What was done for [text] a moment ago was the wrong thing, so it is put back before the right one is done. */
+    /** Waits until the browser [web] shows the page of [url]. Until then it shows the one from before, and whoever looks at that one looks in the wrong place. */
+    private suspend fun lands(web: String, url: String) {
+        val h = Hands.live ?: return; val host = android.net.Uri.parse(url).host.orEmpty().lowercase().removePrefix("www."); h.comes(web, 15_000); val end = SystemClock.elapsedRealtime() + 14_000
+        while (SystemClock.elapsedRealtime() < end) {
+            breathe(); h.fresh(); val s = h.see()?.scene
+            // The address stands in the bar at the top, and with it alone there is no page yet.
+            if (s != null && s.app == web && s.nodes.any { host in it.text.lowercase() && it.box.y < s.height / 5 } && s.nodes.count { s.visible(it) && it.text.isNotBlank() && it.box.y > s.height / 7 } > 3 && !s.loading) break
+            delay(160)
+        }
+        h.calm(150, 2000)
+    }
+
     private suspend fun takeBack(text: String) {
         val e = store.diary.value.lastOrNull { it.text == text && System.currentTimeMillis() - it.at < 120_000 } ?: return
-        store.log(e.copy(outcomes = e.outcomes.reversed().map { o -> if (o.undo != null && o.status != Status.UNDONE && runCatching { restore(o.undo) }.getOrDefault(false)) o.copy(status = Status.UNDONE) else o }.reversed()))
+        store.log(e.copy(outcomes = e.outcomes.reversed().map { o -> if (o.undo != null && o.status != Status.UNDONE && runCatching { restore(o.undo) }.getOrDefault(false)) o.copy(status = Status.UNDONE) else o.also { (it.act as? Act.Alarm)?.takeIf { _ -> it.status != Status.FAILED }?.let { x -> errands.stays = x } } }.reversed()))
     }
 
     private suspend fun restore(u: Undo): Boolean = when (u) {
@@ -1183,11 +1350,14 @@ class Runner(
         is Undo.PutTimers -> { clock.put(u.timers); true }
         is Undo.DropTask -> { clock.drop(u.id); true }
         is Undo.DropEvents -> errands.strike(u.ids)
+        is Undo.DropAlarm -> errands.silence(u)
         is Undo.DropMemo -> { store.memos.change { m -> m.filter { it.id != u.id } }; true }
         is Undo.PutMemos -> { store.memos.change { m -> (m + u.memos).distinctBy { it.id }.sortedBy { it.id } }; true }
         is Undo.Dabs -> Tara.album.hand.value?.id == u.id && Tara.album.change(u.was)
         is Undo.Unknow -> { store.prefs.change { it.copy(know = it.know - u.text) }; true }
         is Undo.DropRoutine -> { store.drop(u.id); clock.schedule(); Tara.sentry.attach(); true }
+        is Undo.PutRoutine -> { store.put(u.was); clock.schedule(); Tara.sentry.attach(); true }
+        is Undo.PutTask -> clock.put(u.was)
         is Undo.All -> { var ok = true; for (x in u.each) if (!restore(x)) ok = false; ok }
         else -> phone.restore(u)
     }
@@ -1227,6 +1397,8 @@ class Runner(
     private fun now() = System.currentTimeMillis()
 
     companion object {
+        /** In front of the number of a task, where routines have a name of their own. */
+        const val TASK = "task:"
         /** What stands there when a condition isn't met. */
         private const val IDLE = "Nothing to do"
         private val ONWARD = Regex("^(?:(?:ok|okay|now|please|and|just|tara) )*(?:continue|go on|carry on|resume|proceed|keep going|go ahead|aage karo|aage badho|continue karo|continue cheyyi)(?: (?:it|now|please|then|from there|with it))*$")
