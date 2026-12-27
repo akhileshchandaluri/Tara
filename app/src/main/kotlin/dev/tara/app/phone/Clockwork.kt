@@ -95,6 +95,12 @@ class Clockwork(private val context: Context, private val store: Store, private 
         return t
     }
 
+    /** Puts back a task that was taken away. If its time has gone by meanwhile, it comes the next time, or not at all. */
+    fun put(t: Task): Boolean {
+        val u = if (t.at > now) t else if (t.repeats) t.copy(at = t.moment.next(LocalDateTime.now().plusSeconds(1)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()) else return false
+        change { c -> c.copy(tasks = (c.tasks.filter { it.id != t.id } + u).sortedBy { it.at }) }; arm(u); return true
+    }
+
     fun drop(id: Long) { change { c -> c.copy(tasks = c.tasks.filter { it.id != id }) }; disarm(Bell.TASK, id); post.clear(post.slot(id)) }
     fun task(id: Long) = state.value.tasks.firstOrNull { it.id == id }
 
