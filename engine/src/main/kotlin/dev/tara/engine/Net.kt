@@ -39,6 +39,16 @@ internal class Lore(private val ids: Map<String, Int>, private val rows: ByteArr
     /** Whether [word] is an ordinary word, known as a whole. */
     fun whole(word: String) = word in ids
 
+    /** What all words have in common. It says nothing about any of them, so it is taken away before two are compared. */
+    private val middle: FloatArray by lazy { val m = FloatArray(wide); val x = FloatArray(wide); var n = 0; for (i in 1000 until scales.size step 7) { put(i, x, 0); for (j in 0 until wide) m[j] += x[j]; n++ }; for (j in 0 until wide) m[j] /= max(1, n).toFloat(); m }
+    private val met = java.util.concurrent.ConcurrentHashMap<String, FloatArray>()
+    private fun row(word: String): FloatArray? = met[word] ?: pieces(word).takeIf { p -> p.size <= 2 && none !in p }?.let { p ->
+        val v = FloatArray(wide); val x = FloatArray(wide); for (i in p) { put(i, x, 0); for (j in 0 until wide) v[j] += x[j] / p.size - middle[j] / p.size }
+        var s = 0f; for (j in 0 until wide) s += v[j] * v[j]; val by = 1f / sqrt(s + 1e-9f); for (j in 0 until wide) v[j] = v[j] * by; if (met.size > 500) met.clear(); met[word] = v; v
+    }
+    /** How close two words are in meaning: "pill" and "medicine" about a third, "pill" and "rent" nothing. */
+    fun near(a: String, b: String): Float { val x = row(a) ?: return 0f; val y = row(b) ?: return 0f; var s = 0f; for (j in 0 until wide) s += x[j] * y[j]; return s }
+
     /** Puts what [id] means into row [t] of [x]. */
     fun put(id: Int, x: FloatArray, t: Int) { val s = scales[id]; val r = id * wide; val o = t * wide; for (j in 0 until wide) x[o + j] = rows[r + j] * s }
 }
