@@ -37,11 +37,17 @@ class Finger private constructor(private val lore: Lore, private val net: Net, p
         val top = score.max(); var all = 0f; for (i in score.indices) { score[i] = exp(score[i] - top); all += score[i] }
         val k = score.indices.maxBy { score[it] }
         // The same button several times, such as "Like" under every post: together they are as sure as one alone would be, and the one in the middle of the screen is what somebody is looking at.
-        val first = if (k == 0) 0 else if (k <= things.size) 1 else 1 + things.size; val i = if (k == 0) return null else k - first; val (n, label) = things[i]
+        val first = if (k == 0) 0 else if (k <= things.size) 1 else 1 + things.size; val best = if (k == 0) return null else k - first
+        // A window that begins with "Play against the computer", its heading and the button of that name are one thing to somebody who asks for it. What gets pressed is the button.
+        val word = things[best].second.substringBefore(',').trim(); fun able(j: Int) = things[j].first.let { it.clickable || it.editable }
+        val kin = things.indices.filter { j -> j == best || at[j] >= 0 && word.length > 2 && things[j].second.substringBefore(',').trim().equals(word, true) && (!able(j) || !able(best) || within(things[j].first.box, things[best].first.box) || within(things[best].first.box, things[j].first.box)) }
+        val i = kin.filter(::able).minByOrNull { things[it].first.box.let { b -> b.width.toLong() * b.height } } ?: best; val (n, label) = things[i]
         val same = things.indices.filter { j -> things[j].second == label && things[j].first.role == n.role && at[j] >= 0 }
-        val sure = same.sumOf { score[first + it].toDouble() }.toFloat() / all; val node = if (same.size < 2) n else things[same.minBy { kotlin.math.abs(things[it].first.box.y - s.height * 45 / 100) }].first
+        val sure = (same + kin).distinct().sumOf { score[first + it].toDouble() }.toFloat() / all; val node = if (same.size < 2) n else things[same.minBy { kotlin.math.abs(things[it].first.box.y - s.height * 45 / 100) }].first
         return Pick(node, sure, first == 1, label, same.size - 1)
     }
+
+    private fun within(a: Box, b: Box) = a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom
 
     /** A label as the words it was taught with. */
     private fun cut(s: String): List<String> = SIGNS.replace(s.lowercase(), " ").trim().split(SPACE).filter { it.isNotEmpty() }.take(12)
@@ -54,7 +60,7 @@ class Finger private constructor(private val lore: Lore, private val net: Net, p
         private val SIGNS = Regex("[^a-z0-9₹+/%.&' ]"); private val SPACE = Regex("\\s+")
 
         /** The things on [s] that could be meant, from top to bottom, with what somebody would call them. */
-            fun seen(s: Scene): List<Pair<Node, String>> {
+        fun seen(s: Scene): List<Pair<Node, String>> {
             val taken = HashSet<Int>(); val out = ArrayList<Pair<Node, String>>()
             for (n in s.nodes) {
                 if (!s.visible(n) || n.password) continue
@@ -65,6 +71,18 @@ class Finger private constructor(private val lore: Lore, private val net: Net, p
             }
             return out.sortedWith(compareBy({ (it.first.box.y * 50 / s.height.coerceAtLeast(1)) }, { it.first.box.x })).distinctBy { (n, l) -> l to n.box }
         }
+
+        /**
+         * How sure she may be of [p]. On real pages, a button that shares a word with the wish was the right one in 15 of 16 cases. One that shares none was only right
+         * in 3 of 4, and in 5 of 8 if its meaning isn't close either, however sure she was. "Updates" is a guess when somebody asks for the traffic. If there is
+         * [somebody] who can be asked, she doesn't guess.
+         */
+        fun honest(goal: String, p: Pick, somebody: Boolean): Pick {
+            if (!p.there || Here.word(goal, p.label) > 0f) return p; val l = Names.plain(p.label).split(' ').filter { it.length > 1 }; val own = Sense.own ?: return p
+            val near = Names.plain(goal).split(' ').filter { it.length > 1 && it !in LITTLE }.maxOfOrNull { g -> l.maxOfOrNull { own.near(g, it) } ?: 0f } ?: 0f
+            return if (near > .3f || p.sure >= .95f && (near > .2f || !somebody)) p else Pick(p.node, p.sure * (if (near > .2f || !somebody) .84f else .75f), true, p.label, p.twins)
+        }
+        private val LITTLE = "the an to in on at of for my me it this that open show go with how do is what get from by and".split(' ').toSet()
 
         /** Loads it, and lets Android get used to the arithmetic, so the first real look isn't the slow one. */
         fun warm() {
