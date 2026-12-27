@@ -6,6 +6,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SlipsTest {
+    @Test fun leavesOrdinaryWordsAndNumbersAlone() {
+        // "No, fifty" is about this one timer, and not about every fifteen from now on.
+        assertNull(Slips.between("set a timer for fifteen minutes", "set a timer for fifty minutes")); assertEquals("set a timer for fifteen minutes", Slips.mend("set a timer for fifteen minutes", listOf(Slip("fifteen", "fifty"))))
+        val s = Slips.between("play chest", "play chess")!!; assertEquals("play", s.after); assertEquals("play chest", Slips.mend("play chest", listOf(s)))
+        val twice = listOf(s.copy(times = 2)); assertEquals("play chess", Slips.mend("play chest", twice)); assertEquals("tell me a chest", Slips.mend("tell me a chest", twice))
+    }
+
     @Test fun learnsFromASecondTry() {
         assertEquals(Slip("bavana", "Bhavana"), Slips.between("call bavana", "call Bhavana")); assertEquals(Slip("book my shoe", "BookMyShow"), Slips.between("open book my shoe", "open BookMyShow"))
         assertEquals("carthick", Slips.between("tell Carthick I am here", "tell Karthik I am here")!!.heard)

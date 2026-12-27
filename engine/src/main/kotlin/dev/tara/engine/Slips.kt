@@ -8,8 +8,8 @@ object Places {
     val known: List<String> by lazy { if (!Say.indian) emptyList() else Places::class.java.getResourceAsStream("/india.txt")!!.bufferedReader().readLines().filter { it.isNotBlank() && it[0] != '#' }.flatMap { it.split('|') }.map { it.trim() }.distinct() }
 }
 
-/** Something she once heard wrong, and what was meant. */
-@Serializable data class Slip(val heard: String, val meant: String, val times: Int = 1, val at: Long = 0)
+/** Something she once heard wrong, and what was meant. [after] is the word in front of it, if what she heard is an ordinary word: then it only counts there. */
+@Serializable data class Slip(val heard: String, val meant: String, val times: Int = 1, val at: Long = 0, val after: String? = null)
 
 /**
  * She gets used to a voice. When somebody corrects her, or says a sentence again and this time it works, the word she got
@@ -17,12 +17,12 @@ object Places {
  */
 object Slips {
     /** Puts right what she has got wrong before. */
-    fun mend(text: String, slips: List<Slip>): String {
-        if (slips.isEmpty()) return text
+    fun mend(text: String, all: List<Slip>): String {
+        val slips = all.filter { !counted(it.heard) && !counted(it.meant) && (it.after == null || it.times >= 2) }; if (slips.isEmpty()) return text
         val t = Words.split(text).filter { it.low.any(Char::isLetterOrDigit) }; val low = t.map { Names.plain(it.low) }; val by = slips.groupBy { Names.plain(it.heard) }; val most = by.keys.maxOf { it.count { c -> c == ' ' } + 1 }
         val out = StringBuilder(); var from = 0; var i = 0
         while (i < t.size) {
-            val hit = (minOf(most, t.size - i) downTo 1).firstNotNullOfOrNull { n -> by[low.subList(i, i + n).joinToString(" ")]?.maxByOrNull { it.times * 1000L + it.at / 1_000_000_000 }?.let { n to it } }
+            val hit = (minOf(most, t.size - i) downTo 1).firstNotNullOfOrNull { n -> by[low.subList(i, i + n).joinToString(" ")]?.filter { it.after == null || it.after == low.getOrNull(i - 1).orEmpty() }?.maxByOrNull { it.times * 1000L + it.at / 1_000_000_000 }?.let { n to it } }
             if (hit != null) { out.append(text, from, t[i].start).append(hit.second.meant); from = t[i + hit.first - 1].end; i += hit.first } else i++
         }
         return out.append(text, from, text.length).toString()
@@ -39,10 +39,12 @@ object Slips {
         val x = a.low.subList(i, a.low.size - j); val y = b.low.subList(i, b.low.size - j); if (x.isEmpty() || y.isEmpty() || x.size > 4 || y.size > 4) return null
         // Somebody who says "open the camera" after "open the gallery" has changed their mind.
         if (!alike(x.joinToString(""), y.joinToString(""))) return null
-        // "Right" and "write" are both words. Learning that one is always the other would only do harm.
-        if (x.size == 1 && common(x[0]) && x[0].length < 6) return null
-        return Slip(x.joinToString(" "), b.raw.subList(i, b.raw.size - j).joinToString(" "))
+        // Nobody who says fifteen always means fifty.
+        if (x.any(::counted) || y.any(::counted)) return null
+        // "Jazz" and "chess" are both words. Learning that one is always the other would only do harm, so it takes more than once, and only counts in the same place.
+        return Slip(x.joinToString(" "), b.raw.subList(i, b.raw.size - j).joinToString(" "), after = if (x.size == 1 && common(x[0])) a.low.getOrNull(i - 1).orEmpty() else null)
     }
+    private fun counted(s: String) = Names.plain(s).split(' ').any { it in Mend.COUNTS || it.firstOrNull()?.isDigit() == true }
 
     /** Whether [a] could be [b], heard badly. */
     fun alike(a: String, b: String): Boolean {
