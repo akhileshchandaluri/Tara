@@ -62,6 +62,17 @@ class ChessEyeTest {
     }
 
     /** Someone may ask for help halfway through a game. Pieces learned once are enough to read any position. */
+    @Test fun beginsAfterTheFirstMove() {
+        val wrong = ArrayList<String>()
+        for ((n, k) in looks) for ((fen, move) in listOf("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1" to "e4", "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1" to "Nf3")) {
+            val p = Paint.pixels(Paint.board(fen, k)); val l = BoardEye.checkered(p) ?: continue; val e = ChessEye()
+            if (!e.begin(BoardView.of(p, l))) wrong += "$n: didn't begin after $move" else if (e.whiteBelow != k.whiteBelow) wrong += "$n: upside down after $move" else if (e.moves != listOf(move) || e.game!!.whiteToMove) wrong += "$n: ${e.moves} for $move"
+        }
+        assertTrue(wrong.joinToString("\n", "\n"), wrong.isEmpty())
+        // Black hasn't moved first. Such a board is no beginning.
+        val k = Paint.Look(); val p = Paint.pixels(Paint.board("rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", k)); assertEquals(false, ChessEye().begin(BoardView.of(p, BoardEye.checkered(p)!!)))
+    }
+
     @Test fun joinsAGameHalfway() {
         val wrong = ArrayList<String>()
         for ((n, k) in looks) {

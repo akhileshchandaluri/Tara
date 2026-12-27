@@ -86,7 +86,18 @@ class ChessEye(look: PieceLook? = null) {
     fun learn(samples: List<PieceSample>) { look = PieceLook(samples) }
 
     /** Starts from the first position of a game, learning the pieces on the way, because there every piece is where the rules put it. */
-    fun begin(v: BoardView): Boolean {
+    fun begin(v: BoardView): Boolean = first(v) || opened(v)
+
+    /** With the black pieces, white has mostly moved before she gets to look. Put back, that one piece makes it the first position again. */
+    private fun opened(v: BoardView): Boolean {
+        if (v.count != 32) return false
+        val from = (0 until 64).filter { it / 8 !in 2..5 && !v.cells[it].full }.singleOrNull() ?: return false; val to = (16 until 48).filter { v.cells[it].full }.singleOrNull() ?: return false
+        val was = v.cells.toMutableList(); was[from] = v.cells[to]; was[to] = v.cells[from]; if (!first(BoardView(v.lattice, was))) return false
+        val g = game!!; val m = g.legal().firstOrNull { Chess.source(it) == square(from) && Chess.target(it) == square(to) } ?: return false.also { game = null }
+        val name = g.san(m); g.play(m); moves += name; return true
+    }
+
+    private fun first(v: BoardView): Boolean {
         val rows = List(8) { r -> v.cells.subList(r * 8, r * 8 + 8) }
         if (!listOf(0, 1, 6, 7).all { r -> rows[r].all { it.full } } || (2..5).any { r -> rows[r].any { it.full } }) return false
         // The same outlines on both sides, so the lighter side is white, whatever the lines and shadows are like.
