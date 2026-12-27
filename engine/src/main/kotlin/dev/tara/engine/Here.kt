@@ -31,6 +31,22 @@ object Here {
     /** How much of what was asked for stands on a button word for word, from 0 to 1. "Phone ringtone" has all of "change my ringtone", "Dial pad tones" has nothing of it. */
     fun word(goal: String, label: String): Float { val want = core(goal).ifEmpty { return 0f }; val has = core(label); return want.count { it in has }.toFloat() / want.size }
 
+    private val QUERY = Regex("(?i)^\\W*(?:please |can you |could you |now |just |then )*(?:search|look up)(?: up)?(?: for| about)? [\"“']?(.+?)[\"”']?(?: (?:here|there|on (?:it|this (?:site|page|website|app))))?\\W*$")
+    private val AFTER = Regex("(?i)\\b(?:and|then)\\s+(?:\\w+\\s+)?(?:open|play|tap|click|press|select|choose|buy|add|order|show|tell|send|share|download|read|pick|sort|filter|go|watch|book|like|save|call|scroll)\\b")
+    /** What is to be typed into the search box, when that is all there is to do: "search for wings of fire". Every app and every page has such a box. */
+    fun query(goal: String): String? = QUERY.find(goal.trim())?.groupValues?.get(1)?.trim()?.takeIf { q -> q.split(' ').size <= 10 && q.length > 1 && !AFTER.containsMatchIn(q) && Names.plain(q) !in setOf("it", "that", "this", "them", "something") &&
+        // "Search my mail for the flight" says where, and only then what.
+        (!q.contains(" for ") || Regex("(?i)\\b(?:search|look up)(?: up)? for\\b").containsMatchIn(goal)) }
+    private val GLASS = Regex("(?i)^(?:open |tap to |show )?search\\b(?!.*\\b(?:voice|lens|image|camera|history|settings|clear)\\b)")
+    /** The box for searching on [s], if there is one, and otherwise the magnifying glass that opens it. The address bar of a browser searches the web and not this page. */
+    fun seeker(s: Scene, opened: Boolean): Pair<Node?, Node?> {
+        fun bar(n: Node) = s.app in BROWSERS && (n.id.contains("url") || n.id.contains("location") || n.id.contains("omnibox") || n.box.bottom < s.height * 9 / 100)
+        val boxes = s.nodes.filter { it.editable && !it.password && it.enabled && s.visible(it) && !bar(it) }
+        val box = boxes.firstOrNull { GLASS.containsMatchIn(s.name(it)) || "search" in it.id || "query" in it.id || GLASS.containsMatchIn(it.hint) } ?: boxes.singleOrNull()?.takeIf { opened }
+        val glass = if (box != null) null else s.nodes.filter { s.visible(it) && it.enabled && !it.editable && s.touchable(it).let { t -> t.clickable && t.enabled } && !bar(it) && s.name(it).let { n -> n.length < 40 && GLASS.containsMatchIn(n) } }.distinctBy { s.touchable(it).at }.minByOrNull { it.box.y * 4 + s.name(it).length * 10 }
+        return box to glass
+    }
+
     private fun said(s: String) = s.trim().let { if (it in setOf("+", "-", "−")) it else Names.plain(it) }
 
     /**
