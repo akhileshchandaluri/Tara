@@ -2,6 +2,20 @@
 
 Tara is young, so her numbers begin with a zero. 1.0.0 is kept for the day she has proven herself on many phones. The first versions were called 1.0.0 to 1.3.0, and 1.2.0 and 1.3.0 still say so once installed.
 
+## 0.10.8 (27 December 2026)
+
+- Say it again and she notices her own mistake. If “open Chrome and play chess” went wrong, “chess” is enough, or “no, I said chess”: she stops at once, takes the wrong thing back and tries another meaning, never the same one twice. When she can't tell what you meant, she asks. It isn't made for certain apps or sentences, and it happens on the phone itself
+- “Open Chrome and play chess” now ends at a board. She finds the page, starts a game against the computer and plays it
+- Better in apps and on websites she has never seen. “Go to openlibrary.org and search for the alchemist” opens the address at once instead of typing it, “search for” works in every app that has a search box, without FreeAI, and when an app says no in one of those little pop-ups, she tells you instead of pressing again
+- “Stop reminding me about the umbrella”, “delete my morning routine”, “move the rent reminder to ten”: she finds the right one whatever you call it, and “undo” brings it back. “Show my reminders” lists them all
+- Presses fewer wrong buttons. We asked her on 21 real pages of settings, apps and websites for 118 things that weren't there: she said so 89 times and pressed something wrong 10 times, before it was 79 and 15. Of 69 things that were there she found 56, before it was 35
+- “Remind me at seven to call papa” works with the time in words as well. Until now she asked when
+- “No, fifty” is about this one timer. She used to learn from it that fifteen always means fifty
+- A bank mentioned in somebody's message no longer makes her stop in your inbox as if it were a private page
+- After ten things that worked she asks you once for a star on GitHub. “No thanks” closes that for good
+
+How well the corrections work, measured with computer voices that have a very strong accent: when she had heard the sentence right but done the wrong thing, one word of it said again was understood as a correction in 219 of 270 cases. When she had misheard the word itself, she got it right in only 34 of 231, mostly because she misheard it the second time too, so say a little more then. Of 663 words that had nothing to do with it, 36 were taken for a correction.
+
 ## 0.10.7 (25 December 2026)
 
 - Warns you the moment you open a message that looks like a trick, in any app with a chat, and the warning now stays for 20 seconds. In 0.10.6 it was gone after three, which is no time to read it
