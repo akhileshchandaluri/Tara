@@ -57,8 +57,8 @@ $text = ($news | ConvertTo-Json -Depth 5) -replace "`r", ''
 $out = Join-Path $PSScriptRoot 'build/release'
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $out | Out-Null
-# GitHub takes no file over 100 MB this way, so it travels in parts and is put together again over there.
-$in = [IO.File]::OpenRead((Resolve-Path $file)); $piece = New-Object byte[] (45MB); $k = 0
+# GitHub takes no file over 100 MB this way, so it travels in small parts and is put together again over there. When the connection breaks off, only one of them has to go again.
+$in = [IO.File]::OpenRead((Resolve-Path $file)); $piece = New-Object byte[] (12MB); $k = 0
 try { while (($read = $in.Read($piece, 0, $piece.Length)) -gt 0) { $k++; $to = [IO.File]::Create(("$out/Tara-$name.apk.part{0:d2}" -f $k)); try { $to.Write($piece, 0, $read) } finally { $to.Close() } } } finally { $in.Close() }
 $plain = New-Object Text.UTF8Encoding $false
 [IO.File]::WriteAllText("$out/news.json", "$text`n", $plain)
@@ -76,9 +76,17 @@ try {
     git init --quiet --initial-branch=downloads
     git config core.autocrlf false
     git config user.name (git -C $PSScriptRoot config user.name); git config user.email (git -C $PSScriptRoot config user.email)
-    git add -A; git commit --quiet -m "Tara $name"
-    git push --quiet --force $from downloads
-    if ($LASTEXITCODE) { Fail 'The APK could not be pushed.' }
+    git add news.json notes.md; git commit --quiet -m "Tara $name"; $first = $true
+    foreach ($p in Get-ChildItem "Tara-$name.apk.part*" | Sort-Object Name) {
+        git add $p.Name; git commit --quiet -m "Tara $name"
+        foreach ($try in 1..8) {
+            if ($first) { git push --quiet --force $from downloads } else { git push --quiet $from downloads }
+            if (-not $LASTEXITCODE) { break }
+            Start-Sleep 6
+        }
+        if ($LASTEXITCODE) { Fail 'The APK could not be pushed.' }
+        $first = $false
+    }
 } finally { Pop-Location }
 git tag $tag; git push --quiet origin $tag
 if ($LASTEXITCODE) { Fail 'The tag could not be pushed.' }
