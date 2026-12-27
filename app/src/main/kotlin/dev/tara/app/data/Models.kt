@@ -38,10 +38,16 @@ sealed interface Undo {
     @Serializable @SerialName("timer") data class DropTimer(val id: Long) : Undo
     @Serializable @SerialName("timers") data class PutTimers(val timers: List<Countdown>) : Undo
     @Serializable @SerialName("task") data class DropTask(val id: Long) : Undo
+    /** An alarm in the clock app that wasn't there before. */
+    @Serializable @SerialName("alarm") data class DropAlarm(val hour: Int, val minute: Int) : Undo
     @Serializable @SerialName("events") data class DropEvents(val ids: List<Long>) : Undo
     @Serializable @SerialName("memo") data class DropMemo(val id: Long) : Undo
     @Serializable @SerialName("memos") data class PutMemos(val memos: List<Memo>) : Undo
     @Serializable @SerialName("routine") data class DropRoutine(val id: String) : Undo
+    /** A routine as it was before it was switched off or deleted. */
+    @Serializable @SerialName("unroutine") data class PutRoutine(val was: Routine) : Undo
+    /** A reminder that was deleted. */
+    @Serializable @SerialName("untask") data class PutTask(val was: Task) : Undo
     @Serializable @SerialName("clip") data class Clip(val text: String?) : Undo
     @Serializable @SerialName("unknow") data class Unknow(val text: String) : Undo
     /** What was on the picture at hand before. */
@@ -187,6 +193,10 @@ data class Prefs(
     /** Parts of the phone the person has said FreeAI may be shown when they ask about them. */
     val shares: Set<About> = emptySet(),
     val met: Boolean = false,
+    /** The question whether they like her: 0 not answered, 1 they went to give her a star, 2 no thanks. Asked once and never again. */
+    val fond: Int = 0,
+    /** When it was first asked. Whoever leaves it lying there for a week has answered as well. */
+    val fondSince: Long = 0,
     /** Habits the person said no to. */
     val declined: List<String> = emptyList(),
     val firstUnlock: String = "",

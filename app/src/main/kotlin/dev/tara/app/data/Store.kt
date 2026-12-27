@@ -155,6 +155,13 @@ class Store(private val context: Context) {
 
     fun log(e: Entry) = diary.change { d -> if (d.any { it.id == e.id }) d.map { if (it.id == e.id) e else it } else d + e }
 
+    /** Whether this is a moment to ask if they like her: ten things have worked, and the last one wasn't a disappointment. */
+    fun fond(now: Long = System.currentTimeMillis()): Boolean {
+        val p = prefs.value; if (p.fond != 0 || p.fondSince > 0 && now - p.fondSince > 7 * 86_400_000L) return false
+        fun Entry.well() = by != By.TRIGGER && (status == Status.DONE || status == Status.SENT) && acts.none { it is dev.tara.engine.Act.Self }
+        val d = diary.value.filter { it.by != By.TRIGGER }; return d.count { it.well() } >= 10 && d.last().well()
+    }
+
     /** The diary in the shape the engine learns from. */
     fun deeds(): List<Deed> = diary.value.asSequence().filter { it.by == By.YOU || it.by == By.VOICE }.filter { it.status == Status.DONE || it.status == Status.SENT }
         .map { Deed(it.text, it.acts, LocalDateTime.ofInstant(Instant.ofEpochMilli(it.at), ZoneId.systemDefault())) }.toList()
